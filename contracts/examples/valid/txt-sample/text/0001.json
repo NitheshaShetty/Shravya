@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "1.0",
+  "documentId": "c4d8e2f6-1a3b-4c5d-a7e9-0b2c4d6e8f10",
+  "chunk": 1,
+  "firstPage": 1,
+  "lastPage": 3,
+  "blocks": [
+    { "id": "p1-b1", "kind": "paragraph", "text": "Week 6 covers how sound travels and how we hear it.", "page": 1, "section": null, "role": "body", "continues": false },
+    { "id": "p1-b2", "kind": "paragraph", "text": "Sound is a pressure wave. It needs a medium such as air or water.", "page": 1, "section": null, "role": "body", "continues": false },
+    { "id": "p2-b1", "kind": "paragraph", "text": "The ear turns pressure changes into signals the brain can read.", "page": 2, "section": null, "role": "body", "continues": false },
+    { "id": "p2-b2", "kind": "paragraph", "text": "Pitch depends on frequency. Loudness depends on amplitude.", "page": 2, "section": null, "role": "body", "continues": false },
+    { "id": "p3-b1", "kind": "paragraph", "text": "Next week: how speech synthesis builds sound from text.", "page": 3, "section": null, "role": "body", "continues": false }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "1.0",
+  "documentId": "0b6f3c2e-5a1d-4c8e-9f27-6d4b1a3e8c50",
+  "chunk": 1,
+  "firstPage": 1,
+  "lastPage": 8,
+  "blocks": [
+    { "id": "p1-b1", "kind": "heading", "text": "Q3 Product Spec", "page": 1, "section": null, "role": "body", "continues": false },
+    { "id": "p1-b2", "kind": "paragraph", "text": "Prepared by the product team, November 2026.", "page": 1, "section": null, "role": "body", "continues": false },
+
+    { "id": "p2-b1", "kind": "heading", "text": "Preface", "page": 2, "section": "s1", "role": "body", "continues": false },
+    { "id": "p2-b2", "kind": "paragraph", "text": "This document describes what we plan to build this quarter and why.", "page": 2, "section": "s1", "role": "body", "continues": false },
+
+    { "id": "p3-b1", "kind": "paragraph", "text": "Each chapter can be read on its own. Start with the overview if you are new to the product.", "page": 3, "section": "s1", "role": "body", "continues": false },
+    { "id": "p3-b2", "kind": "paragraph", "text": "ii", "page": 3, "section": "s1", "role": "pageNumber", "continues": false },
+
+    { "id": "p5-b1", "kind": "paragraph", "text": "Q3 Product Spec", "page": 5, "section": "s1", "role": "header", "continues": false },
+    { "id": "p5-b2", "kind": "heading", "text": "1. Overview", "page": 5, "section": "s2", "role": "body", "continues": false },
+    { "id": "p5-b3", "kind": "paragraph", "text": "The app turns documents into audio so that people can listen while they commute, walk or", "page": 5, "section": "s2", "role": "body", "continues": true },
+    { "id": "p5-b4", "kind": "paragraph", "text": "2", "page": 5, "section": "s2", "role": "pageNumber", "continues": false },
+
+    { "id": "p6-b1", "kind": "paragraph", "text": "Q3 Product Spec", "page": 6, "section": "s2", "role": "header", "continues": false },
+    { "id": "p6-b2", "kind": "paragraph", "text": "do other tasks. It uses the phone's own voices by default, so listening costs nothing.", "page": 6, "section": "s2", "role": "body", "continues": false },
+    { "id": "p6-b3", "kind": "heading", "text": "1.1 Goals", "page": 6, "section": "s3", "role": "body", "continues": false },
+    { "id": "p6-b4", "kind": "listItem", "text": "Start listening from any page or section.", "page": 6, "section": "s3", "role": "body", "continues": false },
+    { "id": "p6-b5", "kind": "listItem", "text": "Resume exactly where you stopped.", "page": 6, "section": "s3", "role": "body", "continues": false },
+    { "id": "p6-b6", "kind": "paragraph", "text": "3", "page": 6, "section": "s3", "role": "pageNumber", "continues": false },
+
+    { "id": "p7-b1", "kind": "paragraph", "text": "Q3 Product Spec", "page": 7, "section": "s3", "role": "header", "continues": false },
+    { "id": "p7-b2", "kind": "heading", "text": "2. Pricing", "page": 7, "section": "s4", "role": "body", "continues": false },
+    { "id": "p7-b3", "kind": "paragraph", "text": "Pricing has two tiers. The free tier includes native voices and a monthly document allowance.", "page": 7, "section": "s4", "role": "body", "continues": false },
+    { "id": "p7-b4", "kind": "paragraph", "text": "4", "page": 7, "section": "s4", "role": "pageNumber", "continues": false },
+
+    { "id": "p8-b1", "kind": "paragraph", "text": "Q3 Product Spec", "page": 8, "section": "s4", "role": "header", "continues": false },
+    { "id": "p8-b2", "kind": "paragraph", "text": "Premium adds AI voices, larger files and more storage, billed monthly or annually.", "page": 8, "section": "s4", "role": "body", "continues": false },
+    { "id": "p8-b3", "kind": "caption", "text": "Table 1: Plan comparison.", "page": 8, "section": "s4", "role": "body", "continues": false },
+    { "id": "p8-b4", "kind": "paragraph", "text": "5", "page": 8, "section": "s4", "role": "pageNumber", "continues": false }
+  ]
+}

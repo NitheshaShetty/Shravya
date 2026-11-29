@@ -1,0 +1,10 @@
+{
+  "schemaVersion": "1.0",
+  "documentId": "c4d8e2f6-1a3b-4c5d-a7e9-0b2c4d6e8f10",
+  "chunk": 2,
+  "firstPage": 3,
+  "lastPage": 3,
+  "blocks": [
+    { "id": "p3-b1", "kind": "paragraph", "text": "Next week: how speech synthesis builds sound from text.", "page": 3, "section": null, "role": "body", "continues": false }
+  ]
+}

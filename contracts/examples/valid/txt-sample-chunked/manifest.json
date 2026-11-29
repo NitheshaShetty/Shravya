@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "1.0",
+  "documentId": "c4d8e2f6-1a3b-4c5d-a7e9-0b2c4d6e8f10",
+  "fingerprint": "sha256:5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f",
+  "source": { "fileName": "lecture-notes-week-6.txt", "format": "txt", "sizeBytes": 2210 },
+  "title": "lecture-notes-week-6.txt",
+  "language": "unknown",
+  "extractor": { "name": "hand-written", "version": "1.0.0" },
+  "createdAt": "2026-11-29T18:30:00Z",
+  "pageKind": "virtual",
+  "chunkPages": 2,
+  "totals": { "pages": 3, "sections": 0, "words": 96 },
+  "hasSections": false,
+  "pages": [
+    { "n": 1, "label": null, "hasText": true, "blockCount": 2 },
+    { "n": 2, "label": null, "hasText": true, "blockCount": 2 },
+    { "n": 3, "label": null, "hasText": true, "blockCount": 1 }
+  ],
+  "sections": []
+}

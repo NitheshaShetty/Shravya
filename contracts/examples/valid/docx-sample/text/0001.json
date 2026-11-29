@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0",
+  "documentId": "7c1e9a4b-2f6d-4a3c-8e5b-1d9f7a2c4e60",
+  "chunk": 1,
+  "firstPage": 1,
+  "lastPage": 5,
+  "blocks": [
+    { "id": "p1-b1", "kind": "heading", "text": "1. Introduction", "page": 1, "section": "s1", "role": "body", "continues": false },
+    { "id": "p1-b2", "kind": "paragraph", "text": "This proposal sets out how we will deliver the first release of the audio reader.", "page": 1, "section": "s1", "role": "body", "continues": false },
+
+    { "id": "p2-b1", "kind": "heading", "text": "1.1 Scope", "page": 2, "section": "s2", "role": "body", "continues": false },
+    { "id": "p2-b2", "kind": "paragraph", "text": "The first release covers import, preview and listening on Android and iOS.", "page": 2, "section": "s2", "role": "body", "continues": false },
+    { "id": "p2-b3", "kind": "tableRow", "text": "Phase, Duration, Owner", "page": 2, "section": "s2", "role": "body", "continues": false },
+    { "id": "p2-b4", "kind": "tableRow", "text": "Discovery, 2 weeks, Product", "page": 2, "section": "s2", "role": "body", "continues": false },
+    { "id": "p2-b5", "kind": "tableRow", "text": "Build, 6 weeks, Engineering", "page": 2, "section": "s2", "role": "body", "continues": false },
+
+    { "id": "p3-b1", "kind": "heading", "text": "1.2 References", "page": 3, "section": "s3", "role": "reference", "continues": false },
+    { "id": "p3-b2", "kind": "listItem", "text": "Shravya PRD, version 1.2, November 2026.", "page": 3, "section": "s3", "role": "reference", "continues": false },
+
+    { "id": "p4-b1", "kind": "heading", "text": "2. Delivery plan", "page": 4, "section": "s4", "role": "body", "continues": false },
+    { "id": "p4-b2", "kind": "paragraph", "text": "We deliver in two-week increments, each ending with a build you can install.", "page": 4, "section": "s4", "role": "body", "continues": false },
+
+    { "id": "p5-b1", "kind": "paragraph", "text": "Feedback from each increment shapes the next one.", "page": 5, "section": "s4", "role": "body", "continues": false },
+    { "id": "p5-b2", "kind": "paragraph", "text": "The release is ready when every acceptance criterion passes on both platforms.", "page": 5, "section": "s4", "role": "body", "continues": false }
+  ]
+}

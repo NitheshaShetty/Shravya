@@ -45,7 +45,7 @@ Paths are relative to the repo root. `pkg/` means `packages/shravya_contracts/`.
   - `chunkPages: 20`, so there is one chunk, `text/0001.json`.
 - [ ] **C2. DOCX sample, `examples/valid/docx-sample/`.** About 5 approximate pages. Heading 1 and Heading 2 sections. One table as `tableRow` blocks. `pageKind: approximate`.
 - [ ] **C3. TXT sample, `examples/valid/txt-sample/`.** 3 virtual pages, no sections (`hasSections: false`, `sections: []`, every block's `section` null). `pageKind: virtual`.
-- [ ] **C4. A second-chunk sample.** Use a small variant manifest with `chunkPages: 3` over the TXT sample, giving `text/0001.json` and `text/0002.json`, to prove chunk lookup.
+- [ ] **C4. A second-chunk sample.** Use a small variant manifest with `chunkPages: 2` over the 3-page TXT sample (`txt-sample-chunked/`), giving `text/0001.json` (pages 1 and 2) and `text/0002.json` (page 3), to prove chunk lookup.
 - [ ] **C5. Positions, `examples/valid/positions/`.** At least: start of the PDF document, mid-block in PDF Chapter 2 (non-zero offset), the TXT virtual page 2, and one position whose fingerprint differs from the PDF manifest (used in 6.3 tests).
 - [ ] **C6. Scopes, `examples/valid/scopes/`.** One file per kind and per `startFrom` target type (6 files).
   - **Check for C1 to C6:** each file passes its JSON Schema. Use a quick `dart run` script, or wait for the test in E1.
