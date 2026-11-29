@@ -1,0 +1,1 @@
+{ "description": "Section s2 starts at a block that does not exist.", "sample": "pdf-sample", "target": "manifest", "patch": [ { "op": "replace", "path": "/sections/1/startBlock", "value": "p5-b9" } ] }

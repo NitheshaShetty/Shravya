@@ -1,0 +1,1 @@
+{ "description": "The first two blocks on page 1 are swapped.", "sample": "pdf-sample", "target": "chunk:1", "patch": [ { "op": "replace", "path": "/blocks/0/id", "value": "p1-b2" }, { "op": "replace", "path": "/blocks/1/id", "value": "p1-b1" } ] }

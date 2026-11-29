@@ -1,0 +1,1 @@
+{ "description": "Pages 1, 2, 3, then 9: a gap.", "sample": "pdf-sample", "target": "manifest", "patch": [ { "op": "replace", "path": "/pages/3/n", "value": 9 } ] }

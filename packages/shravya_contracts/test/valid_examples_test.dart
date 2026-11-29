@@ -27,6 +27,36 @@ void main() {
     }
   });
 
+  group('semantic', () {
+    final samples = validSamples();
+    for (final s in samples.values) {
+      test('${s.name} document', () {
+        final m = Manifest.fromJson(s.manifest);
+        final chunks = [for (final c in s.chunks) TextChunk.fromJson(c)];
+        expect(validateDocument(m, chunks), isEmpty);
+      });
+    }
+    for (final (sample, name, json) in prefixedFiles('$validDir/positions')) {
+      test('position $sample.$name', () async {
+        final s = samples[sample]!;
+        final m = Manifest.fromJson(s.manifest);
+        final src = InMemoryChunkSource(m, [
+          for (final c in s.chunks) TextChunk.fromJson(c),
+        ]);
+        expect(
+          await validatePosition(m, src, Position.fromJson(json)),
+          isEmpty,
+        );
+      });
+    }
+    for (final (sample, name, json) in prefixedFiles('$validDir/scopes')) {
+      test('scope $sample.$name', () {
+        final m = Manifest.fromJson(samples[sample]!.manifest);
+        expect(validateScope(m, Scope.fromJson(json)), isEmpty);
+      });
+    }
+  });
+
   group('models round-trip and still match the schema', () {
     for (final s in validSamples().values) {
       test(s.name, () {

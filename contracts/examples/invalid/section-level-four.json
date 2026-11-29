@@ -1,0 +1,1 @@
+{ "description": "Sections nest up to 3 levels.", "sample": "pdf-sample", "target": "manifest", "patch": [ { "op": "replace", "path": "/sections/2/level", "value": 4 } ] }

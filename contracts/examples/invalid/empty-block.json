@@ -1,0 +1,1 @@
+{ "description": "A block whose text is only spaces.", "sample": "pdf-sample", "target": "chunk:1", "patch": [ { "op": "replace", "path": "/blocks/0/text", "value": "   " } ] }

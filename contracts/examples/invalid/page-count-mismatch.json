@@ -1,0 +1,1 @@
+{ "description": "totals.pages disagrees with the page list.", "sample": "pdf-sample", "target": "manifest", "patch": [ { "op": "replace", "path": "/totals/pages", "value": 9 } ] }

@@ -1,0 +1,1 @@
+{ "description": "Page 1 declares 3 blocks but has 2.", "sample": "pdf-sample", "target": "manifest", "patch": [ { "op": "replace", "path": "/pages/0/blockCount", "value": 3 } ] }

@@ -1,0 +1,1 @@
+{ "description": "A reader for major version 1 must refuse 2.0.", "sample": "pdf-sample", "target": "manifest", "patch": [ { "op": "replace", "path": "/schemaVersion", "value": "2.0" } ] }

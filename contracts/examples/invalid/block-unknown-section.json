@@ -1,0 +1,1 @@
+{ "description": "A block points at section s9, which does not exist.", "sample": "pdf-sample", "target": "chunk:1", "patch": [ { "op": "replace", "path": "/blocks/2/section", "value": "s9" } ] }

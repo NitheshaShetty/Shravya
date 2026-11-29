@@ -1,0 +1,1 @@
+{ "description": "The last block claims page 9 of an 8-page document.", "sample": "pdf-sample", "target": "chunk:1", "patch": [ { "op": "replace", "path": "/blocks/23/id", "value": "p9-b1" }, { "op": "replace", "path": "/blocks/23/page", "value": 9 } ] }

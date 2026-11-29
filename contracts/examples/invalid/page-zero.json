@@ -1,0 +1,1 @@
+{ "description": "Page numbers start at 1.", "sample": "pdf-sample", "target": "manifest", "patch": [ { "op": "replace", "path": "/pages/0/n", "value": 0 } ] }

@@ -1,0 +1,1 @@
+{ "description": "hasSections is false but there are sections.", "sample": "pdf-sample", "target": "manifest", "patch": [ { "op": "replace", "path": "/hasSections", "value": false } ] }

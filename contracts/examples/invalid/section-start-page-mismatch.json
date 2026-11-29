@@ -1,0 +1,1 @@
+{ "description": "Section s2 says page 6, but its start block is on page 5.", "sample": "pdf-sample", "target": "manifest", "patch": [ { "op": "replace", "path": "/sections/1/startPage", "value": 6 } ] }

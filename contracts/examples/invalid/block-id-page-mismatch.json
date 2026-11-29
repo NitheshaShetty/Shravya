@@ -1,0 +1,1 @@
+{ "description": "A block on page 1 with an ID that says page 7.", "sample": "pdf-sample", "target": "chunk:1", "patch": [ { "op": "replace", "path": "/blocks/1/id", "value": "p7-b9" } ] }

@@ -1,0 +1,1 @@
+{ "description": "Page 500 of an 8-page document.", "sample": "pdf-sample", "target": "scope", "json": { "schemaVersion": "1.0", "kind": "startFrom", "target": { "type": "page", "page": 500 } } }

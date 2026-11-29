@@ -1,0 +1,1 @@
+{ "description": "Section s3 names s4 as its parent, which comes after it.", "sample": "pdf-sample", "target": "manifest", "patch": [ { "op": "replace", "path": "/sections/2/parent", "value": "s4" } ] }

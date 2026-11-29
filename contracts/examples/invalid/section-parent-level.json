@@ -1,0 +1,1 @@
+{ "description": "Section s3 is level 1, the same as its parent s2.", "sample": "pdf-sample", "target": "manifest", "patch": [ { "op": "replace", "path": "/sections/2/level", "value": 1 } ] }
