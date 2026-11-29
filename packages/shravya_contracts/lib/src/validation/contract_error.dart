@@ -47,6 +47,7 @@ abstract final class ErrorCodes {
   static const blockUnknownSection = 'block.unknownSection';
   static const blockOrder = 'block.order';
   static const blockCountMismatch = 'block.countMismatch';
+  static const blockWrongSection = 'block.wrongSection';
 
   // Sections.
   static const sectionStartBlockMissing = 'section.startBlockMissing';
@@ -61,6 +62,8 @@ abstract final class ErrorCodes {
   // Positions.
   static const positionUnknownBlock = 'position.unknownBlock';
   static const positionOffsetRange = 'position.offsetRange';
+  static const positionExcludedBlock = 'position.excludedBlock';
+  static const positionPageSectionMismatch = 'position.pageSectionMismatch';
 
   // Scopes.
   static const scopePageOutOfRange = 'scope.pageOutOfRange';
@@ -77,6 +80,7 @@ abstract final class ErrorCodes {
     blockUnknownSection,
     blockOrder,
     blockCountMismatch,
+    blockWrongSection,
     sectionStartBlockMissing,
     sectionStartPageMismatch,
     sectionParentOrder,
@@ -85,6 +89,8 @@ abstract final class ErrorCodes {
     chunkPageRange,
     positionUnknownBlock,
     positionOffsetRange,
+    positionExcludedBlock,
+    positionPageSectionMismatch,
     scopePageOutOfRange,
     scopeRangeReversed,
     scopeUnknownSection,

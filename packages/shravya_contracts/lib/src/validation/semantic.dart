@@ -163,6 +163,26 @@ List<ContractError> validateDocument(Manifest m, List<TextChunk> chunks) {
     }
   }
 
+  // Each block belongs to the deepest section that contains it (spec 4.3):
+  // walking in reading order, the current section changes at each section's
+  // start block. Blocks before the first section belong to none.
+  final startsAt = {for (final s in m.sections) s.startBlock: s.id};
+  String? current;
+  for (final c in ordered) {
+    for (var i = 0; i < c.blocks.length; i++) {
+      final b = c.blocks[i];
+      current = startsAt[b.id] ?? current;
+      if (b.section != current &&
+          (b.section == null || sectionIndex.containsKey(b.section))) {
+        err(
+          ErrorCodes.blockWrongSection,
+          'chunks[${c.chunk}].blocks[$i].section',
+          'Block ${b.id} is in section ${b.section ?? 'none'}, but by reading order it belongs to ${current ?? 'none'}.',
+        );
+      }
+    }
+  }
+
   // Section start blocks.
   for (var i = 0; i < m.sections.length; i++) {
     final s = m.sections[i];
@@ -210,7 +230,23 @@ Future<List<ContractError>> validatePosition(
       ),
     ];
   }
-  return const [];
+  return [
+    if (!b.isSpoken)
+      ContractError(
+        ErrorCodes.positionExcludedBlock,
+        'block',
+        'Block ${p.block} is a ${b.role.name} block, which is not read aloud. A position must point at a spoken block.',
+      ),
+    // Page and section are copies of the block's; they can only be compared
+    // when the position was taken against this same map.
+    if (p.fingerprint == m.fingerprint &&
+        (p.page != b.page || p.section != b.section))
+      ContractError(
+        ErrorCodes.positionPageSectionMismatch,
+        'page',
+        'Position says page ${p.page}, section ${p.section ?? 'none'}, but block ${p.block} is on page ${b.page}, section ${b.section ?? 'none'}.',
+      ),
+  ];
 }
 
 /// Checks that [s] refers to pages, sections and blocks that exist in [m].

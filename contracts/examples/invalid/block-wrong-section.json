@@ -1,0 +1,1 @@
+{ "description": "Block p6-b4 comes after the 1.1 Goals heading, so it belongs to s3, not s2.", "sample": "pdf-sample", "target": "chunk:1", "patch": [ { "op": "replace", "path": "/blocks/13/section", "value": "s2" } ] }
