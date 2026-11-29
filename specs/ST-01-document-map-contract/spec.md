@@ -4,8 +4,8 @@
 |---|---|
 | **Story** | [ST-01](../../docs/story.md#st-01--document-map-and-position-model-contract) |
 | **PRD** | 8.3, 8.6, 8.7.1 (Position model, Page definition, Edge cases), 11 (Performance) |
-| **Status** | Spec: draft for review |
-| **Next** | `plan.md`, once this spec is agreed |
+| **Status** | Spec: approved 2026-11-29 (including on-device extraction, section 9) |
+| **Next** | [plan.md](plan.md) |
 
 ## 1. Why
 
