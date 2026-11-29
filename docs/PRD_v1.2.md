@@ -1363,6 +1363,7 @@ These decisions should be finalized before implementation.
 4. Should original documents be stored after conversion?
 5. Page and section selection is now a requirement (see 8.7.1). Remaining question: should converting only a page range or section reduce the usage counted against free-tier limits?
 6. Should audio generation be cloud-based or primarily on-device?
+   **Decided for MVP:** text extraction and native speech run on the device. See [ADR 0001](decisions/0001-on-device-extraction.md).
 7. Which languages should be prioritized for launch?
 8. Should AI-generated audio be available in the first release?
 9. Should the application offer a web version in the future?
