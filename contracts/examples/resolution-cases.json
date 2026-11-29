@@ -1,0 +1,198 @@
+{
+  "description": "Worked examples for ST-01 spec section 6. Positions are abbreviated: documentId comes from the sample, fingerprint defaults to the sample's. These are the test cases for ST-13 (speech engine) and ST-17 (resume).",
+  "scopeCases": [
+    {
+      "name": "whole document, nothing saved: start at the first spoken block",
+      "spec": "6.1 whole",
+      "sample": "pdf-sample",
+      "scope": { "schemaVersion": "1.0", "kind": "whole" },
+      "expect": { "start": { "block": "p1-b1", "offset": 0, "page": 1, "section": null }, "endBlock": null, "skippedPages": [], "containingSection": null }
+    },
+    {
+      "name": "whole document with a saved position: resume there",
+      "spec": "6.1 whole",
+      "sample": "pdf-sample",
+      "scope": { "schemaVersion": "1.0", "kind": "whole" },
+      "saved": { "block": "p7-b3", "offset": 23, "page": 7, "section": "s4" },
+      "expect": { "start": { "block": "p7-b3", "offset": 23, "page": 7, "section": "s4" }, "endBlock": null, "skippedPages": [], "containingSection": "s4", "restoredStep": 1 }
+    },
+    {
+      "name": "page target: start at the first spoken block on the page (header skipped)",
+      "spec": "6.2 page target",
+      "sample": "pdf-sample",
+      "scope": { "schemaVersion": "1.0", "kind": "startFrom", "target": { "type": "page", "page": 7 } },
+      "expect": { "start": { "block": "p7-b2", "offset": 0, "page": 7, "section": "s4" }, "endBlock": null, "skippedPages": [], "containingSection": "s4" }
+    },
+    {
+      "name": "image-only page: move to the next page with text and report the skip",
+      "spec": "6.2 page target",
+      "sample": "pdf-sample",
+      "scope": { "schemaVersion": "1.0", "kind": "startFrom", "target": { "type": "page", "page": 4 } },
+      "expect": { "start": { "block": "p5-b2", "offset": 0, "page": 5, "section": "s2" }, "endBlock": null, "skippedPages": [4], "containingSection": "s2" }
+    },
+    {
+      "name": "page in the middle of a section: start at the page, report its section",
+      "spec": "6.2 page in the middle of a section",
+      "sample": "pdf-sample",
+      "scope": { "schemaVersion": "1.0", "kind": "startFrom", "target": { "type": "page", "page": 6 } },
+      "expect": { "start": { "block": "p6-b2", "offset": 0, "page": 6, "section": "s2" }, "endBlock": null, "skippedPages": [], "containingSection": "s2" }
+    },
+    {
+      "name": "section target: start at the section heading",
+      "spec": "6.2 section target",
+      "sample": "pdf-sample",
+      "scope": { "schemaVersion": "1.0", "kind": "startFrom", "target": { "type": "section", "section": "s4" } },
+      "expect": { "start": { "block": "p7-b2", "offset": 0, "page": 7, "section": "s4" }, "endBlock": null, "skippedPages": [], "containingSection": "s4" }
+    },
+    {
+      "name": "section target whose start is excluded: start at the next spoken block",
+      "spec": "6.2 section target",
+      "sample": "docx-sample",
+      "scope": { "schemaVersion": "1.0", "kind": "startFrom", "target": { "type": "section", "section": "s3" } },
+      "expect": { "start": { "block": "p4-b1", "offset": 0, "page": 4, "section": "s4" }, "endBlock": null, "skippedPages": [], "containingSection": "s4" }
+    },
+    {
+      "name": "block target (Start listening from here)",
+      "spec": "6.1 startFrom block",
+      "sample": "pdf-sample",
+      "scope": { "schemaVersion": "1.0", "kind": "startFrom", "target": { "type": "block", "block": "p6-b4" } },
+      "expect": { "start": { "block": "p6-b4", "offset": 0, "page": 6, "section": "s3" }, "endBlock": null, "skippedPages": [], "containingSection": "s3" }
+    },
+    {
+      "name": "block target on an excluded header: start at the next spoken block",
+      "spec": "6.1 startFrom block",
+      "sample": "pdf-sample",
+      "scope": { "schemaVersion": "1.0", "kind": "startFrom", "target": { "type": "block", "block": "p5-b1" } },
+      "expect": { "start": { "block": "p5-b2", "offset": 0, "page": 5, "section": "s2" }, "endBlock": null, "skippedPages": [], "containingSection": "s2" }
+    },
+    {
+      "name": "section only, with a sub-section: ends before the next level-1 section",
+      "spec": "6.1 sectionOnly",
+      "sample": "pdf-sample",
+      "scope": { "schemaVersion": "1.0", "kind": "sectionOnly", "section": "s2" },
+      "expect": { "start": { "block": "p5-b2", "offset": 0, "page": 5, "section": "s2" }, "endBlock": "p6-b5", "skippedPages": [], "containingSection": "s2" }
+    },
+    {
+      "name": "section only, sub-section: ends before the next section at the same or a higher level",
+      "spec": "6.1 sectionOnly",
+      "sample": "pdf-sample",
+      "scope": { "schemaVersion": "1.0", "kind": "sectionOnly", "section": "s3" },
+      "expect": { "start": { "block": "p6-b3", "offset": 0, "page": 6, "section": "s3" }, "endBlock": "p6-b5", "skippedPages": [], "containingSection": "s3" }
+    },
+    {
+      "name": "section only, last section: ends at the last spoken block of the document",
+      "spec": "6.1 sectionOnly",
+      "sample": "pdf-sample",
+      "scope": { "schemaVersion": "1.0", "kind": "sectionOnly", "section": "s4" },
+      "expect": { "start": { "block": "p7-b2", "offset": 0, "page": 7, "section": "s4" }, "endBlock": "p8-b3", "skippedPages": [], "containingSection": "s4" }
+    },
+    {
+      "name": "page range with exclusions inside: boundaries are the first and last spoken blocks",
+      "spec": "6.2 exclusions inside a range",
+      "sample": "pdf-sample",
+      "scope": { "schemaVersion": "1.0", "kind": "pageRange", "startPage": 5, "endPage": 6 },
+      "expect": { "start": { "block": "p5-b2", "offset": 0, "page": 5, "section": "s2" }, "endBlock": "p6-b5", "skippedPages": [], "containingSection": "s2" }
+    },
+    {
+      "name": "page range starting on an image-only page",
+      "spec": "6.2 page target",
+      "sample": "pdf-sample",
+      "scope": { "schemaVersion": "1.0", "kind": "pageRange", "startPage": 4, "endPage": 5 },
+      "expect": { "start": { "block": "p5-b2", "offset": 0, "page": 5, "section": "s2" }, "endBlock": "p5-b3", "skippedPages": [4], "containingSection": "s2" }
+    },
+    {
+      "name": "page range across two chunks",
+      "spec": "4.5, plan 3.1",
+      "sample": "txt-sample-chunked",
+      "scope": { "schemaVersion": "1.0", "kind": "pageRange", "startPage": 2, "endPage": 3 },
+      "expect": { "start": { "block": "p2-b1", "offset": 0, "page": 2, "section": null }, "endBlock": "p3-b1", "skippedPages": [], "containingSection": null }
+    },
+    {
+      "name": "invalid: page above the page count",
+      "spec": "6.2 invalid input",
+      "sample": "pdf-sample",
+      "scope": { "schemaVersion": "1.0", "kind": "startFrom", "target": { "type": "page", "page": 500 } },
+      "expectError": { "code": "scope.pageOutOfRange", "messageContains": "Enter a page from 1 to 8" }
+    },
+    {
+      "name": "invalid: page 0",
+      "spec": "6.2 invalid input",
+      "sample": "pdf-sample",
+      "scope": { "schemaVersion": "1.0", "kind": "pageRange", "startPage": 0, "endPage": 3 },
+      "expectError": { "code": "scope.pageOutOfRange", "messageContains": "Enter a page from 1 to 8" }
+    },
+    {
+      "name": "invalid: range start after its end",
+      "spec": "6.2 invalid input",
+      "sample": "pdf-sample",
+      "scope": { "schemaVersion": "1.0", "kind": "pageRange", "startPage": 6, "endPage": 5 },
+      "expectError": { "code": "scope.rangeReversed", "messageContains": "after it ends" }
+    },
+    {
+      "name": "invalid: unknown section",
+      "spec": "6.2 invalid input",
+      "sample": "pdf-sample",
+      "scope": { "schemaVersion": "1.0", "kind": "sectionOnly", "section": "s9" },
+      "expectError": { "code": "scope.unknownSection", "messageContains": "s9" }
+    },
+    {
+      "name": "invalid: unknown block",
+      "spec": "6.2 invalid input",
+      "sample": "pdf-sample",
+      "scope": { "schemaVersion": "1.0", "kind": "startFrom", "target": { "type": "block", "block": "p5-b9" } },
+      "expectError": { "code": "scope.unknownBlock", "messageContains": "p5-b9" }
+    },
+    {
+      "name": "section made only of excluded text: nothing to play",
+      "spec": "6.2 section target",
+      "sample": "docx-sample",
+      "scope": { "schemaVersion": "1.0", "kind": "sectionOnly", "section": "s3" },
+      "expectError": { "code": "scope.nothingToPlay", "messageContains": "1.2 References" }
+    }
+  ],
+  "restoreCases": [
+    {
+      "name": "same fingerprint: use the position as it is",
+      "spec": "6.3 step 1",
+      "sample": "pdf-sample",
+      "saved": { "block": "p7-b3", "offset": 23, "page": 7, "section": "s4" },
+      "expect": { "position": { "block": "p7-b3", "offset": 23, "page": 7, "section": "s4" }, "step": 1, "moved": false }
+    },
+    {
+      "name": "re-extracted, same block with unchanged text (previous map given)",
+      "spec": "6.3 step 1",
+      "sample": "pdf-sample",
+      "previous": "pdf-sample",
+      "saved": { "fingerprint": "sha256:1111aaaa2222bbbb3333cccc4444dddd5555eeee6666ffff7777aaaa8888bbbb", "block": "p6-b2", "offset": 10, "page": 6, "section": "s2" },
+      "expect": { "position": { "block": "p6-b2", "offset": 10, "page": 6, "section": "s2" }, "step": 1, "moved": false }
+    },
+    {
+      "name": "re-extracted, no previous map to confirm the text: fall back to the page",
+      "spec": "6.3 step 2",
+      "sample": "pdf-sample",
+      "saved": { "fingerprint": "sha256:1111aaaa2222bbbb3333cccc4444dddd5555eeee6666ffff7777aaaa8888bbbb", "block": "p6-b2", "offset": 10, "page": 6, "section": "s2" },
+      "expect": { "position": { "block": "p6-b2", "offset": 0, "page": 6, "section": "s2" }, "step": 2, "moved": true }
+    },
+    {
+      "name": "block gone, page still exists: first spoken block on the page",
+      "spec": "6.3 step 2",
+      "sample": "pdf-sample",
+      "saved": { "fingerprint": "sha256:1111aaaa2222bbbb3333cccc4444dddd5555eeee6666ffff7777aaaa8888bbbb", "block": "p6-b9", "offset": 0, "page": 6, "section": "s3" },
+      "expect": { "position": { "block": "p6-b2", "offset": 0, "page": 6, "section": "s2" }, "step": 2, "moved": true }
+    },
+    {
+      "name": "page gone, section still exists: start of the section",
+      "spec": "6.3 step 3",
+      "sample": "pdf-sample",
+      "saved": { "fingerprint": "sha256:1111aaaa2222bbbb3333cccc4444dddd5555eeee6666ffff7777aaaa8888bbbb", "block": "p20-b1", "offset": 0, "page": 20, "section": "s4" },
+      "expect": { "position": { "block": "p7-b2", "offset": 0, "page": 7, "section": "s4" }, "step": 3, "moved": true }
+    },
+    {
+      "name": "page and section gone: start of the document",
+      "spec": "6.3 step 4",
+      "sample": "pdf-sample",
+      "saved": { "fingerprint": "sha256:1111aaaa2222bbbb3333cccc4444dddd5555eeee6666ffff7777aaaa8888bbbb", "block": "p20-b1", "offset": 0, "page": 20, "section": "s9" },
+      "expect": { "position": { "block": "p1-b1", "offset": 0, "page": 1, "section": null }, "step": 4, "moved": true }
+    }
+  ]
+}
