@@ -12,6 +12,7 @@ AI document-to-audio mobile app for Android and iOS. Upload a PDF, DOCX or TXT, 
 | `app/` | Flutter mobile app |
 | `backend/` | API, document processing, provider layer |
 | `docs/` | Product and technical documents |
+| `design/` | UI mockups and visual direction (light and dark themes) |
 
 ## MVP in one line
 
