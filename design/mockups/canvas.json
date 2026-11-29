@@ -1,0 +1,23 @@
+{
+  "v": 3,
+  "createdOnFiles": {"v": 1, "at": "2026-11-29T18:30:00Z"},
+  "title": "Shravya app screens",
+  "launch": {"view": "canvas"},
+  "pages": [],
+  "boards": {
+    "Main.dc.html": {"x": 0, "y": 0, "w": 390, "h": 844, "title": "Home", "radius": 40},
+    "Preview.dc.html": {"x": 470, "y": 0, "w": 390, "h": 844, "title": "Document preview · Start from", "radius": 40, "is_interactive": true},
+    "Player.dc.html": {"x": 940, "y": 0, "w": 390, "h": 844, "title": "Player · Text / Wave", "radius": 40, "is_interactive": true},
+    "Library.dc.html": {"x": 1410, "y": 0, "w": 390, "h": 844, "title": "Library", "radius": 40},
+    "Settings.dc.html": {"x": 1880, "y": 0, "w": 390, "h": 844, "title": "Settings · Light / Dark / System", "radius": 40, "is_interactive": true},
+    "HomeDark.dc.html": {"x": 0, "y": 1224, "w": 390, "h": 844, "title": "Home · Dark", "radius": 40},
+    "PreviewDark.dc.html": {"x": 470, "y": 1224, "w": 390, "h": 844, "title": "Document preview · Dark", "radius": 40, "is_interactive": true},
+    "LibraryDark.dc.html": {"x": 1410, "y": 1224, "w": 390, "h": 844, "title": "Library · Dark", "radius": 40}
+  },
+  "order": ["Main.dc.html", "Preview.dc.html", "Player.dc.html", "Library.dc.html", "Settings.dc.html", "HomeDark.dc.html", "PreviewDark.dc.html", "LibraryDark.dc.html"],
+  "notes": {
+    "darkTitle": {"x": 0, "y": 964, "text": "Dark theme (the Player is dark in both themes)", "kind": "title1", "maxW": 1800},
+    "flowTitle": {"x": 0, "y": -260, "text": "Shravya · MVP flow: Upload → Start from → Listen → Resume", "kind": "title1", "maxW": 2270}
+  },
+  "designSystems": []
+}

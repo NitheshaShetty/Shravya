@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shravya settings and appearance</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700;800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#3D3BB8}a:hover{color:#2A2890}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: {{t.bg}}; font-family: Inter, system-ui, sans-serif; color: {{t.ink}}; display: flex; flex-direction: column; overflow: hidden; transition: background 0.25s">
+
+  <div style="padding: 56px 24px 0; display: flex; flex-direction: column; gap: 20px; flex-grow: 1; min-height: 0">
+    <h1 style="margin: 0; font-family: Manrope, sans-serif; font-weight: 800; font-size: 28px">Settings</h1>
+
+    <div style="display: flex; align-items: center; gap: 14px; padding: 14px; border-radius: 18px; background: {{t.card}}; border: 1px solid {{t.border}}">
+      <span style="width: 48px; height: 48px; border-radius: 24px; background: {{t.chip}}; color: {{t.accentText}}; font-weight: 600; font-size: 18px; display: flex; align-items: center; justify-content: center">N</span>
+      <div style="display: flex; flex-direction: column; gap: 2px; flex-grow: 1">
+        <span style="font-size: 16px; font-weight: 600">Your account</span>
+        <span style="font-size: 13px; color: {{t.sub}}">Free plan · Signed in with Google</span>
+      </div>
+    </div>
+
+    <section style="display: flex; flex-direction: column; gap: 10px">
+      <h2 style="margin: 0; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.8px; color: {{t.sub}}">Appearance</h2>
+      <div role="radiogroup" aria-label="Theme" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+        <sc-for list="{{themes}}" as="o" hint-placeholder-count="3">
+          <button role="radio" aria-checked="{{o.on}}" onClick="{{o.pick}}" style="display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 12px 6px; border-radius: 18px; background: {{t.card}}; border: {{o.border}}; color: {{t.ink}}">
+            <span aria-hidden="true" style="width: 56px; height: 84px; border-radius: 12px; overflow: hidden; display: flex; border: 1px solid {{t.border}}">
+              <span style="flex: 1; background: {{o.left}}; display: flex; flex-direction: column; gap: 5px; padding: 10px 6px; box-sizing: border-box">
+                <span style="height: 6px; border-radius: 3px; background: {{o.leftBar}}"></span>
+                <span style="height: 14px; border-radius: 4px; background: #3D3BB8"></span>
+                <span style="height: 4px; width: 70%; border-radius: 2px; background: {{o.leftBar}}"></span>
+              </span>
+              <span style="flex: 1; background: {{o.right}}; display: flex; flex-direction: column; gap: 5px; padding: 10px 6px; box-sizing: border-box">
+                <span style="height: 6px; border-radius: 3px; background: {{o.rightBar}}"></span>
+                <span style="height: 14px; border-radius: 4px; background: #3D3BB8"></span>
+                <span style="height: 4px; width: 70%; border-radius: 2px; background: {{o.rightBar}}"></span>
+              </span>
+            </span>
+            <span style="display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600">
+              <span style="width: 16px; height: 16px; border-radius: 8px; box-sizing: border-box; border: {{o.ring}}"></span>{{o.label}}</span>
+          </button>
+        </sc-for>
+      </div>
+      <span style="font-size: 13px; color: {{t.sub}}">{{themeHint}}</span>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 10px">
+      <h2 style="margin: 0; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.8px; color: {{t.sub}}">Listening</h2>
+      <div style="border-radius: 18px; background: {{t.card}}; border: 1px solid {{t.border}}; overflow: hidden">
+        <sc-for list="{{rows}}" as="r" hint-placeholder-count="4">
+          <button style="width: 100%; display: flex; align-items: center; gap: 12px; height: 52px; padding: 0 16px; background: transparent; border: none; border-bottom: 1px solid {{t.border}}; color: {{t.ink}}; font-size: 15px; text-align: left">
+            <span style="flex-grow: 1">{{r.label}}</span>
+            <span style="font-size: 14px; color: {{t.sub}}">{{r.value}}</span>
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: {{t.sub}}"><path d="M9 6l6 6-6 6"></path></svg>
+          </button>
+        </sc-for>
+      </div>
+    </section>
+  </div>
+
+  <nav aria-label="Main" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: {{t.nav}}; border-top: 1px solid {{t.border}}; padding: 8px 8px 28px">
+    <a href="Main.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 0; font-size: 11px; font-weight: 500; text-decoration: none; color: {{t.sub}}">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"></path></svg>Home</a>
+    <a href="Library.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 0; font-size: 11px; font-weight: 500; text-decoration: none; color: {{t.sub}}">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4v16M10 4v16"></path><path d="M14.5 4.5l4.5 15"></path></svg>Library</a>
+    <a href="#voices" style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 0; font-size: 11px; font-weight: 500; text-decoration: none; color: {{t.sub}}">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg>Voices</a>
+    <a href="Settings.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 0; font-size: 11px; font-weight: 600; text-decoration: none; color: {{t.accentText}}">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.4-2.3.9a7 7 0 0 0-2-1.2L14.2 3h-4l-.4 2.6a7 7 0 0 0-2 1.2l-2.4-.9-2 3.4 2 1.5a7 7 0 0 0 0 2.4l-2 1.5 2 3.4 2.4-.9a7 7 0 0 0 2 1.2l.4 2.6h4l.4-2.6a7 7 0 0 0 2-1.2l2.3.9 2-3.4-2-1.5c.1-.4.1-.8.1-1.2z"></path></svg>Settings</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { theme: 'system' };
+  }
+  renderVals() {
+    const LIGHT = { bg: '#F7F5F0', card: '#FFFFFF', ink: '#1B1A2E', sub: '#5C5B6E', border: '#E7E4DC', nav: '#FFFFFF', chip: '#E6E3F7', accentText: '#3D3BB8', sel: '#3D3BB8' };
+    const DARK = { bg: '#121120', card: '#1F1D33', ink: '#F2F1FA', sub: '#A9A7C2', border: '#2E2C4A', nav: '#1A1930', chip: '#2E2C4A', accentText: '#A9A8FF', sel: '#8B89F0' };
+    let phoneDark = false;
+    try { phoneDark = window.matchMedia('(prefers-color-scheme: dark)').matches; } catch (e) {}
+    const choice = this.state.theme;
+    const dark = choice === 'dark' || (choice === 'system' && phoneDark);
+    const t = dark ? DARK : LIGHT;
+    const defs = [
+      { id: 'light', label: 'Light', left: LIGHT.bg, right: LIGHT.bg, leftBar: '#D9D6CC', rightBar: '#D9D6CC' },
+      { id: 'dark', label: 'Dark', left: DARK.bg, right: DARK.bg, leftBar: '#3A3858', rightBar: '#3A3858' },
+      { id: 'system', label: 'System', left: LIGHT.bg, right: DARK.bg, leftBar: '#D9D6CC', rightBar: '#3A3858' }
+    ];
+    const themes = defs.map((d) => ({
+      ...d,
+      on: d.id === choice,
+      border: d.id === choice ? '2px solid ' + t.sel : '1px solid ' + t.border,
+      ring: d.id === choice ? '5px solid ' + t.sel : '2px solid ' + t.sub,
+      pick: () => this.setState({ theme: d.id })
+    }));
+    const themeHint = choice === 'system'
+      ? 'Follows your phone setting. Currently ' + (dark ? 'dark' : 'light') + '.'
+      : (dark ? 'Dark theme on. Easier on the eyes at night.' : 'Light theme on.');
+    return {
+      t,
+      themes,
+      themeHint,
+      rows: [
+        { label: 'Default voice', value: 'Aditi' },
+        { label: 'Default speed', value: '1.25x' },
+        { label: 'Language', value: 'English (India)' },
+        { label: 'Notifications', value: 'On' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

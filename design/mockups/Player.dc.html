@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shravya player</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700;800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#C9C7FF}a:hover{color:#FFFFFF}
+button{font-family:inherit}
+.wavebar{transform-origin:center;animation:shravyaWave 1.1s ease-in-out infinite alternate}
+@keyframes shravyaWave{0%{transform:scaleY(0.35)}100%{transform:scaleY(1)}}
+@media (prefers-reduced-motion: reduce){.wavebar{animation:none}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #1B1A2E; font-family: Inter, system-ui, sans-serif; color: #FFFFFF; display: flex; flex-direction: column; overflow: hidden">
+
+  <header style="padding: 52px 16px 8px; display: flex; align-items: center; justify-content: space-between">
+    <a href="Main.dc.html" aria-label="Minimise player" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #FFFFFF">
+      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg>
+    </a>
+    <div role="group" aria-label="Display mode" style="display: flex; background: #2E2C4A; border-radius: 22px; padding: 3px; gap: 2px">
+      <button aria-pressed="{{isText}}" onClick="{{showText}}" style="height: 38px; padding: 0 14px; border: none; border-radius: 19px; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 6px; background: {{textBg}}; color: {{textColor}}">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"></path></svg>Text</button>
+      <button aria-pressed="{{isWave}}" onClick="{{showWave}}" style="height: 38px; padding: 0 14px; border: none; border-radius: 19px; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 6px; background: {{waveBg}}; color: {{waveColor}}">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 10v4M8 6v12M12 9v6M16 4v16M20 10v4"></path></svg>Wave</button>
+    </div>
+    <button aria-label="More options" style="width: 44px; height: 44px; border: none; background: transparent; color: #FFFFFF; display: flex; align-items: center; justify-content: center">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"></circle><circle cx="12" cy="12" r="1.8"></circle><circle cx="19" cy="12" r="1.8"></circle></svg>
+    </button>
+  </header>
+
+  <div style="margin: 4px 24px 0; padding: 10px 10px 10px 16px; border-radius: 14px; background: #2E2C4A; display: flex; align-items: center; gap: 10px">
+    <span style="flex-grow: 1; font-size: 13px; color: #E4E2F2">Jumped from page 57</span>
+    <button style="height: 36px; padding: 0 14px; border: none; border-radius: 18px; background: #E8A33D; color: #1B1A2E; font-size: 13px; font-weight: 600">Return to where you were</button>
+  </div>
+
+  <div style="padding: 24px 24px 0; display: flex; flex-direction: column; gap: 6px">
+    <span style="font-size: 13px; font-weight: 600; color: #E8A33D; text-transform: uppercase; letter-spacing: 0.8px">Section 3 of 5</span>
+    <h1 style="margin: 0; font-family: Manrope, sans-serif; font-weight: 800; font-size: 30px; line-height: 1.15">Chapter 3: Pricing</h1>
+    <span style="font-size: 15px; color: #C9C7DD">Q3 Product Spec · Page 42 of 120</span>
+  </div>
+
+  <sc-if value="{{isText}}" hint-placeholder-val="{{ true }}">
+    <div style="margin: 20px 24px 0; padding: 20px; border-radius: 20px; background: #242240; font-size: 17px; line-height: 1.6; color: #8F8DAA; flex-grow: 1; overflow: hidden">
+      <p style="margin: 0">Pricing is organised in three tiers so that teams can start small. </p>
+      <p style="margin: 8px 0 0"><mark style="background: {{accent}}; color: #FFFFFF; border-radius: 6px; padding: 2px 4px">The Starter tier includes native voices and up to ten documents a month.</mark> Premium adds AI voices, larger files and expanded storage, and is billed monthly or annually.</p>
+    </div>
+  </sc-if>
+  <sc-if value="{{isWave}}" hint-placeholder-val="{{ false }}">
+    <div style="margin: 20px 24px 0; flex-grow: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px">
+      <div style="position: relative; width: 220px; height: 220px; display: flex; align-items: center; justify-content: center">
+        <div aria-hidden="true" style="position: absolute; inset: 0; border-radius: 110px; border: 1px solid #3A3858"></div>
+        <div aria-hidden="true" style="position: absolute; inset: 26px; border-radius: 84px; border: 1px solid #34325A"></div>
+        <div aria-hidden="true" style="display: flex; align-items: center; gap: 4px; height: 140px">
+          <sc-for list="{{bars}}" as="b" hint-placeholder-count="21">
+            <span class="wavebar" style="width: 5px; height: {{b.h}}px; border-radius: 3px; background: {{b.c}}; animation-delay: {{b.d}}s"></span>
+          </sc-for>
+        </div>
+      </div>
+      <p style="margin: 0; max-width: 300px; text-align: center; font-size: 15px; line-height: 1.5; color: #E4E2F2">The Starter tier includes native voices and up to ten documents a month.</p>
+    </div>
+  </sc-if>
+
+  <div style="padding: 20px 24px 0; display: flex; flex-direction: column; gap: 8px">
+    <div style="position: relative; height: 6px; background: #3A3858; border-radius: 3px">
+      <div style="width: 2%; height: 6px; background: #FFFFFF; border-radius: 3px"></div>
+      <div style="position: absolute; left: calc(2% - 8px); top: -5px; width: 16px; height: 16px; border-radius: 8px; background: #FFFFFF"></div>
+    </div>
+    <div style="display: flex; justify-content: space-between; font-size: 12px; color: #C9C7DD">
+      <span>Page 42</span><span>Section ends p. 70</span>
+    </div>
+  </div>
+
+  <div style="padding: 16px 16px 0; display: flex; align-items: center; justify-content: space-between">
+    <button aria-label="Previous section" style="width: 52px; height: 52px; border: none; background: transparent; color: #FFFFFF; display: flex; align-items: center; justify-content: center">
+      <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 5v14"></path><path d="M18 6l-8 6 8 6z"></path></svg>
+    </button>
+    <button aria-label="Back 15 seconds" style="width: 56px; height: 56px; border: none; background: transparent; color: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0">
+      <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.5-5.8"></path><path d="M4 4v4h4"></path></svg>
+      <span style="font-size: 10px; font-weight: 600">15</span>
+    </button>
+    <button aria-label="Pause" style="width: 76px; height: 76px; border-radius: 38px; border: none; background: #FFFFFF; display: flex; align-items: center; justify-content: center">
+      <svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="#1B1A2E"><rect x="6" y="5" width="4" height="14" rx="1.2"></rect><rect x="14" y="5" width="4" height="14" rx="1.2"></rect></svg>
+    </button>
+    <button aria-label="Forward 15 seconds" style="width: 56px; height: 56px; border: none; background: transparent; color: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0">
+      <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.5-5.8"></path><path d="M20 4v4h-4"></path></svg>
+      <span style="font-size: 10px; font-weight: 600">15</span>
+    </button>
+    <button aria-label="Next section" style="width: 52px; height: 52px; border: none; background: transparent; color: #FFFFFF; display: flex; align-items: center; justify-content: center">
+      <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 5v14"></path><path d="M6 6l8 6-8 6z"></path></svg>
+    </button>
+  </div>
+
+  <div style="padding: 16px 24px 36px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+    <button style="height: 48px; border-radius: 14px; border: 1px solid #3A3858; background: transparent; color: #FFFFFF; font-size: 14px; font-weight: 600">1.25x</button>
+    <button style="height: 48px; border-radius: 14px; border: 1px solid #3A3858; background: transparent; color: #FFFFFF; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 6px">
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"></path></svg>Sleep</button>
+    <button style="height: 48px; border-radius: 14px; border: none; background: {{accent}}; color: #FFFFFF; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 6px">
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h7"></path></svg>Go to</button>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#3D3BB8","options":["#3D3BB8","#0F6E6E","#B4472C"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { mode: 'wave' };
+  }
+  renderVals() {
+    const accent = this.props.accent ?? '#3D3BB8';
+    const isText = this.state.mode === 'text';
+    const hs = [24, 40, 62, 48, 86, 70, 104, 92, 126, 110, 136, 110, 126, 92, 104, 70, 86, 48, 62, 40, 24];
+    const bars = hs.map((h, i) => ({ h, d: ((i * 0.13) % 1.1).toFixed(2), c: i >= 8 && i <= 12 ? '#E8A33D' : '#8B89F0' }));
+    return {
+      accent,
+      bars,
+      isText,
+      isWave: !isText,
+      showText: () => this.setState({ mode: 'text' }),
+      showWave: () => this.setState({ mode: 'wave' }),
+      textBg: isText ? '#FFFFFF' : 'transparent',
+      textColor: isText ? '#1B1A2E' : '#C9C7DD',
+      waveBg: isText ? 'transparent' : '#FFFFFF',
+      waveColor: isText ? '#C9C7DD' : '#1B1A2E'
+    };
+  }
+}
+</script>
+</body>
+</html>
