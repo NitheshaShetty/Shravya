@@ -26,4 +26,33 @@ void main() {
       });
     }
   });
+
+  group('models round-trip and still match the schema', () {
+    for (final s in validSamples().values) {
+      test(s.name, () {
+        final m = Manifest.fromJson(s.manifest);
+        expect(validateStructure(ContractKind.manifest, m.toJson()), isEmpty);
+        for (final c in s.chunks) {
+          final chunk = TextChunk.fromJson(c);
+          expect(
+            validateStructure(ContractKind.textChunk, chunk.toJson()),
+            isEmpty,
+          );
+        }
+      });
+    }
+    for (final (sample, name, json) in prefixedFiles('$validDir/positions')) {
+      test('position $sample.$name', () {
+        final p = Position.fromJson(json);
+        expect(validateStructure(ContractKind.position, p.toJson()), isEmpty);
+      });
+    }
+    for (final (sample, name, json) in prefixedFiles('$validDir/scopes')) {
+      test('scope $sample.$name', () {
+        final s = Scope.fromJson(json);
+        expect(validateStructure(ContractKind.scope, s.toJson()), isEmpty);
+        expect(s.toJson(), json);
+      });
+    }
+  });
 }
