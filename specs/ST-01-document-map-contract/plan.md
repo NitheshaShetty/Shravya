@@ -3,8 +3,8 @@
 | | |
 |---|---|
 | **Spec** | [spec.md](spec.md), approved 2026-11-29, including on-device extraction (spec section 9) |
-| **Status** | Plan: draft for review |
-| **Next** | `tasks.md`, once this plan is agreed |
+| **Status** | Plan: approved 2026-11-29 |
+| **Next** | [tasks.md](tasks.md) |
 | **Toolchain** | Flutter 3.50.1, Dart 3.14.0 (installed locally) |
 
 ## 1. Approach in one paragraph

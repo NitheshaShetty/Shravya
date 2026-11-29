@@ -22,7 +22,7 @@ A story does not start until the one before it is Done, unless it is marked as a
 
 | ID | Story | Phase | Priority | Depends on | GitHub | Status |
 |---|---|---|---|---|---|---|
-| ST-01 | Document map and position model contract | 1 | Must | – | – | Plan ([spec](../specs/ST-01-document-map-contract/spec.md), [plan](../specs/ST-01-document-map-contract/plan.md)) |
+| ST-01 | Document map and position model contract | 1 | Must | – | – | Tasks ([spec](../specs/ST-01-document-map-contract/spec.md), [plan](../specs/ST-01-document-map-contract/plan.md), [tasks](../specs/ST-01-document-map-contract/tasks.md)) |
 | ST-02 | PDF extraction with page map | 1 | Must | ST-01 | #8 | Not started |
 | ST-03 | DOCX extraction with approximate pages | 1 | Must | ST-01 | #8 | Not started |
 | ST-04 | TXT extraction with virtual pages | 1 | Must | ST-01 | #8 | Not started |
