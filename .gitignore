@@ -1,0 +1,14 @@
+# Flutter / Dart
+.dart_tool/
+build/
+.flutter-plugins*
+*.iml
+# Node / backend
+node_modules/
+.env
+.env.*
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
