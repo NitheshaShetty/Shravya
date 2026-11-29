@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shravya.app/contracts/text-chunk.schema.json",
+  "title": "Shravya text chunk",
+  "description": "The text blocks, in reading order, for pages firstPage to lastPage (ST-01 spec 4.3, plan 3.1).",
+  "type": "object",
+  "required": ["schemaVersion", "documentId", "chunk", "firstPage", "lastPage", "blocks"],
+  "properties": {
+    "schemaVersion": { "$ref": "common.schema.json#/$defs/schemaVersion" },
+    "documentId": { "$ref": "common.schema.json#/$defs/documentId" },
+    "chunk": { "type": "integer", "minimum": 1 },
+    "firstPage": { "$ref": "common.schema.json#/$defs/pageNumber" },
+    "lastPage": { "$ref": "common.schema.json#/$defs/pageNumber" },
+    "blocks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "kind", "text", "page", "section", "role", "continues"],
+        "properties": {
+          "id": { "$ref": "common.schema.json#/$defs/blockId" },
+          "kind": { "$ref": "common.schema.json#/$defs/blockKind" },
+          "text": {
+            "description": "Plain text, whitespace normalised, never empty.",
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "page": { "$ref": "common.schema.json#/$defs/pageNumber" },
+          "section": {
+            "oneOf": [{ "$ref": "common.schema.json#/$defs/sectionId" }, { "type": "null" }]
+          },
+          "role": { "$ref": "common.schema.json#/$defs/role" },
+          "continues": {
+            "description": "True when this is the first half of a paragraph split at a page boundary.",
+            "type": "boolean"
+          }
+        }
+      }
+    }
+  }
+}

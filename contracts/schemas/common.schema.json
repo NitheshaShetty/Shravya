@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shravya.app/contracts/common.schema.json",
+  "title": "Shravya common definitions",
+  "description": "Shared IDs, versions, timestamps and enums used by every Shravya contract file (ST-01).",
+  "$defs": {
+    "schemaVersion": {
+      "description": "major.minor. Only major version 1 is known; a different major is rejected before schema validation.",
+      "type": "string",
+      "pattern": "^1\\.(0|[1-9][0-9]*)$"
+    },
+    "documentId": {
+      "description": "UUID v4, created on import, never changes.",
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "fingerprint": {
+      "description": "SHA-256 of the source file bytes.",
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "blockId": {
+      "description": "p<page>-b<index>, index starting at 1 on each page.",
+      "type": "string",
+      "pattern": "^p[1-9][0-9]*-b[1-9][0-9]*$"
+    },
+    "sectionId": {
+      "description": "s<ordinal> in document order.",
+      "type": "string",
+      "pattern": "^s[1-9][0-9]*$"
+    },
+    "pageNumber": {
+      "description": "1-based page number, as typed into Go to page.",
+      "type": "integer",
+      "minimum": 1
+    },
+    "timestamp": {
+      "description": "RFC 3339 in UTC.",
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?Z$"
+    },
+    "format": {
+      "type": "string",
+      "enum": ["pdf", "docx", "txt", "pasted"]
+    },
+    "pageKind": {
+      "type": "string",
+      "enum": ["pdf", "approximate", "virtual"]
+    },
+    "blockKind": {
+      "type": "string",
+      "enum": ["heading", "paragraph", "listItem", "tableRow", "caption"]
+    },
+    "role": {
+      "description": "Every role except body is excluded from speech by default.",
+      "type": "string",
+      "enum": ["body", "header", "footer", "pageNumber", "reference"]
+    }
+  }
+}

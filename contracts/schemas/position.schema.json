@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shravya.app/contracts/position.schema.json",
+  "title": "Shravya listening position",
+  "description": "One point in a document (ST-01 spec 5). Offset counts UTF-16 code units into the block's text.",
+  "type": "object",
+  "required": ["schemaVersion", "documentId", "fingerprint", "block", "offset", "page", "section", "timeOffsetMs", "updatedAt"],
+  "properties": {
+    "schemaVersion": { "$ref": "common.schema.json#/$defs/schemaVersion" },
+    "documentId": { "$ref": "common.schema.json#/$defs/documentId" },
+    "fingerprint": { "$ref": "common.schema.json#/$defs/fingerprint" },
+    "block": { "$ref": "common.schema.json#/$defs/blockId" },
+    "offset": { "type": "integer", "minimum": 0 },
+    "page": { "$ref": "common.schema.json#/$defs/pageNumber" },
+    "section": {
+      "oneOf": [{ "$ref": "common.schema.json#/$defs/sectionId" }, { "type": "null" }]
+    },
+    "timeOffsetMs": {
+      "oneOf": [{ "type": "integer", "minimum": 0 }, { "type": "null" }]
+    },
+    "updatedAt": { "$ref": "common.schema.json#/$defs/timestamp" }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shravya.app/contracts/scope.schema.json",
+  "title": "Shravya listening scope",
+  "description": "What part of a document to play (ST-01 spec 6.1).",
+  "type": "object",
+  "required": ["schemaVersion", "kind"],
+  "properties": {
+    "schemaVersion": { "$ref": "common.schema.json#/$defs/schemaVersion" },
+    "kind": { "type": "string", "enum": ["whole", "startFrom", "sectionOnly", "pageRange"] }
+  },
+  "oneOf": [
+    {
+      "properties": { "kind": { "const": "whole" } }
+    },
+    {
+      "required": ["target"],
+      "properties": {
+        "kind": { "const": "startFrom" },
+        "target": {
+          "type": "object",
+          "required": ["type"],
+          "oneOf": [
+            {
+              "required": ["page"],
+              "properties": {
+                "type": { "const": "page" },
+                "page": { "$ref": "common.schema.json#/$defs/pageNumber" }
+              }
+            },
+            {
+              "required": ["section"],
+              "properties": {
+                "type": { "const": "section" },
+                "section": { "$ref": "common.schema.json#/$defs/sectionId" }
+              }
+            },
+            {
+              "required": ["block"],
+              "properties": {
+                "type": { "const": "block" },
+                "block": { "$ref": "common.schema.json#/$defs/blockId" }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "required": ["section"],
+      "properties": {
+        "kind": { "const": "sectionOnly" },
+        "section": { "$ref": "common.schema.json#/$defs/sectionId" }
+      }
+    },
+    {
+      "required": ["startPage", "endPage"],
+      "properties": {
+        "kind": { "const": "pageRange" },
+        "startPage": { "$ref": "common.schema.json#/$defs/pageNumber" },
+        "endPage": { "$ref": "common.schema.json#/$defs/pageNumber" }
+      }
+    }
+  ]
+}
