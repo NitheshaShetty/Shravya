@@ -1,0 +1,32 @@
+name: bench-ios
+
+# Only when the bench app changes: macOS runners often queue for a long time,
+# and the package tests above already run on macOS for every change.
+on:
+  push:
+    paths:
+      - "tools/extract_bench/**"
+      - ".github/workflows/bench-ios.yml"
+  pull_request:
+    paths:
+      - "tools/extract_bench/**"
+      - ".github/workflows/bench-ios.yml"
+  workflow_dispatch:
+
+jobs:
+  build:
+    # No Mac locally: proves the bench app links PDFium for iOS
+    # (pdfium_flutter XCFramework) and builds for the simulator.
+    runs-on: macos-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: tools/extract_bench
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.50.1"
+          channel: stable
+      - run: flutter pub get
+      - run: flutter build ios --simulator --no-codesign --debug
