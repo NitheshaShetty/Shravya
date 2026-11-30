@@ -70,6 +70,10 @@ class PdfFixtures {
   /// - "Inverse": white text on a black box (visible).
   /// - "Outside": drawn left of the page edge.
   /// - "Bold": drawn twice at the same spot (fake bold).
+  ///
+  /// "Hidden" is drawn last: package:pdf sets the invisible render mode and
+  /// does not switch it back, so anything drawn after it would be invisible
+  /// in a viewer too.
   Future<String> visibility() async {
     final doc = PdfDocument();
     final page = PdfPage(doc, pageFormat: PdfPageFormat.a4);
@@ -77,14 +81,6 @@ class PdfFixtures {
     page.getGraphics()
       ..setFillColor(PdfColors.black)
       ..drawString(font, 14, 'Visible', 72, 750)
-      ..drawString(
-        font,
-        14,
-        'Hidden',
-        72,
-        720,
-        mode: PdfTextRenderingMode.invisible,
-      )
       ..setFillColor(PdfColors.white)
       ..drawString(font, 14, 'Ghost', 72, 690)
       ..setFillColor(PdfColors.black)
@@ -95,7 +91,15 @@ class PdfFixtures {
       ..setFillColor(PdfColors.black)
       ..drawString(font, 14, 'Outside', -400, 600)
       ..drawString(font, 14, 'Bold', 72, 560)
-      ..drawString(font, 14, 'Bold', 72, 560);
+      ..drawString(font, 14, 'Bold', 72, 560)
+      ..drawString(
+        font,
+        14,
+        'Hidden',
+        72,
+        720,
+        mode: PdfTextRenderingMode.invisible,
+      );
     return _save('visibility.pdf', await doc.save());
   }
 
