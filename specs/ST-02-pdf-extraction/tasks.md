@@ -49,11 +49,15 @@ Nothing in groups C to H starts until A5 passes.
 
 ## C. Full PDFium reader
 
-- [ ] **C1. Character attributes.** For each character: font size, font weight, render mode, fill colour and alpha, angle, and box. Plus the page's crop box and rotation.
-- [ ] **C2. Document info.** Page labels (`FPDF_GetPageLabel`), metadata title, and form type.
-- [ ] **C3. Errors.** Map PDFium errors to `pdf.encrypted`, `pdf.corrupted` and `pdf.unsupported` (plan 4.8). Check the size limit before opening.
-- [ ] **C4. Filters before layout.** Drop invisible text, white text on no background, text outside the crop box, and fake-bold duplicates. Convert boxes for rotated pages (plan 4.3).
+- [x] **C1. Character attributes.** For each character: font size, font weight, render mode, fill colour and alpha, angle, and box. Plus the page's crop box and rotation.
+- [x] **C2. Document info.** Page labels (`FPDF_GetPageLabel`), metadata title, and form type.
+- [x] **C3. Errors.** Map PDFium errors to `pdf.encrypted`, `pdf.corrupted` and `pdf.unsupported` (plan 4.8). Check the size limit before opening.
+- [x] **C4. Filters before layout.** Drop invisible text, white text on no background, text outside the crop box, and fake-bold duplicates. Convert boxes for rotated pages (plan 4.3).
   - **Check for C1 to C4:** tests on generated PDFs with rotated pages (90° and 180°), invisible text, white text and off-page text. Duplicate-draw is tested with synthetic characters.
+  - **Done 2026-12-01:** 47 tests pass on Linux and macOS. Findings:
+    - PDFium already merges a glyph drawn twice in the same place, so our duplicate filter is a safety net.
+    - `package:pdf` leaves the invisible render mode switched on after use, which the test fixture now allows for.
+    - Encrypted-PDF and XFA tests move to E3, where those fixture files are made.
 
 ## D. Layout (unit tests on synthetic characters, no PDFs)
 
