@@ -1,0 +1,79 @@
+{
+  "file": "nist-sp-800-63-3.pdf",
+  "category": "report",
+  "script": "latin",
+  "checkedBy": "Claude against page images rendered by pdftoppm, 2026-12-01",
+  "pages": [
+    {
+      "page": 15,
+      "label": null,
+      "columns": 1,
+      "paragraphs": [
+        "2 Introduction",
+        "This section is informative.",
+        "Digital identity is the unique representation of a subject engaged in an online transaction. A digital identity is always unique in the context of a digital service, but does not necessarily need to uniquely identify the subject in all contexts. In other words, accessing a digital service may not mean that the subject’s real-life identity is known. Identity proofing establishes that a subject is who they claim to be. Digital authentication is the process of determining the validity of one or more authenticators used to claim a digital identity. Authentication establishes that a subject attempting to access a digital service is in control of the technologies used to authenticate. Successful authentication provides reasonable risk-based assurances that the subject accessing the service today is the same as that which previously accessed the service. Digital identity presents a technical challenge because this process often involves proofing individuals over an open network, and typically involves the authentication of individual subjects over an open network to access digital government services. There are multiple opportunities for impersonation and other attacks that fraudulently claim another subject’s digital identity.",
+        "This recommendation provides agencies with technical guidelines for digital authentication of subjects to federal systems over a network. This recommendation also provides guidelines for credential service providers (CSPs), verifiers, and relying parties (RPs).",
+        "These guidelines describe the risk management processes for selecting appropriate digital identity services and the details for implementing identity assurance, authenticator assurance, and federation assurance levels based on risk. Risk assessment guidance in these guidelines supplements the NIST Risk Management Framework [NIST RMF] and its component special publications. This guideline does not establish additional risk management processes for agencies. Rather, requirements contained herein provide specific guidance related to digital identity risk while executing all relevant RMF lifecycle phases.",
+        "Digital authentication supports privacy protection by mitigating risks of unauthorized access to individuals’ information. At the same time, because identity proofing, authentication, authorization, and federation involve the processing of individuals’ information, these functions can also create privacy risks. These guidelines therefore include privacy requirements and considerations to help mitigate potential associated privacy risks.",
+        "These guidelines support the mitigation of the negative impacts induced by an authentication error by separating the individual elements of identity assurance into discrete, component parts. For non-federated systems, agencies will select two components, referred to as Identity Assurance Level (IAL) and Authenticator Assurance Level (AAL). For federated systems, a third component, Federation Assurance Level (FAL), is included. Section 5, Digital Identity Risk Management provides details on the risk assessment process. Section 6, Selecting Assurance Levels combines the results of the risk assessment with additional context to support agency selection of the appropriate IAL, AAL, and FAL combinations based on risk."
+      ]
+    },
+    {
+      "page": 38,
+      "label": null,
+      "columns": 1,
+      "paragraphs": [
+        "6 Selecting Assurance Levels",
+        "This section is normative.",
+        "The risk assessment results are the primary factor in selecting the most appropriate levels. This section details how to apply the results of the risk assessment with additional factors unrelated to risk to determine the most advantageous xAL selection.",
+        "First, compare the risk assessment impact profile to the impact profiles associated with each assurance level, as shown in Table 6-1 below. To determine the required assurance level, find the lowest level whose impact profile meets or exceeds the potential impact for every category analyzed in the risk assessment.",
+        "Table 6-1 Maximum Potential Impacts for Each Assurance Level",
+        "Inconvenience, distress or damage to standing or reputation, Low, Mod, High",
+        "Financial loss or agency liability, Low, Mod, High",
+        "Harm to agency programs or public interests, N/A, Low/Mod, High",
+        "Unauthorized release of sensitive information, N/A, Low/Mod, High",
+        "Personal Safety, N/A, Low, Mod/High",
+        "Civil or criminal violations, N/A, Low/Mod, High",
+        "In analyzing risks, the agency SHALL consider all of the expected direct and indirect results of an authentication failure, including the possibility that there will be more than one failure, or harms to more than one person or organization. The definitions of potential impacts contain some relative terms, like “serious” or “minor,” whose meaning will depend on context. The agency SHOULD consider the context and the nature of the persons or entities affected to decide the relative significance of these harms. Over time, the meaning of these terms will become more definite as agencies gain practical experience with these issues. The analysis of harms to agency programs or other public interests depends strongly on the context; the agency SHOULD consider these issues with care.",
+        "It is possible that the assurance levels may differ across IAL, AAL, and FAL. For example, suppose an agency establishes a “health tracker” application in which users submit personal"
+      ]
+    },
+    {
+      "page": 61,
+      "label": null,
+      "columns": 1,
+      "paragraphs": [
+        "See SP 800-63C Section 11.2 for more information.",
+        "Knowledge-Based Verification (KBV)",
+        "Identity verification method based on knowledge of private information associated with the claimed identity. This is often referred to as knowledge-based authentication (KBA) or knowledge-based proofing (KBP).",
+        "Manageability",
+        "Per NISTIR 8062: Providing the capability for granular administration of personally identifiable information, including alteration, deletion, and selective disclosure.",
+        "Man-in-the-Middle Attack (MitM)",
+        "An attack in which an attacker is positioned between two communicating parties in order to intercept and/or alter data traveling between them. In the context of authentication, the attacker would be positioned between claimant and verifier, between registrant and CSP during enrollment, or between subscriber and CSP during authenticator binding.",
+        "Memorized Secret",
+        "A type of authenticator comprised of a character string intended to be memorized or memorable by the subscriber, permitting the subscriber to demonstrate something they know as part of an authentication process.",
+        "Message Authentication Code (MAC)",
+        "A cryptographic checksum on data that uses a symmetric key to detect both accidental and intentional modifications of the data. MACs provide authenticity and integrity protection, but not non-repudiation protection.",
+        "Mobile Code",
+        "Executable code that is normally transferred from its source to another computer system for execution. This transfer is often through the network (e.g., JavaScript embedded in a web page) but may transfer through physical media as well.",
+        "Multi-Factor",
+        "A characteristic of an authentication system or an authenticator that requires more than one distinct authentication factor for successful authentication. MFA can be performed using a single authenticator that provides more than one factor or by a combination of authenticators that provide different factors.",
+        "The three authentication factors are something you know, something you have, and something you are."
+      ]
+    }
+  ],
+  "pageBreaks": [
+    {
+      "after": 15,
+      "continues": false
+    },
+    {
+      "after": 38,
+      "continues": true
+    },
+    {
+      "after": 61,
+      "continues": false
+    }
+  ]
+}

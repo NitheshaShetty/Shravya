@@ -1,0 +1,63 @@
+{
+  "file": "nist-ai-100-1.pdf",
+  "category": "report",
+  "script": "latin",
+  "checkedBy": "Claude against page images rendered by pdftoppm, 2026-12-01",
+  "pages": [
+    {
+      "page": 10,
+      "label": "5",
+      "columns": 1,
+      "paragraphs": [
+        "Fig. 1. Examples of potential harms related to AI systems. Trustworthy AI systems and their responsible use can mitigate negative risks and contribute to benefits for people, organizations, and ecosystems.",
+        "1.2 Challenges for AI Risk Management",
+        "Several challenges are described below. They should be taken into account when managing risks in pursuit of AI trustworthiness.",
+        "1.2.1 Risk Measurement",
+        "AI risks or failures that are not well-defined or adequately understood are difficult to measure quantitatively or qualitatively. The inability to appropriately measure AI risks does not imply that an AI system necessarily poses either a high or low risk. Some risk measurement challenges include:",
+        "Risks related to third-party software, hardware, and data: Third-party data or systems can accelerate research and development and facilitate technology transition. They also may complicate risk measurement. Risk can emerge both from third-party data, software or hardware itself and how it is used. Risk metrics or methodologies used by the organization developing the AI system may not align with the risk metrics or methodologies uses by the organization deploying or operating the system. Also, the organization developing the AI system may not be transparent about the risk metrics or methodologies it used. Risk measurement and management can be complicated by how customers use or integrate third-party data or systems into AI products or services, particularly without sufficient internal governance structures and technical safeguards. Regardless, all parties and AI actors should manage risk in the AI systems they develop, deploy, or use as standalone or integrated components.",
+        "Tracking emergent risks: Organizations’ risk management efforts will be enhanced by identifying and tracking emergent risks and considering techniques for measuring them."
+      ]
+    },
+    {
+      "page": 24,
+      "label": "19",
+      "columns": 1,
+      "paragraphs": [
+        "4. Effectiveness of the AI RMF",
+        "Evaluations of AI RMF effectiveness – including ways to measure bottom-line improvements in the trustworthiness of AI systems – will be part of future NIST activities, in conjunction with the AI community.",
+        "Organizations and other users of the Framework are encouraged to periodically evaluate whether the AI RMF has improved their ability to manage AI risks, including but not limited to their policies, processes, practices, implementation plans, indicators, measurements, and expected outcomes. NIST intends to work collaboratively with others to develop metrics, methodologies, and goals for evaluating the AI RMF’s effectiveness, and to broadly share results and supporting information. Framework users are expected to benefit from:",
+        "• enhanced processes for governing, mapping, measuring, and managing AI risk, and clearly documenting outcomes;",
+        "• improved awareness of the relationships and tradeoffs among trustworthiness characteristics, socio-technical approaches, and AI risks;",
+        "• explicit processes for making go/no-go system commissioning and deployment decisions;",
+        "• established policies, processes, practices, and procedures for improving organizational accountability efforts related to AI system risks;",
+        "• enhanced organizational culture which prioritizes the identification and management of AI system risks and potential impacts to individuals, communities, organizations, and society;",
+        "• better information sharing within and across organizations about risks, decision-making processes, responsibilities, common pitfalls, TEVV practices, and approaches for continuous improvement;",
+        "• greater contextual knowledge for increased awareness of downstream risks;",
+        "• strengthened engagement with interested parties and relevant AI actors; and",
+        "• augmented capacity for TEVV of AI systems and associated risks."
+      ]
+    },
+    {
+      "page": 38,
+      "label": "33",
+      "columns": 1,
+      "paragraphs": [
+        "Table 4: Categories and subcategories for the MANAGE function. (Continued)",
+        "MANAGE 4: Risk treatments, including response and recovery, and communication plans for the identified and measured AI risks are documented and monitored regularly.",
+        "MANAGE 4.1: Post-deployment AI system monitoring plans are implemented, including mechanisms for capturing and evaluating input from users and other relevant AI actors, appeal and override, decommissioning, incident response, recovery, and change management.",
+        "MANAGE 4.2: Measurable activities for continual improvements are integrated into AI system updates and include regular engagement with interested parties, including relevant AI actors.",
+        "MANAGE 4.3: Incidents and errors are communicated to relevant AI actors, including affected communities. Processes for tracking, responding to, and recovering from incidents and errors are followed and documented.",
+        "6. AI RMF Profiles",
+        "AI RMF use-case profiles are implementations of the AI RMF functions, categories, and subcategories for a specific setting or application based on the requirements, risk tolerance, and resources of the Framework user: for example, an AI RMF hiring profile or an AI RMF fair housing profile. Profiles may illustrate and offer insights into how risk can be managed at various stages of the AI lifecycle or in specific sector, technology, or end-use applications. AI RMF profiles assist organizations in deciding how they might best manage AI risk that is well-aligned with their goals, considers legal/regulatory requirements and best practices, and reflects risk management priorities.",
+        "AI RMF temporal profiles are descriptions of either the current state or the desired, target state of specific AI risk management activities within a given sector, industry, organization, or application context. An AI RMF Current Profile indicates how AI is currently being managed and the related risks in terms of current outcomes. A Target Profile indicates the outcomes needed to achieve the desired or target AI risk management goals.",
+        "Comparing Current and Target Profiles likely reveals gaps to be addressed to meet AI risk management objectives. Action plans can be developed to address these gaps to fulfill outcomes in a given category or subcategory. Prioritization of gap mitigation is driven by the user’s needs and risk management processes. This risk-based approach also enables Framework users to compare their approaches with other approaches and to gauge the resources needed (e.g., staffing, funding) to achieve AI risk management goals in a cost-effective, prioritized manner."
+      ]
+    }
+  ],
+  "pageBreaks": [
+    {
+      "after": 24,
+      "continues": false
+    }
+  ]
+}
