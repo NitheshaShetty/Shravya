@@ -1,0 +1,30 @@
+{
+  "file": "ntrs-20030068081-grc-aeronautics-slides.pdf",
+  "category": "slides",
+  "script": "latin",
+  "checkedBy": "Claude against page images rendered by pdftoppm, 2026-12-01",
+  "pages": [
+    {
+      "page": 7,
+      "label": null,
+      "columns": 1,
+      "paragraphs": [
+        "Ultraclean, Quiet, Intelligent Engine: Fundamental Technologies",
+        "• Microflow management",
+        "• Acoustic masking",
+        "• Innovative combustion strategy",
+        "• Morphing structures",
+        "• Adaptive/Self Healing structures",
+        "• Adaptive engine cycles",
+        "Ultraclean, Quiet, Intelligent Engine: Fundamental Technologies",
+        "Intelligent Computing",
+        "• 0-D modeling zooming to 3-D fidelity",
+        "• Probabilistic design and analysis",
+        "• Coupling of multiple disciplines: fluids, structures, thermal",
+        "• Virtual numerical test cell"
+      ]
+    }
+  ],
+  "pageBreaks": [],
+  "note": "Each PDF page holds two slides. Only page 7 is used: pages 3 and 10 are mostly diagram labels. Image labels and slide footers are left out."
+}

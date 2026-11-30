@@ -1,0 +1,22 @@
+{
+  "file": "ntrs-20230012966-four-transformations-slides.pdf",
+  "category": "slides",
+  "script": "latin",
+  "checkedBy": "Claude against page images rendered by pdftoppm, 2026-12-01",
+  "pages": [
+    {
+      "page": 21,
+      "label": null,
+      "columns": 1,
+      "paragraphs": [
+        "Hybrid Thermally Efficient Core",
+        "HyTEC Project Overview",
+        "Dr. Kenneth Suder",
+        "HyTEC Technical Advisor and GRC Senior Technologist",
+        "September 13, 2023"
+      ]
+    }
+  ],
+  "pageBreaks": [],
+  "note": "Only slide 21 is used: slides 8 and 34 are mostly images. The page header and the www.nasa.gov footer are left out."
+}

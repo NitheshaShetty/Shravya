@@ -1,0 +1,39 @@
+{
+  "file": "ntrs-20190027514-ames-intro-slides.pdf",
+  "category": "slides",
+  "script": "latin",
+  "checkedBy": "Claude against page images rendered by pdftoppm, 2026-12-01",
+  "pages": [
+    {
+      "page": 9,
+      "label": null,
+      "columns": 1,
+      "paragraphs": [
+        "NASA Centers and Installations"
+      ]
+    },
+    {
+      "page": 34,
+      "label": null,
+      "columns": 1,
+      "paragraphs": [
+        "NASA Aeronautics Strategies for Research",
+        "We are meeting global aviation challenges by using six research thrust areas to organize our research.",
+        "Safe, Efficient Growth in Global Operations",
+        "• Achieve safe, scalable, routine, high-tempo airspace access for all users",
+        "Innovation in Commercial Supersonic Aircraft",
+        "• Achieve practical, affordable commercial supersonic air transport",
+        "Ultra-Efficient Subsonic Transports",
+        "• Realize revolutionary improvements in economics and environmental performance for subsonic transports with opportunities to transition to alternative propulsion and energy",
+        "Safe, Quiet and Affordable Vertical Lift Air Vehicles",
+        "• Realize extensive use of vertical lift vehicles for transportation and services including new missions and markets",
+        "In-Time System-Wide Safety Assurance",
+        "• Predict, detect and mitigate emerging safety risks throughout aviation systems and operations",
+        "Assured Autonomy for Aviation Transformation",
+        "• Safely implement autonomy in aviation applications"
+      ]
+    }
+  ],
+  "pageBreaks": [],
+  "note": "Slide 9 is a labelled map and slide 22 a diagram: only slide 9's title is ground truth, because label reading order is not defined."
+}

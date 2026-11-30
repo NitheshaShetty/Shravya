@@ -1,0 +1,79 @@
+{
+  "file": "libreoffice-7.4-getting-started.pdf",
+  "category": "manual",
+  "script": "latin",
+  "checkedBy": "Claude against page images rendered by pdftoppm, 2026-12-01",
+  "pages": [
+    {
+      "page": 103,
+      "label": null,
+      "columns": 1,
+      "paragraphs": [
+        "Figure 67: Exporting raw and calculated values",
+        "Figure 68: CSV file containing raw and calculated values",
+        "Exporting contents as an image",
+        "To send a fragment of a spreadsheet to someone or publish it on the Internet, you can export a range selection or a selected group of shapes (images) to a PNG or JPG graphics format:",
+        "1) Select the cell range or the group of shapes, then select File > Export.",
+        "2) In the Export dialog, type a name for the image, select the graphics file format, and mark the Selection checkbox.",
+        "3) Click Export or Save, as appropriate.",
+        "Calc may open a further dialog for you to configure the settings associated with the selected graphics format.",
+        "Exporting a whole sheet as one page",
+        "Calc can export the entire contents of a sheet as a PDF in one page. It is easier to preview the contents on one page to understand if it requires any changes.",
+        "The steps to export the contents to one page:",
+        "1) From the Menu bar, select File > Export as PDF.",
+        "2) On the General tab of the PDF options dialog (Figure 69), select the option Whole sheet export.",
+        "3) Click the Export button, and choose a location for the PDF."
+      ]
+    },
+    {
+      "page": 258,
+      "label": null,
+      "columns": 1,
+      "paragraphs": [
+        "Figure 204: Line starting point",
+        "Figure 205: Line panel in Properties deck on Sidebar",
+        "Tip",
+        "To snap the end of a line to the nearest grid point, keep the Ctrl key (macOS ⌘) pressed while drawing the line. However, if the Snap to Grid option in View > Snap Guides on the Menu bar has been selected, the Ctrl key (macOS ⌘) deactivates the snap to grid.",
+        "To restrict the drawing angle of a line to a multiple of 45 degrees (0, 45, 90, 135, and so on), keep the Shift key pressed while drawing the line. However, if the option When creating or moving objects in the Constrain Objects section of Tools > Options > LibreOffice Draw > Grid has been selected, the Shift key deactivates this restriction.",
+        "To draw a line symmetrically outwards in both directions from the start point, keep the Alt key (macOS ⌥) pressed while drawing the line. This draws lines by starting from the center of the line."
+      ]
+    },
+    {
+      "page": 413,
+      "label": null,
+      "columns": 1,
+      "paragraphs": [
+        "Font",
+        "When Embed fonts in the document is selected, any fonts used in the document will be embedded into the document when it is saved. This may be useful if you are creating a PDF and want to control how it will look on other computer systems.",
+        "Only embed fonts that are used in documents – If fonts have been defined for the document (for example, in the template), but have not been used, select this option to not embed them.",
+        "Font scripts to embed – You can choose which types of fonts are embedded: Latin, Asian, Complex.",
+        "Statistics",
+        "Displays statistics for the current file, such as the number of pages, words, and characters.",
+        "Classifying document contents",
+        "Document classification and security are important for businesses and governments. Where sensitive information is exchanged between users and organizations, the parties agree how such information will be identified and handled. LibreOffice provides standardized means for sensitive information to be identified and protected, using a set of standard fields that can be used to hold sensitive information.",
+        "LibreOffice implemented the open standards produced by TSCP (Transglobal Secure Collaboration Participation, Inc.). It contains three BAF (Business Authentication Framework) categories: Intellectual Property, National Security and Export Control. Each category has four BAILS (Business Authorization Identification and Labeling Scheme) levels: Non-Business, General Business, Confidential, and Internal Only.",
+        "To enable document classification, open the TSCP bar (View > Toolbars > TSCP Classification). This toolbar contains list boxes to help in selecting the security of the document. LibreOffice then adds custom fields in the document properties (File > Properties, Custom Properties tab) to store the classification policy as document metadata.",
+        "To prevent a breach in security policy, contents with a higher classification level cannot be pasted into documents with a lower classification level.",
+        "Removing personal data",
+        "You may wish to ensure that personal data, versions, notes, hidden information, or recorded changes are removed from files before you send them to other people or create PDFs from them.",
+        "In Tools > Options > LibreOffice > Security, click the Options button to display a dialog where you can set LibreOffice to warn you when files contain certain information and/or automatically remove personal information on saving.",
+        "To remove personal and some other data from a file, go to File > Properties. On the General tab, uncheck Apply user data and click the Reset Properties button. This removes any names in the created and modified fields, deletes the modification and printing dates, and resets the editing time to zero, the creation date to the current date and time, and the version number to 1.",
+        "To remove version information, either go to File > Versions, select the versions from the list and click Delete; or use File > Save As and save the file with a different name."
+      ]
+    }
+  ],
+  "pageBreaks": [
+    {
+      "after": 103,
+      "continues": false
+    },
+    {
+      "after": 258,
+      "continues": false
+    },
+    {
+      "after": 413,
+      "continues": false
+    }
+  ]
+}
