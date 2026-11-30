@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
@@ -110,6 +111,67 @@ class PdfFixtures {
       doc.addPage(pw.Page(build: (_) => pw.Text('This is page $i.')));
     }
     return _save('numbered-$pages.pdf', await doc.save());
+  }
+
+  /// A small grey image, as raw RGBA, standing in for a scanned page.
+  static pw.Widget _picture() => pw.Image(
+    pw.RawImage(
+      bytes: Uint8List.fromList(List.filled(16 * 16 * 4, 128)),
+      width: 16,
+      height: 16,
+    ),
+    width: 400,
+    height: 500,
+  );
+
+  /// Three pages: text, an image only, text.
+  Future<String> imageOnlyMiddle() async {
+    final doc = pw.Document();
+    doc
+      ..addPage(pw.Page(build: (_) => pw.Text('Text before the figure.')))
+      ..addPage(pw.Page(build: (_) => pw.Center(child: _picture())))
+      ..addPage(pw.Page(build: (_) => pw.Text('Text after the figure.')));
+    return _save('image-only-middle.pdf', await doc.save());
+  }
+
+  /// [pages] pages that are only images, like a scanned document.
+  Future<String> scanned(int pages) async {
+    final doc = pw.Document();
+    for (var i = 0; i < pages; i++) {
+      doc.addPage(pw.Page(build: (_) => pw.Center(child: _picture())));
+    }
+    return _save('scanned-$pages.pdf', await doc.save());
+  }
+
+  /// A paragraph whose first half ends page 1 and second half starts page 2.
+  Future<String> paragraphAcrossPages() async {
+    final doc = pw.Document();
+    doc
+      ..addPage(
+        pw.Page(
+          build: (_) => pw.Column(
+            crossAxisAlignment: pw.CrossAxisAlignment.start,
+            mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
+            children: [
+              pw.Text('Introduction to the reader.'),
+              pw.Text('The app turns documents into audio so that people'),
+            ],
+          ),
+        ),
+      )
+      ..addPage(
+        pw.Page(
+          build: (_) => pw.Column(
+            crossAxisAlignment: pw.CrossAxisAlignment.start,
+            children: [
+              pw.Text('can listen while they walk.'),
+              pw.SizedBox(height: 30),
+              pw.Text('A new paragraph starts here.'),
+            ],
+          ),
+        ),
+      );
+    return _save('paragraph-across-pages.pdf', await doc.save());
   }
 
   Future<String> notAPdf() =>

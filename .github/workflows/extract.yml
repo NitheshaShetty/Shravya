@@ -29,6 +29,9 @@ jobs:
       - uses: dart-lang/setup-dart@v1
         with:
           sdk: "3.14.0"
+      - name: Install qpdf (makes the encrypted-PDF test fixture)
+        if: matrix.os == 'ubuntu-latest'
+        run: sudo apt-get install -y qpdf
       - run: dart pub get
       - run: dart format --set-exit-if-changed .
         if: matrix.os == 'ubuntu-latest'
