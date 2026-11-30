@@ -1,0 +1,141 @@
+# ST-02 · PDF extraction with page map: Tasks
+
+| | |
+|---|---|
+| **Spec** | [spec.md](spec.md) (approved) |
+| **Plan** | [plan.md](plan.md) (approved 2026-11-30) |
+| **Status** | Tasks: ready to implement |
+
+Work top to bottom. Each task ends with a **Check** that must pass before ticking it. Commit after each group with the message prefix `ST-02:`.
+
+`pkg/` means `packages/shravya_extract/`. **(you)** marks steps that need you: a phone, an install, or a judgement call.
+
+---
+
+## A. Spike: prove the toolchain end to end (the gate)
+
+Nothing in groups C to H starts until A5 passes.
+
+- [ ] **A1. Scaffold the package.** Create `pkg/` as a pure-Dart package with SDK `^3.14.0`. Add dependencies: `pdfium_dart`, `crypto`, `unorm_dart`, `shravya_contracts` (path), and dev dependencies `pdf`, `test`, `lints`. Add a CI workflow `.github/workflows/extract.yml` on `ubuntu-latest` that runs format, analyze and test in `pkg/`.
+  - **Check:** CI is green with an empty test.
+- [ ] **A2. Minimal reader.** Write `pdf/pdfium_reader.dart` with: open a file, page count, and characters (Unicode value and box) for one page. Add a test that generates a 3-page PDF with `package:pdf` and reads back "Page 1"…"Page 3".
+  - **Check:** the test passes in Linux CI.
+- [ ] **A3. (you, optional) Windows build tools.** Install Visual Studio Build Tools with the "Desktop development with C++" workload, so desktop tests also run on your machine.
+  - **Check:** `dart test` in `pkg/` passes locally. If you skip this, desktop tests run in CI only.
+- [ ] **A4. Bench app skeleton.** Create `tools/extract_bench/` as a Flutter app depending on `shravya_extract` and `pdfium_flutter`. It has one button: extract a bundled sample PDF **in a background isolate**, then show the page count, the text of page 1, and the time taken.
+  - **Check:** it builds for Android (`flutter build apk --release`) and for the iOS simulator.
+- [ ] **A5. Gate: run on real devices. (you)** Connect the OnePlus Nord 5G with USB debugging. Run `flutter run --release -d <nord>` and press the button. Repeat on the Pixel 10a and in the iOS simulator.
+  - **Check:** correct text on all three, with extraction off the main thread.
+  - **If this fails:** stop. Try the fallback in plan section 8 (`pdfrx` packaging), and record the outcome before continuing.
+
+## B. Interface and shared pieces
+
+- [ ] **B1. `extractor.dart`.** `Extractor`, `ExtractionInput`, `ExtractionOptions` (`maxBytes` 50 MB, `maxPages` 2000, `chunkPages` 20), `ExtractionSink` (`addChunk`, `complete`, `abort`), `ExtractionProgress`, `ExtractionResult`, `ExtractionReport`, and `ExtractionException` with the 5 codes (plan 4.1).
+- [ ] **B2. `cancel.dart`.** A `CancelToken` with `cancel()`, `isCancelled`, and `throwIfCancelled()`, which throws `extract.cancelled`.
+- [ ] **B3. `isolate_runner.dart`.** `IsolateExtractor` wraps an `Extractor`. It uses a long-lived isolate and a job queue that runs one job at a time, forwarding chunks, progress, the result, errors and cancellation across ports.
+- [ ] **B4. Interface tests with a fake extractor.** Check that chunks arrive in order before `complete`; that `abort` is called on error and on cancel; that progress runs from page 1 to N; and that queued jobs run one at a time.
+- [ ] **B5. `fingerprint.dart`.** Streaming SHA-256 in 1 MB reads, as `sha256:<hex>`.
+  - **Check:** matches `sha256sum` on a fixture.
+- [ ] **B6. `text/normalize.dart`.** NFC, ligatures U+FB00 to U+FB06, unmapped-character dropping with a count, and whitespace (plan 4.5).
+  - **Check:** table-driven tests, including "ﬁnal" → "final", NFD "é" → NFC, U+FFFD dropped and counted, and a private-use character dropped.
+- [ ] **B7. `text/language.dart`.** The `en`, `hi`, `unknown` detector (plan 4.7).
+  - **Check:** English prose gives `en`, Hindi gives `hi`, French gives `unknown`, and fewer than 50 letters gives `unknown`.
+
+## C. Full PDFium reader
+
+- [ ] **C1. Character attributes.** For each character: font size, font weight, render mode, fill colour and alpha, angle, and box. Plus the page's crop box and rotation.
+- [ ] **C2. Document info.** Page labels (`FPDF_GetPageLabel`), metadata title, and form type.
+- [ ] **C3. Errors.** Map PDFium errors to `pdf.encrypted`, `pdf.corrupted` and `pdf.unsupported` (plan 4.8). Check the size limit before opening.
+- [ ] **C4. Filters before layout.** Drop invisible text, white text on no background, text outside the crop box, and fake-bold duplicates. Convert boxes for rotated pages (plan 4.3).
+  - **Check for C1 to C4:** tests on generated PDFs with rotated pages (90° and 180°), invisible text, white text and off-page text. Duplicate-draw is tested with synthetic characters.
+
+## D. Layout (unit tests on synthetic characters, no PDFs)
+
+- [ ] **D1. Characters to words.** Splits at spaces and at gaps over 0.25 × font size.
+  - **Check:** text drawn one character at a time joins into words, with no "w o r d s".
+- [ ] **D2. Words to lines.** Groups by baseline within 0.5 × font size and orders each line by x.
+  - **Check:** superscripts and subscripts stay on their line.
+- [ ] **D3. Columns and reading order.** Gutter detection, regions split by full-width lines, and reading order.
+  - **Check:** 1, 2 and 3 columns; 2 columns under a full-width title; and a page with no gutter.
+- [ ] **D4. Lines to blocks.** Split on gaps, font changes, indents, list markers and heading-like lines. Detect `listItem`.
+  - **Check:** paragraphs, bullet and numbered lists, and a bold heading become its own block.
+- [ ] **D5. Tables.** Detect 3 or more aligned columns across 3 or more lines, giving one block per row with cells joined by ", ".
+  - **Check:** a 4 × 3 table gives 4 row blocks in order. Ordinary paragraphs are not detected as tables.
+- [ ] **D6. Paragraphs across pages.** Implement the rule in plan 4.6, skipping blocks that are only numbers or roman numerals, or 3 characters or fewer.
+  - **Check:** set when the next page continues in lower case; not set after a full stop; set when a page number sits between the two halves.
+- [ ] **D7. Font side record.** Keep the dominant font size and weight per block, outside the ST-01 map, for ST-05.
+
+## E. The PDF extractor
+
+- [ ] **E1. `pdf_extractor.dart`.** The page loop calls the reader, then filters, then layout. Blocks get IDs `p<n>-b<i>`, `section: null`, `role: body`. Each chunk goes to the sink as soon as its 20 pages are done. Then the manifest: title, language, totals, labels, `hasSections: false`. Progress is reported per page, and cancel is checked between pages and every 200 characters.
+- [ ] **E2. Self-validation.** In debug and test builds, run `validateDocument` on the output and fail loudly if it reports any error.
+- [ ] **E3. Fixtures** in `pkg/test/fixtures/`, all made by us:
+  - generated 120-page "This is page *n*";
+  - generated paragraph split across a page break;
+  - generated image-only page;
+  - a LibreOffice-made labels PDF: cover, i, ii, then 1, 2, 3;
+  - a `qpdf`-encrypted copy;
+  - a truncated file (corrupted);
+  - an unsupported-security or XFA sample if one is openly available, otherwise a security-handler fixture.
+
+  A `pkg/test/fixtures/README.md` says how each one was made.
+- [ ] **E4. Acceptance tests.**
+  - Page 42 of the 120-page file has `page: 42` (spec acceptance criterion 3).
+  - Labels match exactly (4).
+  - The image-only page has `hasText: false` and no blocks (5).
+  - The split paragraph gives `continues: true` (6).
+  - Every error code is produced (10).
+  - A file over the size limit gives `pdf.tooLarge`.
+  - A scanned-only file sets `likelyScanned`.
+- [ ] **E5. Cancel and memory tests.** Cancel during the 120-page file must stop within 1 s, call `abort`, and leave no `complete`. Peak RSS growth while extracting a generated 1,000-page PDF on desktop is recorded. The phone budget is checked in G.
+  - **Check for E1 to E5:** `dart test` is green in CI, and every output passes ST-01 validation.
+
+## F. Corpus and quality report
+
+- [ ] **F1. Folders.** Create `corpus/pdf/`, `corpus/pdf/ground-truth/` and `corpus/results/`. Add `corpus/local/` to `.gitignore`. Add a `corpus/README.md`.
+- [ ] **F2. Collect 20 or more openly licensed PDFs** across the spec 6 categories, including 2 Indic-script documents and 1 scanned document. Record the URL, licence and category in `SOURCES.md`.
+  - **Check:** every file has a licence entry, and none is "all rights reserved".
+- [ ] **F3. Ground truth for the first 12 documents. (you help)** For each, 3 pages: the expected text in order, and the label. I draft from the PDF; you check the drafts against the PDF in a viewer and fix them.
+- [ ] **F4. `tool/corpus_report.dart`.** Runs every PDF in `corpus/pdf/` (and `corpus/local/` when present). Scores page-correctness, completeness (LCS), reading order, labels and validation (plan 5). Writes `corpus/results/report.md`, without the local files.
+- [ ] **F5. CI job** on Linux that runs the corpus report and uploads it as an artifact.
+- [ ] **F6. Ground truth for the remaining documents** (up to 20 or more), while tuning in group H.
+
+## G. Performance on devices
+
+- [ ] **G1. Complete the bench app.** Bundle the 120-page fixture plus 5 corpus PDFs, including the longest. Measure, per file: time to the first chunk, total time, and peak RSS growth (sampled every 100 ms). Show the results and export them as JSON.
+- [ ] **G2. Run on the OnePlus Nord 5G, the reference phone. (you)** Release build, 3 runs each, record the median.
+  - **Check:** first chunk ≤ 2 s, 120 pages ≤ 15 s, memory ≤ 150 MB (spec 4.6).
+- [ ] **G3. Run on the Pixel 10a. (you)** Record the numbers.
+- [ ] **G4. iOS simulator.** Correctness only: the outputs match the desktop outputs. iOS performance is recorded as pending.
+- [ ] **G5. Results** go into `corpus/results/performance.md`.
+
+## H. Tuning and the go or no-go check
+
+- [ ] **H1. Tune** the layout thresholds against the whole corpus, never against a single file. Rerun the report after each change, and keep a short tuning log in `corpus/results/tuning.md`.
+- [ ] **H2. Compare against spec 6.** For Latin-script documents: every block on the correct page; labels 100%; completeness ≥ 98%; reading order ≥ 95% on single-column and ≥ 80% on multi-column pages; false `continues` ≤ 1 per 100 pages; validation 100%. Indic-script documents are reported only (spec Q1).
+- [ ] **H3. Decision. (you)** If all thresholds and budgets are met, record "ADR 0001 confirmed" in the ADR. If not, list the misses and decide with you: tune further, accept, or revisit ADR 0001 (an opt-in server extractor).
+
+## I. Finish
+
+- [ ] **I1. No-network check.** A CI step fails if `pkg/lib` imports `package:http`, `dart:io`'s `HttpClient`, or `WebSocket`.
+- [ ] **I2. Package README.** What the package does, the interface, the setup prerequisites (C++ build tools on Windows), and how to run the corpus and the bench app.
+- [ ] **I3. Full local and CI run.** Format, analyze, test and the corpus report.
+  - **Check:** all green.
+- [ ] **I4. Verify against spec section 8**, acceptance criteria 1 to 10, with evidence (test name, report line or performance file).
+- [ ] **I5. Close out.** Set ST-02 to **Done** in `docs/story.md` and in the spec, plan and tasks headers. Note issue #8 as partly done (PDF only; DOCX and TXT remain). Push.
+
+---
+
+## Estimated size
+
+| Group | Effort |
+|---|---|
+| A | Small to medium (setup risk) |
+| B | Medium |
+| C | Medium |
+| D | Large (the heart of the work) |
+| E | Medium |
+| F | Large (collecting and checking the corpus) |
+| G | Small, plus device time |
+| H | Medium, iterative |
+| I | Small |
