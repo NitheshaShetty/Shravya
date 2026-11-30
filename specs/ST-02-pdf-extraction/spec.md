@@ -6,8 +6,8 @@
 | **PRD** | 8.2, 8.3, 8.7.1 (Page definition by file type), 10, 11 (Performance) |
 | **Depends on** | [ST-01](../ST-01-document-map-contract/spec.md), Done: the document map, position and scope contract |
 | **Decision it tests** | [ADR 0001](../../docs/decisions/0001-on-device-extraction.md): extraction runs on the device |
-| **Status** | Spec: draft for review |
-| **Next** | `plan.md`, once this spec is agreed |
+| **Status** | Spec: approved 2026-11-30 |
+| **Next** | [plan.md](plan.md) |
 
 ## 1. Why
 
