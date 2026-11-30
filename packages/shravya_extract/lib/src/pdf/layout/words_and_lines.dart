@@ -30,7 +30,11 @@ List<Word> charsToWords(List<PdfChar> chars) {
       final fs = _size(p) > _size(c) ? _size(p) : _size(c);
       final gap = c.box.left - p.box.right;
       final dy = (c.box.bottom - p.box.bottom).abs();
-      if (gap > 0.3 * fs || gap < -0.5 * fs || dy > 0.6 * fs) flush();
+      // Backwards only when the character lies wholly left of the previous
+      // one. Characters of one Devanagari syllable, or of a ligature such as
+      // "Th", share or overlap a box and must stay in the same word.
+      final jumpedBack = c.box.right <= p.box.left - 0.1 * fs;
+      if (gap > 0.3 * fs || jumpedBack || dy > 0.6 * fs) flush();
     }
     cur.add(c);
   }
@@ -82,18 +86,28 @@ List<Row> wordsToRows(List<Word> words) {
 double _rowSize(Row r) => median(r.words.map((w) => w.fontSize));
 
 /// Splits each row into segments at horizontal gaps wider than
-/// 2 x font size: separate columns, or separate table cells.
-List<List<Segment>> rowsToSegments(List<Row> rows) => [
-  for (final r in rows) _split(r.words),
-];
+/// 2 x font size (separate table cells, or wide columns), and wherever a
+/// column gutter lies between two words. Narrow gutters, such as the
+/// 1.5 to 2 x font size gaps between the columns of an academic paper, are
+/// only found this way.
+List<List<Segment>> rowsToSegments(
+  List<Row> rows, {
+  List<({double start, double end})> gutters = const [],
+}) => [for (final r in rows) _split(r.words, gutters)];
 
-List<Segment> _split(List<Word> words) {
+List<Segment> _split(
+  List<Word> words,
+  List<({double start, double end})> gutters,
+) {
   final out = <Segment>[];
   var cur = <Word>[words.first];
   for (var i = 1; i < words.length; i++) {
     final p = cur.last, w = words[i];
     final fs = p.fontSize > w.fontSize ? p.fontSize : w.fontSize;
-    if (w.box.left - p.box.right > 2.0 * fs) {
+    final acrossGutter = gutters.any(
+      (g) => p.box.right <= g.start + 1 && w.box.left >= g.end - 1,
+    );
+    if (acrossGutter || w.box.left - p.box.right > 2.0 * fs) {
       out.add(Segment(cur));
       cur = [w];
     } else {

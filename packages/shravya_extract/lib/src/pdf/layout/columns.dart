@@ -91,18 +91,18 @@ List<Gutter> findGutters(
 List<OrderedSegment> readingOrder(
   List<Segment> segments,
   double pageWidth,
-  double bodyFontSize,
-) {
+  double bodyFontSize, {
+  List<Gutter>? gutters,
+}) {
   final byTop = [...segments]..sort((a, b) => a.box.top.compareTo(b.box.top));
-  final gutters = findGutters(segments, pageWidth, bodyFontSize);
-  if (gutters.isEmpty) {
+  final found = gutters ?? findGutters(segments, pageWidth, bodyFontSize);
+  if (found.isEmpty) {
     return [for (final s in byTop) OrderedSegment(s, 0)];
   }
 
   bool spans(Segment s) =>
-      gutters.any((g) => s.box.left < g.start && s.box.right > g.end);
-  int columnOf(Segment s) =>
-      gutters.where((g) => g.end <= s.box.centerX).length;
+      found.any((g) => s.box.left < g.start && s.box.right > g.end);
+  int columnOf(Segment s) => found.where((g) => g.end <= s.box.centerX).length;
 
   final out = <OrderedSegment>[];
   var group = 0;

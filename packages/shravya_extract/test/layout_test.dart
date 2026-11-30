@@ -22,6 +22,25 @@ void main() {
       },
     );
 
+    test('overlapping characters of one syllable stay one word', () {
+      // Devanagari clusters and ligatures: the second character sits on top
+      // of the first instead of after it.
+      final chars = [
+        ...typeset(const L('k', 50, 100)),
+        ...typeset(const L('a', 51, 100)),
+        ...typeset(const L('la', 55, 100)),
+      ];
+      expect(charsToWords(chars).map((w) => w.text), ['kala']);
+    });
+
+    test('a character wholly to the left starts a new word', () {
+      final chars = [
+        ...typeset(const L('end', 300, 100)),
+        ...typeset(const L('start', 50, 100)),
+      ];
+      expect(charsToWords(chars).map((w) => w.text), ['end', 'start']);
+    });
+
     test('a superscript stays attached to its word', () {
       final chars = [
         ...typeset(const L('x', 50, 100)),
@@ -129,6 +148,21 @@ void main() {
       expect(firsts.sublist(0, 2), ['A1', 'A2']);
       expect(firsts[15], 'B1');
       expect(firsts[30], 'C1');
+    });
+
+    test('a narrow gutter (1.6 x font size) still separates two columns', () {
+      final lines = [
+        for (var i = 0; i < 20; i++) ...[
+          L('A${i + 1} ${prose(40, i)}', 50, 100 + i * 12),
+          // Left column ends at 50 + 44 * 5 = 270; the gutter is 16 pt.
+          L('B${i + 1} ${prose(40, i + 3)}', 286, 100 + i * 12),
+        ],
+      ];
+      final chars = typesetAll(lines);
+      final blocks = layoutPage(page(chars), chars);
+      expect(blocks, hasLength(2));
+      expect(blocks.first.text, startsWith('A1 '));
+      expect(blocks.last.text, startsWith('B1 '));
     });
 
     test('a single column with a ragged right edge has no gutter', () {
