@@ -57,6 +57,17 @@ jobs:
       - run: dart pub get
       - run: dart run tool/corpus_report.dart
       - run: dart run tool/draft_ground_truth.dart
+      - name: Render each drafted page as an image, for checking the drafts
+        working-directory: corpus/pdf
+        run: |
+          mkdir -p ground-truth/drafts/pages
+          for f in ground-truth/drafts/*.json; do
+            [ -e "$f" ] || continue
+            b=$(basename "$f" .json)
+            for p in $(jq -r '.pages[].page' "$f"); do
+              pdftoppm -f "$p" -l "$p" -r 110 -png "$b.pdf" "ground-truth/drafts/pages/$b-p$p"
+            done
+          done
       - uses: actions/upload-artifact@v4
         with:
           name: corpus-report
