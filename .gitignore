@@ -12,3 +12,6 @@ node_modules/
 Thumbs.db
 .idea/
 .vscode/
+
+# Corpus: your own PDFs, tested only on your machine (ST-02 spec Q2)
+corpus/local/

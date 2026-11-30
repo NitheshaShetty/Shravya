@@ -5,11 +5,13 @@ on:
     paths:
       - "packages/shravya_extract/**"
       - "packages/shravya_contracts/**"
+      - "corpus/**"
       - ".github/workflows/extract.yml"
   pull_request:
     paths:
       - "packages/shravya_extract/**"
       - "packages/shravya_contracts/**"
+      - "corpus/**"
       - ".github/workflows/extract.yml"
 
 jobs:
@@ -38,3 +40,27 @@ jobs:
       - run: dart analyze --fatal-infos
         if: matrix.os == 'ubuntu-latest'
       - run: dart test
+
+  corpus:
+    # Quality report over the real-PDF corpus (spec section 6), plus drafts of
+    # ground truth for PDFs that don't have any yet (made with pdftotext).
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/shravya_extract
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: "3.14.0"
+      - run: sudo apt-get install -y poppler-utils
+      - run: dart pub get
+      - run: dart run tool/corpus_report.dart
+      - run: dart run tool/draft_ground_truth.dart
+      - uses: actions/upload-artifact@v4
+        with:
+          name: corpus-report
+          path: |
+            ${{ github.workspace }}/corpus/results/report.md
+            ${{ github.workspace }}/corpus/pdf/ground-truth/drafts/
+          if-no-files-found: ignore

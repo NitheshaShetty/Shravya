@@ -1,0 +1,104 @@
+/// Scoring for the extraction corpus (ST-02 spec section 6, plan section 5).
+/// Kept free of I/O so it can be unit-tested.
+library;
+
+/// Lower-case, collapse whitespace, trim.
+String normForScore(String s) =>
+    s.toLowerCase().replaceAll(RegExp(r'\s+'), ' ').trim();
+
+/// Length of the longest common subsequence of [a] and [b], by UTF-16 unit.
+int lcsLength(String a, String b) {
+  if (a.isEmpty || b.isEmpty) return 0;
+  var prev = List<int>.filled(b.length + 1, 0);
+  var cur = List<int>.filled(b.length + 1, 0);
+  for (var i = 1; i <= a.length; i++) {
+    final ca = a.codeUnitAt(i - 1);
+    for (var j = 1; j <= b.length; j++) {
+      cur[j] = ca == b.codeUnitAt(j - 1)
+          ? prev[j - 1] + 1
+          : (prev[j] > cur[j - 1] ? prev[j] : cur[j - 1]);
+    }
+    final t = prev;
+    prev = cur;
+    cur = t;
+  }
+  return prev[b.length];
+}
+
+/// Share of the expected text found, in order, in the extracted text (0 to 1).
+double completeness(String expected, String extracted) {
+  final e = normForScore(expected);
+  if (e.isEmpty) return 1;
+  return lcsLength(e, normForScore(extracted)) / e.length;
+}
+
+/// Where [paragraph] starts in [extracted], or -1 when it can't be found.
+/// Matches on the first 40 characters, then on the first 20.
+int findParagraph(String paragraph, String extracted) {
+  final p = normForScore(paragraph);
+  final x = normForScore(extracted);
+  for (final n in [40, 20]) {
+    final probe = p.length <= n ? p : p.substring(0, n);
+    if (probe.isEmpty) return -1;
+    final i = x.indexOf(probe);
+    if (i >= 0) return i;
+  }
+  return -1;
+}
+
+/// True when every paragraph that is found appears in the expected order.
+/// At least two must be found for the order to mean anything; with fewer,
+/// the page passes on order and completeness carries the judgement.
+bool readingOrderOk(List<String> paragraphs, String extracted) {
+  final found = [for (final p in paragraphs) findParagraph(p, extracted)]
+      .where((i) => i >= 0)
+      .toList();
+  for (var i = 1; i < found.length; i++) {
+    if (found[i] <= found[i - 1]) return false;
+  }
+  return true;
+}
+
+/// One scored ground-truth page.
+class PageScore {
+  PageScore({
+    required this.page,
+    required this.columns,
+    required this.completeness,
+    required this.orderOk,
+    required this.labelOk,
+    required this.expectedLabel,
+    required this.actualLabel,
+  });
+
+  final int page;
+  final int columns;
+  final double completeness;
+  final bool orderOk;
+  final bool labelOk;
+  final String? expectedLabel;
+  final String? actualLabel;
+
+  /// Spec 6: every block on the correct page. Measured as the page's own
+  /// text being at least 90% present on that page.
+  bool get pageOk => completeness >= 0.90;
+}
+
+/// Scores one ground-truth page against the extracted blocks' text for that
+/// page and the extracted label.
+PageScore scorePage({
+  required int page,
+  required int columns,
+  required List<String> paragraphs,
+  required String? expectedLabel,
+  required String extractedText,
+  required String? extractedLabel,
+}) => PageScore(
+  page: page,
+  columns: columns,
+  completeness: completeness(paragraphs.join(' '), extractedText),
+  orderOk: readingOrderOk(paragraphs, extractedText),
+  labelOk: expectedLabel == extractedLabel,
+  expectedLabel: expectedLabel,
+  actualLabel: extractedLabel,
+);
