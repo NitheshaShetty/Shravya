@@ -73,5 +73,6 @@ jobs:
           name: corpus-report
           path: |
             ${{ github.workspace }}/corpus/results/report.md
+            ${{ github.workspace }}/corpus/results/extracted/
             ${{ github.workspace }}/corpus/pdf/ground-truth/drafts/
           if-no-files-found: ignore

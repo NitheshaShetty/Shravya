@@ -127,6 +127,16 @@ Future<_DocResult> _runOne(File f, String truthDir) async {
             .where((b) => b.page == n)
             .map((b) => b.text)
             .join('\n');
+        // Our text for each checked page, to diagnose misses (CI artifact).
+        final dump = File(
+          '${truthDir.replaceAll('/ground-truth', '')}/../results/extracted/'
+          '${name.replaceAll('.pdf', '')}-p$n.txt',
+        );
+        if (!truthDir.contains('/local/')) {
+          dump
+            ..createSync(recursive: true)
+            ..writeAsStringSync(text);
+        }
         r.scores.add(
           scorePage(
             page: n,
