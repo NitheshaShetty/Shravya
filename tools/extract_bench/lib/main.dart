@@ -51,6 +51,12 @@ SpikeResult extractSpike(String path) {
   }
 }
 
+/// Starts the isolate from top level, so the closure captures only [path].
+/// A closure created inside the State would capture the widget tree, which
+/// can't be sent to another isolate.
+Future<SpikeResult> runSpikeInBackground(String path) =>
+    Isolate.run(() => extractSpike(path));
+
 class BenchPage extends StatefulWidget {
   const BenchPage({super.key});
 
@@ -72,7 +78,7 @@ class _BenchPageState extends State<BenchPage> {
       final file = File('${Directory.systemTemp.path}/sample-20-pages.pdf');
       await file.writeAsBytes(bytes.buffer.asUint8List());
       final total = Stopwatch()..start();
-      final r = await Isolate.run(() => extractSpike(file.path));
+      final r = await runSpikeInBackground(file.path);
       total.stop();
       setState(() {
         _status =

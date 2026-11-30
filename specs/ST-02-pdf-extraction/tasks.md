@@ -27,6 +27,11 @@ Nothing in groups C to H starts until A5 passes.
   - **Note (2026-11-30):** iOS builds need a Mac, and this machine is Windows. The iOS simulator build runs in a macOS CI job (`bench-ios` in `extract.yml`). The package tests also run on macOS in CI, using the Apple build of PDFium.
 - [ ] **A5. Gate: run on real devices. (you)** Connect the OnePlus Nord 5G with USB debugging. Run `flutter run --release -d <nord>` and press the button. Repeat on the Pixel 10a. iOS: the macOS CI build must pass (no Mac or iPhone available for a run).
   - **Check:** correct text on both phones, with extraction off the main thread, and a green `bench-ios` job.
+  - **Results:**
+    - **2026-12-01, OnePlus Nord (AC2001, Android 12, arm64, release build over wireless debugging):** passes. The bundled 20-page PDF opened in 5 ms, the text of all 20 pages took 126 ms, and the total including starting the isolate was 136 ms. The page 1 text was correct.
+    - The first run failed with "object is unsendable". The bench app's isolate closure captured the screen's state. It was fixed by starting the isolate from a top-level function, and the same rule applies to the real app.
+    - `bench-ios` is green.
+    - **Pixel 10a:** pending.
   - **If this fails:** stop. Try the fallback in plan section 8 (`pdfrx` packaging), and record the outcome before continuing.
 
 ## B. Interface and shared pieces
