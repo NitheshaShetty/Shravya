@@ -104,7 +104,13 @@ Measured on a **reference mid-range Android phone** (definition below) with a re
 | Cancel | Stops within 1 s and leaves no partial map behind. |
 | Progress | Reported per page, so the UI can show "Preparing document: page 37 of 120". |
 
-**Reference phone:** an Android device with 4 GB of RAM and a mid-range chip from about 2022 or 2023. The plan names the exact model used. iOS is checked on the oldest iPhone the app supports, with the same budgets.
+**Test phones:**
+
+| Phone | Role |
+|---|---|
+| **OnePlus Nord 5G** (2020, Snapdragon 765G) | **Reference phone.** The budgets must be met on it. It is older than a typical 2022 mid-range phone, so passing here leaves headroom for most users. |
+| **Pixel 10a** (2026) | Second device: confirms results on a current phone and a recent Android version. |
+| iPhone | None available yet. On iOS, ST-02 checks that extraction works correctly, using the simulator. The iOS performance budgets are measured once a real iPhone is available, and are recorded as pending until then. |
 
 ### 4.7 Streaming output and the `Extractor` interface
 
@@ -192,7 +198,7 @@ A flag, not an error: `likelyScanned` is set when at least 80% of pages have no 
 5. Given an image-only page, it appears with `hasText: false` and no blocks.
 6. Given a paragraph that runs across a page break, it is split into two blocks, and the first has `continues: true`.
 7. The corpus exists with ground truth, and the thresholds in section 6 are met, or the misses are recorded and ADR 0001 is revisited.
-8. The performance budgets in section 4.6 are met on the reference Android phone and the oldest supported iPhone, measured with a release build.
+8. The performance budgets in section 4.6 are met on the OnePlus Nord 5G, measured with a release build, and recorded for the Pixel 10a. iOS correctness is checked on the simulator, and iOS performance is recorded as pending until a real iPhone is available.
 9. Extraction never blocks the UI, can be cancelled within 1 s, reports progress per page, and makes no network calls.
 10. Each error in section 7 is produced by at least one test file.
 
@@ -201,6 +207,6 @@ A flag, not an error: `likelyScanned` is set when at least 80% of pages have no 
 | # | Question | Proposed answer |
 |---|---|---|
 | Q1 | Must Hindi or other Indic-script PDFs meet the thresholds in ST-02? Extracting Devanagari from PDFs is often unreliable, because characters can come out in the wrong order. This depends on PRD Open Question 7 (launch languages). | **Measure and report them, but don't block ST-02 on them.** Treat them as a known risk until launch languages are decided. If Hindi is a launch language, raise a dedicated story. |
-| Q2 | Where do the corpus PDFs come from? Copyrighted PDFs can't be committed to the repo. | Use public-domain and openly licensed PDFs in the repo (for example government reports, arXiv papers with CC licences, and open manuals). Your own real-world PDFs can be tested locally from an ignored folder, with only the results committed. |
-| Q3 | Which phone is the reference device? | You name the Android phone you have, or a common 4 GB device. The plan records it. |
+| Q2 | Where do the corpus PDFs come from? These are our test files, not users' uploads, and copyrighted PDFs can't be committed to the repo. | **Decided:** public-domain and openly licensed PDFs in the repo (for example government reports, arXiv papers with CC licences, and open manuals). Your own real-world PDFs are tested locally from a git-ignored folder, with only the results committed. |
+| Q3 | Which phone is the reference device? | **Decided:** OnePlus Nord 5G is the reference phone, with the Pixel 10a as the second device (section 4.6). iOS performance is pending until a real iPhone is available. |
 | Q4 | Should ST-02 also flag obvious headers and footers, since the positions are already known? | No. Keep ST-02 focused on text and pages. ST-06 does it properly, across pages. |
