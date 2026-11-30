@@ -61,19 +61,22 @@ Nothing in groups C to H starts until A5 passes.
 
 ## D. Layout (unit tests on synthetic characters, no PDFs)
 
-- [ ] **D1. Characters to words.** Splits at spaces and at gaps over 0.25 × font size.
+- [x] **D1. Characters to words.** Splits at spaces and at gaps over 0.25 × font size.
   - **Check:** text drawn one character at a time joins into words, with no "w o r d s".
-- [ ] **D2. Words to lines.** Groups by baseline within 0.5 × font size and orders each line by x.
+- [x] **D2. Words to lines.** Groups by baseline within 0.5 × font size and orders each line by x.
   - **Check:** superscripts and subscripts stay on their line.
-- [ ] **D3. Columns and reading order.** Gutter detection, regions split by full-width lines, and reading order.
+- [x] **D3. Columns and reading order.** Gutter detection, regions split by full-width lines, and reading order.
   - **Check:** 1, 2 and 3 columns; 2 columns under a full-width title; and a page with no gutter.
-- [ ] **D4. Lines to blocks.** Split on gaps, font changes, indents, list markers and heading-like lines. Detect `listItem`.
+- [x] **D4. Lines to blocks.** Split on gaps, font changes, indents, list markers and heading-like lines. Detect `listItem`.
   - **Check:** paragraphs, bullet and numbered lists, and a bold heading become its own block.
-- [ ] **D5. Tables.** Detect 3 or more aligned columns across 3 or more lines, giving one block per row with cells joined by ", ".
+- [x] **D5. Tables.** Detect 3 or more aligned columns across 3 or more lines, giving one block per row with cells joined by ", ".
   - **Check:** a 4 × 3 table gives 4 row blocks in order. Ordinary paragraphs are not detected as tables.
-- [ ] **D6. Paragraphs across pages.** Implement the rule in plan 4.6, skipping blocks that are only numbers or roman numerals, or 3 characters or fewer.
+- [x] **D6. Paragraphs across pages.** Implement the rule in plan 4.6, skipping blocks that are only numbers or roman numerals, or 3 characters or fewer.
   - **Check:** set when the next page continues in lower case; not set after a full stop; set when a page number sits between the two halves.
-- [ ] **D7. Font side record.** Keep the dominant font size and weight per block, outside the ST-01 map, for ST-05.
+- [x] **D7. Font side record.** Keep the dominant font size and weight per block, outside the ST-01 map, for ST-05.
+- **Group D done 2026-12-01:** 72 tests pass on Linux and macOS, 25 of them for layout.
+  - **Added rule:** a table also needs short cells (4 words or fewer, by median). Otherwise three-column text, whose rows also have three aligned pieces, was read as a table.
+  - **Thresholds:** they are the starting values from plan 4.4, plus a segment split at gaps over 2 x font size. They are tuned against the corpus in H1.
 
 ## E. The PDF extractor
 
