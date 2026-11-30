@@ -61,6 +61,7 @@ class PdfChar {
   const PdfChar({
     required this.code,
     required this.box,
+    this.glyphBox,
     required this.fontSize,
     required this.fontWeight,
     required this.renderMode,
@@ -73,8 +74,15 @@ class PdfChar {
   /// Unicode code point.
   final int code;
 
-  /// Display coordinates.
+  /// Layout box in display coordinates. For drawn characters this is
+  /// PDFium's loose box: the glyph's advance width by the font's full
+  /// ascent-to-descent height. Neighbouring letters in a word touch, and
+  /// every character on a line shares the same top and bottom, which makes
+  /// word gaps and baselines reliable whatever the glyph shape.
   final Box box;
+
+  /// The tight box around the visible glyph, when it differs from [box].
+  final Box? glyphBox;
 
   /// In points. 0 when unknown (for example generated characters).
   final double fontSize;
@@ -139,6 +147,21 @@ class PdfPageText {
 
   /// Plain text, for quick checks.
   String get text => String.fromCharCodes(chars.map((c) => c.code));
+}
+
+/// The reported font size, unless it disagrees with the loose box height by
+/// more than a factor of 2. Some PDFs set the font size to 1 and scale text
+/// with the text matrix; PDFium then reports about 1 pt, and every threshold
+/// that scales with font size would collapse. The loose box already includes
+/// that scaling, so its height (about one em) is used instead.
+double plausibleFontSize(double reported, double looseHeight) {
+  if (looseHeight <= 0) return reported;
+  if (reported <= 0 ||
+      reported < 0.5 * looseHeight ||
+      reported > 2.0 * looseHeight) {
+    return looseHeight;
+  }
+  return reported;
 }
 
 /// Thrown when PDFium can't open a document. [pdfiumError] is the value of
@@ -230,6 +253,7 @@ class PdfiumReader {
     final d = malloc<Double>(4);
     final f = malloc<Float>(4);
     final rgba = malloc<UnsignedInt>(4);
+    final loose = malloc<FS_RECTF>();
     final dev = malloc<Int>(2);
     final fillMode = malloc<Int>();
     final stroke = malloc<FPDF_BOOL>();
@@ -284,12 +308,27 @@ class PdfiumReader {
               0) {
             fill = (rgba[3] << 24) | (rgba[0] << 16) | (rgba[1] << 8) | rgba[2];
           }
+          // GetCharBox order: left, right, bottom, top.
+          final tight = displayBox(d[0], d[2], d[1], d[3]);
+          var box = tight;
+          if (p.FPDFText_GetLooseCharBox(text, i, loose) != 0) {
+            final lb = displayBox(
+              loose.ref.left,
+              loose.ref.bottom,
+              loose.ref.right,
+              loose.ref.top,
+            );
+            if (lb.width > 0 && lb.height > 0) box = lb;
+          }
           chars.add(
             PdfChar(
               code: code,
-              // GetCharBox order: left, right, bottom, top.
-              box: displayBox(d[0], d[2], d[1], d[3]),
-              fontSize: p.FPDFText_GetFontSize(text, i),
+              box: box,
+              glyphBox: identical(box, tight) ? null : tight,
+              fontSize: plausibleFontSize(
+                p.FPDFText_GetFontSize(text, i),
+                identical(box, tight) ? 0 : box.height,
+              ),
               fontWeight: p.FPDFText_GetFontWeight(text, i),
               renderMode: mode,
               fill: fill,
@@ -338,6 +377,7 @@ class PdfiumReader {
       );
     } finally {
       malloc
+        ..free(loose)
         ..free(d)
         ..free(f)
         ..free(rgba)

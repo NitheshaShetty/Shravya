@@ -83,6 +83,21 @@ void main() {
     });
   });
 
+  group('plausibleFontSize', () {
+    test('keeps a sensible reported size', () {
+      expect(plausibleFontSize(12, 13.5), 12);
+    });
+    test('replaces a size of 1 scaled up by the text matrix', () {
+      expect(plausibleFontSize(1, 13.5), 13.5);
+    });
+    test('replaces a size far above the box height', () {
+      expect(plausibleFontSize(40, 12), 12);
+    });
+    test('falls back to the reported size without a loose box', () {
+      expect(plausibleFontSize(9, 0), 9);
+    });
+  });
+
   group('C2 document info', () {
     test('page labels follow the PDF: none, i, ii, 1, 2', () async {
       final r = open(await fx.labelled());

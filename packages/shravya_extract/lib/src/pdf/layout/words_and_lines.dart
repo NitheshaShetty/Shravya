@@ -4,14 +4,14 @@ import 'model.dart';
 /// Characters to words (plan 4.4, D1).
 ///
 /// A word ends at a space or line break PDFium reports, at a horizontal gap
-/// wider than 0.5 x font size, when the text jumps backwards, or when the
+/// wider than 0.3 x font size, when the text jumps backwards, or when the
 /// baseline moves by more than 0.6 x font size. This joins text that PDFs draw
 /// one character at a time.
 ///
-/// PDFium's character boxes are tight around each glyph, so narrow glyphs such
-/// as "." or "1" show gaps of about 0.25 x font size even inside a word. Real
-/// word spaces are reported by PDFium as space characters, so the gap rule
-/// only needs to catch large gaps (tuned from 0.25 in plan 4.4).
+/// Character boxes are PDFium's loose boxes (advance width), so letters inside
+/// a word touch and a missing space shows as a clear gap. With tight glyph
+/// boxes, narrow glyphs such as "." showed false gaps of about 0.25 x font
+/// size; that is why the loose boxes are used.
 List<Word> charsToWords(List<PdfChar> chars) {
   final words = <Word>[];
   var cur = <PdfChar>[];
@@ -30,7 +30,7 @@ List<Word> charsToWords(List<PdfChar> chars) {
       final fs = _size(p) > _size(c) ? _size(p) : _size(c);
       final gap = c.box.left - p.box.right;
       final dy = (c.box.bottom - p.box.bottom).abs();
-      if (gap > 0.5 * fs || gap < -0.5 * fs || dy > 0.6 * fs) flush();
+      if (gap > 0.3 * fs || gap < -0.5 * fs || dy > 0.6 * fs) flush();
     }
     cur.add(c);
   }

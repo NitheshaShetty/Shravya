@@ -12,7 +12,7 @@ void main() {
     });
 
     test(
-      'a gap wider than 0.5 x font size splits words, even with no space',
+      'a gap wider than 0.3 x font size splits words, even with no space',
       () {
         final chars = [
           ...typeset(const L('Price', 50, 100)),
