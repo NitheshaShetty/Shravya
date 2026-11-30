@@ -12,11 +12,11 @@ void main() {
     });
 
     test(
-      'a gap wider than 0.25 x font size splits words, even with no space',
+      'a gap wider than 0.5 x font size splits words, even with no space',
       () {
         final chars = [
           ...typeset(const L('Price', 50, 100)),
-          ...typeset(const L('Total', 50 + 5 * 5 + 4, 100)), // 4 pt gap, fs 10
+          ...typeset(const L('Total', 50 + 5 * 5 + 6, 100)), // 6 pt gap, fs 10
         ];
         expect(charsToWords(chars).map((w) => w.text), ['Price', 'Total']);
       },

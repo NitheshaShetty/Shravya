@@ -72,20 +72,15 @@ class IsolateExtractor implements Extractor {
       );
     }
     _jobs[job.id] = job;
-    // Forward a cancel to the worker as soon as the caller asks for it.
-    job.cancelWatch = job.cancel == null
-        ? null
-        : Timer.periodic(const Duration(milliseconds: 50), (t) {
-            if (job.cancel!.isCancelled) {
-              _toWorker!.send(_Cancel(job.id));
-              t.cancel();
-            }
-          });
     _toWorker!.send(_Start(job.id, job.input, job.options));
+    // Forward a cancel to the worker the moment the caller asks for it.
+    final stopListening = job.cancel?.onCancel(
+      () => _toWorker?.send(_Cancel(job.id)),
+    );
     try {
       return await job.done.future;
     } finally {
-      job.cancelWatch?.cancel();
+      stopListening?.call();
       _jobs.remove(job.id);
     }
   }
@@ -135,7 +130,6 @@ class _Job {
   final void Function(ExtractionProgress)? onProgress;
   final Completer<ExtractionResult> done = Completer();
   Future<void> forwarding = Future.value();
-  Timer? cancelWatch;
 }
 
 // Messages. All fields are plain data or models, so they can cross isolates.

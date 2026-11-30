@@ -237,7 +237,7 @@ void main() {
   });
 
   group('E5 cancel and memory', () {
-    test('cancel mid-way through 120 pages, in the background isolate, '
+    test('cancel mid-way through 1,000 pages, in the background isolate, '
         'stops within 1 s with no complete', () async {
       final runner = IsolateExtractor(pdfFactory);
       addTearDown(runner.close);
@@ -245,7 +245,7 @@ void main() {
       final cancel = CancelToken();
       final started = Completer<void>();
       final job = runner.extract(
-        _input(await fx.numberedPages(120)),
+        _input(await fx.numberedPages(1000)),
         sink,
         cancel: cancel,
         onProgress: (p) {
