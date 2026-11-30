@@ -1,0 +1,55 @@
+name: extract
+
+on:
+  push:
+    paths:
+      - "packages/shravya_extract/**"
+      - "packages/shravya_contracts/**"
+      - "tools/extract_bench/**"
+      - ".github/workflows/extract.yml"
+  pull_request:
+    paths:
+      - "packages/shravya_extract/**"
+      - "packages/shravya_contracts/**"
+      - "tools/extract_bench/**"
+      - ".github/workflows/extract.yml"
+
+jobs:
+  test:
+    # Linux runs every check. macOS runs the same tests on the Apple build of
+    # PDFium, standing in for iOS until a real iPhone is available (spec 4.6).
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: packages/shravya_extract
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: "3.14.0"
+      - run: dart pub get
+      - run: dart format --set-exit-if-changed .
+        if: matrix.os == 'ubuntu-latest'
+      - run: dart analyze --fatal-infos
+        if: matrix.os == 'ubuntu-latest'
+      - run: dart test
+
+  bench-ios:
+    # No Mac locally: this proves the bench app links PDFium for iOS
+    # (pdfium_flutter XCFramework) and builds for the simulator (tasks A4).
+    runs-on: macos-latest
+    defaults:
+      run:
+        working-directory: tools/extract_bench
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.50.1"
+          channel: stable
+      - run: flutter pub get
+      - run: flutter build ios --simulator --no-codesign --debug

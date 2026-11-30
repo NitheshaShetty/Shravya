@@ -24,8 +24,9 @@ Nothing in groups C to H starts until A5 passes.
   - **Check:** `dart test` in `pkg/` passes locally. If you skip this, desktop tests run in CI only.
 - [ ] **A4. Bench app skeleton.** Create `tools/extract_bench/` as a Flutter app depending on `shravya_extract` and `pdfium_flutter`. It has one button: extract a bundled sample PDF **in a background isolate**, then show the page count, the text of page 1, and the time taken.
   - **Check:** it builds for Android (`flutter build apk --release`) and for the iOS simulator.
-- [ ] **A5. Gate: run on real devices. (you)** Connect the OnePlus Nord 5G with USB debugging. Run `flutter run --release -d <nord>` and press the button. Repeat on the Pixel 10a and in the iOS simulator.
-  - **Check:** correct text on all three, with extraction off the main thread.
+  - **Note (2026-11-30):** iOS builds need a Mac, and this machine is Windows. The iOS simulator build runs in a macOS CI job (`bench-ios` in `extract.yml`). The package tests also run on macOS in CI, using the Apple build of PDFium.
+- [ ] **A5. Gate: run on real devices. (you)** Connect the OnePlus Nord 5G with USB debugging. Run `flutter run --release -d <nord>` and press the button. Repeat on the Pixel 10a. iOS: the macOS CI build must pass (no Mac or iPhone available for a run).
+  - **Check:** correct text on both phones, with extraction off the main thread, and a green `bench-ios` job.
   - **If this fails:** stop. Try the fallback in plan section 8 (`pdfrx` packaging), and record the outcome before continuing.
 
 ## B. Interface and shared pieces
@@ -106,7 +107,7 @@ Nothing in groups C to H starts until A5 passes.
 - [ ] **G2. Run on the OnePlus Nord 5G, the reference phone. (you)** Release build, 3 runs each, record the median.
   - **Check:** first chunk ≤ 2 s, 120 pages ≤ 15 s, memory ≤ 150 MB (spec 4.6).
 - [ ] **G3. Run on the Pixel 10a. (you)** Record the numbers.
-- [ ] **G4. iOS simulator.** Correctness only: the outputs match the desktop outputs. iOS performance is recorded as pending.
+- [ ] **G4. iOS.** Correctness only: the package tests and corpus run on macOS in CI and match the Linux outputs. A run on a real iOS device and iOS performance are recorded as pending until a Mac or iPhone is available.
 - [ ] **G5. Results** go into `corpus/results/performance.md`.
 
 ## H. Tuning and the go or no-go check
