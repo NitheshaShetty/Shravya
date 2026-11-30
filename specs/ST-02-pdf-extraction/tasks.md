@@ -16,13 +16,13 @@ Work top to bottom. Each task ends with a **Check** that must pass before tickin
 
 Nothing in groups C to H starts until A5 passes.
 
-- [ ] **A1. Scaffold the package.** Create `pkg/` as a pure-Dart package with SDK `^3.14.0`. Add dependencies: `pdfium_dart`, `crypto`, `unorm_dart`, `shravya_contracts` (path), and dev dependencies `pdf`, `test`, `lints`. Add a CI workflow `.github/workflows/extract.yml` on `ubuntu-latest` that runs format, analyze and test in `pkg/`.
+- [x] **A1. Scaffold the package.** Create `pkg/` as a pure-Dart package with SDK `^3.14.0`. Add dependencies: `pdfium_dart`, `crypto`, `unorm_dart`, `shravya_contracts` (path), and dev dependencies `pdf`, `test`, `lints`. Add a CI workflow `.github/workflows/extract.yml` on `ubuntu-latest` that runs format, analyze and test in `pkg/`.
   - **Check:** CI is green with an empty test.
-- [ ] **A2. Minimal reader.** Write `pdf/pdfium_reader.dart` with: open a file, page count, and characters (Unicode value and box) for one page. Add a test that generates a 3-page PDF with `package:pdf` and reads back "Page 1"…"Page 3".
+- [x] **A2. Minimal reader.** Write `pdf/pdfium_reader.dart` with: open a file, page count, and characters (Unicode value and box) for one page. Add a test that generates a 3-page PDF with `package:pdf` and reads back "Page 1"…"Page 3".
   - **Check:** the test passes in Linux CI.
 - [ ] **A3. (you, optional) Windows build tools.** Install Visual Studio Build Tools with the "Desktop development with C++" workload, so desktop tests also run on your machine.
   - **Check:** `dart test` in `pkg/` passes locally. If you skip this, desktop tests run in CI only.
-- [ ] **A4. Bench app skeleton.** Create `tools/extract_bench/` as a Flutter app depending on `shravya_extract` and `pdfium_flutter`. It has one button: extract a bundled sample PDF **in a background isolate**, then show the page count, the text of page 1, and the time taken.
+- [x] **A4. Bench app skeleton.** Create `tools/extract_bench/` as a Flutter app depending on `shravya_extract` and `pdfium_flutter`. It has one button: extract a bundled sample PDF **in a background isolate**, then show the page count, the text of page 1, and the time taken.
   - **Check:** it builds for Android (`flutter build apk --release`) and for the iOS simulator.
   - **Note (2026-11-30):** iOS builds need a Mac, and this machine is Windows. The iOS simulator build runs in a macOS CI job (`bench-ios` in `extract.yml`). The package tests also run on macOS in CI, using the Apple build of PDFium.
 - [ ] **A5. Gate: run on real devices. (you)** Connect the OnePlus Nord 5G with USB debugging. Run `flutter run --release -d <nord>` and press the button. Repeat on the Pixel 10a. iOS: the macOS CI build must pass (no Mac or iPhone available for a run).
