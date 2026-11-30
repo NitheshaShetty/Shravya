@@ -1,0 +1,135 @@
+import 'package:meta/meta.dart';
+
+import 'model.dart';
+
+/// A segment in reading order, with the group it belongs to. A group is one
+/// column of one region, or one full-width segment. Blocks never cross
+/// groups.
+@immutable
+class OrderedSegment {
+  const OrderedSegment(this.segment, this.group);
+  final Segment segment;
+  final int group;
+}
+
+/// An empty vertical band between columns, in display x coordinates.
+@immutable
+class Gutter {
+  const Gutter(this.start, this.end);
+  final double start;
+  final double end;
+
+  @override
+  String toString() =>
+      'Gutter(${start.toStringAsFixed(1)}-${end.toStringAsFixed(1)})';
+}
+
+/// Finds gutters: vertical bands inside the text that are (nearly) empty and
+/// have substantial text on both sides (plan 4.4, D3).
+///
+/// Coverage at each x is the summed height of the segments over it. A band is
+/// a gutter when its coverage stays at or below 10% of the highest coverage,
+/// it is at least 2% of the page width (and one body font size) wide, and the
+/// text on each side reaches 30% of the highest coverage.
+List<Gutter> findGutters(
+  List<Segment> segments,
+  double pageWidth,
+  double bodyFontSize,
+) {
+  if (segments.length < 4) return const [];
+  final width = pageWidth.ceil() + 2;
+  final cov = List<double>.filled(width, 0);
+  var x0 = width, x1 = 0;
+  for (final s in segments) {
+    final l = s.box.left.floor().clamp(0, width - 1);
+    final r = s.box.right.ceil().clamp(0, width - 1);
+    if (l < x0) x0 = l;
+    if (r > x1) x1 = r;
+    for (var x = l; x < r; x++) {
+      cov[x] += s.box.height;
+    }
+  }
+  var maxCov = 0.0;
+  for (var x = x0; x < x1; x++) {
+    if (cov[x] > maxCov) maxCov = cov[x];
+  }
+  if (maxCov == 0) return const [];
+  final low = 0.10 * maxCov;
+  final minWidth = [
+    0.02 * pageWidth,
+    bodyFontSize,
+  ].reduce((a, b) => a > b ? a : b);
+
+  final gutters = <Gutter>[];
+  var x = x0;
+  while (x < x1) {
+    if (cov[x] > low) {
+      x++;
+      continue;
+    }
+    final start = x;
+    while (x < x1 && cov[x] <= low) {
+      x++;
+    }
+    final end = x;
+    if (start == x0 || end >= x1 || end - start < minWidth) continue;
+    final leftMax = cov.sublist(x0, start).reduce((a, b) => a > b ? a : b);
+    final rightMax = cov.sublist(end, x1).reduce((a, b) => a > b ? a : b);
+    if (leftMax >= 0.3 * maxCov && rightMax >= 0.3 * maxCov) {
+      gutters.add(Gutter(start.toDouble(), end.toDouble()));
+    }
+  }
+  return gutters;
+}
+
+/// Puts segments in reading order (plan 4.4, D3).
+///
+/// Segments that cross a gutter (titles, full-width figures, page headers)
+/// split the page into regions. Regions are read top to bottom; within a
+/// region, columns left to right, each column top to bottom. With no
+/// gutters, the page is one column read top to bottom.
+List<OrderedSegment> readingOrder(
+  List<Segment> segments,
+  double pageWidth,
+  double bodyFontSize,
+) {
+  final byTop = [...segments]..sort((a, b) => a.box.top.compareTo(b.box.top));
+  final gutters = findGutters(segments, pageWidth, bodyFontSize);
+  if (gutters.isEmpty) {
+    return [for (final s in byTop) OrderedSegment(s, 0)];
+  }
+
+  bool spans(Segment s) =>
+      gutters.any((g) => s.box.left < g.start && s.box.right > g.end);
+  int columnOf(Segment s) =>
+      gutters.where((g) => g.end <= s.box.centerX).length;
+
+  final out = <OrderedSegment>[];
+  var group = 0;
+  var region = <Segment>[];
+
+  void emitRegion() {
+    final columns = <int, List<Segment>>{};
+    for (final s in region) {
+      columns.putIfAbsent(columnOf(s), () => []).add(s);
+    }
+    for (final c in columns.keys.toList()..sort()) {
+      for (final s in columns[c]!) {
+        out.add(OrderedSegment(s, group));
+      }
+      group++;
+    }
+    region = [];
+  }
+
+  for (final s in byTop) {
+    if (spans(s)) {
+      emitRegion();
+      out.add(OrderedSegment(s, group++));
+    } else {
+      region.add(s);
+    }
+  }
+  emitRegion();
+  return out;
+}
