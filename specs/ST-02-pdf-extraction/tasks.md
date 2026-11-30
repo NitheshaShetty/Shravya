@@ -36,15 +36,15 @@ Nothing in groups C to H starts until A5 passes.
 
 ## B. Interface and shared pieces
 
-- [ ] **B1. `extractor.dart`.** `Extractor`, `ExtractionInput`, `ExtractionOptions` (`maxBytes` 50 MB, `maxPages` 2000, `chunkPages` 20), `ExtractionSink` (`addChunk`, `complete`, `abort`), `ExtractionProgress`, `ExtractionResult`, `ExtractionReport`, and `ExtractionException` with the 5 codes (plan 4.1).
-- [ ] **B2. `cancel.dart`.** A `CancelToken` with `cancel()`, `isCancelled`, and `throwIfCancelled()`, which throws `extract.cancelled`.
-- [ ] **B3. `isolate_runner.dart`.** `IsolateExtractor` wraps an `Extractor`. It uses a long-lived isolate and a job queue that runs one job at a time, forwarding chunks, progress, the result, errors and cancellation across ports.
-- [ ] **B4. Interface tests with a fake extractor.** Check that chunks arrive in order before `complete`; that `abort` is called on error and on cancel; that progress runs from page 1 to N; and that queued jobs run one at a time.
-- [ ] **B5. `fingerprint.dart`.** Streaming SHA-256 in 1 MB reads, as `sha256:<hex>`.
+- [x] **B1. `extractor.dart`.** `Extractor`, `ExtractionInput`, `ExtractionOptions` (`maxBytes` 50 MB, `maxPages` 2000, `chunkPages` 20), `ExtractionSink` (`addChunk`, `complete`, `abort`), `ExtractionProgress`, `ExtractionResult`, `ExtractionReport`, and `ExtractionException` with the 5 codes (plan 4.1).
+- [x] **B2. `cancel.dart`.** A `CancelToken` with `cancel()`, `isCancelled`, and `throwIfCancelled()`, which throws `extract.cancelled`.
+- [x] **B3. `isolate_runner.dart`.** `IsolateExtractor` wraps an `Extractor`. It uses a long-lived isolate and a job queue that runs one job at a time, forwarding chunks, progress, the result, errors and cancellation across ports.
+- [x] **B4. Interface tests with a fake extractor.** Check that chunks arrive in order before `complete`; that `abort` is called on error and on cancel; that progress runs from page 1 to N; and that queued jobs run one at a time.
+- [x] **B5. `fingerprint.dart`.** Streaming SHA-256 in 1 MB reads, as `sha256:<hex>`.
   - **Check:** matches `sha256sum` on a fixture.
-- [ ] **B6. `text/normalize.dart`.** NFC, ligatures U+FB00 to U+FB06, unmapped-character dropping with a count, and whitespace (plan 4.5).
+- [x] **B6. `text/normalize.dart`.** NFC, ligatures U+FB00 to U+FB06, unmapped-character dropping with a count, and whitespace (plan 4.5).
   - **Check:** table-driven tests, including "ﬁnal" → "final", NFD "é" → NFC, U+FFFD dropped and counted, and a private-use character dropped.
-- [ ] **B7. `text/language.dart`.** The `en`, `hi`, `unknown` detector (plan 4.7).
+- [x] **B7. `text/language.dart`.** The `en`, `hi`, `unknown` detector (plan 4.7).
   - **Check:** English prose gives `en`, Hindi gives `hi`, French gives `unknown`, and fewer than 50 letters gives `unknown`.
 
 ## C. Full PDFium reader
