@@ -80,9 +80,9 @@ Nothing in groups C to H starts until A5 passes.
 
 ## E. The PDF extractor
 
-- [ ] **E1. `pdf_extractor.dart`.** The page loop calls the reader, then filters, then layout. Blocks get IDs `p<n>-b<i>`, `section: null`, `role: body`. Each chunk goes to the sink as soon as its 20 pages are done. Then the manifest: title, language, totals, labels, `hasSections: false`. Progress is reported per page, and cancel is checked between pages and every 200 characters.
-- [ ] **E2. Self-validation.** In debug and test builds, run `validateDocument` on the output and fail loudly if it reports any error.
-- [ ] **E3. Fixtures** in `pkg/test/fixtures/`, all made by us:
+- [x] **E1. `pdf_extractor.dart`.** The page loop calls the reader, then filters, then layout. Blocks get IDs `p<n>-b<i>`, `section: null`, `role: body`. Each chunk goes to the sink as soon as its 20 pages are done. Then the manifest: title, language, totals, labels, `hasSections: false`. Progress is reported per page, and cancel is checked between pages and every 200 characters.
+- [x] **E2. Self-validation.** In debug and test builds, run `validateDocument` on the output and fail loudly if it reports any error.
+- [x] **E3. Fixtures** in `pkg/test/fixtures/`, all made by us:
   - generated 120-page "This is page *n*";
   - generated paragraph split across a page break;
   - generated image-only page;
@@ -92,7 +92,7 @@ Nothing in groups C to H starts until A5 passes.
   - an unsupported-security or XFA sample if one is openly available, otherwise a security-handler fixture.
 
   A `pkg/test/fixtures/README.md` says how each one was made.
-- [ ] **E4. Acceptance tests.**
+- [x] **E4. Acceptance tests.**
   - Page 42 of the 120-page file has `page: 42` (spec acceptance criterion 3).
   - Labels match exactly (4).
   - The image-only page has `hasText: false` and no blocks (5).
@@ -100,8 +100,16 @@ Nothing in groups C to H starts until A5 passes.
   - Every error code is produced (10).
   - A file over the size limit gives `pdf.tooLarge`.
   - A scanned-only file sets `likelyScanned`.
-- [ ] **E5. Cancel and memory tests.** Cancel during the 120-page file must stop within 1 s, call `abort`, and leave no `complete`. Peak RSS growth while extracting a generated 1,000-page PDF on desktop is recorded. The phone budget is checked in G.
+- [x] **E5. Cancel and memory tests.** Cancel during the 120-page file must stop within 1 s, call `abort`, and leave no `complete`. Peak RSS growth while extracting a generated 1,000-page PDF on desktop is recorded. The phone budget is checked in G.
   - **Check for E1 to E5:** `dart test` is green in CI, and every output passes ST-01 validation.
+  - **Done 2026-12-01:** 91 tests pass on Linux (90 plus one skipped on macOS, which has no `qpdf`).
+  - **Changes from the plan:**
+    - **Fixtures are generated in test code** (`test/support/pdf_fixtures.dart`, one documented method each), not committed as binaries. Page labels use `package:pdf`, not LibreOffice. The encrypted PDF is made by `qpdf` at test time, and the Linux CI job installs `qpdf`.
+    - **`pdf.unsupported`** is checked through the PDFium error mapping: no openly licensed XFA-only PDF was found.
+    - **The word-gap threshold** was raised from 0.25 to 0.5 x font size. PDFium's tight glyph boxes made "page 1." come out as "page 1 ." (tasks D1).
+    - **The cancel token now notifies the worker isolate immediately.** It used to poll every 50 ms, which let small documents finish before a cancel arrived.
+    - **"Every 200 characters" cancel checks were not added.** A page is read in one native call that can't be interrupted, and pages take milliseconds.
+  - **Desktop measurements:** 1,000 pages extract in 260 to 330 ms. RSS growth reads as 0 MB on the CI desktops, where test memory is already allocated, so the real memory check is on the phone (G2).
 
 ## F. Corpus and quality report
 
