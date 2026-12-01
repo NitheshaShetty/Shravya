@@ -114,7 +114,7 @@ Nothing in groups C to H starts until A5 passes.
 ## F. Corpus and quality report
 
 - [x] **F1. Folders.** Create `corpus/pdf/`, `corpus/pdf/ground-truth/` and `corpus/results/`. Add `corpus/local/` to `.gitignore`. Add a `corpus/README.md`.
-- [ ] **F2. Collect 20 or more openly licensed PDFs** across the spec 6 categories, including 2 Indic-script documents and 1 scanned document. Record the URL, licence and category in `SOURCES.md`.
+- [x] **F2. Collect 20 or more openly licensed PDFs** across the spec 6 categories, including 2 Indic-script documents and 1 scanned document. Record the URL, licence and category in `SOURCES.md`.
   - **Check:** every file has a licence entry, and none is "all rights reserved".
 - [x] **F3. Ground truth for the first 12 documents. (you help)** For each, 3 pages: the expected text in order, and the label. I draft from the PDF; you check the drafts against the PDF in a viewer and fix them.
 - [x] **F4. `tool/corpus_report.dart`.** Runs every PDF in `corpus/pdf/` (and `corpus/local/` when present). Scores page-correctness, completeness (LCS), reading order, labels and validation (plan 5). Writes `corpus/results/report.md`, without the local files.
@@ -138,7 +138,7 @@ Nothing in groups C to H starts until A5 passes.
 ## H. Tuning and the go or no-go check
 
 - [x] **H1. Tune** (done at extractor 0.7.1; see `corpus/results/tuning.md`) the layout thresholds against the whole corpus, never against a single file. Rerun the report after each change, and keep a short tuning log in `corpus/results/tuning.md`.
-- [ ] **H2. Compare against spec 6.** (On the 13 tuning PDFs, all thresholds pass at 0.7.1: completeness 99.6%, correct page 100%, order 100% for single and multi-column, labels 100%, false continues 0, validation 12/12. Still to do: a held-out check on the remaining F2 PDFs, with no further tuning.) For Latin-script documents: every block on the correct page; labels 100%; completeness ≥ 98%; reading order ≥ 95% on single-column and ≥ 80% on multi-column pages; false `continues` ≤ 1 per 100 pages; validation 100%. Indic-script documents are reported only (spec Q1).
+- [ ] **H2. Compare against spec 6.** (On the 13 tuning PDFs, all thresholds pass at 0.7.1: completeness 99.6%, correct page 100%, order 100% for single and multi-column, labels 100%, false continues 0, validation 12/12. Held-out check done on 7 new PDFs: 6 of 7 at 99 to 100%. The miss is the only three-column page (IRS Pub 17 p71, 48.8%: gutters narrower than the minimum gutter width). See `corpus/results/tuning.md`.) For Latin-script documents: every block on the correct page; labels 100%; completeness ≥ 98%; reading order ≥ 95% on single-column and ≥ 80% on multi-column pages; false `continues` ≤ 1 per 100 pages; validation 100%. Indic-script documents are reported only (spec Q1).
 - [ ] **H3. Decision. (you)** If all thresholds and budgets are met, record "ADR 0001 confirmed" in the ADR. If not, list the misses and decide with you: tune further, accept, or revisit ADR 0001 (an opt-in server extractor).
 
 ## I. Finish

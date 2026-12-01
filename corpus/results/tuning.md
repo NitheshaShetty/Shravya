@@ -19,3 +19,21 @@ All spec section 6 thresholds pass at 0.7.1: labels 100%, false continues 0 per 
 ## Caveat: tuned and measured on the same 13 PDFs
 
 Every threshold was tuned against these documents, so the scores overstate quality on unseen PDFs. Before the go or no-go decision (H3), the remaining corpus PDFs (F2: 2 manuals, 1 report, 1 book, 1 Hindi, and more) are added **without further tuning**, and the report is read as a held-out check.
+
+## Held-out check at 0.7.1 (7 new PDFs, no code changes)
+
+Added after tuning: IRS Publications 15, 334 and 17, the USGS *Mineral Commodity Summaries 2024*, two ACL papers (2022, 2023) and a Hindi Wikipedia page. Ground truth was checked against page images in the same way as before. No extraction code changed before these scores were read.
+
+| PDF | Completeness | Correct page | Order |
+|---|---:|---|---|
+| acl-2022-long-1 (2 columns) | 100.0% | yes | yes |
+| acl-2023-long-1 (2 columns) | 99.6% | yes | yes |
+| irs-p15 (2 columns) | 100.0% | yes | yes |
+| irs-p334 (2 columns, table, worked examples) | 99.3% | yes | yes |
+| usgs-mcs-2024 (report) | 100.0% | yes | yes |
+| hi-wikipedia-taj-mahal (Hindi, reported only) | 99.3% | yes | yes |
+| **irs-p17 page 71 (3 columns)** | **48.8%** | no | no |
+
+**All 20 PDFs together, latin script:** correct page 96.7% (FAIL, target 100%), labels 100%, mean completeness 98.0% (on the threshold), order 100% single column and 92.3% multi-column, false continues 0, validation 18/18.
+
+**Finding:** 6 of 7 unseen PDFs score 99 to 100%. The one miss is the corpus's only **three-column** page. Its three columns are interleaved line by line, so no gutter was detected. Pub 17's gutters look narrower (about 10 to 12 pt) than the minimum gutter width (the larger of 2% of the page width and one font size), but this has not been verified yet. The fix belongs in a separate, recorded step after this check, and must be re-measured on the whole corpus.
