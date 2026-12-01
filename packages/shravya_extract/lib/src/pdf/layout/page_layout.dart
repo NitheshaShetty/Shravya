@@ -17,14 +17,13 @@ List<LayoutBlock> layoutPage(PdfPageText page, List<PdfChar> chars) {
   // way down. Rows are then split wherever a gutter falls between two words.
   final wordSize = median(words.map((w) => w.fontSize));
   final rows = wordsToRows(words);
-  final plainSegments = rowsToSegments(rows).expand((r) => r).toList();
   final gutters = findGutters(
     [
       for (final w in words) Segment([w]),
     ],
     page.width,
     wordSize,
-  ).where((g) => _separatesText(g, plainSegments)).toList();
+  ).where((g) => _separatesText(g, rows)).toList();
   final segmentRows = rowsToSegments(
     rows,
     gutters: [for (final g in gutters) (start: g.start, end: g.end)],
@@ -64,7 +63,13 @@ List<LayoutBlock> layoutPage(PdfPageText page, List<PdfChar> chars) {
 /// lines of text. When the segments on both sides are short (4 words or
 /// fewer by median, the table rule), the band is the space between the
 /// columns of a table, and splitting there would break the table apart.
-bool _separatesText(Gutter g, List<Segment> segments) {
+bool _separatesText(Gutter g, List<Row> rows) {
+  // Judge on segments split at this gutter: before splitting, the lines of
+  // two narrow columns are merged and would count on neither side.
+  final segments = rowsToSegments(
+    rows,
+    gutters: [(start: g.start, end: g.end)],
+  ).expand((r) => r).toList();
   final left = [
     for (final s in segments)
       if (s.box.right <= g.start + 1) s.words.length.toDouble(),
