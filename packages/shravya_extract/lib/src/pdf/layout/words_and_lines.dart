@@ -104,8 +104,12 @@ List<Segment> _split(
   for (var i = 1; i < words.length; i++) {
     final p = cur.last, w = words[i];
     final fs = p.fontSize > w.fontSize ? p.fontSize : w.fontSize;
+    // The next word may start inside the gutter band (list bullets often
+    // sit there), so it only has to clear the first quarter of the band.
     final acrossGutter = gutters.any(
-      (g) => p.box.right <= g.start + 1 && w.box.left >= g.end - 1,
+      (g) =>
+          p.box.right <= g.start + 1 &&
+          w.box.left >= g.start + 0.25 * (g.end - g.start),
     );
     if (acrossGutter || w.box.left - p.box.right > 2.0 * fs) {
       out.add(Segment(cur));

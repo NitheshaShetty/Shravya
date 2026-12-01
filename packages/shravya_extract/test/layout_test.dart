@@ -292,6 +292,27 @@ void main() {
       expect(blocks.every((b) => b.isTableRow), isTrue);
     });
 
+    test('a table in the left column does not take in the right column', () {
+      final lines = [
+        for (var i = 0; i < 4; i++) ...[
+          L('Row$i', 50, 100 + i * 14),
+          L('${i}1', 120, 100 + i * 14),
+          L('${i}2', 170, 100 + i * 14),
+          L('${i}3', 220, 100 + i * 14),
+          L('Right column text line ${i + 1} goes here', 330, 100 + i * 14),
+        ],
+        for (var i = 4; i < 20; i++) ...[
+          L('Left column prose ${prose(30, i)}', 50, 100 + i * 14),
+          L('Right column text line ${i + 1} goes here', 330, 100 + i * 14),
+        ],
+      ];
+      final chars = typesetAll(lines);
+      final blocks = layoutPage(page(chars), chars);
+      final rows = blocks.where((b) => b.isTableRow).map((b) => b.text);
+      expect(rows, hasLength(4));
+      expect(rows.every((t) => !t.contains('Right column')), isTrue);
+    });
+
     test('ordinary paragraphs are not tables', () {
       final chars = typesetAll([
         for (var i = 0; i < 6; i++) L(prose(80, i), 50, 100 + i * 12),
