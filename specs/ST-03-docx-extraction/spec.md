@@ -90,7 +90,7 @@ So the work in this story is different from ST-02:
 - Empty cells are skipped. A cell merged across columns is read once. A cell merged down several rows is read only in its first row.
 - **Nested tables** are read in place, inside the cell that holds them, flattened into the outer row's text.
 - A table used only for layout (one row or one column) is read as ordinary paragraphs, not table rows.
-- A row never splits across pages. It moves whole to the next page.
+- In estimated pages a row never splits across pages: it moves whole to the next page. Where Word's own layout splits a row over pages, it is split at the same place, one `tableRow` block per page, with `continues: true` on all but the last part (decided 2026-12-01).
 
 ### 4.5 Document-level fields
 
@@ -130,7 +130,7 @@ The same reference phone and release-build method as ST-02.
 | File saved by Word (has Word's last page layout) | Pages follow Word's layout, and explicit breaks still apply. |
 | Exported from Google Docs or LibreOffice (no Word layout) | Pages are estimated. Explicit breaks still apply. |
 | One very long paragraph spanning several pages | Split into several blocks at sentence ends, each on its own page, all but the last with `continues: true`. |
-| A table longer than a page | Rows flow onto the next page, and no row splits. |
+| A table longer than a page | Rows flow onto the next page. Estimated: no row splits. With Word's layout, a row Word split is split at the same place. |
 | Landscape section in the middle of a portrait document | The estimate uses each section's own page size and margins. |
 | Two- or three-column section | Text is read in order, column by column (document order already is). The estimate allows for the narrower columns. |
 | Tracked changes not yet accepted | Read as if accepted (4.1). |

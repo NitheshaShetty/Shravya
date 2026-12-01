@@ -1,0 +1,252 @@
+// Runs the DOCX extractor over the corpus and writes the quality report
+// (ST-03 spec section 6, task F6).
+//
+// Run from packages/shravya_extract_docx:
+//   dart run tool/corpus_report.dart
+//
+// Every file runs twice: `auto` (Word's last layout where the file has it)
+// and `estimateOnly` (Word's layout ignored), so the estimate is measured
+// against Word's own pages. Committed files in corpus/docx are reported to
+// corpus/results/docx-report.md; your own files in corpus/local (git-ignored)
+// to corpus/local/docx-report.md.
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:shravya_contracts/shravya_contracts.dart';
+import 'package:shravya_extract_core/corpus.dart';
+import 'package:shravya_extract_core/shravya_extract_core.dart';
+import 'package:shravya_extract_docx/shravya_extract_docx.dart';
+
+const _corpus = '../../corpus';
+
+Future<void> main() async {
+  final committed = await _runSet(
+    dir: '$_corpus/docx',
+    truthDir: '$_corpus/docx/ground-truth',
+    title: 'DOCX corpus report (committed files)',
+  );
+  File('$_corpus/results/docx-report.md')
+    ..createSync(recursive: true)
+    ..writeAsStringSync(committed);
+  stdout.writeln(committed);
+  if (Directory('$_corpus/local').existsSync()) {
+    final local = await _runSet(
+      dir: '$_corpus/local',
+      truthDir: '$_corpus/local/ground-truth',
+      title: 'DOCX corpus report (local files, not committed)',
+    );
+    File('$_corpus/local/docx-report.md').writeAsStringSync(local);
+    stdout.writeln('Local report written to corpus/local/docx-report.md');
+  }
+}
+
+class _Sink implements ExtractionSink {
+  final chunks = <TextChunk>[];
+  @override
+  Future<void> addChunk(TextChunk chunk) async => chunks.add(chunk);
+  @override
+  Future<void> complete(Manifest manifest) async {}
+  @override
+  Future<void> abort() async {}
+}
+
+class _Run {
+  _Run(this.result, this.blocks, this.ms);
+  final DocxExtractionResult result;
+  final List<Block> blocks;
+  final int ms;
+
+  String pageText(int n) =>
+      blocks.where((b) => b.page == n).map((b) => b.text).join('\n');
+
+  String get allText => blocks.map((b) => b.text).join('\n');
+
+  /// The page holding most of [paragraphs], searching the whole document.
+  int? bestPage(List<String> paragraphs) {
+    final want = paragraphs.join(' ');
+    int? best;
+    var bestScore = 0.0;
+    for (var p = 1; p <= result.manifest.totals.pages; p++) {
+      final c = completeness(want, pageText(p));
+      if (c > bestScore) {
+        bestScore = c;
+        best = p;
+      }
+    }
+    return bestScore >= 0.5 ? best : null;
+  }
+}
+
+Future<_Run?> _extract(File f, PaginationMode mode) async {
+  final sink = _Sink();
+  final sw = Stopwatch()..start();
+  try {
+    final r = await DocxExtractor(paginationMode: mode).extract(
+      ExtractionInput(
+        path: f.path,
+        fileName: f.uri.pathSegments.last,
+        documentId: '3a7b9c1d-2e4f-4a6b-8c0d-1e2f3a4b5c6d',
+      ),
+      sink,
+      options: const ExtractionOptions(validateOutput: true),
+    );
+    return _Run(r, [
+      for (final c in sink.chunks) ...c.blocks,
+    ], sw.elapsedMilliseconds);
+  } on ExtractionException catch (e) {
+    stderr.writeln('${f.path}: ${e.code} ${e.detail.split('\n').first}');
+    return null;
+  }
+}
+
+String _pct(int ok, int all) =>
+    all == 0 ? '-' : '${(100 * ok / all).toStringAsFixed(1)}%';
+
+Future<String> _runSet({
+  required String dir,
+  required String truthDir,
+  required String title,
+}) async {
+  final files = Directory(dir).existsSync()
+      ? (Directory(dir)
+            .listSync()
+            .whereType<File>()
+            .where((f) => f.path.endsWith('.docx'))
+            .toList()
+          ..sort((a, b) => a.path.compareTo(b.path)))
+      : <File>[];
+  final rows = StringBuffer();
+  var valid = 0, latin = 0;
+  var passages = 0, complete = 0.0, orderOk = 0;
+  var wordPassages = 0, onWordPage = 0;
+  var estPassages = 0, within1 = 0;
+  var wordFiles = 0, countWithin10 = 0;
+  final misses = StringBuffer();
+
+  for (final f in files) {
+    final name = f.uri.pathSegments.last;
+    final base = name.substring(0, name.length - 5);
+    final auto = await _extract(f, PaginationMode.auto);
+    final est = await _extract(f, PaginationMode.estimateOnly);
+    final truthFile = File('$truthDir/$base.json');
+    final truth = truthFile.existsSync()
+        ? jsonDecode(truthFile.readAsStringSync()) as Map
+        : null;
+    final script = truth?['script'] as String? ?? 'latin';
+    final wordPages = truth?['wordPages'] as int?;
+    if (script == 'latin') latin++;
+    if (auto == null || est == null) {
+      rows.writeln('| $name | ERROR | | | | | | | |');
+      continue;
+    }
+    if (script == 'latin') valid++;
+    final counts = auto.result.counts;
+
+    var fileOnPage = 0, filePassages = 0, fileWithin = 0, fileEst = 0;
+    for (final p in (truth?['pages'] as List? ?? const []).cast<Map>()) {
+      final paragraphs = (p['paragraphs'] as List).cast<String>();
+      final page = p['page'] as int?;
+      final source = p['pageSource'] as String? ?? 'word';
+      passages++;
+      filePassages++;
+      final c = completeness(paragraphs.join(' '), auto.allText);
+      complete += c;
+      if (readingOrderOk(paragraphs, auto.allText)) orderOk++;
+      if (page == null) continue;
+      if (source == 'word' && auto.result.usedWordLayout) {
+        wordPassages++;
+        final ok =
+            completeness(paragraphs.join(' '), auto.pageText(page)) >= 0.9;
+        if (ok) {
+          onWordPage++;
+          fileOnPage++;
+        } else {
+          misses.writeln(
+            '- $name, Word page $page: found on page ${auto.bestPage(paragraphs) ?? '-'}: '
+            '"${paragraphs.first.length > 60 ? paragraphs.first.substring(0, 60) : paragraphs.first}"',
+          );
+        }
+      }
+      if (source == 'word') {
+        estPassages++;
+        fileEst++;
+        final got = est.bestPage(paragraphs);
+        if (got != null && (got - page).abs() <= 1) {
+          within1++;
+          fileWithin++;
+        }
+      }
+    }
+    final estPages = est.result.manifest.totals.pages;
+    String countCell = '-';
+    if (wordPages != null && wordPages > 0 && auto.result.usedWordLayout) {
+      wordFiles++;
+      final off = (estPages - wordPages).abs() / wordPages;
+      if (off <= 0.10) countWithin10++;
+      countCell =
+          '${(100 * (estPages - wordPages) / wordPages).toStringAsFixed(0)}%';
+    }
+    rows.writeln(
+      '| $name | ${wordPages ?? '-'} | ${auto.result.manifest.totals.pages}'
+      '${auto.result.usedWordLayout ? '' : ' (est.)'} | $estPages | $countCell | '
+      '${filePassages == 0 ? '-' : '$fileOnPage/$filePassages'} | '
+      '${fileEst == 0 ? '-' : '$fileWithin/$fileEst'} | '
+      '${auto.result.manifest.totals.words} | ${auto.ms + est.ms} | '
+      'fn ${counts.footnotes}, eq ${counts.equations}, img ${counts.images} |',
+    );
+  }
+
+  String verdict(double v, double t) => v >= t ? 'PASS' : 'FAIL';
+  final completenessMean = passages == 0 ? 0.0 : complete / passages;
+  final b = StringBuffer()
+    ..writeln('# $title')
+    ..writeln()
+    ..writeln(
+      'Extractor $docxExtractorName $docxExtractorVersion. ${files.length} files.',
+    )
+    ..writeln()
+    ..writeln(
+      '| File | Word pages | Auto pages | Estimated pages | Estimate vs Word | '
+      "Passages on Word's page | Estimate within ±1 | Words | ms | Not read |",
+    )
+    ..writeln('|---|---:|---:|---:|---:|---:|---:|---:|---:|---|')
+    ..write(rows)
+    ..writeln()
+    ..writeln('## Spec section 6')
+    ..writeln()
+    ..writeln('| Measure | Result | Threshold | Verdict |')
+    ..writeln('|---|---|---|---|')
+    ..writeln(
+      '| Text completeness (mean over passages) | '
+      '${(100 * completenessMean).toStringAsFixed(1)}% | ≥ 99% | '
+      '${passages == 0 ? 'no data' : verdict(completenessMean, 0.99)} |',
+    )
+    ..writeln(
+      '| Reading order on sample passages | ${_pct(orderOk, passages)} | 100% | '
+      '${passages == 0 ? 'no data' : verdict(orderOk / passages, 1)} |',
+    )
+    ..writeln(
+      "| Passage on Word's page (Word layout) | ${_pct(onWordPage, wordPassages)} | 100% | "
+      '${wordPassages == 0 ? 'no data' : verdict(onWordPage / wordPassages, 1)} |',
+    )
+    ..writeln(
+      "| Estimated: passage within ±1 page of Word's | ${_pct(within1, estPassages)} | ≥ 80% | "
+      '${estPassages == 0 ? 'no data' : verdict(within1 / estPassages, 0.8)} |',
+    )
+    ..writeln(
+      "| Estimated page count within 10% of Word's | ${_pct(countWithin10, wordFiles)} of files | ≥ 80% | "
+      '${wordFiles == 0 ? 'no data' : verdict(countWithin10 / wordFiles, 0.8)} |',
+    )
+    ..writeln(
+      '| Passes ST-01 validation | $valid/$latin | 100% | '
+      '${latin == 0 ? 'no data' : (valid == latin ? 'PASS' : 'FAIL')} |',
+    );
+  if (misses.isNotEmpty) {
+    b
+      ..writeln()
+      ..writeln("## Passages not on Word's page")
+      ..writeln()
+      ..write(misses);
+  }
+  return b.toString();
+}

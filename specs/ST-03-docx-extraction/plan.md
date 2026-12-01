@@ -78,7 +78,7 @@ tools/extract_bench/                     also bundles DOCX files and runs the DO
 
 - `styles.xml` is read into a small map: style ID to its parent (`basedOn`), outline level, font size, bold, spacing before and after, line spacing, "keep with next" and "page break before". The values are resolved through the inheritance chain once and cached. `docDefaults` give the base font size and spacing.
 - **Headings (Q4):** a paragraph is a `heading` if its style, or the paragraph itself, has an outline level 0 to 8 (Heading 1 to 9), or its style is `Title` (level 0, kept as "title"). Built-in heading style IDs are matched by `w:name` ("heading 1"), not the ID, because the IDs are translated in non-English Word.
-- **Numbering (Q3):** `numbering.xml` gives, for each list and level, the format (`decimal`, `lowerLetter`, `upperLetter`, `lowerRoman`, `upperRoman`, `bullet`, …) and the level text (for example `%1.%2.`). Counters run in document order, restart rules follow `w:lvlOverride/w:startOverride` and the abstract list's `w:start`, and a new list ID starts its own count. The text is prefixed to the item ("3. Install the app"). Bullets and unknown formats add nothing.
+- **Numbering (Q3):** `numbering.xml` gives, for each list and level, the format (`decimal`, `lowerLetter`, `upperLetter`, `lowerRoman`, `upperRoman`, `bullet`, …) and the level text (for example `%1.%2.`). Counters run in document order and are kept per abstract list: as in Word, list IDs that share an abstract list continue one count, unless a list ID restarts it with `w:lvlOverride/w:startOverride` (corrected during C2). Start values come from `w:start`. The text is prefixed to the item ("3. Install the app"). Bullets and unknown formats add nothing.
 
 ### 4.3 Walking the body (spec 4.1, 4.2)
 
@@ -144,7 +144,7 @@ line height   = font size x line spacing (w:spacing w:line, auto = 1.15 x font s
 - `w:gridSpan` cells count once. `w:vMerge` continuation cells (no `w:val="restart"`) are empty and skipped.
 - A nested `w:tbl` inside a cell is flattened into that cell's text, row by row.
 - **Layout tables** (exactly one row or one column) are emitted as ordinary paragraphs, one per cell paragraph, with their own kinds (a heading inside stays a heading).
-- A row never splits across pages (4.4).
+- In estimate mode a row never splits across pages (4.4). With Word's layout, a row Word split over pages is split at Word's marks: each cell's text is cut at its marks, and part j of every cell makes the row's block on page j. Word marks a boundary in each cell (mid-text in one, at the start of the next cell's paragraph), so marks are judged against the whole row (decided 2026-12-01, spec 4.4).
 
 ### 4.6 Chunks and manifest (spec 4.5)
 

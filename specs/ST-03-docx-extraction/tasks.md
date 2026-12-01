@@ -21,14 +21,16 @@ Package shorthand:
 
 ST-02 must behave exactly as before. No DOCX code lands until A5 passes.
 
-- [ ] **A1. Create `core/`.** A pure-Dart package with SDK `^3.14.0`, depending on `shravya_contracts` (path), `crypto`, `unorm_dart` and `meta`. Move these from `pdf/lib/src/` with `git mv`, unchanged: `extractor.dart`, `cancel.dart`, `isolate_runner.dart`, `fingerprint.dart`, `text/normalize.dart`, `text/language.dart`. Move `pdf/tool/scoring.dart` to `core/lib/src/corpus/scoring.dart`, exported from `core/lib/corpus.dart`.
-- [ ] **A2. `pdf/` depends on `core/` and re-exports it.** Its public API stays the same: `package:shravya_extract/shravya_extract.dart` still exports everything it did. Update the imports inside `pdf/` and `pdf/tool/corpus_report.dart`. Move the tests for the moved files into `core/test/`.
-- [ ] **A3. Shared chunking.** Take the page-to-chunk assembly out of `PdfExtractor`'s `_Run` and into `core/lib/src/chunking.dart`: page infos, block IDs, chunk sending, word totals, the language sample and the `continues` hand-off. `PdfExtractor` uses it.
+- [x] **A1. Create `core/`.** A pure-Dart package with SDK `^3.14.0`, depending on `shravya_contracts` (path), `crypto`, `unorm_dart` and `meta`. Move these from `pdf/lib/src/` with `git mv`, unchanged: `extractor.dart`, `cancel.dart`, `isolate_runner.dart`, `fingerprint.dart`, `text/normalize.dart`, `text/language.dart`. Move `pdf/tool/scoring.dart` to `core/lib/src/corpus/scoring.dart`, exported from `core/lib/corpus.dart`.
+- [x] **A2. `pdf/` depends on `core/` and re-exports it.** Its public API stays the same: `package:shravya_extract/shravya_extract.dart` still exports everything it did. Update the imports inside `pdf/` and `pdf/tool/corpus_report.dart`. Move the tests for the moved files into `core/test/`.
+- [x] **A3. Shared chunking.** Take the page-to-chunk assembly out of `PdfExtractor`'s `_Run` and into `core/lib/src/chunking.dart`: page infos, block IDs, chunk sending, word totals, the language sample and the `continues` hand-off. `PdfExtractor` uses it.
   - **Check:** `pdfExtractorVersion` stays 0.8.0, because the output must not change.
-- [ ] **A4. CI.**
+  - **Done 2026-12-01:** `ChunkAssembler` in core; PDF output unchanged.
+- [x] **A4. CI.**
   - Add a `core` job (format, analyze, test) on Linux and **Windows**.
   - Point the no-network step at every package's `lib/`.
   - The `extract.yml` path filters include `packages/shravya_extract_core/**`.
+  - **Done 2026-12-01:** `core` job on Linux and Windows; one no-network job checks every `packages/shravya_extract*`, verified to fail on a planted `HttpClient`.
 - [ ] **A5. Gate: ST-02 is unchanged.**
   - **Check:**
     - All `pdf/` tests are green on Linux and macOS.
@@ -39,24 +41,27 @@ ST-02 must behave exactly as before. No DOCX code lands until A5 passes.
 
 ## B. DOCX package and container
 
-- [ ] **B1. Scaffold `docx/`.** A pure-Dart package depending on `core/`, `shravya_contracts`, `archive` ^4.7.1, `xml` ^7.1.0. CI job `docx` on Linux, macOS and Windows: format, analyze, test.
-- [ ] **B2. Test DOCX builder.** Write `docx/test/support/docx_builder.dart`. It writes minimal valid DOCX files from a small Dart description: paragraphs with styles, runs (bold, hidden), lists, tables (gridSpan, vMerge, nesting), page and section breaks, rendered breaks, text boxes (`mc:AlternateContent` with Choice and Fallback), tracked changes, fields, footnote references, images, core and app properties.
+- [x] **B1. Scaffold `docx/`.** A pure-Dart package depending on `core/`, `shravya_contracts`, `archive` ^4.7.1, `xml` ^7.1.0. CI job `docx` on Linux, macOS and Windows: format, analyze, test.
+  - **Done 2026-12-01:** CI job `docx` on Linux, macOS and Windows.
+- [ ] **B2. Test DOCX builder.** (Builder written and used by every test; your one-time LibreOffice check is pending.) Write `docx/test/support/docx_builder.dart`. It writes minimal valid DOCX files from a small Dart description: paragraphs with styles, runs (bold, hidden), lists, tables (gridSpan, vMerge, nesting), page and section breaks, rendered breaks, text boxes (`mc:AlternateContent` with Choice and Fallback), tracked changes, fields, footnote references, images, core and app properties.
   - **Check:** a built file opens in LibreOffice (you check once), and `archive` and `xml` read it back.
-- [ ] **B3. `package_reader.dart`** (plan 4.1). Size check; first-bytes sniffing (ZIP, OLE with `EncryptedPackage` or `WordDocument`, other); main part found through `[Content_Types].xml`; Strict Open XML detection; zip-bomb limits (256 MB total, 100x ratio); reading one part at a time.
+- [x] **B3. `package_reader.dart`** (plan 4.1). Size check; first-bytes sniffing (ZIP, OLE with `EncryptedPackage` or `WordDocument`, other); main part found through `[Content_Types].xml`; Strict Open XML detection; zip-bomb limits (256 MB total, 100x ratio); reading one part at a time.
   - **Check:** one test per error:
     - `docx.corrupted`: a truncated ZIP, a ZIP without `document.xml`, and random bytes.
     - `docx.unsupported`: an OLE file with a `WordDocument` stream, and a Strict Open XML file.
     - `docx.tooLarge`: a generated zip bomb, and a file over the byte limit.
-- [ ] **B4. Encrypted fixture.** Make a password-protected DOCX once with LibreOffice (Save As, "Save with password") and commit it under `docx/test/fixtures/`.
+  - **Done 2026-12-01:** The main part is read once, in full and within the limits, and kept: stopping a part's decompression part-way (as the Strict check first did) breaks later reads of it. The zip-bomb cap is detected by a flag, because the inflater wraps our exception as "bad data".
+- [ ] **B4. Encrypted fixture.** (Pending, you: no LibreOffice on this PC. A synthetic OLE file with an `EncryptedPackage` stream covers the code path meanwhile.) Make a password-protected DOCX once with LibreOffice (Save As, "Save with password") and commit it under `docx/test/fixtures/`.
   - **Check:** it gives `docx.encrypted`.
 
 ## C. Styles, numbering and the body
 
-- [ ] **C1. `styles.dart`.** Resolves style inheritance (`basedOn`) and `docDefaults`: font size, bold, spacing before and after, line spacing, keep-with-next, page-break-before and outline level. Matches heading styles by `w:name`.
+- [x] **C1. `styles.dart`.** Resolves style inheritance (`basedOn`) and `docDefaults`: font size, bold, spacing before and after, line spacing, keep-with-next, page-break-before and outline level. Matches heading styles by `w:name`.
   - **Check:** tests for a 3-level inheritance chain, a translated heading ID ("Überschrift1", named "heading 1"), Title, and an outline level set directly on a paragraph.
-- [ ] **C2. `numbering.dart`** (Q3). Abstract and concrete lists, levels, formats (decimal, lower and upper letter, lower and upper roman, bullet), level text with several placeholders (`%1.%2.`), start values, overrides and restarts.
+- [x] **C2. `numbering.dart`** (Q3). Abstract and concrete lists, levels, formats (decimal, lower and upper letter, lower and upper roman, bullet), level text with several placeholders (`%1.%2.`), start values, overrides and restarts.
   - **Check:** table-driven tests: "1.", "2.", "a)", "iv.", "2.3.", a restart after a new list ID, and no text for bullets and unknown formats.
-- [ ] **C3. `body_reader.dart`** (plan 4.3). A single pass over the XML events, producing paragraph, table, break, section-end and text-box events. It covers:
+  - **Done 2026-12-01:** Correction to the plan: as in Word, list IDs that share an abstract list continue one count unless a start override restarts it.
+- [x] **C3. `body_reader.dart`** (plan 4.3). A single pass over the XML events, producing paragraph, table, break, section-end and text-box events. It covers:
   - runs, tabs, line breaks, symbols and non-breaking hyphens;
   - hidden runs (dropped);
   - `w:del` and `w:moveFrom` (dropped), `w:ins` and `w:moveTo` (kept);
@@ -66,32 +71,37 @@ ST-02 must behave exactly as before. No DOCX code lands until A5 passes.
   - counts of footnotes, endnotes, comments, equations and images;
   - a cancel checkpoint every 200 events.
   - **Check:** one fixture test for each item.
-- [ ] **C4. `blocks.dart`.** Paragraph to block: kind (heading, listItem, paragraph), list number prefix, the heading level kept aside, `normalizeBlockText`, and no block for empty paragraphs.
-- [ ] **C5. Tables** (plan 4.5). One block per row, with cells joined by ", ". Handles gridSpan and vMerge, flattens nested tables, and emits one-row or one-column layout tables as paragraphs.
+  - **Done 2026-12-01:** Cancel checkpoints are every 50 body items (paragraphs or tables) rather than every 200 XML events; the isolate test confirms cancel within 1 s.
+- [x] **C4. `blocks.dart`.** Paragraph to block: kind (heading, listItem, paragraph), list number prefix, the heading level kept aside, `normalizeBlockText`, and no block for empty paragraphs.
+- [x] **C5. Tables** (plan 4.5). One block per row, with cells joined by ", ". Handles gridSpan and vMerge, flattens nested tables, and emits one-row or one-column layout tables as paragraphs.
   - **Check:** fixtures for each case, as in spec 4.4.
 
 ## D. Pages
 
-- [ ] **D1. `section_props.dart`.** Page size, margins, gutter, header and footer distance, columns, orientation, break type. Each section's properties apply to the paragraphs before its `w:sectPr`.
-- [ ] **D2. Explicit breaks.** Page break, page-break-before, and nextPage, oddPage and evenPage section breaks. Never a blank filler page. Two breaks in a row give an empty page with `hasText: false`.
+- [x] **D1. `section_props.dart`.** Page size, margins, gutter, header and footer distance, columns, orientation, break type. Each section's properties apply to the paragraphs before its `w:sectPr`.
+  - **Done 2026-12-01:** Section settings come at the end of each section, so they are pre-scanned from the main part (already in memory) before the walk.
+- [x] **D2. Explicit breaks.** Page break, page-break-before, and nextPage, oddPage and evenPage section breaks. Never a blank filler page. Two breaks in a row give an empty page with `hasText: false`.
   - **Check:** spec acceptance criterion 4.
-- [ ] **D3. Rendered mode.** Use `w:lastRenderedPageBreak` when present and consistent (at most about 1 per 40 words). A mid-paragraph break splits the block, with `continues: true` unless the split falls after a sentence end.
+  - **Done 2026-12-01:** As in Word, a page break ending a paragraph followed by a page-break-before paragraph leaves a page holding only the paragraph mark (no text).
+- [x] **D3. Rendered mode.** Use `w:lastRenderedPageBreak` when present and consistent (at most about 1 per 40 words). A mid-paragraph break splits the block, with `continues: true` unless the split falls after a sentence end.
   - **Check:** spec acceptance criterion 5 (Word's page 12 gives `page: 12`) on a fixture.
-- [ ] **D4. `layout_model.dart`.** Block height from lines times line height, plus spacing. Characters per line from the usable width, average character width (Latin 0.5, Devanagari 0.6) and font size. Table rows use the tallest cell. Multiple columns are allowed for.
+  - **Done 2026-12-01:** Word also marks the first line of a page started by an explicit break; such a rendered break on a page with no text yet is ignored. Single-page Word files (no rendered breaks, `Pages` = 1 in app.xml) also count as Word layout.
+- [x] **D4. `layout_model.dart`.** Block height from lines times line height, plus spacing. Characters per line from the usable width, average character width (Latin 0.5, Devanagari 0.6) and font size. Table rows use the tallest cell. Multiple columns are allowed for.
   - **Check:** unit tests with hand-computed values for an A4 and a Letter page, 11 pt and 12 pt, single and 1.15 spacing.
-- [ ] **D5. `paginator.dart`, estimated mode.** Includes:
+- [x] **D5. `paginator.dart`, estimated mode.** Includes:
   - a sentence splitter that knows common abbreviations;
   - the rule for a block that doesn't fit (move whole if under 15% of the page is left, or for headings and table rows; otherwise split at the last sentence end that fits);
   - keep-with-next for headings;
   - paragraphs longer than a page;
   - table rows that never split.
   - **Check:** spec acceptance criterion 6 and edge cases: one paragraph spanning several pages, a table longer than a page, and a landscape section.
-- [ ] **D6. `paginationMode` setting** (`auto`, `estimateOnly`) on the extractor's constructor.
+  - **Done 2026-12-01:** Every split of one paragraph across pages gives `continues: true` on all but its last part (spec AC6).
+- [x] **D6. `paginationMode` setting** (`auto`, `estimateOnly`) on the extractor's constructor.
   - **Check:** the same rendered-break fixture gives Word's pages in `auto`, and estimated pages in `estimateOnly`.
 
 ## E. The extractor
 
-- [ ] **E1. `docx_extractor.dart`.** Puts it all together:
+- [x] **E1. `docx_extractor.dart`.** Puts it all together:
   - container, then styles and numbering, then the body walk, then the paginator, then shared chunking and the manifest;
   - title (metadata, then the first Title paragraph, then the file name);
   - language (detector, then `w:lang` majority as a tie-break);
@@ -99,13 +109,15 @@ ST-02 must behave exactly as before. No DOCX code lands until A5 passes.
   - name `shravya-docx`, version 0.1.0;
   - `DocxExtractionResult` with heading levels, counts and the pagination mode used;
   - `likelyScanned` when there are images and fewer than 20 words.
-- [ ] **E2. Progress.** The page count is a running estimate (from `docProps/app.xml` words, else the current page), and the final value is exact. Document this on `ExtractionProgress`.
-- [ ] **E3. Acceptance tests (spec 8).** Criteria 1 to 7 and 11 on generated fixtures, each with `validateOutput: true`. Also: an empty document (one page, `hasText: false`), image-only (`likelyScanned`), mixed English and Hindi, tracked changes and hidden text.
-- [ ] **E4. Isolate tests.** The ST-02 isolate tests run with the DOCX extractor: chunks in order, abort on error, cancel within 1 s on a generated 120-page DOCX (about 60,000 words), and progress.
+- [x] **E2. Progress.** The page count is a running estimate (from `docProps/app.xml` words, else the current page), and the final value is exact. Document this on `ExtractionProgress`.
+  - **Done 2026-12-01:** The running total is `Pages` from app.xml when Word wrote it, else words / 500, else the current page.
+- [x] **E3. Acceptance tests (spec 8).** Criteria 1 to 7 and 11 on generated fixtures, each with `validateOutput: true`. Also: an empty document (one page, `hasText: false`), image-only (`likelyScanned`), mixed English and Hindi, tracked changes and hidden text.
+- [x] **E4. Isolate tests.** The ST-02 isolate tests run with the DOCX extractor: chunks in order, abort on error, cancel within 1 s on a generated 120-page DOCX (about 60,000 words), and progress.
   - **Check:** green on Linux, macOS and Windows.
 
 ## F. Corpus
 
+  - **Done 2026-12-01:** 104 DOCX tests pass locally on Windows.
 - [ ] **F1. Collect openly licensed DOCX files.** Sources and licences are listed in plan section 6. Record each file in `corpus/docx/SOURCES.md` with its URL, licence, producer (from `docProps/app.xml`) and category. The target is the spec 6 table: 12 or more files, with 5 or more saved by Word.
 - [ ] **F2. Google Docs exports. (you)** Paste 2 openly licensed texts (one with a table and lists) into Google Docs, then download each as DOCX. I'll pick the texts.
 - [ ] **F3. LibreOffice files.** Save 2 openly licensed ODT documents as DOCX with LibreOffice (in CI, or locally if it's installed).

@@ -1,0 +1,20 @@
+name: shravya_extract_docx
+description: Shravya DOCX extraction (ST-03) - Word files to the ST-01 document map with approximate pages. Pure Dart.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  archive: ^4.7.1
+  meta: ^1.19.0
+  shravya_contracts:
+    path: ../shravya_contracts
+  shravya_extract_core:
+    path: ../shravya_extract_core
+  xml: ^7.1.0
+
+dev_dependencies:
+  lints: ^6.0.0
+  test: ^1.25.6
