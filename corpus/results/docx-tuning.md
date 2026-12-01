@@ -32,11 +32,12 @@ Settings searched over the whole corpus: average character width (0.44 to 0.50 o
 | Change | MMR | ASOEM | Blood | Climate | DAM | Toolkit | DGSA | DfE | WCA | Mean error |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Start (0.50, 1.17) | +30% | −14% | 0% | +11% | 0% | +40% | +31% | +10% | +10% | 16% |
-| Cell widths from the table grid (percentage widths were read as twips) | | | | | | | | | | |
-| + in-line picture heights | | | | | | | | | | |
-| + set row heights (`w:trHeight`) | | | | | | | | | | |
-| + pictures on one line as tall as the tallest | | | | | | | | | | |
-| **Now (0.46, 1.10)** | +15% | −14% | 0% | −2% | −32% | −12% | +13% | 0% | −3% | **10.1%** |
+| Best before structural fixes (0.46, 1.17) | +30% | −21% | 0% | +2% | 0% | +36% | +19% | 0% | +4% | 12% |
+| + cell widths from the table grid (percentage widths had been read as twips) and in-line picture heights (0.46, 1.10) | +10% | −21% | 0% | −3% | −32% | −12% | +6% | +20% | −3% | 12% |
+| + set row heights (`w:trHeight`) | +15% | −14% | 0% | −2% | −32% | −12% | +13% | +20% | −3% | 12% |
+| **+ pictures on one line as tall as the tallest: now (0.46, 1.10)** | +15% | −14% | 0% | −2% | −32% | −12% | +13% | 0% | −3% | **10.1%** |
+
+Each structural fix is right on its own, but each also removed an overestimate that had been hiding an underestimate elsewhere (the aerodrome manual, DAM, was "exact" only because too-narrow cells cancelled out its missing row content).
 
 Within 10% of Word's count: 4 of 9 files (spec target: 8 of 10, that is 80%). The remaining misses are file-specific: forms with many fill-in tables (DAM −32%, the toolkit −12%, ASOEM −14%) come out short, while long tables with text-heavy cells (MMR, DGSA) come out long. Further settings would risk fitting these 10 files rather than DOCX in general.
 
