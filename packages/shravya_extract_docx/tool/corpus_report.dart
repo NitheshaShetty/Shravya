@@ -131,7 +131,10 @@ Future<String> _runSet({
   final rows = StringBuffer();
   var valid = 0, latin = 0;
   var passages = 0, complete = 0.0, orderOk = 0;
-  var wordPassages = 0, onWordPage = 0;
+  var wordPassages = 0, onWordPage = 0; // checked in Word for the web
+  var draftPassages = 0, onDraftPage = 0; // drafted from the file
+  var totalFiles = 0, totalWithin2 = 0;
+  final totalMisses = <String>[];
   var estPassages = 0, within1 = 0;
   var wordFiles = 0, countWithin10 = 0;
   final misses = StringBuffer();
@@ -166,20 +169,29 @@ Future<String> _runSet({
       if (page == null) continue;
       filePaged++;
       if (auto.result.usedWordLayout) {
-        wordPassages++;
+        final checked = p['checkedInWord'] == true;
         final ok =
             completeness(paragraphs.join(' '), auto.pageText(page)) >= 0.9;
+        if (checked) {
+          wordPassages++;
+          if (ok) onWordPage++;
+        } else {
+          draftPassages++;
+          if (ok) onDraftPage++;
+        }
         if (ok) {
-          onWordPage++;
           fileOnPage++;
         } else {
           misses.writeln(
-            '- $name, Word page $page: found on page ${auto.bestPage(paragraphs) ?? '-'}: '
+            '- $name, ${checked ? 'Word for the web' : 'drafted'} page $page: '
+            'found on page ${auto.bestPage(paragraphs) ?? '-'}: '
             '"${paragraphs.first.length > 60 ? paragraphs.first.substring(0, 60) : paragraphs.first}"',
           );
         }
       }
-      {
+      // The estimate is gated only against pages checked in Word for the
+      // web; drafted pages can be wrong (spec 6).
+      if (p['checkedInWord'] == true) {
         estPassages++;
         fileEst++;
         final got = est.bestPage(paragraphs);
@@ -190,6 +202,16 @@ Future<String> _runSet({
       }
     }
     final estPages = est.result.manifest.totals.pages;
+    final autoPages = auto.result.manifest.totals.pages;
+    // Word's layout total against Word's saved count (gated, spec 6).
+    if (wordPages != null && wordPages > 0 && auto.result.usedWordLayout) {
+      totalFiles++;
+      if ((autoPages - wordPages).abs() <= 0.02 * wordPages + 0.5) {
+        totalWithin2++;
+      } else {
+        totalMisses.add('$name ($autoPages against $wordPages)');
+      }
+    }
     String countCell = '-';
     if (wordPages != null && wordPages > 0 && auto.result.usedWordLayout) {
       wordFiles++;
@@ -238,12 +260,22 @@ Future<String> _runSet({
       '${passages == 0 ? 'no data' : verdict(orderOk / passages, 1)} |',
     )
     ..writeln(
-      "| Passage on Word's page (Word layout) | ${_pct(onWordPage, wordPassages)} | 100% | "
-      '${wordPassages == 0 ? 'no data' : verdict(onWordPage / wordPassages, 1)} |',
+      "| Word's layout: page total within 2% of Word's saved count | "
+      '${_pct(totalWithin2, totalFiles)} of files | all | '
+      '${totalFiles == 0 ? 'no data' : (totalWithin2 == totalFiles ? 'PASS' : 'FAIL: ${totalMisses.join(', ')}')} |',
     )
     ..writeln(
-      "| Estimated: passage within ±1 page of Word's | ${_pct(within1, estPassages)} | ≥ 80% | "
-      '${estPassages == 0 ? 'no data' : verdict(within1 / estPassages, 0.8)} |',
+      "| Word's layout: passage on the page Word for the web shows | "
+      '${_pct(onWordPage, wordPassages)} | 100% | '
+      '${wordPassages == 0 ? 'not checked yet' : verdict(onWordPage / wordPassages, 1)} |',
+    )
+    ..writeln(
+      "| Word's layout: passage on the drafted page (reported only) | "
+      '${_pct(onDraftPage, draftPassages)} | - | - |',
+    )
+    ..writeln(
+      "| Estimated: passage within ±1 page of the page Word for the web shows | ${_pct(within1, estPassages)} | ≥ 80% | "
+      '${estPassages == 0 ? 'not checked yet' : verdict(within1 / estPassages, 0.8)} |',
     )
     ..writeln(
       "| Estimated page count within 10% of Word's | ${_pct(countWithin10, wordFiles)} of files | ≥ 80% | "
