@@ -3,15 +3,34 @@
   "category": "-",
   "script": "latin",
   "wordPages": 14,
+  "wordLayout": true,
   "checkedBy": null,
   "pages": [
     {
-      "page": 3,
-      "pageSource": "word",
+      "page": 2,
+      "pageFrom": "start",
       "paragraphs": [
-        "RA 1410 – Occurrence Reporting and Management",
-        "RA 1430 – Aircraft Post Crash Management and Significant Occurrence Management",
-        "DSA02 DFSR – Defence Aerodrome Rescue and Fire Fighting (ARFF) Regulation"
+        "Overseas Location. Details of the Defence Attaché within the British Embassy to the Host Nation may be recorded; especially in the crash plan and immediate contact list. Every effort ►is to◄ be made to communicate with other allied/national airspace users to deconflict air operations. Details of other local and foreign airspace activity may be sought from the Embassy and the Liaison Officer.",
+        "Aircraft Ops. Some of this data may be available in other publications and ►does not◄therefore need►to◄ be repeated in the template. However, it may be referenced, and details of the latest amendment date may be included.",
+        "Airfield / Helicopter Landing Site (HLS) / Field. ►Not all categories within this section may be applicable or suitable and where this is the case, they are to be annotated as such. However, whenever there is a concern relevant to a category, it is to be documented and, when relevant, the associated mitigations annotated.◄"
+      ]
+    },
+    {
+      "page": 3,
+      "pageFrom": "start",
+      "paragraphs": [
+        "Petrols, Oils and Lubricants (POL).Arrangements for POL may be referenced here, along with details of Assurance processes to ensure ►that◄they are of a suitable quality if any doubt exists. Other parts in this section may be covered by FOB / Standard Operating Procedures (SOP) and therefore referenced.",
+        "Hazard Log Section. A Location Hazard Log may be maintained and ►is to◄ clearly indicate ►what the Hazard is and the implications it may cause, including how it will be mitigated.◄ To ensure that published Hazard logs remain standard, the format in the template is to be employed, however additional columns may be added if required.",
+        "The ASOEMTemplate supports and must be read in conjunction with the following:"
+      ]
+    },
+    {
+      "page": 4,
+      "pageFrom": "start",
+      "paragraphs": [
+        "RA 1430–Aircraft Post Crash Management and Significant Occurrence Management",
+        "DSA02 DFSR–Defence Aerodrome Rescue and Fire Fighting (ARFF) Regulation",
+        "Manual of ►Aircraft ◄Post-Crash Management ►(MAPCM)"
       ]
     }
   ]

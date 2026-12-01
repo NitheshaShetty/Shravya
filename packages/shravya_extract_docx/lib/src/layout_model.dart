@@ -1,13 +1,14 @@
 import 'blocks.dart';
 import 'section_props.dart';
 
-/// Tunable constants of the page estimate (plan 4.4, tuned in task H1
-/// against Word's own page breaks, never against a single file).
+/// Tunable constants of the page estimate (plan 4.4). Tuned in task H1
+/// against Word's saved page counts over the whole corpus, never a single
+/// file (corpus/results/docx-tuning.md).
 class LayoutTuning {
   const LayoutTuning({
-    this.latinCharEm = 0.5,
+    this.latinCharEm = 0.46,
     this.devanagariCharEm = 0.6,
-    this.lineHeightFactor = 1.17,
+    this.lineHeightFactor = 1.1,
     this.cellPaddingPt = 10.8,
     this.rowPaddingPt = 2,
     this.missingMarkFactor = 1.5,
@@ -67,6 +68,14 @@ class LayoutModel {
   double spaceBefore(DocBlock b) => b.style.spaceBefore / 20;
   double spaceAfter(DocBlock b) => b.style.spaceAfter / 20;
 
+  /// Height of [b]'s in-line pictures: a line as tall as the tallest
+  /// picture, wrapping when they don't fit across the column.
+  double pictureHeight(DocBlock b, SectionProps s) {
+    if (b.drawingPt <= 0) return 0;
+    final lines = (b.drawingWidthPt / s.columnWidthPt).ceil();
+    return b.drawingPt * (lines < 1 ? 1 : lines);
+  }
+
   /// Height of [text] as a paragraph in [b]'s style, with its spacing.
   double paragraphHeight(DocBlock b, String text, SectionProps s) =>
       spaceBefore(b) +
@@ -77,9 +86,15 @@ class LayoutModel {
   /// cell). An empty paragraph still takes one line.
   double blockHeight(DocBlock b, SectionProps s) {
     final cells = b.cells;
-    if (cells == null) return paragraphHeight(b, b.text, s);
+    if (cells == null) {
+      // An empty paragraph holding only a picture: the picture's height.
+      if (b.isEmpty && b.drawingPt > 0) {
+        return spaceBefore(b) + pictureHeight(b, s) + spaceAfter(b);
+      }
+      return paragraphHeight(b, b.text, s) + pictureHeight(b, s);
+    }
     final fallbackWidth = s.columnWidthPt / (cells.isEmpty ? 1 : cells.length);
-    var lines = 1;
+    var tallest = lineHeight(b);
     for (final c in cells) {
       final w = (c.widthTwips == null || c.widthTwips! <= 0)
           ? fallbackWidth
@@ -90,9 +105,14 @@ class LayoutModel {
         widthPt: _max(w - tuning.cellPaddingPt, 18),
       );
       final n = linesFor(c.chars, perLine) + (c.paragraphs - 1);
-      if (n > lines) lines = n;
+      final h = n * lineHeight(b);
+      if (h > tallest) tallest = h;
     }
-    return lines * lineHeight(b) + tuning.rowPaddingPt;
+    final estimated = tallest + tuning.rowPaddingPt;
+    final set = b.rowHeightPt;
+    if (set == null) return estimated;
+    if (b.exactRowHeight) return set;
+    return estimated > set ? estimated : set;
   }
 
   /// How many characters of [b] fit in [heightPt] (including its space

@@ -45,9 +45,17 @@ class DocBlock extends DocEvent {
     required this.fontSizePt,
     this.headingLevel,
     this.cells,
+    this.rowHeightPt,
+    this.exactRowHeight = false,
     this.hasDrawing = false,
     this.unmarked = false,
+    this.drawingPt = 0,
+    this.drawingWidthPt = 0,
   });
+
+  /// The tallest in-line picture, and the pictures' total width, in points.
+  final double drawingPt;
+  final double drawingWidthPt;
 
   /// The paragraph holds a picture or shape.
   final bool hasDrawing;
@@ -66,6 +74,10 @@ class DocBlock extends DocEvent {
 
   /// Set for table rows.
   final List<CellMetrics>? cells;
+
+  /// A table row's set height (`w:trHeight`): the minimum, or exact.
+  final double? rowHeightPt;
+  final bool exactRowHeight;
 
   String get text =>
       pieces.map((p) => p.text).where((t) => t.isNotEmpty).join(' ');
@@ -159,6 +171,8 @@ class BlockBuilder {
       headingLevel: level,
       hasDrawing: p.hasDrawing,
       unmarked: p.inToc,
+      drawingPt: p.drawingPt,
+      drawingWidthPt: p.drawingWidthPt,
     );
   }
 
@@ -187,7 +201,7 @@ class BlockBuilder {
       return;
     }
     for (final r in t.rows) {
-      yield _row(r);
+      yield _row(r, t.gridTwips);
     }
   }
 
@@ -195,13 +209,27 @@ class BlockBuilder {
   /// one piece per page: each cell's text is cut at Word's marks, and piece j
   /// joins every cell's part j. Estimate mode joins them again (the
   /// paginator), so there a row stays whole (spec 4.4).
-  DocBlock _row(RowItem r) {
+  DocBlock _row(RowItem r, List<int> grid) {
     final metrics = <CellMetrics>[];
     // segments[j] = the cells' texts on the j-th page of this row.
     final segments = <List<String>>[[]];
     final boundary = <int, BreakKind>{};
     var size = 0.0;
+    var col = 0;
     for (final c in r.cells) {
+      // The cell's width from the grid columns it spans; its own width (in
+      // twips) only when the grid doesn't cover it.
+      final span = c.span < 1 ? 1 : c.span;
+      int? width;
+      if (col + span <= grid.length) {
+        width = 0;
+        for (var g = col; g < col + span; g++) {
+          width = width! + grid[g];
+        }
+        if (width == 0) width = null;
+      }
+      width ??= c.widthTwips;
+      col += span;
       if (c.vMerge == 'continue') continue;
       final parts = <int, List<String>>{};
       var seg = 0;
@@ -251,9 +279,7 @@ class BlockBuilder {
       for (final e in parts.entries) {
         segments[e.key].add(e.value.join(' '));
       }
-      metrics.add(
-        CellMetrics(chars, c.widthTwips, paragraphs < 1 ? 1 : paragraphs),
-      );
+      metrics.add(CellMetrics(chars, width, paragraphs < 1 ? 1 : paragraphs));
     }
     final style = styles.style(null);
     return DocBlock(
@@ -268,6 +294,8 @@ class BlockBuilder {
       style: style,
       fontSizePt: size == 0 ? style.fontSizePt : size,
       cells: metrics,
+      rowHeightPt: r.heightTwips == null ? null : r.heightTwips! / 20,
+      exactRowHeight: r.exactHeight,
     );
   }
 

@@ -1,0 +1,37 @@
+{
+  "file": "LA_Self_Assessment_Tool.docx",
+  "category": "-",
+  "script": "latin",
+  "wordPages": 42,
+  "wordLayout": true,
+  "checkedBy": "Text checked against the LibreOffice rendering (docx-render CI) by Claude, 2026-12-01. Pages are drafted from the file (reported only, spec 6) until checked in Word for the web.",
+  "pages": [
+    {
+      "page": 8,
+      "pageFrom": "contents",
+      "paragraphs": [
+        "A. Joint Strategic Partnerships & Governance",
+        "Stakeholders and leaders are invested, with shared commitment to youth homelessness prevention. They can challenge, supp"
+      ],
+      "checkedInWord": false
+    },
+    {
+      "page": 16,
+      "pageFrom": "contents",
+      "paragraphs": [
+        "F. Preventing Crisis and Targeted Support",
+        "Young people can access housing advice. Dedicated officers coordinate appropriate help, support and accommodation to pre"
+      ],
+      "checkedInWord": false
+    },
+    {
+      "page": 27,
+      "pageFrom": "contents",
+      "paragraphs": [
+        "4. Recovery & Preventing Repeat Homelessness",
+        "K. Commissioning, Resettlement and Successful Independent Living"
+      ],
+      "checkedInWord": false
+    }
+  ]
+}

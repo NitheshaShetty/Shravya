@@ -1,0 +1,28 @@
+{
+  "file": "master-dfe-research-report-template.docx",
+  "category": "-",
+  "script": "latin",
+  "wordPages": 10,
+  "wordLayout": true,
+  "checkedBy": "Text checked against the LibreOffice rendering (docx-render CI) by Claude, 2026-12-01. Pages are drafted from the file (reported only, spec 6) until checked in Word for the web.",
+  "pages": [
+    {
+      "page": 4,
+      "pageFrom": "contents",
+      "paragraphs": [
+        "Quotes",
+        "To style a quotation, use the DfE Quote style. Italicise the source, but don’t use italics for any other purpose, as the"
+      ],
+      "checkedInWord": false
+    },
+    {
+      "page": 5,
+      "pageFrom": "contents",
+      "paragraphs": [
+        "Heading 2",
+        "Use a Heading 2 for a sub-heading. Sub-headings break up the body text, making it easier to read. Heading 2sautomaticall"
+      ],
+      "checkedInWord": false
+    }
+  ]
+}

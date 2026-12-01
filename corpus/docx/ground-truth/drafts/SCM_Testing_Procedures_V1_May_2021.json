@@ -3,33 +3,34 @@
   "category": "-",
   "script": "latin",
   "wordPages": 8,
+  "wordLayout": false,
   "checkedBy": null,
   "pages": [
     {
-      "page": 3,
-      "pageSource": "word",
+      "page": null,
+      "pageFrom": null,
       "paragraphs": [
-        "The requirement to produce a Should Cost Model (SCM) when making sourcing decisions and contracting outside suppliers for the delivery of public services is set out within the Sourcing Playbook (see Chapter 3) and for public works projects or programmes within the Construction Playbook (see Chapter 5).",
-        "The Sourcing and Construction Playbooks set out when contracting authorities should produce an SCM, which functions are responsible for them (see Ownership, Knowledge, Understanding and Awareness framework), and how SCMs fit within the procurement lifecycle. The following additional guidance is also available on SCMs:",
-        "SCM Guidance Note - outlines what SCMs are, when and why contracting authorities should produce them, and key considerations around developing and/or procuring them;"
+        "Any changes should be made in a new version of the model(increased version number) and a model Version Control Log should be updated with details of all the changes made.",
+        "It is likely that several‘review cycles’will be required for each test procedure. This is where queries raised by the quality assurer are rectified by the model developer and the updated model is passed back to the quality assurer to check whether queries can be closed. The number of review cycles is driven by both the extent to which queries are resolved and the (potential) introduction of new issues as a result of changes to the model. Being able to trace the history of queries and changes through the review cycle requires robust approaches to File Management and Version Control.",
+        "It is likely that several different test procedures will be required for each model and this further increases the importance of robust approaches to File Management and Version Control. For example, the following sequence of events may occur:"
       ]
     },
     {
-      "page": 6,
-      "pageSource": "word",
+      "page": null,
+      "pageFrom": null,
       "paragraphs": [
-        "This section sets outs the general testing principles to be followed when testing a model. It covers the following areas:",
-        "Roles and Responsibilities and the Principle of Independence",
-        "QA is predominantly centred on helping to ensure that a model is developed to a sufficiently high standard. It refers to the governance, control, review and test procedures in relation to a model. Testing is an important part of QA and includes:"
+        "Counterflows, where logic feeds upwards or from right to left within a worksheet should be avoided. Worksheets should be organised so that data flows from inputs at the front of the workbook through calculations to outputs at the back of the workbook. This helps usability and aids detection of errors in calculation logic. Acceptable deviations include summary sections within worksheets and summary output sheets at the front of the workbook, which can aid understanding and usability.",
+        "The process of reviewing intra sheet data flows can be aided by software (some model auditing softwarecan produce data flow maps that show the number of connections between different worksheets).",
+        "The quality assurer should look through the model (and data flow maps if available) and challengeboth inter and intra sheet data flows in line with modelling good practice."
       ]
     },
     {
-      "page": 9,
-      "pageSource": "word",
+      "page": null,
+      "pageFrom": null,
       "paragraphs": [
-        "During the Test phase of the model development lifecycle (see Figure 1: Model Development Lifecycle), test procedures will be performed on the model. A QA Report, aligned to the QA Plan, should be produced to show what QA and testing has been performed and any key findings, including any deviations from the original QA Plan. It is suggested that a QA Report covers the following:",
-        "Name, Job Title who reviewed & approved QA Report",
-        "Project Background – key information about the project"
+        "This test procedure may require changing the model (e.g. changing inputs) and therefore should be done in a copy of the original model.",
+        "The quality assurer should review the inputs of the model and sense check them against their expectations, knowledge and understanding of the area being modelled.",
+        "The quality assurer should review the outputs of the model and sense check them against their expectations based on the model inputs and their knowledge and understanding of the area being modelled."
       ]
     }
   ]

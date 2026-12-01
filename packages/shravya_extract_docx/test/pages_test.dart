@@ -82,7 +82,11 @@ void main() {
   });
 
   group('space model (D4)', () {
-    const model = LayoutModel();
+    // Fixed settings, so these hand-computed values test the arithmetic,
+    // not the tuned defaults.
+    const model = LayoutModel(
+      LayoutTuning(latinCharEm: 0.5, lineHeightFactor: 1.17),
+    );
     DocBlock block(double pt, {int line = 240, String text = 'x'}) => DocBlock(
       kind: BlockKind.paragraph,
       pieces: [Piece(text)],

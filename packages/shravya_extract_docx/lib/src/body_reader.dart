@@ -5,6 +5,8 @@ import 'package:xml/xml_events.dart';
 const _w = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main';
 const _mc = 'http://schemas.openxmlformats.org/markup-compatibility/2006';
 const _m = 'http://schemas.openxmlformats.org/officeDocument/2006/math';
+const _wp =
+    'http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing';
 
 /// Something read from the document body, in document order (plan 4.3).
 sealed class BodyItem {}
@@ -29,6 +31,8 @@ class ParaItem extends BodyItem {
     this.breaks, {
     this.inTextBox = false,
     this.hasDrawing = false,
+    this.drawingPt = 0,
+    this.drawingWidthPt = 0,
     this.inToc = false,
   });
 
@@ -40,6 +44,13 @@ class ParaItem extends BodyItem {
 
   /// Holds a picture, chart or shape: content on the page even without text.
   final bool hasDrawing;
+
+  /// The tallest in-line picture in the paragraph, in points. In-line
+  /// pictures sit on a line like characters.
+  final double drawingPt;
+
+  /// Total width of the in-line pictures, in points.
+  final double drawingWidthPt;
 
   /// The paragraph's `w:pPr`, or null.
   final XmlElement? pPr;
@@ -69,7 +80,11 @@ class CellItem {
 }
 
 class RowItem {
-  RowItem(this.cells);
+  RowItem(this.cells, {this.heightTwips, this.exactHeight = false});
+
+  /// `w:trHeight`: the row's minimum height (exact when [exactHeight]).
+  final int? heightTwips;
+  final bool exactHeight;
   final List<CellItem> cells;
 
   /// A break before any text in the row: the row starts a new page. True
@@ -161,6 +176,8 @@ class _Para {
   XmlElement? pPr;
   double? maxRunPt;
   bool hasDrawing = false;
+  double drawingPt = 0;
+  double drawingWidthPt = 0;
   bool inToc = false;
 
   /// Text-box paragraphs anchored here, sent after this paragraph.
@@ -171,6 +188,8 @@ class _Table {
   final List<RowItem> rows = [];
   final List<int> grid = [];
   List<CellItem>? row;
+  int? rowHeight;
+  bool rowExact = false;
 }
 
 class _Cell {
@@ -207,6 +226,9 @@ class _Reader {
 
   /// True between the start and end of a `w:instrText` (field code text).
   bool _instr = false;
+
+  /// Inside an in-line (not floating) picture.
+  bool _inline = false;
 
   // Run state.
   bool _runHidden = false;
@@ -262,13 +284,24 @@ class _Reader {
       counts.equations++;
       return _skipSubtree(e);
     }
+    if (ns == _wp && name == 'inline') _inline = true;
+    if (ns == _wp && name == 'anchor') _inline = false;
+    if (ns == _wp && name == 'extent' && _inline && _paras.isNotEmpty) {
+      // An in-line picture's height (EMU, 12,700 per point) takes space in
+      // the text; floating pictures have text wrapped around them.
+      final cx = int.tryParse(_attrOf(e, 'cx') ?? '');
+      final cy = int.tryParse(_attrOf(e, 'cy') ?? '');
+      final p = _paras.last;
+      if (cy != null && cy / 12700 > p.drawingPt) p.drawingPt = cy / 12700;
+      if (cx != null) p.drawingWidthPt += cx / 12700;
+    }
     if (ns != _w) return;
     switch (name) {
       case 'del' || 'moveFrom':
         _skipSubtree(e);
       case 'p':
         _paras.add(_Para());
-      case 'pPr' || 'rPr' || 'sectPr' || 'tcPr' || 'tblGrid':
+      case 'pPr' || 'rPr' || 'sectPr' || 'tcPr' || 'tblGrid' || 'trPr':
         _startCapture(e);
       case 'r':
         _runHidden = false;
@@ -347,7 +380,13 @@ class _Reader {
         );
       case 'tr':
         final t = _tables.lastOrNull;
-        if (t?.row != null) t!.rows.add(RowItem(t.row!));
+        if (t?.row != null) {
+          t!.rows.add(
+            RowItem(t.row!, heightTwips: t.rowHeight, exactHeight: t.rowExact),
+          );
+        }
+        t?.rowHeight = null;
+        t?.rowExact = false;
         t?.row = null;
       case 'tbl':
         final t = _tables.removeLast();
@@ -376,6 +415,8 @@ class _Reader {
       p.breaks,
       inTextBox: _textBox > 0,
       hasDrawing: p.hasDrawing,
+      drawingPt: p.drawingPt,
+      drawingWidthPt: p.drawingWidthPt,
       inToc: p.inToc,
     );
     if (_textBox > 0 && _paras.isNotEmpty) {
@@ -437,12 +478,25 @@ class _Reader {
       case 'tcPr':
         if (_cells.isNotEmpty) {
           final c = _cells.last;
-          c.width = int.tryParse(_attrEl(_child(el, 'tcW'), 'w') ?? '');
+          // Only a width in twips; percentages and "auto" are resolved from
+          // the table grid instead.
+          final tcW = _child(el, 'tcW');
+          final type = _attrEl(tcW, 'type') ?? 'dxa';
+          c.width = type == 'dxa'
+              ? int.tryParse(_attrEl(tcW, 'w') ?? '')
+              : null;
           c.span = int.tryParse(_val(_child(el, 'gridSpan')) ?? '') ?? 1;
           final vm = _child(el, 'vMerge');
           if (vm != null) {
             c.vMerge = _val(vm) == 'restart' ? 'restart' : 'continue';
           }
+        }
+      case 'trPr':
+        final h = _child(el, 'trHeight');
+        final t = _tables.lastOrNull;
+        if (h != null && t != null) {
+          t.rowHeight = int.tryParse(_attrEl(h, 'val') ?? '');
+          t.rowExact = _attrEl(h, 'hRule') == 'exact';
         }
       case 'tblGrid':
         final t = _tables.lastOrNull;

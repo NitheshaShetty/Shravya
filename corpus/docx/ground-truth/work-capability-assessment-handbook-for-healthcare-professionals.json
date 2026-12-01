@@ -1,0 +1,39 @@
+{
+  "file": "work-capability-assessment-handbook-for-healthcare-professionals.docx",
+  "category": "-",
+  "script": "latin",
+  "wordPages": 195,
+  "wordLayout": true,
+  "checkedBy": "Text checked against the LibreOffice rendering (docx-render CI) by Claude, 2026-12-01. Pages are drafted from the file (reported only, spec 6) until checked in Word for the web.",
+  "pages": [
+    {
+      "page": 48,
+      "pageFrom": "end (Word page count)",
+      "paragraphs": [
+        "In some cases, while the claimant may not have significant functional impairment, they may be treated as having limited capability for work because they fulfil certain criteria set out in the ESA/UC legislation. Those claimants identified by the DM as having LCW will be referred to the Supplier for HCP advice about whether the claimant also has LCWRA. At the time of the referral, these claimants will be sent a WCA50.",
+        "The ‘Treat as LCW’ categories allow the claimant to be considered as having limited capability for work in certain specific situations. These may be identified during the filework process or during the “full” assessment. If identified at filework, then the appropriate advice should be given, including the advice on LCWRA..During a “full” assessment of any modality (telephone, video or face-to-face), the HCP will consider whether the claimant would fulfil any of the LCWRA criteria. If not, the full ESA/UC85, together with the ESA/UC85S should be completed as usual and in addition, in clerical cases, an ESA/UC85A should also be completed as there is no specific area on the clerical ESA/UC85 to make it clear that ‘Treat as LCW’ applies."
+      ],
+      "checkedInWord": false
+    },
+    {
+      "page": 100,
+      "pageFrom": "end (Word page count)",
+      "paragraphs": [
+        "for more than 30 minutes, before needing to move away in order to avoid significant discomfort or exhaustion.",
+        "Sc Cannot, for the majority of the time, remain at a workstation, either:",
+        "(i) standing unassisted by another person (even if free to move around) or;"
+      ],
+      "checkedInWord": false
+    },
+    {
+      "page": 152,
+      "pageFrom": "end (Word page count)",
+      "paragraphs": [
+        "Assessing quality of engagement in social contact",
+        "HCPs must consider not just whether social engagement occurs but the quality of such engagement.",
+        "Social contact is not limited to contact for pleasure or leisure. It includes contact for the purposes of work (or WRA). The nature and quality of the claimant’s engagement with social contact needs to be considered, including elements of give and take, and initiation and response."
+      ],
+      "checkedInWord": false
+    }
+  ]
+}

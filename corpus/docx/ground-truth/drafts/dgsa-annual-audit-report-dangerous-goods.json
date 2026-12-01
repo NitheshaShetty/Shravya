@@ -3,6 +3,7 @@
   "category": "-",
   "script": "latin",
   "wordPages": 16,
+  "wordLayout": true,
   "checkedBy": null,
   "pages": []
 }

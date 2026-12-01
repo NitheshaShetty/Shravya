@@ -1,0 +1,30 @@
+{
+  "file": "DAM_Issue_11.docx",
+  "category": "-",
+  "script": "latin",
+  "wordPages": 25,
+  "wordLayout": false,
+  "checkedBy": "Text checked against the LibreOffice rendering (docx-render CI) by Claude, 2026-12-01. Pages are drafted from the file (reported only, spec 6) until checked in Word for the web.",
+  "pages": [
+    {
+      "page": null,
+      "pageFrom": null,
+      "paragraphs": [
+        "RA 3000 Series - Air Traffic Management (ATM) Regulations",
+        "JSP 360 - Use of Military Aerodromes by Civil Aircraft",
+        "AP 600 - Royal Air Force Information and CIS Policy"
+      ],
+      "checkedInWord": false
+    },
+    {
+      "page": null,
+      "pageFrom": null,
+      "paragraphs": [
+        "Note: For details concerning RAF Aerodrome WCU policy see Battlespace Management (BM) Force Orders. For details concerningRN bird control policy contact SO2 FGen NAvn ATM Policy and Safety.",
+        "5.9. Low Visibility Operations (LVO). Orders, contained at Annex X,for Low Visibility Operations are to be producediawRA 3274.The orders may be contained within the DAM or referred to and hyperlinked to another document. If required, details of how to measure and report Runway Visual Range are contained within RA 3275.The AOis toconsider the following pointsas a minimum:",
+        "5.10. Snow and Ice Operations.Snow and Ice Orders, contained at Annex Y, are to be written, exercised and reviewed annually iawRA 3278."
+      ],
+      "checkedInWord": false
+    }
+  ]
+}

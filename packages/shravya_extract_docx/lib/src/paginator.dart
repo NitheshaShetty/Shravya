@@ -157,7 +157,8 @@ class Paginator {
       // the right place.
       final h = b.cells != null
           ? model.blockHeight(b, _props)
-          : model.paragraphHeight(b, text, _props);
+          : model.paragraphHeight(b, text, _props) +
+                model.pictureHeight(b, _props);
       // Word doesn't always record a mark: when far more than a page has
       // built up since the last page start, start one here.
       // Only paragraph text counts: table heights are estimated less well,
@@ -178,7 +179,8 @@ class Paginator {
       final props = _props;
       final h = b.cells != null
           ? model.blockHeight(b, props)
-          : model.paragraphHeight(b, rest, props);
+          : model.paragraphHeight(b, rest, props) +
+                (identical(rest, text) ? model.pictureHeight(b, props) : 0);
       final free = _height - _used;
       if (h <= free) {
         _put(b, rest, continues: continues, height: h, keepNext: keepNext);

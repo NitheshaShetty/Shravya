@@ -1,0 +1,37 @@
+{
+  "file": "Climate_Change_Agreements_Operations_Manual__Target_Periods_1_to_6_.docx",
+  "category": "-",
+  "script": "latin",
+  "wordPages": 166,
+  "wordLayout": true,
+  "checkedBy": "Text checked against the LibreOffice rendering (docx-render CI) by Claude, 2026-12-01. Pages are drafted from the file (reported only, spec 6) until checked in Word for the web.",
+  "pages": [
+    {
+      "page": 24,
+      "pageFrom": "contents",
+      "paragraphs": [
+        "3.3.4. Step 4: Calculate the energy consumption relevant for CCA target setting and performance reporting (defining the target facility)",
+        "This step is only relevant if there is an ETS installation associated with the eligible facility."
+      ],
+      "checkedInWord": false
+    },
+    {
+      "page": 62,
+      "pageFrom": "contents",
+      "paragraphs": [
+        "7.8. Variations for reporting",
+        "There are two circumstances in which variations must be submitted in the month after the end of a target period, to refl"
+      ],
+      "checkedInWord": false
+    },
+    {
+      "page": 97,
+      "pageFrom": "contents",
+      "paragraphs": [
+        "10.5.2. Resubmissions through secondary reporting",
+        "If you find an error after the reporting deadline, you may only submit a correction after the start of the new certifica"
+      ],
+      "checkedInWord": false
+    }
+  ]
+}

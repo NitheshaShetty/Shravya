@@ -3,15 +3,34 @@
   "category": "-",
   "script": "latin",
   "wordPages": 11,
+  "wordLayout": false,
   "checkedBy": null,
   "pages": [
     {
-      "page": 1,
-      "pageSource": "word",
+      "page": null,
+      "pageFrom": null,
       "paragraphs": [
-        "Completing and submitting a Blood Compliance Report (BCR)",
-        "The purpose of this document is to provide guidance for Hospital Blood Banks and Blood Facilities in the requirements for providing declarations of compliance and compliance reports to ensure compliance with the UK Blood Safety and Quality Regulations (SI 2005/50 as amended).",
-        "An HBB is a unit within a hospital which:"
+        "The compliance report is password protected to prevent changes made to the questions. It is not designed to be printed and completed manually. It is possible to use the Print Screen function to print a section of the BCR template as required, e.g. to use as a guide when collating the relevant information to complete the form electronically. However, care must be taken as it is not possible to determine from the appearance of a printed copy whether a question requires a menu-selected response or a free-text response.",
+        "Answers to questions should be based upon the systems currently in place at the time of report completion.",
+        "Some questions in the compliance report are ‘nested’, i.e. the requirement to answer a specific question may be dependent upon the answer provided to previous questions."
+      ]
+    },
+    {
+      "page": null,
+      "pageFrom": null,
+      "paragraphs": [
+        "Question G1.6 (NEW) –Compliance with Good Practice Guide 21st Edition",
+        "This question has been changed, it is asking whether a gap analysis has been performed to ensure that the Quality Management System meets the requirements of EDQM Guide to the preparation, use and quality assurance of Blood components 21st Edition 2023.",
+        "Question G1.7 – Senior management oversight"
+      ]
+    },
+    {
+      "page": null,
+      "pageFrom": null,
+      "paragraphs": [
+        "It is important that the first 10 sites supplied are completed on the Hospital Blood Bank Compliance Report (2026).",
+        "Blood facilities do not need to complete a compliance report or declaration for 2026 but must ensure that they have an agreement in place with the HBB that intends to supply them with blood components. The agreement should confirm the responsibility of the facility to comply with the BSQRs, with specific reference to storage (where relevant), traceability and reporting of serious adverse reactions and events.",
+        "Apart from Corrective Action Commitments and Proposed Corrective Actions, any clarifying remark can be documented in these sections. Individual non-compliance indicators, if accompanied by robust corrective action plan in Section U, may not in themselves result in a final decision of non-compliance."
       ]
     }
   ]

@@ -3,33 +3,34 @@
   "category": "-",
   "script": "latin",
   "wordPages": 25,
+  "wordLayout": false,
   "checkedBy": null,
   "pages": [
     {
       "page": null,
-      "pageSource": "libreoffice (fill in)",
+      "pageFrom": null,
       "paragraphs": [
-        "Notes for Completion (No requirement to be replicated in the Unit DAM)",
-        "The management and running of an Aerodrome is a Duty Holder (DH)-Facing responsibility. The Defence Aerodrome Manual (DAM), when used in conjunction with the Defence Aerodrome Assurance Framework (DAAF), enables the Aerodrome Operator (AO) to provide Assurance to the Head of Establishment (HoE) that the Aerodrome is being managed in a way that accommodates the safe operation of Aircraft. The DAM is a living document which provides, in a standardized format, a mechanism to inform both military and civilian operators of the Aerodrome facilities, services, operating procedures and any known Aerodrome Hazards. The accessibility of the DAM is to be in accordance with (iaw) RA 1026. The DAM will provide reference material to the AO to ensure that all Aerodrome management requirements are being met and assured correctly.",
-        "The DAM template is to be used as a framework for the development of the bespoke unit DAM but, the AO may develop their own cover and ‘Foreword’. The AO is responsible for ensuring that the DAM is up to date, accurate (with amendments made when changes occur) and that the latest version is published ►iaw RA 1026.◄ AOs can add chapters and annexes, dependent upon the complexity of the Aerodrome, however the same layout will be used as the template to ensure consistency across all MOD Aerodromes. If chapters and / or annexes are added, they may be placed at the end of the DAM and annexes may be amended without having to re-issue the whole document, with changes recorded in the Table of Amendment."
+        "RA 3000 Series - Air Traffic Management (ATM) Regulations",
+        "JSP 360 - Use of Military Aerodromes by Civil Aircraft",
+        "AP 600 - Royal Air Force Information and CIS Policy"
       ]
     },
     {
       "page": null,
-      "pageSource": "libreoffice (fill in)",
+      "pageFrom": null,
       "paragraphs": [
-        "Notes for Completion (No requirement to be replicated in the Unit DAM)",
-        "The management and running of an Aerodrome is a Duty Holder (DH)-Facing responsibility. The Defence Aerodrome Manual (DAM), when used in conjunction with the Defence Aerodrome Assurance Framework (DAAF), enables the Aerodrome Operator (AO) to provide Assurance to the Head of Establishment (HoE) that the Aerodrome is being managed in a way that accommodates the safe operation of Aircraft. The DAM is a living document which provides, in a standardized format, a mechanism to inform both military and civilian operators of the Aerodrome facilities, services, operating procedures and any known Aerodrome Hazards. The accessibility of the DAM is to be in accordance with (iaw) RA 1026. The DAM will provide reference material to the AO to ensure that all Aerodrome management requirements are being met and assured correctly.",
-        "The DAM template is to be used as a framework for the development of the bespoke unit DAM but, the AO may develop their own cover and ‘Foreword’. The AO is responsible for ensuring that the DAM is up to date, accurate (with amendments made when changes occur) and that the latest version is published ►iaw RA 1026.◄ AOs can add chapters and annexes, dependent upon the complexity of the Aerodrome, however the same layout will be used as the template to ensure consistency across all MOD Aerodromes. If chapters and / or annexes are added, they may be placed at the end of the DAM and annexes may be amended without having to re-issue the whole document, with changes recorded in the Table of Amendment."
+        "2.3 Noise Abatement Procedure Orders.Orders,contained at Annex H, are to be produced to cover all noise abatement procedures, including high power ground running.",
+        "2.4 Temporary ObstructionOrders.Orders, contained at Annex I, are to be produced to cover the actions involved in dealing with temporary obstructions on or around any manoeuvring area that are considered a Hazard to Aircraft, vehicles or pedestrians.Obstructions are to be marked iaw extant Regulations using approved high visibility markers, tape or fencing with additional red light markers at night.For those Aerodromes that operate Air Traffic Control (ATC)for the safe movement of Aircraft, NOTAMs are to be issued and taxi patterns controlled.If relevant, pilots are to be briefed on landing or when calling for start.",
+        "2.5 Runway Strip Obstructions.All legacyRunway Strip obstructionsare to be publishedwithin the AOHL, Annex D.Any new Runway Strip obstruction will require aWaiver request to be submitted and if authorized, will be contained within Annex F."
       ]
     },
     {
       "page": null,
-      "pageSource": "libreoffice (fill in)",
+      "pageFrom": null,
       "paragraphs": [
-        "5.6. Aerodrome Users - Vehicle and Pedestrian Control. Orders, contained at Annex U, for the control of vehicular and pedestrian traffic on the Aerodrome are to be written iaw RA 3262. The following points are to be considered as a minimum:",
-        "5.7. FOD Prevention - Training and Awareness. Orders, contained at Annex V, are to be produced with regards to FOD prevention, training, and awareness.",
-        "5.8. Aerodrome Wildlife Management. At Aerodromes without a Wildlife Control Unit (WCU) capability AOs are to ensure known wildlife Hazards, on or in the vicinity of the Aerodrome, are recorded in the DAM Hazard Log. Where an established WCU facility exists, the AO is to ensure that comprehensive orders on wildlife management are to be produced and contained at Annex W. All units are to consider the following requirements as a minimum:"
+        "Note: For details concerning RAF Aerodrome WCU policy see Battlespace Management (BM) Force Orders. For details concerningRN bird control policy contact SO2 FGen NAvn ATM Policy and Safety.",
+        "5.9. Low Visibility Operations (LVO). Orders, contained at Annex X,for Low Visibility Operations are to be producediawRA 3274.The orders may be contained within the DAM or referred to and hyperlinked to another document. If required, details of how to measure and report Runway Visual Range are contained within RA 3275.The AOis toconsider the following pointsas a minimum:",
+        "5.10. Snow and Ice Operations.Snow and Ice Orders, contained at Annex Y, are to be written, exercised and reviewed annually iawRA 3278."
       ]
     }
   ]

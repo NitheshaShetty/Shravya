@@ -1,0 +1,40 @@
+{
+  "file": "2025_1812_MMR_v7.0_FINAL.docx",
+  "category": "-",
+  "script": "latin",
+  "wordPages": 20,
+  "wordLayout": true,
+  "checkedBy": "Text checked against the LibreOffice rendering (docx-render CI) by Claude, 2026-12-01. Pages are drafted from the file (reported only, spec 6) until checked in Word for the web.",
+  "pages": [
+    {
+      "page": 1,
+      "pageFrom": "start",
+      "paragraphs": [
+        "Those using this PGD must ensure that it is organisationally authorised and signed in section 2by an appropriate authorising person, relating to the class of person by whom the product is to be supplied, in accordance with Human Medicines Regulations 2012 (HMR2012).The PGD is not legal or valid without signed authorisation in accordance with HMR2012 Schedule 16 Part 2.",
+        "Authorising organisations must not alter, amend or add to the clinical content of this document (sections 4, 5 and 6); such action will invalidate the clinical sign-off with which it is provided. In addition, authorising organisations must not alter section 3(characteristics of staff). Sections 2 and 7 can be edited within the designated editable fields provided, but only for the purposes for which these sections are provided, namely the responsibilities and governance arrangements of the NHS organisation using the PGD. The fields in section 2 and 7 cannot be used to alter, amend or add to the clinical content. Such action will invalidate the UKHSA clinical content authorisation which is provided in accordance with the regulations. The legal validity of this PGD is contingent on those authorising sections 2 and 7 complying with the above.",
+        "Operation of this PGD is the responsibility of commissioners and service providers.The final authorised copy of this PGD should be kept by the authorising organisation completing section 2for 8 years after the PGD expires if the PGD relates to adults only and for 25 years after the PGD expires if the PGD relates to children only, or adults and children. Provider organisations adopting authorised versions of this PGD should also retain copies for the periods specified above."
+      ],
+      "checkedInWord": false
+    },
+    {
+      "page": 4,
+      "pageFrom": "start",
+      "paragraphs": [
+        "The PGD is not legally valid until it has had the relevant organisational authorisation.",
+        "The fields in this section cannot be used to alter, amend or add to the clinical or other PGD content (sections 3 to 6 inclusive). Such action will invalidate the UKHSA clinical content authorisation which is provided in accordance with the regulations. See page 1 for full details.",
+        "It is the responsibility of the organisation that has legal authority to authorise the PGD, to ensure that all legal and governance requirements are met. The authorising body accepts governance responsibility for the appropriate use of the PGD."
+      ],
+      "checkedInWord": false
+    },
+    {
+      "page": 19,
+      "pageFrom": "end (Word page count)",
+      "paragraphs": [
+        "By signing this PGD, you are indicating that you agree to its contents and that you will work within it.PGDs do not remove inherent professional obligations or accountability.",
+        "It is the responsibility of each professional to practice only within the bounds of their own competence and professional code of conduct.",
+        "Score through unused rows in the list of practitioners to prevent practitioner additions post managerial authorisation."
+      ],
+      "checkedInWord": false
+    }
+  ]
+}
