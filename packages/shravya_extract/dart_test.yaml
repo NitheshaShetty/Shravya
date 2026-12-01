@@ -1,0 +1,6 @@
+# PDFium is one native library per process and is not thread-safe. By
+# default `dart test` runs several test files at once in separate isolates
+# of one process, which can call into PDFium at the same moment and crash it
+# (seen on macOS CI, ST-03 task A5). The app never does this: IsolateExtractor
+# runs one job at a time. So test files run one at a time here too.
+concurrency: 1
