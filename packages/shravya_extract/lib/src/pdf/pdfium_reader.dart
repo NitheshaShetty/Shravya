@@ -149,6 +149,10 @@ class PdfPageText {
   String get text => String.fromCharCodes(chars.map((c) => c.code));
 }
 
+/// Devanagari, Bengali, Gurmukhi, Gujarati, Odia, Tamil, Telugu, Kannada,
+/// Malayalam and Sinhala.
+bool _isIndic(int code) => code >= 0x0900 && code <= 0x0DFF;
+
 /// The reported font size, unless it disagrees with the loose box height by
 /// more than a factor of 2. Some PDFs set the font size to 1 and scale text
 /// with the text matrix; PDFium then reports about 1 pt, and every threshold
@@ -311,6 +315,7 @@ class PdfiumReader {
           // GetCharBox order: left, right, bottom, top.
           final tight = displayBox(d[0], d[2], d[1], d[3]);
           var box = tight;
+          var looseHeight = 0.0;
           if (p.FPDFText_GetLooseCharBox(text, i, loose) != 0) {
             final lb = displayBox(
               loose.ref.left,
@@ -318,7 +323,11 @@ class PdfiumReader {
               loose.ref.right,
               loose.ref.top,
             );
-            if (lb.width > 0 && lb.height > 0) box = lb;
+            // Indic scripts keep the tight box: PDFium spreads the characters
+            // of one Devanagari glyph cluster over loose boxes with gaps
+            // between them, which splits words.
+            if (lb.width > 0 && lb.height > 0 && !_isIndic(code)) box = lb;
+            looseHeight = lb.height;
           }
           chars.add(
             PdfChar(
@@ -327,7 +336,7 @@ class PdfiumReader {
               glyphBox: identical(box, tight) ? null : tight,
               fontSize: plausibleFontSize(
                 p.FPDFText_GetFontSize(text, i),
-                identical(box, tight) ? 0 : box.height,
+                looseHeight,
               ),
               fontWeight: p.FPDFText_GetFontWeight(text, i),
               renderMode: mode,

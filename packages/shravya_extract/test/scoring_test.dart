@@ -46,6 +46,18 @@ void main() {
     );
   });
 
+  test('repeated paragraphs are matched in turn', () {
+    expect(
+      readingOrderOk([
+        'Same title',
+        'First body.',
+        'Same title',
+        'Second body.',
+      ], 'Same title\nFirst body.\nSame title\nSecond body.'),
+      isTrue,
+    );
+  });
+
   test('scorePage: page, order and label', () {
     final s = scorePage(
       page: 3,

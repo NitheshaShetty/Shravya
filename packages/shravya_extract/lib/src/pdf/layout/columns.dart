@@ -28,7 +28,7 @@ class Gutter {
 /// have substantial text on both sides (plan 4.4, D3).
 ///
 /// Coverage at each x is the summed height of the segments over it. A band is
-/// a gutter when its coverage stays at or below 10% of the highest coverage,
+/// a gutter when its coverage stays at or below 20% of the highest coverage,
 /// it is at least 2% of the page width (and one body font size) wide, and the
 /// text on each side reaches 30% of the highest coverage.
 List<Gutter> findGutters(
@@ -54,7 +54,9 @@ List<Gutter> findGutters(
     if (cov[x] > maxCov) maxCov = cov[x];
   }
   if (maxCov == 0) return const [];
-  final low = 0.10 * maxCov;
+  // Up to 20%: full-width captions, titles and figures cross a real gutter,
+  // and on figure-heavy pages they add more than 10% coverage there.
+  final low = 0.20 * maxCov;
   final minWidth = [
     0.02 * pageWidth,
     bodyFontSize,

@@ -32,15 +32,16 @@ double completeness(String expected, String extracted) {
   return lcsLength(e, normForScore(extracted)) / e.length;
 }
 
-/// Where [paragraph] starts in [extracted], or -1 when it can't be found.
-/// Matches on the first 40 characters, then on the first 20.
-int findParagraph(String paragraph, String extracted) {
+/// Where [paragraph] starts in [extracted] at or after [from], or -1 when it
+/// can't be found there. Matches on the first 40 characters, then on the
+/// first 20.
+int findParagraph(String paragraph, String extracted, [int from = 0]) {
   final p = normForScore(paragraph);
   final x = normForScore(extracted);
   for (final n in [40, 20]) {
     final probe = p.length <= n ? p : p.substring(0, n);
     if (probe.isEmpty) return -1;
-    final i = x.indexOf(probe);
+    final i = x.indexOf(probe, from);
     if (i >= 0) return i;
   }
   return -1;
@@ -49,12 +50,20 @@ int findParagraph(String paragraph, String extracted) {
 /// True when every paragraph that is found appears in the expected order.
 /// At least two must be found for the order to mean anything; with fewer,
 /// the page passes on order and completeness carries the judgement.
+///
+/// Each paragraph is looked for after the previous match, so repeated text
+/// (two slides with the same title, list items with the same opening) is
+/// matched in turn. A paragraph found only before the previous match is out
+/// of order.
 bool readingOrderOk(List<String> paragraphs, String extracted) {
-  final found = [for (final p in paragraphs) findParagraph(p, extracted)]
-      .where((i) => i >= 0)
-      .toList();
-  for (var i = 1; i < found.length; i++) {
-    if (found[i] <= found[i - 1]) return false;
+  var pos = 0;
+  for (final p in paragraphs) {
+    final after = findParagraph(p, extracted, pos);
+    if (after >= 0) {
+      pos = after + 1;
+      continue;
+    }
+    if (findParagraph(p, extracted) >= 0) return false;
   }
   return true;
 }
