@@ -137,8 +137,8 @@ Nothing in groups C to H starts until A5 passes.
 
 ## H. Tuning and the go or no-go check
 
-- [ ] **H1. Tune** (in progress: see `corpus/results/tuning.md`) the layout thresholds against the whole corpus, never against a single file. Rerun the report after each change, and keep a short tuning log in `corpus/results/tuning.md`.
-- [ ] **H2. Compare against spec 6.** For Latin-script documents: every block on the correct page; labels 100%; completeness ≥ 98%; reading order ≥ 95% on single-column and ≥ 80% on multi-column pages; false `continues` ≤ 1 per 100 pages; validation 100%. Indic-script documents are reported only (spec Q1).
+- [x] **H1. Tune** (done at extractor 0.7.1; see `corpus/results/tuning.md`) the layout thresholds against the whole corpus, never against a single file. Rerun the report after each change, and keep a short tuning log in `corpus/results/tuning.md`.
+- [ ] **H2. Compare against spec 6.** (On the 13 tuning PDFs, all thresholds pass at 0.7.1: completeness 99.6%, correct page 100%, order 100% for single and multi-column, labels 100%, false continues 0, validation 12/12. Still to do: a held-out check on the remaining F2 PDFs, with no further tuning.) For Latin-script documents: every block on the correct page; labels 100%; completeness ≥ 98%; reading order ≥ 95% on single-column and ≥ 80% on multi-column pages; false `continues` ≤ 1 per 100 pages; validation 100%. Indic-script documents are reported only (spec Q1).
 - [ ] **H3. Decision. (you)** If all thresholds and budgets are met, record "ADR 0001 confirmed" in the ADR. If not, list the misses and decide with you: tune further, accept, or revisit ADR 0001 (an opt-in server extractor).
 
 ## I. Finish
