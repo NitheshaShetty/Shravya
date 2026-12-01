@@ -4,7 +4,7 @@
 |---|---|
 | **Spec** | [spec.md](spec.md) (approved 2026-12-01) |
 | **Plan** | [plan.md](plan.md) (approved 2026-12-01) |
-| **Status** | Tasks: ready to implement |
+| **Status** | Tasks: approved 2026-12-01, in progress |
 
 Work top to bottom. Each task ends with a **Check** that must pass before ticking it. Commit after each group with the message prefix `ST-03:`.
 

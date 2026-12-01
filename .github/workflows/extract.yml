@@ -4,17 +4,65 @@ on:
   push:
     paths:
       - "packages/shravya_extract/**"
+      - "packages/shravya_extract_core/**"
       - "packages/shravya_contracts/**"
       - "corpus/**"
       - ".github/workflows/extract.yml"
   pull_request:
     paths:
       - "packages/shravya_extract/**"
+      - "packages/shravya_extract_core/**"
       - "packages/shravya_contracts/**"
       - "corpus/**"
       - ".github/workflows/extract.yml"
 
 jobs:
+  no-network:
+    # Extraction makes no network calls (ST-02 spec 4.8, ADR 0001). Checks the
+    # code and dependencies of every extraction package.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: No network code in any extraction package
+        run: |
+          pattern='package:(http|dio|web_socket_channel)/|\b(HttpClient|WebSocket|RawSocket|SecureSocket|RawDatagramSocket)\b|Socket\.(connect|startConnect)'
+          status=0
+          for pkg in packages/shravya_extract*; do
+            if grep -rnE "$pattern" "$pkg/lib"; then
+              echo "::error::Network code found in $pkg/lib. Extraction must make no network calls."
+              status=1
+            fi
+            if grep -nE '^\s+(http|dio|web_socket_channel):' "$pkg/pubspec.yaml"; then
+              echo "::error::A network package is listed in $pkg/pubspec.yaml."
+              status=1
+            fi
+          done
+          [ $status -eq 0 ] && echo "No network code found in: $(ls -d packages/shravya_extract*)"
+          exit $status
+
+  core:
+    # Shared extraction code (ST-03 task A). Pure Dart, so it also runs on
+    # Windows, like the developer's machine.
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: packages/shravya_extract_core
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: "3.14.0"
+      - run: dart pub get
+      - run: dart format --set-exit-if-changed .
+        if: matrix.os == 'ubuntu-latest'
+      - run: dart analyze --fatal-infos
+        if: matrix.os == 'ubuntu-latest'
+      - run: dart test
+
   test:
     # Linux runs every check. macOS runs the same tests on the Apple build of
     # PDFium, standing in for iOS until a real iPhone is available (spec 4.6).
@@ -39,19 +87,6 @@ jobs:
         if: matrix.os == 'ubuntu-latest'
       - run: dart analyze --fatal-infos
         if: matrix.os == 'ubuntu-latest'
-      - name: No network code in the package (spec 4.8, ADR 0001)
-        if: matrix.os == 'ubuntu-latest'
-        run: |
-          pattern='package:(http|dio|web_socket_channel)/|\b(HttpClient|WebSocket|RawSocket|SecureSocket|RawDatagramSocket)\b|Socket\.(connect|startConnect)'
-          if grep -rnE "$pattern" lib; then
-            echo "::error::Network code found in lib/. Extraction must make no network calls."
-            exit 1
-          fi
-          if grep -nE '^\s+(http|dio|web_socket_channel):' pubspec.yaml; then
-            echo "::error::A network package is listed in pubspec.yaml."
-            exit 1
-          fi
-          echo "No network code found."
       - run: dart test
 
   corpus:

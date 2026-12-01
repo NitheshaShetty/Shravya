@@ -5,7 +5,8 @@ import 'package:shravya_contracts/shravya_contracts.dart';
 import 'package:shravya_extract/shravya_extract.dart';
 import 'package:test/test.dart';
 
-import 'support/fake_extractor.dart' show RecordingSink;
+import 'package:shravya_extract_core/testing.dart' show RecordingSink;
+
 import 'support/pdf_fixtures.dart';
 
 const _docId = '3a7b9c1d-2e4f-4a6b-8c0d-1e2f3a4b5c6d';

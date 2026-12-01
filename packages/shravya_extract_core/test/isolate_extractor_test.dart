@@ -1,8 +1,8 @@
 import 'package:shravya_contracts/shravya_contracts.dart';
-import 'package:shravya_extract/shravya_extract.dart';
+import 'package:shravya_extract_core/shravya_extract_core.dart';
 import 'package:test/test.dart';
 
-import 'support/fake_extractor.dart';
+import 'package:shravya_extract_core/testing.dart';
 
 void main() {
   late IsolateExtractor runner;

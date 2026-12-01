@@ -1,6 +1,7 @@
 import 'package:meta/meta.dart';
 
-import '../text/normalize.dart';
+import 'package:shravya_extract_core/shravya_extract_core.dart';
+
 import 'pdfium_reader.dart';
 
 /// Characters kept for layout, and counts of what was dropped (plan 4.3).

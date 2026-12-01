@@ -1,5 +1,5 @@
 import 'package:shravya_contracts/shravya_contracts.dart';
-import 'package:shravya_extract/shravya_extract.dart';
+import 'package:shravya_extract_core/shravya_extract_core.dart';
 
 /// A stand-in extractor for interface tests. Behaviour comes from the input
 /// path, for example `fake:pages=45;failAt=30;delayMs=5`.

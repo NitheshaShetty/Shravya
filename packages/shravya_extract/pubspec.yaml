@@ -13,6 +13,8 @@ dependencies:
   pdfium_dart: ^0.4.4
   shravya_contracts:
     path: ../shravya_contracts
+  shravya_extract_core:
+    path: ../shravya_extract_core
   unorm_dart: ^0.3.4
 
 dev_dependencies:

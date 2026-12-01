@@ -3,14 +3,10 @@ import 'dart:io';
 import 'package:meta/meta.dart';
 import 'package:shravya_contracts/shravya_contracts.dart';
 
-import '../cancel.dart';
-import '../extractor.dart';
-import '../fingerprint.dart';
-import '../text/language.dart';
-import '../text/normalize.dart';
+import 'package:shravya_extract_core/shravya_extract_core.dart';
+
 import 'char_filter.dart';
 import 'layout/continues.dart';
-import 'layout/model.dart';
 import 'layout/page_layout.dart';
 import 'pdf_open.dart';
 import 'pdfium_reader.dart';
@@ -74,20 +70,50 @@ class PdfExtractor implements Extractor {
       await cancel?.checkpoint();
 
       final n = reader.pageCount;
-      final run = _Run(input, options, sink, n);
+      final styles = <String, BlockStyle>{};
+      final run = ChunkAssembler<BlockStyle>(
+        input: input,
+        options: options,
+        sink: sink,
+        onBlock: (id, style) => styles[id] = style!,
+      );
+      var unmapped = 0;
       for (var i = 0; i < n; i++) {
         await cancel?.checkpoint();
         final page = reader.page(i);
         final filtered = filterChars(page);
-        run.addPage(
-          label: reader.pageLabel(i),
-          blocks: layoutPage(page, filtered.chars),
-          unmapped: filtered.unmapped,
-        );
-        await run.flushReady(lastPageRead: i + 1);
+        unmapped += filtered.unmapped;
+        final blocks = <PendingBlock<BlockStyle>>[];
+        for (final b in layoutPage(page, filtered.chars)) {
+          final t = normalizeBlockText(b.text);
+          unmapped += t.unmapped;
+          if (t.text.isEmpty) continue;
+          blocks.add(
+            PendingBlock(
+              b.kind,
+              t.text,
+              extra: BlockStyle(
+                b.fontSize,
+                b.fontWeight,
+                headingLike: b.headingLike,
+              ),
+            ),
+          );
+        }
+        // Now that this page is known, decide `continues` for the one before.
+        final prev = run.lastPending;
+        if (prev != null) {
+          final at = continuationMarks([
+            [for (final b in prev.blocks) b.text],
+            [for (final b in blocks) b.text],
+          ]).first;
+          if (at != null) prev.blocks[at].continues = true;
+        }
+        run.addPage(label: reader.pageLabel(i), blocks: blocks);
+        await run.flush();
         onProgress?.call(ExtractionProgress(i + 1, n));
       }
-      await run.flushReady(lastPageRead: n, end: true);
+      await run.flush(end: true);
 
       final manifest = Manifest(
         schemaVersion: '1.0',
@@ -104,7 +130,7 @@ class PdfExtractor implements Extractor {
           name: pdfExtractorName,
           version: pdfExtractorVersion,
         ),
-        createdAt: _timestamp((clock ?? DateTime.now)().toUtc()),
+        createdAt: manifestTimestamp((clock ?? DateTime.now)().toUtc()),
         pageKind: PageKind.pdf,
         chunkPages: options.chunkPages,
         totals: Totals(pages: n, sections: 0, words: run.words),
@@ -131,12 +157,12 @@ class PdfExtractor implements Extractor {
       return PdfExtractionResult(
         manifest,
         ExtractionReport(
-          unmappedChars: run.unmapped,
+          unmappedChars: unmapped,
           pagesWithoutText: withoutText,
           likelyScanned: withoutText >= 0.8 * n,
           elapsed: sw.elapsed,
         ),
-        run.styles,
+        styles,
       );
     } on ExtractionException {
       await sink.abort();
@@ -147,136 +173,5 @@ class PdfExtractor implements Extractor {
     } finally {
       reader?.close();
     }
-  }
-}
-
-/// The metadata title when it is meaningful, else the file name without its
-/// extension (spec 4.5).
-String pickTitle(String? meta, String fileName) {
-  final t = meta?.trim() ?? '';
-  final lower = t.toLowerCase();
-  final useless =
-      t.isEmpty ||
-      lower == 'untitled' ||
-      lower.startsWith('untitled') ||
-      lower.startsWith('microsoft word - ') ||
-      lower.startsWith('microsoft powerpoint - ');
-  if (!useless) return t;
-  final dot = fileName.lastIndexOf('.');
-  final base = dot > 0 ? fileName.substring(0, dot) : fileName;
-  return base.isEmpty ? fileName : base;
-}
-
-String _timestamp(DateTime utc) =>
-    '${utc.toIso8601String().split('.').first.replaceAll('Z', '')}Z';
-
-/// One page after layout and normalisation.
-class _Page {
-  _Page(this.n, this.label, this.blocks, this.texts);
-  final int n;
-  final String? label;
-  final List<LayoutBlock> blocks;
-  final List<String> texts;
-  int? continuesAt;
-}
-
-/// State for one extraction: pages waiting to be sent, totals and styles.
-class _Run {
-  _Run(this.input, this.options, this.sink, this.pageCount);
-
-  final ExtractionInput input;
-  final ExtractionOptions options;
-  final ExtractionSink sink;
-  final int pageCount;
-
-  final List<_Page> _pending = [];
-  final List<PageInfo> pageInfos = [];
-  final List<TextChunk> sentChunks = [];
-  final Map<String, BlockStyle> styles = {};
-  final StringBuffer languageSample = StringBuffer();
-  int unmapped = 0;
-  int words = 0;
-  int _nextChunk = 1;
-
-  void addPage({
-    required String? label,
-    required List<LayoutBlock> blocks,
-    required int unmapped,
-  }) {
-    final n = pageInfos.length + 1;
-    final kept = <LayoutBlock>[];
-    final texts = <String>[];
-    for (final b in blocks) {
-      final t = normalizeBlockText(b.text);
-      this.unmapped += t.unmapped;
-      if (t.text.isEmpty) continue;
-      kept.add(b);
-      texts.add(t.text);
-      words += t.text.split(' ').length;
-      if (languageSample.length < 5000) languageSample.write('${t.text} ');
-    }
-    this.unmapped += unmapped;
-    pageInfos.add(
-      PageInfo(
-        n: n,
-        label: label,
-        hasText: kept.isNotEmpty,
-        blockCount: kept.length,
-      ),
-    );
-    final page = _Page(n, label, kept, texts);
-    // Now that this page is known, decide `continues` for the page before it.
-    if (_pending.isNotEmpty) {
-      final prev = _pending.last;
-      prev.continuesAt = continuationMarks([prev.texts, page.texts]).first;
-    }
-    _pending.add(page);
-  }
-
-  /// Sends every chunk whose pages are all read, and whose last page's
-  /// `continues` is decided (the next page has been read, or [end]).
-  Future<void> flushReady({required int lastPageRead, bool end = false}) async {
-    while (_pending.isNotEmpty) {
-      final first = (_nextChunk - 1) * options.chunkPages + 1;
-      final last = (_nextChunk * options.chunkPages).clamp(1, pageCount);
-      final ready = end || lastPageRead > last;
-      if (!ready || _pending.last.n < last) return;
-      final pages = _pending.where((p) => p.n <= last).toList();
-      _pending.removeWhere((p) => p.n <= last);
-      final chunk = TextChunk(
-        schemaVersion: '1.0',
-        documentId: input.documentId,
-        chunk: _nextChunk,
-        firstPage: first,
-        lastPage: last,
-        blocks: [
-          for (final p in pages)
-            for (var i = 0; i < p.blocks.length; i++) _block(p, i),
-        ],
-      );
-      if (options.validateOutput) sentChunks.add(chunk);
-      await sink.addChunk(chunk);
-      _nextChunk++;
-      if (pages.last.n >= pageCount) return;
-    }
-  }
-
-  Block _block(_Page p, int i) {
-    final id = 'p${p.n}-b${i + 1}';
-    final lb = p.blocks[i];
-    styles[id] = BlockStyle(
-      lb.fontSize,
-      lb.fontWeight,
-      headingLike: lb.headingLike,
-    );
-    return Block(
-      id: id,
-      kind: lb.kind,
-      text: p.texts[i],
-      page: p.n,
-      section: null,
-      role: BlockRole.body,
-      continues: p.continuesAt == i,
-    );
   }
 }

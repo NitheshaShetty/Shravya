@@ -2,7 +2,8 @@ import 'dart:io';
 
 import 'package:pdfium_dart/pdfium_dart.dart';
 
-import '../extractor.dart';
+import 'package:shravya_extract_core/shravya_extract_core.dart';
+
 import 'pdfium_reader.dart';
 
 /// Maps a PDFium open error to a spec 7 code (plan 4.8).

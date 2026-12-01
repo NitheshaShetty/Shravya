@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:shravya_extract/shravya_extract.dart';
+import 'package:shravya_extract_core/shravya_extract_core.dart';
 import 'package:test/test.dart';
 
 void main() {

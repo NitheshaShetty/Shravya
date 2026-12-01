@@ -1,6 +1,6 @@
 import 'package:test/test.dart';
 
-import '../tool/scoring.dart';
+import 'package:shravya_extract_core/corpus.dart';
 
 void main() {
   test('lcsLength', () {

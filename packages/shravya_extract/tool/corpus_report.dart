@@ -14,7 +14,7 @@ import 'dart:io';
 import 'package:shravya_contracts/shravya_contracts.dart';
 import 'package:shravya_extract/shravya_extract.dart';
 
-import 'scoring.dart';
+import 'package:shravya_extract_core/corpus.dart';
 
 const _corpus = '../../corpus';
 
