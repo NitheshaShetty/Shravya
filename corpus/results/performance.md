@@ -11,16 +11,34 @@ Measured with `tools/extract_bench`: release build, extractor 0.8.0, 6 PDFs,
 
 ## OnePlus Nord 5G (reference phone, Android 12) — G2
 
-**Pending.** The budgets must pass on this phone.
+Run on 2026-12-01 from the same release APK (`bench-0.8.0`, commit
+`65b3848`), installed without a PC. Numbers are read from the app's screen
+(`bench-nord.jpg`). **Every budget is met.**
 
 | PDF | Pages | First chunk | Total | Peak extra memory |
 |---|---:|---:|---:|---:|
-| fixture-120-pages | 120 | | | |
-| acl-n19-1423-bert | | | | |
-| irs-p17-federal-income-tax | | | | |
-| usgs-mineral-commodity-summaries-2024 | | | | |
-| nasa-systems-engineering-handbook | | | | |
-| libreoffice-7.4-getting-started | | | | |
+| fixture-120-pages | 120 | 0.18 s | 0.98 s | 0.8 MB |
+| acl-n19-1423-bert | 16 | 0.43 s | 0.43 s | 5.3 MB |
+| irs-p17-federal-income-tax | 142 | 1.15 s | 7.76 s | 9.1 MB |
+| usgs-mineral-commodity-summaries-2024 | 216 | 0.91 s | 5.46 s | 116.0 MB |
+| nasa-systems-engineering-handbook | 297 | 0.44 s | 5.33 s | 6.0 MB |
+| libreoffice-7.4-getting-started | 516 | 0.65 s | 5.83 s | 45.4 MB |
+
+| Budget | Worst on the Nord | Verdict |
+|---|---|---|
+| First chunk ≤ 2 s | 1.15 s (IRS) | PASS |
+| 120 pages ≤ 15 s | 0.98 s (fixture) | PASS |
+| Peak extra memory ≤ 150 MB | 116.0 MB (USGS) | PASS |
+
+- Times are about 1.4 to 1.5 times the Pixel's.
+- **Memory is the tightest budget.** The USGS report uses 77% of it. Memory
+  was higher than on the Pixel, not the same as expected: USGS +116 MB against
+  +95 MB, and LibreOffice +45 MB against +13 MB. A likely cause is the older
+  Android 12 memory allocator, which returns freed memory to the system more
+  slowly. Peak memory grows with what the pages contain (charts, maps), not
+  with page count. A PDF heavier than USGS could go over 150 MB. Follow-up:
+  look at what PDFium holds while it loads such pages, and add a corpus PDF
+  that is heavier still.
 
 ## Pixel 10a — G3
 
@@ -41,9 +59,7 @@ installed without a PC. Numbers are read from the app's screen
 - 120-page fixture: 0.70 s in total, against 15 s.
 - Memory: the USGS report peaks at +95 MB, the only file far above the rest
   (the others stay under 14 MB). It is within the 150 MB budget, but it is the
-  one to watch on the Nord. Peak memory depends on the PDF's content (the USGS
-  report has many charts and maps), not on CPU speed, so expect a similar
-  figure there.
+  one to watch on the Nord (where it reached +116 MB).
 
 ## iOS — G4
 

@@ -13,7 +13,7 @@ Linux and macOS comparison all passed.
 | 5 | An image-only page has `hasText: false` and no blocks | **Met** | Test "AC5: an image-only page has hasText false and no blocks". Also "a scanned document completes and is flagged likelyScanned". |
 | 6 | A paragraph across a page break is split, and the first half has `continues: true` | **Met** | Test "AC6: a paragraph across a page break is split, first half continues". D6 tests. Corpus: false continues 0.00 per 100 pages. |
 | 7 | The corpus exists with ground truth, and the section 6 thresholds are met | **Met** | 20 PDFs with hand-checked ground truth in `corpus/pdf`. All section 6 thresholds pass: completeness 99.7%, single-column order 100%, multi-column order 100%. History in `corpus/results/tuning.md`. |
-| 8 | Budgets met on the Nord (release build), recorded for the Pixel 10a, iOS correctness checked, iOS performance pending | **Partly met: Nord pending** | Pixel 10a recorded, and every budget is met (`corpus/results/performance.md`). **Nord: pending (G2).** iOS: see the note below. |
+| 8 | Budgets met on the Nord (release build), recorded for the Pixel 10a, iOS correctness checked, iOS performance pending | **Met** | Nord, release build: first chunk at most 1.15 s, 120 pages in 0.98 s, peak memory at most +116 MB, so every budget passes. Pixel 10a recorded, also passing. All in `corpus/results/performance.md`. iOS: see the note below. |
 | 9 | Never blocks the UI, cancel within 1 s, progress per page, no network | **Met** | `IsolateExtractor` runs all work in a background isolate. Tests: "cancel stops within 1 s, aborts, and never completes", "cancel mid-way through 1,000 pages, in the background isolate", "progress is reported once per page, 1 to N". CI step "No network code in the package". |
 | 10 | Each section 7 error comes from at least one test file | **Met** | Group "AC10: every error code": `pdf.corrupted` (not a PDF, truncated), `pdf.tooLarge` (bytes, pages), `pdf.encrypted` (qpdf fixture), `pdf.unsupported`, `extract.cancelled`. |
 
@@ -36,5 +36,4 @@ wording.
 
 ## Open before close-out
 
-- G2: Nord run. Criterion 8 depends on it.
-- H3: go or no-go on ADR 0001 (yours).
+- H3: go or no-go on ADR 0001 (yours), including accepting the iOS note above.

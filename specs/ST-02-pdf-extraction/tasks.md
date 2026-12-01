@@ -129,11 +129,11 @@ Nothing in groups C to H starts until A5 passes.
 ## G. Performance on devices
 
 - [x] **G1. Complete the bench app.** Bundle the 120-page fixture plus 5 corpus PDFs, including the longest. Measure, per file: time to the first chunk, total time, and peak RSS growth (sampled every 100 ms). Show the results and export them as JSON.
-- [ ] **G2. Run on the OnePlus Nord 5G, the reference phone. (you)** Release build, 3 runs each, record the median.
+- [x] **G2. Run on the OnePlus Nord 5G, the reference phone. (you)** Release build, 3 runs each, record the median.
   - **Check:** first chunk ≤ 2 s, 120 pages ≤ 15 s, memory ≤ 150 MB (spec 4.6).
 - [x] **G3. Run on the Pixel 10a. (you)** Record the numbers.
 - [x] **G4. iOS.** Correctness only: the package tests and corpus run on macOS in CI and match the Linux outputs. A run on a real iOS device and iOS performance are recorded as pending until a Mac or iPhone is available.
-- [ ] **G5. Results** go into `corpus/results/performance.md`.
+- [x] **G5. Results** go into `corpus/results/performance.md`.
 
 ## H. Tuning and the go or no-go check
 
@@ -147,7 +147,7 @@ Nothing in groups C to H starts until A5 passes.
 - [x] **I2. Package README.** What the package does, the interface, the setup prerequisites (C++ build tools on Windows), and how to run the corpus and the bench app.
 - [x] **I3. Full local and CI run.** Format, analyze, test and the corpus report.
   - **Check:** all green.
-- [ ] **I4. Verify against spec section 8** (drafted in `verification.md`; criterion 8 waits for G2), acceptance criteria 1 to 10, with evidence (test name, report line or performance file).
+- [x] **I4. Verify against spec section 8** (see `verification.md`), acceptance criteria 1 to 10, with evidence (test name, report line or performance file).
 - [ ] **I5. Close out.** Set ST-02 to **Done** in `docs/story.md` and in the spec, plan and tasks headers. Note issue #8 as partly done (PDF only; DOCX and TXT remain). Push.
 
 ---
