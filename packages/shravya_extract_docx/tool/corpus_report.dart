@@ -19,12 +19,25 @@ import 'package:shravya_extract_docx/shravya_extract_docx.dart';
 
 const _corpus = '../../corpus';
 
-Future<void> main() async {
+/// `--drafts OUT.md`: score against the unchecked drafts and write the
+/// report to OUT.md instead of corpus/results (for checking the drafts).
+Future<void> main(List<String> args) async {
+  final i = args.indexOf('--drafts');
+  final drafts = i >= 0;
   final committed = await _runSet(
     dir: '$_corpus/docx',
-    truthDir: '$_corpus/docx/ground-truth',
-    title: 'DOCX corpus report (committed files)',
+    truthDir: drafts
+        ? '$_corpus/docx/ground-truth/drafts'
+        : '$_corpus/docx/ground-truth',
+    title: drafts
+        ? 'DOCX corpus report (UNCHECKED DRAFTS)'
+        : 'DOCX corpus report (committed files)',
   );
+  if (drafts) {
+    File(args[i + 1]).writeAsStringSync(committed);
+    stdout.writeln(committed);
+    return;
+  }
   File('$_corpus/results/docx-report.md')
     ..createSync(recursive: true)
     ..writeAsStringSync(committed);
@@ -142,18 +155,17 @@ Future<String> _runSet({
     if (script == 'latin') valid++;
     final counts = auto.result.counts;
 
-    var fileOnPage = 0, filePassages = 0, fileWithin = 0, fileEst = 0;
+    var fileOnPage = 0, filePaged = 0, fileWithin = 0, fileEst = 0;
     for (final p in (truth?['pages'] as List? ?? const []).cast<Map>()) {
       final paragraphs = (p['paragraphs'] as List).cast<String>();
       final page = p['page'] as int?;
-      final source = p['pageSource'] as String? ?? 'word';
       passages++;
-      filePassages++;
       final c = completeness(paragraphs.join(' '), auto.allText);
       complete += c;
       if (readingOrderOk(paragraphs, auto.allText)) orderOk++;
       if (page == null) continue;
-      if (source == 'word' && auto.result.usedWordLayout) {
+      filePaged++;
+      if (auto.result.usedWordLayout) {
         wordPassages++;
         final ok =
             completeness(paragraphs.join(' '), auto.pageText(page)) >= 0.9;
@@ -167,7 +179,7 @@ Future<String> _runSet({
           );
         }
       }
-      if (source == 'word') {
+      {
         estPassages++;
         fileEst++;
         final got = est.bestPage(paragraphs);
@@ -189,7 +201,7 @@ Future<String> _runSet({
     rows.writeln(
       '| $name | ${wordPages ?? '-'} | ${auto.result.manifest.totals.pages}'
       '${auto.result.usedWordLayout ? '' : ' (est.)'} | $estPages | $countCell | '
-      '${filePassages == 0 ? '-' : '$fileOnPage/$filePassages'} | '
+      '${filePaged == 0 ? '-' : '$fileOnPage/$filePaged'} | '
       '${fileEst == 0 ? '-' : '$fileWithin/$fileEst'} | '
       '${auto.result.manifest.totals.words} | ${auto.ms + est.ms} | '
       'fn ${counts.footnotes}, eq ${counts.equations}, img ${counts.images} |',

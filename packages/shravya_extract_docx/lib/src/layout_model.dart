@@ -10,7 +10,13 @@ class LayoutTuning {
     this.lineHeightFactor = 1.17,
     this.cellPaddingPt = 10.8,
     this.rowPaddingPt = 2,
+    this.missingMarkFactor = 1.5,
   });
+
+  /// With Word's layout: when the text since the last page start is
+  /// estimated at more than this many pages, Word left out a mark (it does
+  /// not always record one), so a new page starts.
+  final double missingMarkFactor;
 
   /// Average character width as a share of the font size.
   final double latinCharEm;

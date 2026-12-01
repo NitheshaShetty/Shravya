@@ -89,14 +89,21 @@ class BlockBuilder {
   /// Characters dropped by normalisation as unmapped (should stay 0 for DOCX).
   int unmapped = 0;
 
+  /// A section end waiting for the text boxes anchored in the paragraph
+  /// that ends the section: they are on that section's last page.
+  XmlElement? _pendingSection;
+
   Iterable<DocEvent> events(BodyItem item) sync* {
+    final isBox = item is ParaItem && item.inTextBox;
+    if (!isBox && _pendingSection != null) {
+      yield SectionEnd(_pendingSection!, isFinal: false);
+      _pendingSection = null;
+    }
     switch (item) {
       case ParaItem():
         yield _paragraph(item);
         final sect = item.sectPr;
-        if (sect != null && !item.inTextBox) {
-          yield SectionEnd(sect, isFinal: false);
-        }
+        if (sect != null && !item.inTextBox) _pendingSection = sect;
       case TableItem():
         yield* _table(item);
       case FinalSection():

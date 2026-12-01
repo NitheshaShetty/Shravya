@@ -64,6 +64,9 @@ class Paginator {
   /// A picture with no text: content on the page (Word marks the next page).
   bool _picture = false;
 
+  /// With Word's layout: estimated height of paragraph text on this page.
+  double _textUsed = 0;
+
   void add(DocEvent e) {
     switch (e) {
       case SectionEnd():
@@ -155,6 +158,17 @@ class Paginator {
       final h = b.cells != null
           ? model.blockHeight(b, _props)
           : model.paragraphHeight(b, text, _props);
+      // Word doesn't always record a mark: when far more than a page has
+      // built up since the last page start, start one here.
+      // Only paragraph text counts: table heights are estimated less well,
+      // and Word marks table rows reliably.
+      if (b.cells == null) {
+        if (_hasText &&
+            _textUsed + h > model.tuning.missingMarkFactor * _height) {
+          _newPage(_Start.overflow);
+        }
+        _textUsed += h;
+      }
       _put(b, text, continues: continues, height: h, keepNext: false);
       return;
     }
@@ -250,6 +264,7 @@ class Paginator {
     pages++;
     _page.clear();
     _used = 0;
+    _textUsed = 0;
     _picture = false;
   }
 }

@@ -212,6 +212,19 @@ void main() {
       ]);
     });
 
+    test('text boxes anchored in the last paragraph of a section stay on its '
+        'last page', () {
+      final pages = paginate(
+        p('Cover title') +
+            para(textBox([p('Cover box text')]), sectPr: sectPr()) +
+            p('Page two'),
+      );
+      expect(texts(pages), [
+        ['Cover title', 'Cover box text'],
+        ['Page two'],
+      ]);
+    });
+
     test('odd-page sections add no blank filler page', () {
       final pages = paginate(p('A') + sectionEnd(type: 'oddPage') + p('B'));
       expect(pages.length, 2);
@@ -344,6 +357,18 @@ void main() {
         expect(pages.first.first.text, 'Entry 1');
       },
     );
+
+    test('a page Word left unmarked is recovered when the gap is large', () {
+      // About three pages of paragraphs with a mark only at the start of
+      // the last one: Word left two page starts out.
+      final body = [
+        for (var i = 1; i <= 90; i++) p('Line $i of a long stretch of text.'),
+        para(renderedBreak + run('Marked page')),
+      ].join();
+      final pages = paginate(body, rendered: true);
+      expect(pages.length, greaterThanOrEqualTo(3));
+      expect(pages.last.single.text, 'Marked page');
+    });
 
     test('estimate mode ignores rendered breaks', () {
       final pages = paginate(p('A') + para(renderedBreak + run('B')));

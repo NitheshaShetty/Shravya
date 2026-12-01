@@ -422,7 +422,9 @@ class _Reader {
         if (_paras.isNotEmpty) _paras.last.pPr = el;
       case 'rPr':
         // Run properties; a paragraph mark's rPr sits inside pPr instead.
-        _runHidden = _on(_child(el, 'vanish')) || _on(_child(el, 'webHidden'));
+        // Only `vanish` hides text on the page. `webHidden` hides it in web
+        // layout view alone (Word uses it for contents page numbers).
+        _runHidden = _on(_child(el, 'vanish'));
         final sz = double.tryParse(_val(_child(el, 'sz')) ?? '');
         _runPt = sz == null ? null : sz / 2;
         if (_runPt != null && _paras.isNotEmpty) {

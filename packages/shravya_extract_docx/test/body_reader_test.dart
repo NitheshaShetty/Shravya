@@ -48,6 +48,18 @@ void main() {
     );
   });
 
+  test('webHidden text is kept (hidden only in web layout view)', () {
+    expect(
+      texts(
+        para(
+          '${run('Introduction')}$tab'
+          '<w:r><w:rPr><w:webHidden/></w:rPr><w:t>9</w:t></w:r>',
+        ),
+      ),
+      ['Introduction 9'],
+    );
+  });
+
   test('tracked changes: insertions kept, deletions dropped', () {
     expect(
       texts(para(run('Keep ') + deleted('gone ') + inserted(run('added')))),

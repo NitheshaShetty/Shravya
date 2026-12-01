@@ -157,7 +157,10 @@ The same reference phone and release-build method as ST-02.
 | With tracked changes or text boxes | 1 each |
 | In Hindi or another Indic script | 1 (reported only, as in ST-02) |
 
-**Ground truth:** for each file, 3 sample passages, each with the expected text in order and the expected page. The expected page comes from Word's last layout in the file. For files without one, the page is checked by opening the file in Word or LibreOffice.
+**Ground truth:** for each file, 3 sample passages, each with the expected text in order and, where it can be known, the expected page.
+
+- **Expected pages come only from Word's own record, and only where it is unambiguous** (decided 2026-12-01). Without Word, the only record of Word's pages is the marks Word saves (`w:lastRenderedPageBreak`), and Word leaves gaps: no marks inside a table of contents, and marks inside table rows that don't map one to one onto pages. So a passage gets an expected page only when every page boundary between it and one end of the document is a plain one (a mark or page break between ordinary paragraphs, with no table holding marks and no table of contents in between). It is then counted from the start, or back from Word's saved page count.
+- **LibreOffice's rendering** checks the passages' text and order, and is a sanity check on pages. It never defines the expected page, because its layout differs from Word's.
 
 **Thresholds:**
 
@@ -167,7 +170,8 @@ The same reference phone and release-build method as ST-02.
 | Reading order correct on sample passages | 100% |
 | Headings with a heading style marked `heading`, with the right level | 100% |
 | Explicit page breaks respected | 100% |
-| Pages where the file has Word's layout: sample passage on Word's page | 100% |
+| **Word's layout, total:** page count within 2% of Word's saved page count, on files where that count is plausible (at most about 1,000 words a page) | All such files, misses listed |
+| **Word's layout, passages:** sample passage with an expected page on that page | 100% |
 | **Estimated pages** (the same Word-saved files, with Word's layout ignored): sample passage within ±1 page of Word's page | ≥ 80% |
 | Estimated total page count within 10% of Word's | ≥ 80% of files |
 | Output passes ST-01 validation | 100% of files |
