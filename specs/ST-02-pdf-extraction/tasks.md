@@ -132,7 +132,7 @@ Nothing in groups C to H starts until A5 passes.
 - [ ] **G2. Run on the OnePlus Nord 5G, the reference phone. (you)** Release build, 3 runs each, record the median.
   - **Check:** first chunk ≤ 2 s, 120 pages ≤ 15 s, memory ≤ 150 MB (spec 4.6).
 - [ ] **G3. Run on the Pixel 10a. (you)** Record the numbers.
-- [ ] **G4. iOS.** Correctness only: the package tests and corpus run on macOS in CI and match the Linux outputs. A run on a real iOS device and iOS performance are recorded as pending until a Mac or iPhone is available.
+- [x] **G4. iOS.** Correctness only: the package tests and corpus run on macOS in CI and match the Linux outputs. A run on a real iOS device and iOS performance are recorded as pending until a Mac or iPhone is available.
 - [ ] **G5. Results** go into `corpus/results/performance.md`.
 
 ## H. Tuning and the go or no-go check
@@ -143,8 +143,8 @@ Nothing in groups C to H starts until A5 passes.
 
 ## I. Finish
 
-- [ ] **I1. No-network check.** A CI step fails if `pkg/lib` imports `package:http`, `dart:io`'s `HttpClient`, or `WebSocket`.
-- [ ] **I2. Package README.** What the package does, the interface, the setup prerequisites (C++ build tools on Windows), and how to run the corpus and the bench app.
+- [x] **I1. No-network check.** A CI step fails if `pkg/lib` imports `package:http`, `dart:io`'s `HttpClient`, or `WebSocket`.
+- [x] **I2. Package README.** What the package does, the interface, the setup prerequisites (C++ build tools on Windows), and how to run the corpus and the bench app.
 - [ ] **I3. Full local and CI run.** Format, analyze, test and the corpus report.
   - **Check:** all green.
 - [ ] **I4. Verify against spec section 8**, acceptance criteria 1 to 10, with evidence (test name, report line or performance file).
