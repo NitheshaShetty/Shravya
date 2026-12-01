@@ -1,39 +1,117 @@
-<!--
-This README describes the package. If you publish this package to pub.dev,
-this README's contents appear on the landing page for your package.
+# shravya_extract
 
-For information about how to write a good package README, see the guide for
-[writing package pages](https://dart.dev/tools/pub/writing-package-pages).
+On-device document extraction for Shravya. It turns a PDF into an ST-01
+document map (`shravya_contracts`): a manifest plus text chunks of 20 pages,
+with blocks in reading order, page labels and headings.
 
-For general information about developing packages, see the Dart guide for
-[creating packages](https://dart.dev/tools/pub/create-packages)
-and the Flutter guide for
-[developing packages and plugins](https://flutter.dev/to/develop-packages).
--->
+- **Engine:** PDFium, through `pdfium_dart`. It is the same engine on Android,
+  iOS and desktop, so results match on every platform (ADR 0001).
+- **No network.** The package never makes network calls. A CI step fails if
+  network code or a network package appears.
+- **Off the UI thread.** `IsolateExtractor` runs all PDFium and layout work in
+  one background isolate.
+- **Version:** the extractor version is in `pdfExtractorVersion` and recorded
+  in every manifest.
 
-TODO: Put a short description of the package here that helps potential users
-know whether this package might be useful for them.
+Spec, plan and tasks: `specs/ST-02-pdf-extraction/`.
 
-## Features
-
-TODO: List what your package can do. Maybe include images, gifs, or videos.
-
-## Getting started
-
-TODO: List prerequisites and provide or point to information on how to
-start using the package.
-
-## Usage
-
-TODO: Include short and useful examples for package users. Add longer examples
-to `/example` folder.
+## Interface
 
 ```dart
-const like = 'sample';
+abstract interface class Extractor {
+  Future<ExtractionResult> extract(
+    ExtractionInput input,      // path, fileName, documentId
+    ExtractionSink sink, {      // addChunk, complete, abort
+    ExtractionOptions options,  // maxBytes, maxPages, chunkPages, validateOutput
+    CancelToken? cancel,
+    void Function(ExtractionProgress progress)? onProgress,
+  });
+}
 ```
 
-## Additional information
+- Chunks go to `sink.addChunk` in order, as soon as each one is ready. Then
+  `sink.complete(manifest)` is called. On an error or cancel, `sink.abort()`
+  is called and an `ExtractionException` is thrown.
+- Error codes are in `ExtractionErrors`: `pdf.encrypted`, `pdf.corrupted`,
+  `pdf.unsupported`, `pdf.tooLarge`, `extract.cancelled`, and
+  `extract.internal` for bugs.
+- `ExtractionResult.report` gives the count of unmapped characters, pages
+  without text, `likelyScanned` and the elapsed time.
+- Progress is reported once per page. A cancel is seen within 1 second.
 
-TODO: Tell users more about the package: where to find more information, how to
-contribute to the package, how to file issues, what response they can expect
-from the package authors, and more.
+### Usage
+
+```dart
+// Top level, because it runs inside the worker isolate.
+Extractor pdfFactory() => const PdfExtractor();
+
+final runner = IsolateExtractor(pdfFactory);
+final cancel = CancelToken();
+
+final result = await runner.extract(
+  ExtractionInput(path: path, fileName: 'report.pdf', documentId: uuid),
+  mySink,
+  cancel: cancel,
+  onProgress: (p) => print(p), // "page 3 of 120"
+);
+
+await runner.close(); // when the app no longer needs it
+```
+
+Jobs run one at a time, in the order they were started, because PDFium is not
+thread-safe.
+
+## Setup
+
+- **Dart SDK** 3.14 or newer.
+- `pdfium_dart` compiles a small native helper when it builds:
+  - **Windows:** needs Visual Studio Build Tools with the **"Desktop
+    development with C++"** workload. Without it, `dart test` fails to build,
+    and the tests can only run in CI.
+  - **Linux and macOS:** the system compiler is enough.
+  - **Android and iOS (Flutter apps):** add `pdfium_flutter` to the app. It
+    packages PDFium into the app build. This package doesn't need it.
+- The encrypted-PDF test needs `qpdf` to make its fixture. Without it, that
+  test is skipped. The Linux CI job installs it.
+
+## Checks
+
+From `packages/shravya_extract`:
+
+```sh
+dart pub get
+dart format --set-exit-if-changed .
+dart analyze --fatal-infos
+dart test
+```
+
+CI (`.github/workflows/extract.yml`) runs these on Linux and macOS. The macOS
+run uses the Apple build of PDFium, standing in for iOS.
+
+## Corpus report
+
+The quality report checks the extractor against hand-checked ground truth for
+the PDFs in `corpus/pdf`, using the thresholds in spec section 6.
+
+```sh
+dart run tool/corpus_report.dart
+```
+
+- The report goes to `corpus/results/report.md`. The extracted text of each
+  checked page goes to `corpus/results/extracted/`.
+- Your own PDFs can go in `corpus/local`, which git ignores. They are
+  reported to `corpus/local/report.md` and never leave your machine.
+- `dart run tool/draft_ground_truth.dart` drafts ground truth (with
+  `pdftotext` from poppler) for PDFs that have none yet. Check every draft
+  against the page images before you commit it.
+- CI runs the report on Linux and macOS, uploads the Linux one as the
+  `corpus-report` artifact, and fails if the macOS text differs from Linux on
+  any page.
+- The tuning history is in `corpus/results/tuning.md`.
+
+## Benchmark on a phone
+
+`tools/extract_bench` is a Flutter app that runs this extractor on 6 PDFs in a
+release build. It measures time to the first chunk, total time and peak
+memory, as the median of 3 runs. See `tools/extract_bench/README.md`.
+Results go in `corpus/results/performance.md`.

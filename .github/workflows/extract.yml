@@ -39,12 +39,31 @@ jobs:
         if: matrix.os == 'ubuntu-latest'
       - run: dart analyze --fatal-infos
         if: matrix.os == 'ubuntu-latest'
+      - name: No network code in the package (spec 4.8, ADR 0001)
+        if: matrix.os == 'ubuntu-latest'
+        run: |
+          pattern='package:(http|dio|web_socket_channel)/|\b(HttpClient|WebSocket|RawSocket|SecureSocket|RawDatagramSocket)\b|Socket\.(connect|startConnect)'
+          if grep -rnE "$pattern" lib; then
+            echo "::error::Network code found in lib/. Extraction must make no network calls."
+            exit 1
+          fi
+          if grep -nE '^\s+(http|dio|web_socket_channel):' pubspec.yaml; then
+            echo "::error::A network package is listed in pubspec.yaml."
+            exit 1
+          fi
+          echo "No network code found."
       - run: dart test
 
   corpus:
     # Quality report over the real-PDF corpus (spec section 6), plus drafts of
     # ground truth for PDFs that don't have any yet (made with pdftotext).
-    runs-on: ubuntu-latest
+    # macOS runs the same report on the Apple build of PDFium; the compare job
+    # checks its extracted text matches Linux exactly (iOS correctness, G4).
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
     defaults:
       run:
         working-directory: packages/shravya_extract
@@ -54,10 +73,13 @@ jobs:
         with:
           sdk: "3.14.0"
       - run: sudo apt-get install -y poppler-utils
+        if: matrix.os == 'ubuntu-latest'
       - run: dart pub get
       - run: dart run tool/corpus_report.dart
       - run: dart run tool/draft_ground_truth.dart
+        if: matrix.os == 'ubuntu-latest'
       - name: Render each drafted page as an image, for checking the drafts
+        if: matrix.os == 'ubuntu-latest'
         working-directory: corpus/pdf
         run: |
           mkdir -p ground-truth/drafts/pages
@@ -69,6 +91,7 @@ jobs:
             done
           done
       - uses: actions/upload-artifact@v4
+        if: matrix.os == 'ubuntu-latest'
         with:
           name: corpus-report
           path: |
@@ -76,3 +99,28 @@ jobs:
             ${{ github.workspace }}/corpus/results/extracted/
             ${{ github.workspace }}/corpus/pdf/ground-truth/drafts/
           if-no-files-found: ignore
+      - name: Keep the extracted text for the Linux and macOS comparison
+        uses: actions/upload-artifact@v4
+        with:
+          name: corpus-extracted-${{ matrix.os }}
+          path: ${{ github.workspace }}/corpus/results/extracted/
+
+  compare:
+    # iOS correctness stand-in (task G4): the Apple build of PDFium must give
+    # exactly the same text as Linux on every checked corpus page.
+    needs: corpus
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: corpus-extracted-ubuntu-latest
+          path: linux
+      - uses: actions/download-artifact@v4
+        with:
+          name: corpus-extracted-macos-latest
+          path: macos
+      - name: Linux and macOS outputs match
+        run: |
+          echo "Pages compared: $(ls linux | wc -l)"
+          diff -r linux macos
+          echo "macOS output matches Linux on every page."
