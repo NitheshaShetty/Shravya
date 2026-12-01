@@ -17,3 +17,17 @@ Every file is public domain or under an open licence that allows redistribution 
 | ntrs-20030068081-grc-aeronautics-slides.pdf | slides | *NASA GRC/Aeronautics Overview*, NTRS 20030068081. https://ntrs.nasa.gov/api/citations/20030068081/downloads/20030068081.pdf | NTRS: GOV_PUBLIC_USE_PERMITTED |
 | ntrs-19810009433-tech-briefs-index-1979-scanned.pdf | scanned | *NASA Tech Briefs Index, 1979*, NTRS 19810009433. https://ntrs.nasa.gov/api/citations/19810009433/downloads/19810009433.pdf | NTRS: GOV_PUBLIC_USE_PERMITTED |
 | hi-wikipedia-mahatma-gandhi.pdf | indic (Hindi) | Hindi Wikipedia article महात्मा गांधी, PDF export. https://hi.wikipedia.org/wiki/महात्मा_गांधी | CC BY-SA 4.0, Wikipedia contributors |
+
+## Held-out batch (added 2026-12-01, after tuning at extractor 0.7.1)
+
+These were added **after** the layout was tuned, and no extraction code changed before they were first scored. Their scores are the held-out check for the go or no-go decision (tasks H2, H3).
+
+| File | Category | Source | Licence |
+|---|---|---|---|
+| irs-p17-federal-income-tax.pdf | book (2 columns) | IRS Publication 17, *Your Federal Income Tax*. https://www.irs.gov/pub/irs-pdf/p17.pdf | US Government work |
+| irs-p15-employers-tax-guide.pdf | manual | IRS Publication 15, *Employer's Tax Guide*. https://www.irs.gov/pub/irs-pdf/p15.pdf | US Government work |
+| irs-p334-small-business.pdf | manual | IRS Publication 334, *Tax Guide for Small Business*. https://www.irs.gov/pub/irs-pdf/p334.pdf | US Government work |
+| usgs-mineral-commodity-summaries-2024.pdf | report | USGS, *Mineral Commodity Summaries 2024*. https://pubs.usgs.gov/periodicals/mcs2024/mcs2024.pdf | US Government work |
+| acl-2022-long-1.pdf | paper (2 columns) | Modarressi et al., *AdapLeR: Speeding up Inference by Adaptive Length Reduction*, ACL 2022. https://aclanthology.org/2022.acl-long.1.pdf | CC BY 4.0 |
+| acl-2023-long-1.pdf | paper (2 columns) | *One Cannot Stand for Everyone! Leveraging Multiple User Simulators to train Task-oriented Dialogue Systems*, ACL 2023. https://aclanthology.org/2023.acl-long.1.pdf | CC BY 4.0 |
+| hi-wikipedia-taj-mahal.pdf | indic (Hindi) | Hindi Wikipedia article ताज महल, PDF export. https://hi.wikipedia.org/wiki/ताज_महल | CC BY-SA 4.0, Wikipedia contributors |
