@@ -6,8 +6,8 @@
 | **PRD** | 8.2, 8.3, 8.7.1 (Page definition by file type), 10, 11 (Performance) |
 | **Depends on** | [ST-01](../ST-01-document-map-contract/spec.md), Done: the document map contract. [ST-02](../ST-02-pdf-extraction/spec.md), Done: the `Extractor` interface, the isolate runner and the corpus tools. |
 | **Decision it follows** | [ADR 0001](../../docs/decisions/0001-on-device-extraction.md), confirmed by ST-02: extraction runs on the device. |
-| **Status** | Spec: draft, for review |
-| **Next** | plan.md, after this spec is approved |
+| **Status** | Spec: approved 2026-12-01 |
+| **Next** | [plan.md](plan.md) |
 
 ## 1. Why
 
@@ -203,11 +203,11 @@ Flag, not an error: `likelyScanned` is set when the document contains images but
 
 ## 9. Open questions
 
-| # | Question | Proposed answer |
+| # | Question | Answer |
 |---|---|---|
-| Q1 | Should tables be read row by row, or skipped with a note? (Story acceptance criteria, ST-01 Q2.) | **Read row by row** (4.4). Tables in proposals and reports often hold content that matters, and the map already supports `tableRow`. ST-06 or a later setting can let users skip them. |
-| Q2 | Should footnotes and endnotes be read? Where? | **Not in ST-03.** Read in place, they interrupt the sentence. Read at the end of the page, they break the "one passage, one page" rule. Count them in the report. Decide in ST-06 alongside the reference role. |
-| Q3 | Should list numbers be spoken ("3. Install the app")? Word computes them and they aren't stored as text. | **Yes, for numbered lists:** include the number as Word would display it (1., a), i.), so steps keep their meaning. Bullets are dropped. Unusual number formats fall back to no number. |
-| Q4 | Should heading blocks be marked `heading` here, when ST-02 left that to ST-05? | **Yes.** Unlike in a PDF, Word headings come from explicit styles and are exact. ST-05 still builds the section list. |
-| Q5 | Should Word's last page layout be used, given it reflects the author's computer and may be out of date? | **Yes.** It is the closest available match to what the user sees in Word. Where it is missing, pages are estimated. The UI calls all DOCX pages approximate either way. |
-| Q6 | What about a file that is mostly a pasted PDF or scanned images? | Treated like a scanned PDF: `likelyScanned`, and ST-07 explains it. No OCR (future phase). |
+| Q1 | Should tables be read row by row, or skipped with a note? (Story acceptance criteria, ST-01 Q2.) | **Decided:** **Read row by row** (4.4). Tables in proposals and reports often hold content that matters, and the map already supports `tableRow`. ST-06 or a later setting can let users skip them. |
+| Q2 | Should footnotes and endnotes be read? Where? | **Decided:** **Not in ST-03.** Read in place, they interrupt the sentence. Read at the end of the page, they break the "one passage, one page" rule. Count them in the report. Decide in ST-06 alongside the reference role. |
+| Q3 | Should list numbers be spoken ("3. Install the app")? Word computes them and they aren't stored as text. | **Decided:** **Yes, for numbered lists:** include the number as Word would display it (1., a), i.), so steps keep their meaning. Bullets are dropped. Unusual number formats fall back to no number. |
+| Q4 | Should heading blocks be marked `heading` here, when ST-02 left that to ST-05? | **Decided:** **Yes.** Unlike in a PDF, Word headings come from explicit styles and are exact. ST-05 still builds the section list. |
+| Q5 | Should Word's last page layout be used, given it reflects the author's computer and may be out of date? | **Decided:** **Yes.** It is the closest available match to what the user sees in Word. Where it is missing, pages are estimated. The UI calls all DOCX pages approximate either way. |
+| Q6 | What about a file that is mostly a pasted PDF or scanned images? | **Decided:** Treated like a scanned PDF: `likelyScanned`, and ST-07 explains it. No OCR (future phase). |
