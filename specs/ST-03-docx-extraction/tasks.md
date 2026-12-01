@@ -31,13 +31,18 @@ ST-02 must behave exactly as before. No DOCX code lands until A5 passes.
   - Point the no-network step at every package's `lib/`.
   - The `extract.yml` path filters include `packages/shravya_extract_core/**`.
   - **Done 2026-12-01:** `core` job on Linux and Windows; one no-network job checks every `packages/shravya_extract*`, verified to fail on a planted `HttpClient`.
-- [ ] **A5. Gate: ST-02 is unchanged.**
+- [x] **A5. Gate: ST-02 is unchanged.** (iOS build pending a macOS runner)
   - **Check:**
     - All `pdf/` tests are green on Linux and macOS.
     - `core/` tests are green on Linux and Windows, and run locally on this PC.
     - The corpus report is identical to the last one (`report.md` and every `extracted/` file, compared byte for byte, apart from the timing column).
     - The macOS comparison job is green.
     - The bench app still builds (`bench-ios` and a local `flutter build apk`).
+
+  - **Result 2026-12-01:** passed apart from the iOS build.
+    - `core` green on Linux and Windows (and locally on this PC); PDF tests green on Linux and macOS (after making PDF test files run one at a time: PDFium crashed when two test files used it at once).
+    - Corpus report identical to ST-02's last run: all 32 extracted pages byte for byte, and `report.md` apart from timing. macOS comparison green.
+    - Bench app: Android release build succeeds locally. `bench-ios` never got a macOS runner in 4 attempts (queued, then cancelled after 15 minutes); re-run it when a runner is free. The bench app's own code is unchanged.
 
 ## B. DOCX package and container
 
