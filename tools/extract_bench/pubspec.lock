@@ -353,7 +353,7 @@ packages:
     source: hosted
     version: "0.2.1"
   shravya_contracts:
-    dependency: transitive
+    dependency: "direct main"
     description:
       path: "../../packages/shravya_contracts"
       relative: true

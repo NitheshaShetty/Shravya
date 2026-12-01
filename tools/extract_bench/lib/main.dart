@@ -1,13 +1,36 @@
-// ST-02 spike bench (tasks A4, A5): extract a bundled PDF with PDFium in a
-// background isolate and show what came back and how long it took.
+// ST-02 extraction benchmark (tasks G1 to G3).
+//
+// Runs the real PDF extractor, in its background isolate, on bundled PDFs in
+// a release build, and measures for each file (median of 3 runs):
+// - time until the first 20-page chunk is ready (spec 4.6: <= 2 s);
+// - total time (120 pages: <= 15 s);
+// - peak extra memory while extracting, sampled every 100 ms (<= 150 MB).
+//
+// Results are shown on screen and printed to the log as one JSON line
+// starting with SHRAVYA_BENCH, so they can be read with `adb logcat`.
+import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
-import 'dart:isolate';
 
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shravya_contracts/shravya_contracts.dart';
 import 'package:shravya_extract/shravya_extract.dart';
 
 void main() => runApp(const BenchApp());
+
+/// Created inside the worker isolate, so it must be top level.
+Extractor pdfFactory() => const PdfExtractor();
+
+const benchFiles = [
+  'fixture-120-pages.pdf',
+  'acl-n19-1423-bert.pdf',
+  'irs-p17-federal-income-tax.pdf',
+  'usgs-mineral-commodity-summaries-2024.pdf',
+  'nasa-systems-engineering-handbook.pdf',
+  'libreoffice-7.4-getting-started.pdf',
+];
+const runsPerFile = 3;
 
 class BenchApp extends StatelessWidget {
   const BenchApp({super.key});
@@ -20,42 +43,62 @@ class BenchApp extends StatelessWidget {
   );
 }
 
-/// What the background isolate sends back.
-class SpikeResult {
-  SpikeResult(this.pageCount, this.firstPageText, this.openMs, this.textMs);
-  final int pageCount;
-  final String firstPageText;
-  final int openMs;
-  final int textMs;
-}
+/// Counts chunks and notes when the first one arrives.
+class _TimingSink implements ExtractionSink {
+  _TimingSink(this.clock);
+  final Stopwatch clock;
+  Duration? firstChunk;
+  int chunks = 0;
 
-/// Runs in a background isolate: PDFium never touches the UI thread.
-SpikeResult extractSpike(String path) {
-  final sw = Stopwatch()..start();
-  final reader = PdfiumReader.open(path);
-  final openMs = sw.elapsedMilliseconds;
-  try {
-    var first = '';
-    for (var i = 0; i < reader.pageCount; i++) {
-      final t = reader.text(i);
-      if (i == 0) first = t;
-    }
-    return SpikeResult(
-      reader.pageCount,
-      first,
-      openMs,
-      sw.elapsedMilliseconds - openMs,
-    );
-  } finally {
-    reader.close();
+  @override
+  Future<void> addChunk(TextChunk chunk) async {
+    firstChunk ??= clock.elapsed;
+    chunks++;
   }
+
+  @override
+  Future<void> complete(Manifest manifest) async {}
+
+  @override
+  Future<void> abort() async {}
 }
 
-/// Starts the isolate from top level, so the closure captures only [path].
-/// A closure created inside the State would capture the widget tree, which
-/// can't be sent to another isolate.
-Future<SpikeResult> runSpikeInBackground(String path) =>
-    Isolate.run(() => extractSpike(path));
+class RunResult {
+  RunResult(this.firstChunkMs, this.totalMs, this.peakGrowthMb, this.pages);
+  final int firstChunkMs;
+  final int totalMs;
+  final double peakGrowthMb;
+  final int pages;
+}
+
+class FileResult {
+  FileResult(this.name, this.runs);
+  final String name;
+  final List<RunResult> runs;
+
+  int _median(List<int> v) => (List.of(v)..sort())[v.length ~/ 2];
+  int get pages => runs.first.pages;
+  int get firstChunkMs => _median(runs.map((r) => r.firstChunkMs).toList());
+  int get totalMs => _median(runs.map((r) => r.totalMs).toList());
+  double get peakGrowthMb =>
+      runs.map((r) => r.peakGrowthMb).reduce((a, b) => a > b ? a : b);
+
+  Map<String, Object> toJson() => {
+    'file': name,
+    'pages': pages,
+    'firstChunkMsMedian': firstChunkMs,
+    'totalMsMedian': totalMs,
+    'peakRssGrowthMbMax': double.parse(peakGrowthMb.toStringAsFixed(1)),
+    'runs': [
+      for (final r in runs)
+        {
+          'firstChunkMs': r.firstChunkMs,
+          'totalMs': r.totalMs,
+          'peakRssGrowthMb': double.parse(r.peakGrowthMb.toStringAsFixed(1)),
+        },
+    ],
+  };
+}
 
 class BenchPage extends StatefulWidget {
   const BenchPage({super.key});
@@ -65,32 +108,81 @@ class BenchPage extends StatefulWidget {
 }
 
 class _BenchPageState extends State<BenchPage> {
-  String _status = 'Press the button to extract the bundled 20-page PDF.';
+  final List<FileResult> _results = [];
+  String _status =
+      'Press Run to benchmark ${benchFiles.length} PDFs '
+      '($runsPerFile runs each).';
   bool _busy = false;
+
+  Future<String> _copyAsset(String name) async {
+    final bytes = await rootBundle.load('assets/bench/$name');
+    final file = File('${Directory.systemTemp.path}/$name');
+    await file.writeAsBytes(bytes.buffer.asUint8List(), flush: true);
+    return file.path;
+  }
+
+  Future<RunResult> _runOnce(IsolateExtractor runner, String path) async {
+    final base = ProcessInfo.currentRss;
+    var peak = base;
+    final sampler = Timer.periodic(const Duration(milliseconds: 100), (_) {
+      final rss = ProcessInfo.currentRss;
+      if (rss > peak) peak = rss;
+    });
+    final clock = Stopwatch()..start();
+    final sink = _TimingSink(clock);
+    final result = await runner.extract(
+      ExtractionInput(
+        path: path,
+        fileName: path.split('/').last,
+        documentId: '00000000-0000-4000-8000-000000000000',
+      ),
+      sink,
+    );
+    clock.stop();
+    sampler.cancel();
+    final last = ProcessInfo.currentRss;
+    if (last > peak) peak = last;
+    return RunResult(
+      (sink.firstChunk ?? clock.elapsed).inMilliseconds,
+      clock.elapsedMilliseconds,
+      (peak - base) / (1024 * 1024),
+      result.manifest.pageCount,
+    );
+  }
 
   Future<void> _run() async {
     setState(() {
       _busy = true;
-      _status = 'Extracting in a background isolate...';
+      _results.clear();
     });
+    final runner = IsolateExtractor(pdfFactory);
     try {
-      final bytes = await rootBundle.load('assets/sample-20-pages.pdf');
-      final file = File('${Directory.systemTemp.path}/sample-20-pages.pdf');
-      await file.writeAsBytes(bytes.buffer.asUint8List());
-      final total = Stopwatch()..start();
-      final r = await runSpikeInBackground(file.path);
-      total.stop();
-      setState(() {
-        _status =
-            'Pages: ${r.pageCount}\n'
-            'Open: ${r.openMs} ms, text of all pages: ${r.textMs} ms\n'
-            'Total including isolate start: ${total.elapsedMilliseconds} ms\n'
-            'Platform: ${Platform.operatingSystem} ${Platform.operatingSystemVersion}\n\n'
-            'Page 1 text:\n${r.firstPageText}';
-      });
+      // Warm up: start the isolate and load PDFium before timing anything.
+      setState(() => _status = 'Warming up...');
+      await _runOnce(runner, await _copyAsset(benchFiles.first));
+      for (final name in benchFiles) {
+        final path = await _copyAsset(name);
+        final runs = <RunResult>[];
+        for (var i = 1; i <= runsPerFile; i++) {
+          setState(() => _status = '$name: run $i of $runsPerFile');
+          runs.add(await _runOnce(runner, path));
+        }
+        setState(() => _results.add(FileResult(name, runs)));
+      }
+      final report = {
+        'extractor': '$pdfExtractorName $pdfExtractorVersion',
+        'platform': Platform.operatingSystem,
+        'osVersion': Platform.operatingSystemVersion,
+        'cpus': Platform.numberOfProcessors,
+        'files': [for (final r in _results) r.toJson()],
+      };
+      // One line, so `adb logcat` can find it.
+      debugPrint('SHRAVYA_BENCH ${jsonEncode(report)}');
+      setState(() => _status = 'Done. Results printed to the log.');
     } catch (e, st) {
-      setState(() => _status = 'FAILED: $e\n\n$st');
+      setState(() => _status = 'FAILED: $e\n$st');
     } finally {
+      await runner.close();
       setState(() => _busy = false);
     }
   }
@@ -98,9 +190,22 @@ class _BenchPageState extends State<BenchPage> {
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(title: const Text('Shravya extract bench')),
-    body: SingleChildScrollView(
-      padding: const EdgeInsets.all(20),
-      child: SelectableText(_status, style: const TextStyle(fontSize: 15)),
+    body: ListView(
+      padding: const EdgeInsets.all(16),
+      children: [
+        Text(_status, style: const TextStyle(fontSize: 15)),
+        const SizedBox(height: 12),
+        for (final r in _results)
+          Card(
+            child: ListTile(
+              title: Text('${r.name} (${r.pages} pages)'),
+              subtitle: Text(
+                'First chunk ${r.firstChunkMs} ms · total ${r.totalMs} ms · '
+                'peak +${r.peakGrowthMb.toStringAsFixed(1)} MB',
+              ),
+            ),
+          ),
+      ],
     ),
     floatingActionButton: FloatingActionButton.extended(
       onPressed: _busy ? null : _run,
@@ -111,7 +216,7 @@ class _BenchPageState extends State<BenchPage> {
               child: CircularProgressIndicator(strokeWidth: 2),
             )
           : const Icon(Icons.play_arrow),
-      label: const Text('Extract'),
+      label: const Text('Run'),
     ),
   );
 }
