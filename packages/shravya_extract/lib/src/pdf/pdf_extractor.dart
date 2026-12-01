@@ -18,7 +18,7 @@ import 'pdfium_reader.dart';
 /// Name and version recorded in every manifest (spec 4.5). Bump the version
 /// whenever extraction output changes, so stored maps can be regenerated.
 const pdfExtractorName = 'shravya-pdf';
-const pdfExtractorVersion = '0.6.0';
+const pdfExtractorVersion = '0.7.0';
 
 /// Font facts for one block, kept outside the ST-01 map for ST-05 (D7).
 @immutable
