@@ -1,0 +1,40 @@
+{
+  "file": "libreoffice-Blood_Compliance_Report_Guidance_Notes_2026.docx",
+  "category": "-",
+  "script": "latin",
+  "wordPages": 3,
+  "wordLayout": false,
+  "checkedBy": "Text checked against the LibreOffice rendering (docx-render CI) by Claude, 2026-12-01. No Word layout: pages are not gated.",
+  "pages": [
+    {
+      "page": null,
+      "pageFrom": null,
+      "paragraphs": [
+        "The compliance report is password protected to prevent changes made to the questions. It is not designed to be printed and completed manually. It is possible to use the Print Screen function to print a section of the BCR template as required, e.g. to use as a guide when collating the relevant information to complete the form electronically. However, care must be taken as it is not possible to determine from the appearance of a printed copy whether a question requires a menu-selected response or a free-text response.",
+        "Answers to questions should be based upon the systems currently in place at the time of report completion.",
+        "Some questions in the compliance report are ‘nested’, i.e. the requirement to answer a specific question may be dependent upon the answer provided to previous questions."
+      ],
+      "checkedInWord": false
+    },
+    {
+      "page": null,
+      "pageFrom": null,
+      "paragraphs": [
+        "Question G1.6 (NEW) –Compliance with Good Practice Guide 21st Edition",
+        "This question has been changed, it is asking whether a gap analysis has been performed to ensure that the Quality Management System meets the requirements of EDQM Guide to the preparation, use and quality assurance of Blood components 21st Edition 2023.",
+        "Question G1.7 – Senior management oversight"
+      ],
+      "checkedInWord": false
+    },
+    {
+      "page": null,
+      "pageFrom": null,
+      "paragraphs": [
+        "It is important that the first 10 sites supplied are completed on the Hospital Blood Bank Compliance Report (2026).",
+        "Blood facilities do not need to complete a compliance report or declaration for 2026 but must ensure that they have an agreement in place with the HBB that intends to supply them with blood components. The agreement should confirm the responsibility of the facility to comply with the BSQRs, with specific reference to storage (where relevant), traceability and reporting of serious adverse reactions and events.",
+        "Apart from Corrective Action Commitments and Proposed Corrective Actions, any clarifying remark can be documented in these sections. Individual non-compliance indicators, if accompanied by robust corrective action plan in Section U, may not in themselves result in a final decision of non-compliance."
+      ],
+      "checkedInWord": false
+    }
+  ]
+}
