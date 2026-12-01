@@ -104,13 +104,13 @@ List<Segment> _split(
   for (var i = 1; i < words.length; i++) {
     final p = cur.last, w = words[i];
     final fs = p.fontSize > w.fontSize ? p.fontSize : w.fontSize;
-    // The next word may start inside the gutter band (list bullets often
-    // sit there), so it only has to clear the first quarter of the band.
-    final acrossGutter = gutters.any(
-      (g) =>
-          p.box.right <= g.start + 1 &&
-          w.box.left >= g.start + 0.25 * (g.end - g.start),
-    );
+    // Split when the gap between the two words contains the middle of a
+    // gutter. Words may reach into the band from either side: italic
+    // overhang on the left, list bullets on the right.
+    final acrossGutter = gutters.any((g) {
+      final mid = (g.start + g.end) / 2;
+      return p.box.right <= mid && w.box.left >= mid;
+    });
     if (acrossGutter || w.box.left - p.box.right > 2.0 * fs) {
       out.add(Segment(cur));
       cur = [w];
