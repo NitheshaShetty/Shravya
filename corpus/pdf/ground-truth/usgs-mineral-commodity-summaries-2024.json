@@ -1,0 +1,25 @@
+{
+  "file": "usgs-mineral-commodity-summaries-2024.pdf",
+  "category": "report",
+  "script": "latin",
+  "checkedBy": "Claude against page images rendered by pdftoppm, 2026-12-01",
+  "pages": [
+    {
+      "page": 173,
+      "label": null,
+      "columns": 1,
+      "paragraphs": [
+        "STONE (DIMENSION)",
+        "Depletion Allowance: All dimension stone, 14% (domestic and foreign); slate used or sold as sintered or burned lightweight aggregate, 7.5% (domestic and foreign); dimension stone used for rubble and other nonbuilding purposes, 5% (domestic and foreign).",
+        "Government Stockpile: None.",
+        "Events, Trends, and Issues: The United States remained one of the world’s leading markets for dimension stone in 2023. In 2023, the value of domestic sales of dimension stone was estimated to have decreased by 3% compared with that in 2022. The funding of construction projects continued through the 2021 Infrastructure Investment and Jobs Act with over $370 billion in awards announced. In 2023, U.S construction spending increased by an estimated 6% from that in 2022. However, there was an estimated 13% decrease in new housing starts.",
+        "The Dimension Stone Committee of the standard development organization named ASTM International has proposed a new standard that tests the physical properties of dimension and other natural building stone under freeze-thaw conditions. The testing procedures would produce additional data on the mechanical performance of different building stones that are subjected to especially cold and harsh environments.",
+        "The dimension stone industry continued to address safety and health regulations and environmental restrictions in 2023, especially those concerning crystalline silica exposure. In 2016, the Occupational Safety and Health Administration finalized new regulations to further restrict exposure to crystalline silica at quarry sites and other industrial operations that use materials containing it. Final implementation of the new regulations took effect in 2021, affecting various industries that use materials containing silica. Most provisions of the new regulations became enforceable on June 23, 2018, for general industry and maritime operations.",
+        "World Resources:7 Dimension stone resources of the world are sufficient. Resources can be limited on a local level or occasionally on a regional level by the lack of a particular kind of stone that is suitable for dimension purposes.",
+        "Substitutes: Substitutes for dimension stone include aluminum, brick, ceramic tile, concrete, glass, plastics, resin-agglomerated stone, and steel."
+      ]
+    }
+  ],
+  "pageBreaks": [],
+  "note": "Only page 173 is used: pages 43 and 108 are mostly data tables. On page 173 the production/reserves table and the footnotes are left out (ambiguous order)."
+}

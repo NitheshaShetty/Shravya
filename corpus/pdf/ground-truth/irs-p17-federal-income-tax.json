@@ -1,0 +1,60 @@
+{
+  "file": "irs-p17-federal-income-tax.pdf",
+  "category": "book",
+  "script": "latin",
+  "checkedBy": "Claude against page images rendered by pdftoppm, 2026-12-01",
+  "pages": [
+    {
+      "page": 71,
+      "label": "69",
+      "columns": 3,
+      "paragraphs": [
+        "Exception. In most cases, the cancellation of a student loan made by an educational organization because of services you performed for that organization or another organization that provided the funds for the loan must be included in gross income on your tax return.",
+        "Refinanced loan. If you refinanced a student loan with another loan from an eligible educational organization or a tax-exempt organization, that loan may also be considered as made by a qualified lender. The refinanced loan is considered made by a qualified lender if it’s made under a program of the refinancing organization that is designed to encourage students to serve in occupations with unmet needs or in areas with unmet needs where the services required of the students are for or under the direction of a governmental unit or a tax-exempt section 501(c)(3) organization.",
+        "Student loan repayment assistance. Student loan repayments made to you are tax free if you received them for any of the following.",
+        "• The National Health Service Corps (NHSC) Loan Repayment Program.",
+        "• A state education loan repayment program eligible for funds under the Public Health Service Act.",
+        "• Any other state loan repayment or loan forgiveness program that is intended to provide for the increased availability of health services in underserved or health professional shortage areas (as determined by such state).",
+        "You can’t deduct the interest you paid on a student loan to the extent payments were made through your participation in any of the above programs.",
+        "Deductible debt. You don’t have income from the cancellation of a debt if your payment of the debt would be deductible. This exception applies only if you use the cash method of accounting. For more information, see chapter 5 of Pub. 334, Tax Guide for Small Business.",
+        "Price reduced after purchase. In most cases, if the seller reduces the amount of debt you owe for property you purchased, you don’t have income from the reduction. The reduction of the debt is treated as a purchase price adjustment and reduces your basis in the property.",
+        "Excluded debt. Don’t include a canceled debt in your gross income in the following situations.",
+        "• The debt is canceled in a bankruptcy case under title 11 of the U.S. Code. See Pub. 908, Bankruptcy Tax Guide.",
+        "• The debt is canceled when you’re insolvent. However, you can’t exclude any amount of canceled debt that’s more than the amount by which you’re insolvent. See Pub. 908.",
+        "• The debt is qualified farm debt and is canceled by a qualified person. See chapter 3 of Pub. 225, Farmer's Tax Guide.",
+        "• The debt is qualified real property business debt. See chapter 5 of Pub. 334.",
+        "• The cancellation is intended as a gift.",
+        "• The debt is qualified principal residence indebtedness (QPRI).",
+        "Forgiveness of Paycheck Protection Program (PPP) loans. The forgiveness of a PPP loan creates tax-exempt income, so although you don't need to report the income from the forgiveness of your PPP loan on Form 1040 or 1040-SR, you do need to report certain information related to your PPP loan.",
+        "Revenue Procedure 2021-48, 2021-49 I.R.B. 835, permits taxpayers to treat tax-exempt income resulting from the forgiveness of a PPP loan as received or accrued (1) as, and to the extent that, eligible expenses are paid or incurred; (2) when you apply for forgiveness of the PPP loan; or (3) when forgiveness of the PPP loan is granted. If you have tax-exempt income resulting from the forgiveness of a PPP loan, attach a statement to your return reporting each tax year for which you are applying Revenue Procedure 2021-48, and which section of Revenue Procedure 2021-48 you are applying– either section 3.01(1), (2), or (3). Any statement should include the following information for each PPP loan.",
+        "1. Your name, address, and ITIN or SSN.",
+        "2. A statement that you are applying or applied section 3.01(1), (2), or (3) of Revenue Procedure 2021-48, and for what tax year.",
+        "3. The amount of tax-exempt income from forgiveness of the PPP loan that you are treating as received or accrued and for what tax year.",
+        "4. Whether forgiveness of the PPP loan has been granted as of the date you file your return.",
+        "Write “RP 2021-48” at the top of your attached statement.",
+        "Host",
+        "If you host a party or event at which sales are made, any gift or gratuity you receive for giving the event is a payment for helping a direct seller make sales. You must report this item as income at its fair market value.",
+        "Your out-of-pocket party expenses are subject to the 50% limit for meal expenses. For tax years 2018 and after, no deduction is allowed for any expenses related to activities generally considered entertainment, amusement, or recreation. Taxpayers may continue to deduct 50% of the cost of business meals if the taxpayer (or an employee of the taxpayer) is present and the food or beverages are not considered lavish or extravagant. The meals may be provided to a current or potential business customer, client, consultant, or similar business contact. Food and beverages that are provided during entertainment events will not be considered entertainment if purchased separately from the event.",
+        "For more information about the limit for meal expenses, see Pub. 463, Travel, Gift, and Car Expenses.",
+        "Life Insurance Proceeds",
+        "Life insurance proceeds paid to you because of the death of the insured person aren’t taxable unless the policy was turned over to you for a price. This is true even if the proceeds were paid under an accident or health insurance policy or an endowment contract. However, interest income received as a result of life insurance proceeds may be taxable.",
+        "Proceeds not received in installments. If death benefits are paid to you in a lump sum or other than at regular intervals, include in your income only the benefits that are more than the amount payable to you at the time of the insured person's death. If the benefit payable at death isn’t specified, you include in your income the benefit payments that are more than the present value of the payments at the time of death.",
+        "Proceeds received in installments. If you receive life insurance proceeds in installments, you can exclude part of each installment from your income.",
+        "To determine the excluded part, divide the amount held by the insurance company (generally, the total lump sum payable at the death of the insured person) by the number of installments to be paid. Include anything over this excluded part in your income as interest.",
+        "Surviving spouse. If your spouse died before October 23, 1986, and insurance proceeds paid to you because of the death of your spouse are received in installments, you can exclude up to $1,000 a year of the interest included in the installments. If you remarry, you can continue to take the exclusion.",
+        "Surrender of policy for cash. If you surrender a life insurance policy for cash, you must include in income any proceeds that are more than the cost of the life insurance policy. In most cases, your cost (or investment in the contract) is the total of premiums that you paid for the life insurance policy, less any refunded premiums, rebates, dividends, or unrepaid loans that weren’t included in your income.",
+        "You should receive a Form 1099-R showing the total proceeds and the taxable part. Report these amounts on lines 5a and 5b of Form 1040 or 1040-SR.",
+        "More information. For more information, see Life Insurance Proceeds in Pub. 525.",
+        "Endowment Contract Proceeds",
+        "An endowment contract is a policy under which you’re paid a specified amount of money on a certain date unless you die before that date, in which case the money is paid to your designated beneficiary. Endowment proceeds paid in a lump sum to you at maturity are taxable only if the proceeds are more than the cost of the policy. To determine your cost, subtract any amount that you previously received under the contract and excluded from your income from the total premiums (or other consideration) paid for the contract. Include in your income the part"
+      ]
+    }
+  ],
+  "pageBreaks": [
+    {
+      "after": 71,
+      "continues": true
+    }
+  ],
+  "note": "Only page 71 (three columns) is used: page 114 is a tax table, and page 28 is a three-column page whose sidebar table breaks the reading order of the draft. The CAUTION icon label is left out."
+}

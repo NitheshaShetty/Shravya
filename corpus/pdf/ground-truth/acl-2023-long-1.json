@@ -1,0 +1,33 @@
+{
+  "file": "acl-2023-long-1.pdf",
+  "category": "paper",
+  "script": "latin",
+  "checkedBy": "Claude against page images rendered by pdftoppm, 2026-12-01",
+  "pages": [
+    {
+      "page": 4,
+      "label": null,
+      "columns": 2,
+      "paragraphs": [
+        "Table 1: The comparison of different strategies for leveraging multiple user simulators.",
+        "Challenges to leverage multiple user simulators. It is difficult to adaptively adjust weights of user simulators during training in MUSTmerging. Since the proportions of dialogues from each user simulator are fixed in MUSTmerging, user simulators might be well-adapted and others might not. The MUSTCRL strategy has a problem of catastrophic forgetting (Khetarpal et al., 2020) and would be sensitive to the order of different user agents interacting with the dialogue system, which might result in obtaining a sub-optimal dialogue system. As Shi et al. (2019) shows, the system agents trained by different user simulators have different convergence speeds and converged performances. Namely, the system agent might be easily fitted to some user simulators but might be hardly fitted to others. A uniform distribution for the simulator selection under MUSTuniform will result in inefficient training, since it would be unnecessary to assign the many training costs for easily-adapted user simulators. Overall, the challenging problems under MUST are 1) how to efficiently leverage multiple user simulators to train the system agent, and 2) avoiding the catastrophic forgetting issue.",
+        "4 MUST as a MAB Problem",
+        "To tackle the challenges in MUST, we first formulate MUST as a Multi-armed bandit (MAB) problem, see §4.1. In §4.2, we propose a method called MUSTadaptive to use an adaptively-updated distribution to replace the uniform distribution under the MUSTuniform for accelerating the MUST training. We briefly compare these different implementations of MUST in Tab. 1.",
+        "4.1 Formulating MUST as a MAB Problem",
+        "Adaptively specifying user simulators to train dialogue systems reminds us of a similar concept in machine learning, called boosting (Zhou, 2012). From a boosting point of view, one should increase the weights of weakly-performing data examples and decrease the weights for well-performing ones. In MUST, we accordingly assume that it should reduce the interactions between the dialogue system and those user simulators that the system has performed well; and meanwhile increase the interactions between the system and other user simulators that the system performs poorly. We refer to this strategy as boosting adaption.",
+        "Meanwhile, we should also give some chances to all user simulators to relieve the catastrophic forgetting issue. We refer to this as uniform adaption. Such a trade-off between boosting adaption and uniform adaption is similar to the the exploitation vs exploration trade-off existing in the Multi-armed bandit (MAB) problem (Auer et al., 2002).",
+        "Here, we interpret MUST as a MAB problem. We treat each user simulator as an arm. Suppose there are K arms (simulators), and each arm i has a fixed but unknown reward distribution Ri with an expectation µi. At each time step t = 1, 2, ..., T, one must choose one of these K arms. We denote the arm pulled at time step t as it ∈ {1, ..., K}. After pulling an arm, it receives a reward xit drawn from the arm’s underlying reward distribution. The decision maker’s objective is to maximize the cumulative expected reward over the time horizon",
+        "In MUST, the reward received in each armpulling step refers to the possible performance gain of the dialogue system after it interacts with a selected user simulator. A significant difference between the standard MAB problem and MUST is that the reward expectation of a user simulator (arm) in MUST is not static; it changes over time. For example, by consecutively interacting with the same user simulator, the performance gain (reward) of the system will decay since the system might be in saturation or overfitting to this simulator. Moreover, the performance gain of the system after interacting with a simulator might increase if the simulator has not been selected for a period. To deal with this difference, we should tailor the solution of MAB to the MUST framework.",
+        "4.2 Training with MUSTadaptive",
+        "To solve this MAB problem in MUST, we implement a method called MUSTadaptive with a two-phase procedure, as presented in Algorithm 1. MUSTadaptive specifies user simulators in a"
+      ]
+    }
+  ],
+  "pageBreaks": [
+    {
+      "after": 4,
+      "continues": true
+    }
+  ],
+  "note": "Only page 4 is used: pages 11 and 17 are references and appendix tables. Table 1's cells and equation (1) are left out."
+}
