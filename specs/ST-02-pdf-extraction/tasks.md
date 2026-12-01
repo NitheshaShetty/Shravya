@@ -145,9 +145,9 @@ Nothing in groups C to H starts until A5 passes.
 
 - [x] **I1. No-network check.** A CI step fails if `pkg/lib` imports `package:http`, `dart:io`'s `HttpClient`, or `WebSocket`.
 - [x] **I2. Package README.** What the package does, the interface, the setup prerequisites (C++ build tools on Windows), and how to run the corpus and the bench app.
-- [ ] **I3. Full local and CI run.** Format, analyze, test and the corpus report.
+- [x] **I3. Full local and CI run.** Format, analyze, test and the corpus report.
   - **Check:** all green.
-- [ ] **I4. Verify against spec section 8**, acceptance criteria 1 to 10, with evidence (test name, report line or performance file).
+- [ ] **I4. Verify against spec section 8** (drafted in `verification.md`; criterion 8 waits for G2), acceptance criteria 1 to 10, with evidence (test name, report line or performance file).
 - [ ] **I5. Close out.** Set ST-02 to **Done** in `docs/story.md` and in the spec, plan and tasks headers. Note issue #8 as partly done (PDF only; DOCX and TXT remain). Push.
 
 ---
