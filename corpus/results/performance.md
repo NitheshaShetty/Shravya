@@ -24,16 +24,26 @@ Measured with `tools/extract_bench`: release build, extractor 0.8.0, 6 PDFs,
 
 ## Pixel 10a — G3
 
-**Pending.** Recorded only (no budget check).
+Run on 2026-12-01 from the release APK (`bench-0.8.0`, commit `65b3848`),
+installed without a PC. Numbers are read from the app's screen
+(`bench-pixel-10a.png`). Recorded only, but every budget is met.
 
 | PDF | Pages | First chunk | Total | Peak extra memory |
 |---|---:|---:|---:|---:|
-| fixture-120-pages | 120 | | | |
-| acl-n19-1423-bert | | | | |
-| irs-p17-federal-income-tax | | | | |
-| usgs-mineral-commodity-summaries-2024 | | | | |
-| nasa-systems-engineering-handbook | | | | |
-| libreoffice-7.4-getting-started | | | | |
+| fixture-120-pages | 120 | 0.12 s | 0.70 s | 1.5 MB |
+| acl-n19-1423-bert | 16 | 0.30 s | 0.30 s | 3.4 MB |
+| irs-p17-federal-income-tax | 142 | 0.76 s | 5.26 s | 9.7 MB |
+| usgs-mineral-commodity-summaries-2024 | 216 | 0.60 s | 3.90 s | 95.2 MB |
+| nasa-systems-engineering-handbook | 297 | 0.29 s | 3.75 s | 5.6 MB |
+| libreoffice-7.4-getting-started | 516 | 0.38 s | 4.09 s | 13.4 MB |
+
+- Slowest first chunk: 0.76 s (IRS), against a 2 s budget.
+- 120-page fixture: 0.70 s in total, against 15 s.
+- Memory: the USGS report peaks at +95 MB, the only file far above the rest
+  (the others stay under 14 MB). It is within the 150 MB budget, but it is the
+  one to watch on the Nord. Peak memory depends on the PDF's content (the USGS
+  report has many charts and maps), not on CPU speed, so expect a similar
+  figure there.
 
 ## iOS — G4
 
