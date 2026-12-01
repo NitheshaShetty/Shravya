@@ -4,6 +4,8 @@ import 'package:test/test.dart';
 
 import 'support/typeset.dart';
 
+String pad(int n) => n.toString().padLeft(2, '0');
+
 void main() {
   group('D1 characters to words', () {
     test('text drawn one character at a time joins into words', () {
@@ -170,14 +172,19 @@ void main() {
       () {
         final lines = [
           for (var i = 0; i < 20; i++) ...[
-            L('A${i + 1} ${prose(27, i)}', 40, 100 + i * 12),
-            L('B${i + 1} ${prose(27, i + 1)}', 199, 100 + i * 12),
-            L('C${i + 1} ${prose(27, i + 2)}', 358, 100 + i * 12),
+            // Fixed-width labels (A01..A20) keep each column's edge straight.
+            L('A${pad(i + 1)} ${prose(26, i)}', 40, 100 + i * 12),
+            L('B${pad(i + 1)} ${prose(26, i + 1)}', 199, 100 + i * 12),
+            L('C${pad(i + 1)} ${prose(26, i + 2)}', 358, 100 + i * 12),
           ],
         ];
         final chars = typesetAll(lines);
         final blocks = layoutPage(page(chars), chars);
-        expect(blocks.map((b) => b.text.split(' ').first), ['A1', 'B1', 'C1']);
+        expect(blocks.map((b) => b.text.split(' ').first), [
+          'A01',
+          'B01',
+          'C01',
+        ]);
       },
     );
 
