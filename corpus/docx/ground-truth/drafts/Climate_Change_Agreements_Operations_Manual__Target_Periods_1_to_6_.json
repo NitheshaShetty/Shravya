@@ -1,0 +1,36 @@
+{
+  "file": "Climate_Change_Agreements_Operations_Manual__Target_Periods_1_to_6_.docx",
+  "category": "-",
+  "script": "latin",
+  "wordPages": 166,
+  "checkedBy": null,
+  "pages": [
+    {
+      "page": 40,
+      "pageSource": "word",
+      "paragraphs": [
+        "Where a new Novem product with a significantly different energy intensity has been introduced it will be necessary to establish a baseline SEC for this new product and for this baseline SEC to be for the same base year as that for the target unit.",
+        "To do this, a SEC for the new product should be calculated for the first 12 months period after its introduction. This is consistent with the requirements for new entrant target units and is sound practice as it captures any seasonal or production cycle variations inherent to the new product. Calculations may be based on spot metering or other methods.",
+        "The new product SEC is calculated by distributing the actual energy consumed across all of the products made, including the new product, so as to arrive at an SEC for each product in the year the new product is introduced. This distribution should follow the same principles as set out for new entrants. It will ensure that each product takes an appropriate proportion of energy consumption not directly associated with production. The sum product of SEC and throughput for all products must equal the actual energy consumption."
+      ]
+    },
+    {
+      "page": 98,
+      "pageSource": "word",
+      "paragraphs": [
+        "The tolerance in percentage target terms will be:",
+        "The tolerance on its SEC for Target Period 1 will be:",
+        "This means that the target unit will meet the target if the actual performance (SECN) for Target Period 1 is in the range:"
+      ]
+    },
+    {
+      "page": 157,
+      "pageSource": "word",
+      "paragraphs": [
+        "A special reporting methodology (SRM) has been devised to reduce this volatility in apparent performance and for changes in apparent performance to more closely reflect changes in actual performance.",
+        "The SRM works by adjusting the throughput used in the calculation of performance of the target facility to reflect the proportion of total electricity consumption that is sourced from the grid. Actual grid electricity consumption is used as normal in the calculation of performance.",
+        "As such, performance for the facility in the base year or at a future target period is expressed as follows:"
+      ]
+    }
+  ]
+}

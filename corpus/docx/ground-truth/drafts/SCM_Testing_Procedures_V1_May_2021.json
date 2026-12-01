@@ -1,0 +1,36 @@
+{
+  "file": "SCM_Testing_Procedures_V1_May_2021.docx",
+  "category": "-",
+  "script": "latin",
+  "wordPages": 8,
+  "checkedBy": null,
+  "pages": [
+    {
+      "page": 3,
+      "pageSource": "word",
+      "paragraphs": [
+        "The requirement to produce a Should Cost Model (SCM) when making sourcing decisions and contracting outside suppliers for the delivery of public services is set out within the Sourcing Playbook (see Chapter 3) and for public works projects or programmes within the Construction Playbook (see Chapter 5).",
+        "The Sourcing and Construction Playbooks set out when contracting authorities should produce an SCM, which functions are responsible for them (see Ownership, Knowledge, Understanding and Awareness framework), and how SCMs fit within the procurement lifecycle. The following additional guidance is also available on SCMs:",
+        "SCM Guidance Note - outlines what SCMs are, when and why contracting authorities should produce them, and key considerations around developing and/or procuring them;"
+      ]
+    },
+    {
+      "page": 6,
+      "pageSource": "word",
+      "paragraphs": [
+        "This section sets outs the general testing principles to be followed when testing a model. It covers the following areas:",
+        "Roles and Responsibilities and the Principle of Independence",
+        "QA is predominantly centred on helping to ensure that a model is developed to a sufficiently high standard. It refers to the governance, control, review and test procedures in relation to a model. Testing is an important part of QA and includes:"
+      ]
+    },
+    {
+      "page": 9,
+      "pageSource": "word",
+      "paragraphs": [
+        "During the Test phase of the model development lifecycle (see Figure 1: Model Development Lifecycle), test procedures will be performed on the model. A QA Report, aligned to the QA Plan, should be produced to show what QA and testing has been performed and any key findings, including any deviations from the original QA Plan. It is suggested that a QA Report covers the following:",
+        "Name, Job Title who reviewed & approved QA Report",
+        "Project Background – key information about the project"
+      ]
+    }
+  ]
+}

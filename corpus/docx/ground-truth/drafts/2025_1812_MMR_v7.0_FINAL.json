@@ -1,0 +1,26 @@
+{
+  "file": "2025_1812_MMR_v7.0_FINAL.docx",
+  "category": "-",
+  "script": "latin",
+  "wordPages": 20,
+  "checkedBy": null,
+  "pages": [
+    {
+      "page": 37,
+      "pageSource": "word",
+      "paragraphs": [
+        "MMR vaccine PGD v7.0 Valid from: 1 January 2026 Expiry: 30 November 2028",
+        "Before signing this PGD, check that the document has had the necessary authorisations in section 2. Without these, this PGD is not lawfully valid.",
+        "By signing this PGD, you are indicating that you agree to its contents and that you will work within it. PGDs do not remove inherent professional obligations or accountability."
+      ]
+    },
+    {
+      "page": 39,
+      "pageSource": "word",
+      "paragraphs": [
+        "Appendix: PGD indications for use for MMR, MMRV and monovalent varicella vaccine, in accordance with the individual’s age.",
+        "*MMR vaccine will be available for administration outside of the routine childhood programme (for example, for catching up older individuals, where date of birth is on or before 31 December 2019, who have not received 2 doses of MMR and are not eligible for MMRV). Therefore, after 1 January 2026, providers are expected to maintain stock of MMR vaccine for those ineligible for MMRV."
+      ]
+    }
+  ]
+}

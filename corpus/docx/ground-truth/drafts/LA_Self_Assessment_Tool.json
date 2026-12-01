@@ -1,0 +1,27 @@
+{
+  "file": "LA_Self_Assessment_Tool.docx",
+  "category": "-",
+  "script": "latin",
+  "wordPages": 42,
+  "checkedBy": null,
+  "pages": [
+    {
+      "page": 9,
+      "pageSource": "word",
+      "paragraphs": [
+        "B. Access to Sustainable and Affordable Housing",
+        "All funding and development opportunities are maximised. Local areas maintain a range of accommodation pathways and work collaboratively with providers, services and voluntary organisations to maximise housing options.",
+        "Young people know about local activities, services, support and opportunities to help them grow and develop. Education settings understand risk, how to prevent homelessness and where to refer young people for help. Young people can access housing advocacy."
+      ]
+    },
+    {
+      "page": 24,
+      "pageSource": "word",
+      "paragraphs": [
+        "4. Recovery & Preventing Repeat Homelessness",
+        "K. Commissioning, Resettlement and Successful Independent Living",
+        "Young people housing pathways are commissioned according to local need, with a menu of realistic accommodation move on options. Independent living support is available to enable successful independence and long-term tenancy sustainment"
+      ]
+    }
+  ]
+}

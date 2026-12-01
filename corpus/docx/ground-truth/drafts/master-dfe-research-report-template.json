@@ -1,0 +1,36 @@
+{
+  "file": "master-dfe-research-report-template.docx",
+  "category": "-",
+  "script": "latin",
+  "wordPages": 10,
+  "checkedBy": null,
+  "pages": [
+    {
+      "page": 4,
+      "pageSource": "word",
+      "paragraphs": [
+        "If you’re copying and pasting text in from another document, paste it in without any formatting, then apply the styles embedded in this template. You’ll be presenting most of your content in the Normal style, which is Arial 12pt font.",
+        "Numbered paragraphs are only required in legal documents. For cross-referencing purposes, refer to headings instead. Do not use language such as ‘shown above’ or ‘as outlined below’ as this language is not inclusive of all users.",
+        "Use bullet points to set out a list of options or outcomes. They’re helpful in breaking up dense text and improving readability."
+      ]
+    },
+    {
+      "page": 6,
+      "pageSource": "word",
+      "paragraphs": [
+        "Only use the DfE-approved colour palette.",
+        "Colour should only be used for graphics, not text. To change the colour of a graphic, right-click on it, then go to Fill > More Fill Colours > Custom and enter the RGB codes. Do not use white or pale text against a dark background, as this will not be visible to all users. Always use black.",
+        "Colour should only be used for the header row(s) of a table. Choose the lightest blue in the palette. Do not use a coloured background, as this will cause accessibility issues."
+      ]
+    },
+    {
+      "page": 9,
+      "pageSource": "word",
+      "paragraphs": [
+        "Only use tables for data, not for laying out text.",
+        "Label every column and row, and use the table format embedded within the template to correctly style up your table.",
+        "Avoid merging or splitting cells, as this can cause problems for screen-reader users. It can be clearer to repeat a heading than to merge cells."
+      ]
+    }
+  ]
+}

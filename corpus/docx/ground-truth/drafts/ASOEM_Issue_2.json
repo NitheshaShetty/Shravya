@@ -1,0 +1,18 @@
+{
+  "file": "ASOEM_Issue_2.docx",
+  "category": "-",
+  "script": "latin",
+  "wordPages": 14,
+  "checkedBy": null,
+  "pages": [
+    {
+      "page": 3,
+      "pageSource": "word",
+      "paragraphs": [
+        "RA 1410 – Occurrence Reporting and Management",
+        "RA 1430 – Aircraft Post Crash Management and Significant Occurrence Management",
+        "DSA02 DFSR – Defence Aerodrome Rescue and Fire Fighting (ARFF) Regulation"
+      ]
+    }
+  ]
+}

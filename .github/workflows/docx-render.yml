@@ -1,0 +1,50 @@
+name: docx-render
+
+# Renders every corpus DOCX with LibreOffice to PDF, as an independent view of
+# where the pages fall (ST-03 tasks F4 and H). LibreOffice's layout is close
+# to Word's, not identical, so it supports checking, never replaces Word's
+# own page breaks where a file has them.
+on:
+  push:
+    paths:
+      - "corpus/docx/**"
+      - ".github/workflows/docx-render.yml"
+  workflow_dispatch:
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install LibreOffice, poppler and Word-compatible fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libreoffice-writer poppler-utils \
+            fonts-crosextra-carlito fonts-crosextra-caladea fonts-liberation2 fonts-dejavu
+      - name: Render to PDF
+        run: |
+          mkdir -p out/pdf
+          soffice --headless --convert-to pdf --outdir out/pdf corpus/docx/*.docx
+      - name: Page counts and per-page text
+        run: |
+          {
+            echo "| File | Word pages | LibreOffice pages |"
+            echo "|---|---:|---:|"
+          } > out/summary.md
+          for pdf in out/pdf/*.pdf; do
+            name=$(basename "$pdf" .pdf)
+            pages=$(pdfinfo "$pdf" | awk '/^Pages:/ {print $2}')
+            word=$(unzip -p "corpus/docx/$name.docx" docProps/app.xml | grep -o '<Pages>[0-9]*' | cut -d'>' -f2)
+            echo "| $name | ${word:--} | $pages |" >> out/summary.md
+            mkdir -p "out/text/$name"
+            for p in $(seq 1 "$pages"); do
+              pdftotext -layout -f "$p" -l "$p" "$pdf" "out/text/$name/p$p.txt"
+            done
+          done
+          cat out/summary.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: docx-render
+          path: out/
