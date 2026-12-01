@@ -1,0 +1,36 @@
+{
+  "file": "libreoffice-LA_Self_Assessment_Tool.docx",
+  "category": "-",
+  "script": "latin",
+  "wordPages": 3,
+  "wordLayout": false,
+  "checkedBy": null,
+  "pages": [
+    {
+      "page": null,
+      "pageFrom": null,
+      "paragraphs": [
+        "Recovery and preventing repeat homelessness – including move-on and independent living.",
+        "Note: Where an Assessment Area has an additional a,b,c criteria – score each element 1-3 individually. Total the score at the end of each sub-section, to identify key areas of priority to focus action plans. Use the ‘Notes’ section to summarise key areas of focus to develop such as ‘compliance’, service delivery’, pathway development’, ‘data and monitoring’, ‘KPIs and outcomes’.",
+        "1. Universal Prevention- tackling the root causes of youth homelessness"
+      ]
+    },
+    {
+      "page": null,
+      "pageFrom": null,
+      "paragraphs": [
+        "K. Commissioning, Resettlement and Successful Independent Living",
+        "Young people housing pathways are commissioned according to local need, with a menu of realistic accommodation move on options. Independent living support is available to enable successful independence and long-term tenancy sustainment"
+      ]
+    },
+    {
+      "page": null,
+      "pageFrom": null,
+      "paragraphs": [
+        "Mediation: A structured process that helps young people and family members resolve conflict and prevent family breakdown.",
+        "Youth Justice Service (YJS): The local multi-agency service responsible for supervising children and young people involved in the criminal justice system.",
+        "Cuckooing: A form of criminal exploitation where a person's home is taken over by others to facilitate criminal activity."
+      ]
+    }
+  ]
+}

@@ -20,3 +20,12 @@ Every file is under an open licence that allows redistribution and commercial us
 | ASOEM_Issue_2.docx | manual | Ministry of Defence | https://www.gov.uk/government/publications/aviation-safe-operating-environment-manual-asoem | 14 | 1,767 | 8 | 3 sections, text boxes |
 
 Download URLs are in the publication pages' attachment lists (`https://assets.publishing.service.gov.uk/media/<id>/<file>`).
+
+## Saved by LibreOffice (task F3)
+
+Made in CI by the `docx-libreoffice` workflow (run 46703624468, 2026-12-01): the Word-saved file was opened in LibreOffice 26.2.7.3, saved as ODT, and saved again as DOCX by LibreOffice. Same content and licence as the source (Open Government Licence v3.0). LibreOffice writes no Word layout marks, and its saved page count (`Pages` = 3 in both) is not a real count, so these files always use the estimate.
+
+| File | Source | Words (ours) | Word's pages for the source | LibreOffice's pages |
+|---|---|---:|---:|---:|
+| libreoffice-Blood_Compliance_Report_Guidance_Notes_2026.docx | Blood_Compliance_Report_Guidance_Notes_2026.docx | 3,192 | 11 | 11 |
+| libreoffice-LA_Self_Assessment_Tool.docx | LA_Self_Assessment_Tool.docx | 7,187 | 42 | 46 |
