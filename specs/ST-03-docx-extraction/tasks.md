@@ -123,15 +123,18 @@ ST-02 must behave exactly as before. No DOCX code lands until A5 passes.
 ## F. Corpus
 
   - **Done 2026-12-01:** 104 DOCX tests pass locally on Windows.
-- [ ] **F1. Collect openly licensed DOCX files.** Sources and licences are listed in plan section 6. Record each file in `corpus/docx/SOURCES.md` with its URL, licence, producer (from `docProps/app.xml`) and category. The target is the spec 6 table: 12 or more files, with 5 or more saved by Word.
+- [x] **F1. Collect openly licensed DOCX files.** Sources and licences are listed in plan section 6. Record each file in `corpus/docx/SOURCES.md` with its URL, licence, producer (from `docProps/app.xml`) and category. The target is the spec 6 table: 12 or more files, with 5 or more saved by Word.
+  - **Done 2026-12-01:** 10 Word-saved GOV.UK files (OGL v3), 2 of them over 160 pages; `corpus/docx/SOURCES.md`. No Microsoft Word on the dev machine, so all Word-saved files come from the web.
 - [ ] **F2. Google Docs exports. (you)** Paste 2 openly licensed texts (one with a table and lists) into Google Docs, then download each as DOCX. I'll pick the texts.
 - [ ] **F3. LibreOffice files.** Save 2 openly licensed ODT documents as DOCX with LibreOffice (in CI, or locally if it's installed).
-- [ ] **F4. Draft ground truth.** A CI step runs `pandoc` to draft text for 3 passages per file. Expected pages come from Word's rendered breaks where the file has them.
-- [ ] **F5. Check ground truth. (you, with me)** Check each draft against the file opened in Word or LibreOffice, and note the page for files without Word's breaks. I prepare a checklist per file.
-- [ ] **F6. `docx/tool/corpus_report.dart`.** Writes `corpus/results/docx-report.md` using the shared scoring, plus page match and page distance (plan 5). Every Word-saved file is run twice (`auto` and `estimateOnly`). Runs in CI and uploads an artifact. Includes `corpus/local/*.docx` on your machine only.
+- [x] **F4. Draft ground truth.** A CI step runs `pandoc` to draft text for 3 passages per file. Expected pages come from Word's rendered breaks where the file has them.
+  - **Done 2026-12-01:** `tool/draft_ground_truth.dart` (independent DOM reader). Pages drafted from Word's record are unreliable (marks missing, none in contents): reported only (spec 6, decided).
+- [ ] **F5. Check ground truth. (you, with me)** (Text of 28 passages checked against the LibreOffice rendering. Pages: your Word-for-the-web check, `corpus/docx/word-web-checklist.md`, pending.) Check each draft against the file opened in Word or LibreOffice, and note the page for files without Word's breaks. I prepare a checklist per file.
+- [x] **F6. `docx/tool/corpus_report.dart`.** Writes `corpus/results/docx-report.md` using the shared scoring, plus page match and page distance (plan 5). Every Word-saved file is run twice (`auto` and `estimateOnly`). Runs in CI and uploads an artifact. Includes `corpus/local/*.docx` on your machine only.
 
 ## G. Performance on devices
 
+  - **Done 2026-12-01:** `tool/corpus_report.dart` writes `corpus/results/docx-report.md`; `--drafts OUT.md` scores unchecked drafts.
 - [ ] **G1. Bench app.** Add DOCX files to `tools/extract_bench`: the generated 120-page DOCX plus 3 corpus files, including the longest. Add a format column. The JSON line stays `SHRAVYA_BENCH`.
 - [ ] **G2. Run on the OnePlus Nord 5G. (you)** Release build, 3 runs each, record the median. Use the GitHub pre-release route if you have no PC with you.
   - **Check:** first chunk ≤ 2 s, 120 pages ≤ 10 s, memory ≤ 150 MB (spec 4.6).
@@ -140,7 +143,8 @@ ST-02 must behave exactly as before. No DOCX code lands until A5 passes.
 
 ## H. Tuning and decision
 
-- [ ] **H1. Tune the space model** against all the Word-saved files in `estimateOnly` mode, never against a single file. Things to tune: average character width, the line-height multiple, and the space allowed for headers and footers. Keep a log in `corpus/results/docx-tuning.md`.
+- [x] **H1. Tune the space model** against all the Word-saved files in `estimateOnly` mode, never against a single file. Things to tune: average character width, the line-height multiple, and the space allowed for headers and footers. Keep a log in `corpus/results/docx-tuning.md`.
+  - **Done 2026-12-01:** `corpus/results/docx-tuning.md`. Estimate mean error 16% to 10%; 4 of 9 files within 10% of Word's count.
 - [ ] **H2. Compare against spec 6.** Every threshold, with the misses listed.
 - [ ] **H3. Decision. (you)** If all thresholds and budgets are met, ST-03 is done. If not, list the misses and decide: tune further, accept, or change the approach.
 
