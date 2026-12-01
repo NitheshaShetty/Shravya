@@ -94,7 +94,7 @@ class Paginator {
       if (b.isEmpty) {
         if (b.hasDrawing) _picture = true;
         // Empty paragraphs hold no text but take a line of space.
-        if (!useRendered && i == 0) _used += model.blockHeight(b, _props);
+        if (i == 0) _used += model.blockHeight(b, _props);
         continue;
       }
       if (piece.text.isEmpty) continue;
@@ -148,8 +148,14 @@ class Paginator {
     required bool continues,
     required bool keepNext,
   }) {
-    if (useRendered) {
-      _put(b, text, continues: continues, height: 0, keepNext: false);
+    if (useRendered && !b.unmarked) {
+      // Word's layout decides; heights are still tracked, so an unmarked
+      // stretch (a table of contents) starting mid-page is estimated from
+      // the right place.
+      final h = b.cells != null
+          ? model.blockHeight(b, _props)
+          : model.paragraphHeight(b, text, _props);
+      _put(b, text, continues: continues, height: h, keepNext: false);
       return;
     }
     var rest = text;

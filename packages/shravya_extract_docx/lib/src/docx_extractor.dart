@@ -227,8 +227,9 @@ class DocxExtractor implements Extractor {
   /// Whether to follow Word's last layout (plan 4.4). Only in auto mode,
   /// and only when the record looks current: Word's rendered breaks plus
   /// explicit breaks cover at least half of the page count Word saved in
-  /// app.xml (an out-of-date record can have far fewer), and there is no
-  /// more than about one rendered break per 40 words. A single-page Word
+  /// app.xml (an out-of-date record can have far fewer), there is no more
+  /// than about one rendered break per 40 words, and the saved page count
+  /// itself is plausible (at most about 1,000 words a page). A single-page Word
   /// document has no rendered breaks, and counts as Word layout too.
   bool _useWordLayout(String main, Map<String, String> app) {
     if (paginationMode == PaginationMode.estimateOnly) return false;
@@ -238,6 +239,11 @@ class DocxExtractor implements Extractor {
     final byWord = (app['Application'] ?? '').contains('Microsoft');
     if (rendered == 0) return byWord && pages == 1;
     if (words != null && rendered > words / 40 + 1) return false;
+    // More than about 1,000 words a page: the saved page count, and the
+    // marks saved with it, are out of date.
+    if (words != null && pages != null && pages > 0 && words / pages > 1000) {
+      return false;
+    }
     if (pages != null && pages > 1) {
       final explicit =
           RegExp(r'<w:br\b[^>]*w:type="page"').allMatches(main).length +

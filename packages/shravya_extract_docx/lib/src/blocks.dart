@@ -46,10 +46,15 @@ class DocBlock extends DocEvent {
     this.headingLevel,
     this.cells,
     this.hasDrawing = false,
+    this.unmarked = false,
   });
 
   /// The paragraph holds a picture or shape.
   final bool hasDrawing;
+
+  /// Word records no page marks here (a table of contents): pages are
+  /// estimated even when the rest follows Word's layout.
+  final bool unmarked;
 
   final BlockKind kind;
   final List<Piece> pieces;
@@ -146,6 +151,7 @@ class BlockBuilder {
       fontSizePt: p.maxRunPt ?? style.fontSizePt,
       headingLevel: level,
       hasDrawing: p.hasDrawing,
+      unmarked: p.inToc,
     );
   }
 
@@ -188,7 +194,6 @@ class BlockBuilder {
     final segments = <List<String>>[[]];
     final boundary = <int, BreakKind>{};
     var size = 0.0;
-    var rowText = false;
     for (final c in r.cells) {
       if (c.vMerge == 'continue') continue;
       final parts = <int, List<String>>{};
@@ -200,7 +205,7 @@ class BlockBuilder {
         if (t.isEmpty) return;
         (parts[seg] ??= []).add(t);
         chars += t.length + 1;
-        cellText = rowText = true;
+        cellText = true;
       }
 
       for (final item in c.content) {
@@ -220,9 +225,12 @@ class BlockBuilder {
         for (final b in breaks) {
           add(_norm(item.text.substring(from, b.offset)));
           from = b.offset;
-          // A mark before any text in the row is the row's start (handled
-          // by breakAtStart); any other mark moves to the next page.
-          if (!cellText && !rowText) continue;
+          // Only a mark after text in this cell starts the cell's next page.
+          // A mark before any text in the cell is the row's start (handled by
+          // breakAtStart), or Word's companion of a boundary another cell
+          // already marks: both stay on this part (measured against Word's
+          // page counts on the corpus, ST-03 F1).
+          if (!cellText) continue;
           seg++;
           final kind = b.rendered ? BreakKind.rendered : BreakKind.explicit;
           if (boundary[seg] != BreakKind.explicit) boundary[seg] = kind;

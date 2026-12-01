@@ -321,6 +321,30 @@ void main() {
       ]);
     });
 
+    test(
+      'a table of contents has no Word marks, so its pages are estimated',
+      () {
+        const begin =
+            '<w:r><w:fldChar w:fldCharType="begin"/></w:r>'
+            r'<w:r><w:instrText xml:space="preserve"> TOC \o "1-3" </w:instrText></w:r>'
+            '<w:r><w:fldChar w:fldCharType="separate"/></w:r>';
+        const end = '<w:r><w:fldChar w:fldCharType="end"/></w:r>';
+        final toc = [
+          para(begin + run('Entry 1')),
+          for (var i = 2; i < 120; i++) p('Entry $i'),
+          para(run('Entry 120') + end),
+        ].join();
+        final pages = paginate(
+          toc + para(renderedBreak + run('Chapter 1 starts on a new page')),
+          rendered: true,
+        );
+        // 120 contents lines of about 21.9 pt: three pages, then Chapter 1.
+        expect(pages.length, greaterThanOrEqualTo(4));
+        expect(pages.last.single.text, 'Chapter 1 starts on a new page');
+        expect(pages.first.first.text, 'Entry 1');
+      },
+    );
+
     test('estimate mode ignores rendered breaks', () {
       final pages = paginate(p('A') + para(renderedBreak + run('B')));
       expect(pages.length, 1);

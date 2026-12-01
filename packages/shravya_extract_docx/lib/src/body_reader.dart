@@ -29,7 +29,12 @@ class ParaItem extends BodyItem {
     this.breaks, {
     this.inTextBox = false,
     this.hasDrawing = false,
+    this.inToc = false,
   });
+
+  /// Part of a table of contents (a TOC field's displayed result). Word
+  /// records no page marks there, so its pages are estimated.
+  final bool inToc;
 
   final String text;
 
@@ -156,6 +161,7 @@ class _Para {
   XmlElement? pPr;
   double? maxRunPt;
   bool hasDrawing = false;
+  bool inToc = false;
 
   /// Text-box paragraphs anchored here, sent after this paragraph.
   final List<ParaItem> boxes = [];
@@ -175,7 +181,12 @@ class _Cell {
 }
 
 /// Field state: in the code part or the displayed result.
-enum _Field { code, result }
+/// An open complex field: in its code part or its displayed result.
+class _Field {
+  bool inCode = true;
+  final StringBuffer code = StringBuffer();
+  bool get isToc => code.toString().trimLeft().toUpperCase().startsWith('TOC');
+}
 
 class _Reader {
   _Reader(this.counts);
@@ -194,6 +205,9 @@ class _Reader {
   int _skip = 0;
   final List<_Field> _fields = [];
 
+  /// True between the start and end of a `w:instrText` (field code text).
+  bool _instr = false;
+
   // Run state.
   bool _runHidden = false;
   double? _runPt;
@@ -203,7 +217,10 @@ class _Reader {
   int _captureDepth = 0;
   String _captureName = '';
 
-  bool get _inCodeField => _fields.contains(_Field.code);
+  bool get _inCodeField => _fields.any((f) => f.inCode);
+
+  /// Inside a table of contents: Word records no page marks there.
+  bool get _inToc => _fields.any((f) => f.isToc);
 
   void handle(XmlEvent e) {
     if (_capture != null) {
@@ -229,6 +246,7 @@ class _Reader {
       case XmlTextEvent():
         // Only text inside w:t is content; the rest is formatting whitespace.
         if (_textTarget) _write(e.value);
+        if (_instr && _fields.isNotEmpty) _fields.last.code.write(e.value);
       case XmlCDATAEvent():
         if (_textTarget) _write(e.value);
       default:
@@ -278,13 +296,15 @@ class _Reader {
       case 'fldChar':
         switch (_attrOf(e, 'fldCharType')) {
           case 'begin':
-            _fields.add(_Field.code);
+            _fields.add(_Field());
           case 'separate':
-            if (_fields.isNotEmpty) _fields[_fields.length - 1] = _Field.result;
+            if (_fields.isNotEmpty) _fields.last.inCode = false;
           case 'end':
             if (_fields.isNotEmpty) _fields.removeLast();
         }
-      case 'instrText' || 'delText' || 'delInstrText':
+      case 'instrText':
+        if (!e.isSelfClosing) _instr = true;
+      case 'delText' || 'delInstrText':
         _skipSubtree(e);
       case 'txbxContent':
         _textBox++;
@@ -314,6 +334,8 @@ class _Reader {
     switch (name) {
       case 't':
         _textTarget = false;
+      case 'instrText':
+        _instr = false;
       case 'p':
         _endParagraph();
       case 'txbxContent':
@@ -335,6 +357,7 @@ class _Reader {
 
   void _write(String s) {
     if (_runHidden || _inCodeField || _paras.isEmpty) return;
+    if (_inToc) _paras.last.inToc = true;
     _paras.last.text.write(s);
   }
 
@@ -353,6 +376,7 @@ class _Reader {
       p.breaks,
       inTextBox: _textBox > 0,
       hasDrawing: p.hasDrawing,
+      inToc: p.inToc,
     );
     if (_textBox > 0 && _paras.isNotEmpty) {
       // A text-box paragraph: hold it until its anchor paragraph ends.

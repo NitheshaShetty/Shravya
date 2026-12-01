@@ -160,6 +160,20 @@ void main() {
       expect(r.manifest.totals.pages, greaterThan(2));
     });
 
+    test(
+      'a saved page count with over 1,000 words a page is not trusted',
+      () async {
+        final (r, _) = await extractDocx(
+          buildDocx(
+            p('One') + para(renderedBreak + run('Two')),
+            appPages: 2,
+            appWords: 5000,
+          ),
+        );
+        expect(r.usedWordLayout, isFalse);
+      },
+    );
+
     test('AC5: estimateOnly ignores the layout', () async {
       final (r, _) = await extractDocx(
         wordLaidOut(15),
