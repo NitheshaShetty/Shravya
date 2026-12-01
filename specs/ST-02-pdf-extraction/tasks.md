@@ -4,7 +4,7 @@
 |---|---|
 | **Spec** | [spec.md](spec.md) (approved) |
 | **Plan** | [plan.md](plan.md) (approved 2026-11-30) |
-| **Status** | Tasks: ready to implement |
+| **Status** | Done, 2026-12-01. See [verification](verification.md) |
 
 Work top to bottom. Each task ends with a **Check** that must pass before ticking it. Commit after each group with the message prefix `ST-02:`.
 
@@ -20,12 +20,12 @@ Nothing in groups C to H starts until A5 passes.
   - **Check:** CI is green with an empty test.
 - [x] **A2. Minimal reader.** Write `pdf/pdfium_reader.dart` with: open a file, page count, and characters (Unicode value and box) for one page. Add a test that generates a 3-page PDF with `package:pdf` and reads back "Page 1"…"Page 3".
   - **Check:** the test passes in Linux CI.
-- [ ] **A3. (you, optional) Windows build tools.** Install Visual Studio Build Tools with the "Desktop development with C++" workload, so desktop tests also run on your machine.
+- [ ] **A3. (you, optional) Windows build tools.** (Not done, optional: tests run in CI instead.) Install Visual Studio Build Tools with the "Desktop development with C++" workload, so desktop tests also run on your machine.
   - **Check:** `dart test` in `pkg/` passes locally. If you skip this, desktop tests run in CI only.
 - [x] **A4. Bench app skeleton.** Create `tools/extract_bench/` as a Flutter app depending on `shravya_extract` and `pdfium_flutter`. It has one button: extract a bundled sample PDF **in a background isolate**, then show the page count, the text of page 1, and the time taken.
   - **Check:** it builds for Android (`flutter build apk --release`) and for the iOS simulator.
   - **Note (2026-11-30):** iOS builds need a Mac, and this machine is Windows. The iOS simulator build runs in a macOS CI job (`bench-ios` in `extract.yml`). The package tests also run on macOS in CI, using the Apple build of PDFium.
-- [ ] **A5. Gate: run on real devices. (you)** Connect the OnePlus Nord 5G with USB debugging. Run `flutter run --release -d <nord>` and press the button. Repeat on the Pixel 10a. iOS: the macOS CI build must pass (no Mac or iPhone available for a run).
+- [x] **A5. Gate: run on real devices. (you)** (Covered by the release-build runs on both phones in G2 and G3.) Connect the OnePlus Nord 5G with USB debugging. Run `flutter run --release -d <nord>` and press the button. Repeat on the Pixel 10a. iOS: the macOS CI build must pass (no Mac or iPhone available for a run).
   - **Check:** correct text on both phones, with extraction off the main thread, and a green `bench-ios` job.
   - **Results:**
     - **2026-12-01, OnePlus Nord (AC2001, Android 12, arm64, release build over wireless debugging):** passes. The bundled 20-page PDF opened in 5 ms, the text of all 20 pages took 126 ms, and the total including starting the isolate was 136 ms. The page 1 text was correct.
@@ -119,7 +119,7 @@ Nothing in groups C to H starts until A5 passes.
 - [x] **F3. Ground truth for the first 12 documents. (you help)** For each, 3 pages: the expected text in order, and the label. I draft from the PDF; you check the drafts against the PDF in a viewer and fix them.
 - [x] **F4. `tool/corpus_report.dart`.** Runs every PDF in `corpus/pdf/` (and `corpus/local/` when present). Scores page-correctness, completeness (LCS), reading order, labels and validation (plan 5). Writes `corpus/results/report.md`, without the local files.
 - [x] **F5. CI job** on Linux that runs the corpus report and uploads it as an artifact.
-- [ ] **F6. Ground truth for the remaining documents** (up to 20 or more), while tuning in group H.
+- [x] **F6. Ground truth for the remaining documents** (20 PDFs with checked ground truth.) (up to 20 or more), while tuning in group H.
 - **Group F status, 2026-12-01:**
   - **F2 is partly done:** 13 of at least 20 PDFs (reports 3, papers 3, slides 3, manual 1, book 1, Hindi 1, scanned 1). Still needed: 2 manuals, 1 report, 1 long book, 1 Hindi document.
   - **F3:** done for all 13 PDFs. Diagram pages keep only their captions; three papers and two slide decks use 1 or 2 pages where the other pages are mostly tables or figures.
@@ -138,8 +138,8 @@ Nothing in groups C to H starts until A5 passes.
 ## H. Tuning and the go or no-go check
 
 - [x] **H1. Tune** (done at extractor 0.7.1; see `corpus/results/tuning.md`) the layout thresholds against the whole corpus, never against a single file. Rerun the report after each change, and keep a short tuning log in `corpus/results/tuning.md`.
-- [ ] **H2. Compare against spec 6.** (On the 13 tuning PDFs, all thresholds pass at 0.7.1: completeness 99.6%, correct page 100%, order 100% for single and multi-column, labels 100%, false continues 0, validation 12/12. Held-out check done on 7 new PDFs: 6 of 7 at 99 to 100%. The miss is the only three-column page (IRS Pub 17 p71, 48.8%: gutters narrower than the minimum gutter width). See `corpus/results/tuning.md`.) For Latin-script documents: every block on the correct page; labels 100%; completeness ≥ 98%; reading order ≥ 95% on single-column and ≥ 80% on multi-column pages; false `continues` ≤ 1 per 100 pages; validation 100%. Indic-script documents are reported only (spec Q1).
-- [ ] **H3. Decision. (you)** If all thresholds and budgets are met, record "ADR 0001 confirmed" in the ADR. If not, list the misses and decide with you: tune further, accept, or revisit ADR 0001 (an opt-in server extractor).
+- [x] **H2. Compare against spec 6.** (On the 13 tuning PDFs, all thresholds pass at 0.7.1: completeness 99.6%, correct page 100%, order 100% for single and multi-column, labels 100%, false continues 0, validation 12/12. Held-out check done on 7 new PDFs: 6 of 7 at 99 to 100%. The miss is the only three-column page (IRS Pub 17 p71, 48.8%: gutters narrower than the minimum gutter width). See `corpus/results/tuning.md`.) For Latin-script documents: every block on the correct page; labels 100%; completeness ≥ 98%; reading order ≥ 95% on single-column and ≥ 80% on multi-column pages; false `continues` ≤ 1 per 100 pages; validation 100%. Indic-script documents are reported only (spec Q1).
+- [x] **H3. Decision. (you)** If all thresholds and budgets are met, record "ADR 0001 confirmed" in the ADR. If not, list the misses and decide with you: tune further, accept, or revisit ADR 0001 (an opt-in server extractor).
 
 ## I. Finish
 
@@ -148,7 +148,7 @@ Nothing in groups C to H starts until A5 passes.
 - [x] **I3. Full local and CI run.** Format, analyze, test and the corpus report.
   - **Check:** all green.
 - [x] **I4. Verify against spec section 8** (see `verification.md`), acceptance criteria 1 to 10, with evidence (test name, report line or performance file).
-- [ ] **I5. Close out.** Set ST-02 to **Done** in `docs/story.md` and in the spec, plan and tasks headers. Note issue #8 as partly done (PDF only; DOCX and TXT remain). Push.
+- [x] **I5. Close out.** Set ST-02 to **Done** in `docs/story.md` and in the spec, plan and tasks headers. Note issue #8 as partly done (PDF only; DOCX and TXT remain). Push.
 
 ---
 

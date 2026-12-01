@@ -31,9 +31,8 @@ instead:
 
 Running on the simulator needs a Mac. The macOS comparison uses the same
 PDFium code on Apple hardware, and tasks G4 already records it as the iOS
-check. To accept this, H3 should note it as a small change from the spec
-wording.
+check. H3 accepted this as a small change from the spec wording.
 
-## Open before close-out
+## Decision
 
-- H3: go or no-go on ADR 0001 (yours), including accepting the iOS note above.
+H3, 2026-12-01: ADR 0001 confirmed, and the iOS check above accepted.
