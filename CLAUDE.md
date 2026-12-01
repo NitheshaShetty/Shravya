@@ -1,0 +1,43 @@
+# Shravya: working notes
+
+Shravya turns documents (PDF, DOCX, TXT) into audio. The PRD is `docs/PRD_v1.2.md`, and the stories are in `docs/story.md`. The folder is spelled `Shraya`; the GitHub repo is `NitheshaShetty/Shravya` (private).
+
+## How work is done
+
+- **One story at a time, spec-driven.** For each story: `specs/ST-XX-*/spec.md`, then `plan.md`, then `tasks.md`, each approved by the user before the next is written. Progress is ticked in `tasks.md`, with a short dated note on anything learned.
+- Commit after each task group, with the message prefix `ST-XX:`.
+- **Pushing:** for ST-02 and ST-03 the user allows pushing to `main` freely (CI does the testing); say so in the reply each time. For later stories, ask first.
+- Writing style for docs: plain, short sentences, no jargon.
+
+## Status
+
+- ST-01 (document map contract) and ST-02 (PDF extraction) are **Done**. ADR 0001 (extraction on the device) is confirmed.
+- ST-03 (DOCX extraction) is in progress. See `specs/ST-03-docx-extraction/STATUS.md`.
+
+## Packages
+
+- `packages/shravya_contracts`: the ST-01 document map, validation.
+- `packages/shravya_extract_core`: Extractor interface, isolate runner, text helpers, chunking, corpus scoring. Pure Dart.
+- `packages/shravya_extract`: PDF extractor (PDFium via `pdfium_dart`, native build).
+- `packages/shravya_extract_docx`: DOCX extractor. Pure Dart (`archive`, `xml`).
+- `tools/extract_bench`: Flutter app that benchmarks extraction on phones.
+
+## Machine limits (Windows dev PC)
+
+- No Visual Studio C++ workload, so `dart test` in `packages/shravya_extract` (PDFium) fails locally. Its tests run in CI. `shravya_extract_core` and `shravya_extract_docx` are pure Dart and test locally.
+- No Microsoft Word and no LibreOffice locally. LibreOffice runs in CI (`docx-render`, `docx-libreoffice` workflows).
+- No Mac. iOS is checked by running the same code on macOS in CI.
+- Large pushes: `git -c http.version=HTTP/1.1 push`, in small commits.
+- Python run with `-I` ignores `PYTHON*` variables: set output encoding inside the script (`sys.stdout.reconfigure(encoding='utf-8')`).
+
+## CI quirks
+
+- This account gets **one macOS runner at a time**. A queued macOS job is cancelled after 15 minutes without running. `extract.yml` therefore has one combined `macos` job. Avoid starting two macOS jobs at once, and cancel superseded runs.
+- `bench-ios` (iOS simulator build) has not got a runner since ST-03 started. Re-run it by hand when nothing else is queued.
+- `packages/shravya_extract/dart_test.yaml` sets `concurrency: 1`: PDFium is process-global and crashed when test files ran in parallel.
+
+## Phones
+
+- OnePlus Nord AC2001 (reference phone, Android 12) and Pixel 10a.
+- adb wireless debugging over the PC hotspot (192.168.137.x). adb is at `%LOCALAPPDATA%\Android\Sdk\platform-tools`. The Nord is paired.
+- Without the PC: attach the release APK to a temporary GitHub pre-release, the user installs it and sends a screenshot, then delete the release and its tag.
