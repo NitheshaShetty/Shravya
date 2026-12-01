@@ -17,9 +17,15 @@ List<LayoutBlock> layoutPage(PdfPageText page, List<PdfChar> chars) {
   // way down. Rows are then split wherever a gutter falls between two words.
   final wordSize = median(words.map((w) => w.fontSize));
   final rows = wordsToRows(words);
+  // Only words in real lines of text (5 or more words) vote: figure labels
+  // are short, scattered, and would otherwise fill the gutter band.
+  final textWords = [
+    for (final seg in rowsToSegments(rows).expand((r) => r))
+      if (seg.words.length >= 5) ...seg.words,
+  ];
   final gutters = findGutters(
     [
-      for (final w in words) Segment([w]),
+      for (final w in textWords.length >= 20 ? textWords : words) Segment([w]),
     ],
     page.width,
     wordSize,

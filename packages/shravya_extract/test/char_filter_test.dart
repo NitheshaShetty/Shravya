@@ -80,10 +80,34 @@ void main() {
     expect(f.offPage, 2);
   });
 
-  test('a character drawn twice in the same place is kept once', () {
-    final f = filterChars(pageOf([ch('B'), ch('B', x: 10.3), ch('B', x: 30)]));
-    expect(textOf(f), 'BB');
-    expect(f.duplicates, 1);
+  test('a run drawn twice in the same place is kept once (fake bold)', () {
+    final f = filterChars(
+      pageOf([ch('B'), ch('o', x: 16), ch('B', x: 10.3), ch('o', x: 16.2)]),
+    );
+    expect(textOf(f), 'Bo');
+    expect(f.duplicates, 2);
+  });
+
+  test('ligature letters on the same spot are both kept ("ff")', () {
+    final f = filterChars(
+      pageOf([ch('e'), ch('f', x: 16), ch('f', x: 16), ch('o', x: 22)]),
+    );
+    expect(textOf(f), 'effo');
+    expect(f.duplicates, 0);
+  });
+
+  test('invisible text over an image is kept (OCR layer, logo text)', () {
+    final f = filterChars(
+      pageOf(
+        [
+          ch('a', mode: RenderMode.invisible),
+          ch('b', x: 100, y: 100, mode: RenderMode.invisible),
+        ],
+        backgrounds: [const Box(90, 90, 200, 130)],
+      ),
+    );
+    expect(textOf(f), 'b');
+    expect(f.invisible, 1);
   });
 
   test('unmapped characters are dropped and counted', () {
