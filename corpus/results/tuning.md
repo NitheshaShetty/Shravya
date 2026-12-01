@@ -37,3 +37,20 @@ Added after tuning: IRS Publications 15, 334 and 17, the USGS *Mineral Commodity
 **All 20 PDFs together, latin script:** correct page 96.7% (FAIL, target 100%), labels 100%, mean completeness 98.0% (on the threshold), order 100% single column and 92.3% multi-column, false continues 0, validation 18/18.
 
 **Finding:** 6 of 7 unseen PDFs score 99 to 100%. The one miss is the corpus's only **three-column** page. Its three columns are interleaved line by line, so no gutter was detected. Pub 17's gutters look narrower (about 10 to 12 pt) than the minimum gutter width (the larger of 2% of the page width and one font size), but this has not been verified yet. The fix belongs in a separate, recorded step after this check, and must be re-measured on the whole corpus.
+
+## 0.8.0: narrow three-column gutters (after the held-out check)
+
+**Change:** the minimum gutter width went from max(2% of page width, 1 x font size), about 12 pt, to max(0.8 x font size, 6 pt). IRS Publication 17's three-column gutters measure 9 to 12 pt on the rendered page. False gutters are still ruled out by the coverage (at most 20%), both-sides and table checks. Two new unit tests cover three columns with 9 pt gutters, and a justified single column with no false gutter.
+
+**Re-measured on all 20 PDFs:**
+
+| Measure | 0.7.1 (held-out) | 0.8.0 |
+|---|---:|---:|
+| IRS Pub 17 p71 (3 columns) | 48.8% | **100%** |
+| Correct page | 96.7% | **100%** |
+| Mean completeness | 98.0% | **99.7%** |
+| Order, single column | 100% | 100% |
+| Order, multi-column | 92.3% | **100%** |
+| Labels, false continues, validation | pass | pass |
+
+No other document changed score. Like every earlier step, this was tuned on known pages; the next unseen PDFs are the next real test.
