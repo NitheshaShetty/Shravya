@@ -128,7 +128,7 @@ Nothing in groups C to H starts until A5 passes.
 
 ## G. Performance on devices
 
-- [ ] **G1. Complete the bench app.** Bundle the 120-page fixture plus 5 corpus PDFs, including the longest. Measure, per file: time to the first chunk, total time, and peak RSS growth (sampled every 100 ms). Show the results and export them as JSON.
+- [x] **G1. Complete the bench app.** Bundle the 120-page fixture plus 5 corpus PDFs, including the longest. Measure, per file: time to the first chunk, total time, and peak RSS growth (sampled every 100 ms). Show the results and export them as JSON.
 - [ ] **G2. Run on the OnePlus Nord 5G, the reference phone. (you)** Release build, 3 runs each, record the median.
   - **Check:** first chunk ≤ 2 s, 120 pages ≤ 15 s, memory ≤ 150 MB (spec 4.6).
 - [ ] **G3. Run on the Pixel 10a. (you)** Record the numbers.
