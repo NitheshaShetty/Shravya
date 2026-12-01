@@ -5,15 +5,19 @@ on:
     paths:
       - "packages/shravya_extract/**"
       - "packages/shravya_extract_core/**"
+      - "packages/shravya_extract_docx/**"
       - "packages/shravya_contracts/**"
-      - "corpus/**"
+      - "corpus/pdf/**"
+      - "corpus/results/**"
       - ".github/workflows/extract.yml"
   pull_request:
     paths:
       - "packages/shravya_extract/**"
       - "packages/shravya_extract_core/**"
+      - "packages/shravya_extract_docx/**"
       - "packages/shravya_contracts/**"
-      - "corpus/**"
+      - "corpus/pdf/**"
+      - "corpus/results/**"
       - ".github/workflows/extract.yml"
 
 jobs:
@@ -63,13 +67,36 @@ jobs:
         if: matrix.os == 'ubuntu-latest'
       - run: dart test
 
-  test:
-    # Linux runs every check. macOS runs the same tests on the Apple build of
-    # PDFium, standing in for iOS until a real iPhone is available (spec 4.6).
+  docx:
+    # DOCX extraction (ST-03). Pure Dart: Linux and Windows (the developer's
+    # machine). macOS runs it in the macos job.
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest]
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: packages/shravya_extract_docx
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: "3.14.0"
+      - run: dart pub get
+      - run: dart format --set-exit-if-changed .
+        if: matrix.os == 'ubuntu-latest'
+      - run: dart analyze --fatal-infos
+        if: matrix.os == 'ubuntu-latest'
+      - run: dart test
+
+  test:
+    # PDF extraction (ST-02) on Linux, with every check. macOS runs the same
+    # tests in the macos job.
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest]
     runs-on: ${{ matrix.os }}
     defaults:
       run:
@@ -92,12 +119,12 @@ jobs:
   corpus:
     # Quality report over the real-PDF corpus (spec section 6), plus drafts of
     # ground truth for PDFs that don't have any yet (made with pdftotext).
-    # macOS runs the same report on the Apple build of PDFium; the compare job
-    # checks its extracted text matches Linux exactly (iOS correctness, G4).
+    # macOS runs the same report in the macos job; the compare job checks its
+    # extracted text matches Linux exactly (iOS correctness, ST-02 G4).
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest]
+        os: [ubuntu-latest]
     runs-on: ${{ matrix.os }}
     defaults:
       run:
@@ -140,10 +167,42 @@ jobs:
           name: corpus-extracted-${{ matrix.os }}
           path: ${{ github.workspace }}/corpus/results/extracted/
 
+  macos:
+    # Everything that runs on macOS, standing in for iOS until a real iPhone
+    # is available (ST-02 spec 4.6, ST-03): PDF tests and corpus report on the
+    # Apple build of PDFium, then the DOCX tests. One job, because this
+    # account gets one macOS runner at a time and queued macOS jobs were
+    # cancelled after 15 minutes.
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: "3.14.0"
+      - name: PDF tests
+        working-directory: packages/shravya_extract
+        run: |
+          dart pub get
+          dart test
+      - name: PDF corpus report
+        working-directory: packages/shravya_extract
+        run: dart run tool/corpus_report.dart
+      - name: Keep the extracted text for the Linux and macOS comparison
+        uses: actions/upload-artifact@v4
+        with:
+          name: corpus-extracted-macos-latest
+          path: ${{ github.workspace }}/corpus/results/extracted/
+      - name: DOCX tests
+        working-directory: packages/shravya_extract_docx
+        run: |
+          dart pub get
+          dart test
+
   compare:
     # iOS correctness stand-in (task G4): the Apple build of PDFium must give
     # exactly the same text as Linux on every checked corpus page.
-    needs: corpus
+    needs: [corpus, macos]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
