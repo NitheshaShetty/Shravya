@@ -165,6 +165,40 @@ void main() {
       expect(blocks.last.text, startsWith('B1 '));
     });
 
+    test(
+      'three columns with narrow 9 pt gutters are read column by column',
+      () {
+        final lines = [
+          for (var i = 0; i < 20; i++) ...[
+            L('A${i + 1} ${prose(27, i)}', 40, 100 + i * 12),
+            L('B${i + 1} ${prose(27, i + 1)}', 199, 100 + i * 12),
+            L('C${i + 1} ${prose(27, i + 2)}', 358, 100 + i * 12),
+          ],
+        ];
+        final chars = typesetAll(lines);
+        final blocks = layoutPage(page(chars), chars);
+        expect(blocks.map((b) => b.text.split(' ').first), ['A1', 'B1', 'C1']);
+      },
+    );
+
+    test('a justified single column has no gutter', () {
+      // Wide, irregular word gaps, like justified text: they never line up.
+      final lines = [
+        for (var i = 0; i < 25; i++)
+          L(
+            prose(70, i).replaceAll(' ', i.isEven ? '  ' : ' '),
+            50,
+            100 + i * 12,
+          ),
+      ];
+      final chars = typesetAll(lines);
+      final segs = rowsToSegments(wordsToRows(charsToWords(chars)))
+          .expand((r) => r)
+          .toList();
+      expect(findGutters(segs, 612, 10), isEmpty);
+      expect(layoutPage(page(chars), chars), hasLength(1));
+    });
+
     test('a single column with a ragged right edge has no gutter', () {
       final lines = [
         for (var i = 0; i < 25; i++)

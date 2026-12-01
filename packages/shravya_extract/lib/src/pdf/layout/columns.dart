@@ -29,7 +29,7 @@ class Gutter {
 ///
 /// Coverage at each x is the summed height of the segments over it. A band is
 /// a gutter when its coverage stays at or below 20% of the highest coverage,
-/// it is at least 2% of the page width (and one body font size) wide, and the
+/// it is at least 0.8 x the body font size (and 6 pt) wide, and the
 /// text on each side reaches 30% of the highest coverage.
 List<Gutter> findGutters(
   List<Segment> segments,
@@ -57,10 +57,10 @@ List<Gutter> findGutters(
   // Up to 20%: full-width captions, titles and figures cross a real gutter,
   // and on figure-heavy pages they add more than 10% coverage there.
   final low = 0.20 * maxCov;
-  final minWidth = [
-    0.02 * pageWidth,
-    bodyFontSize,
-  ].reduce((a, b) => a > b ? a : b);
+  // Three-column layouts (IRS Publication 17) have gutters of only 9 to 12 pt.
+  // Narrow bands are safe to accept: gaps between words never line up down
+  // the page, so they fail the coverage and both-sides tests below anyway.
+  final minWidth = [6.0, 0.8 * bodyFontSize].reduce((a, b) => a > b ? a : b);
 
   final gutters = <Gutter>[];
   var x = x0;
