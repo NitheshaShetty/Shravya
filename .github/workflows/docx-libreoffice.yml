@@ -1,0 +1,45 @@
+name: docx-libreoffice
+
+# Makes the corpus's LibreOffice-saved DOCX files (ST-03 task F3): two of the
+# Word-saved GOV.UK files are opened in LibreOffice, saved as ODT, then saved
+# again as DOCX by LibreOffice. The results have LibreOffice as producer and
+# no Word layout record, like any file saved by LibreOffice. Same licence as
+# the source (Open Government Licence v3.0). Run by hand; the files are
+# committed from the artifact.
+on:
+  workflow_dispatch:
+
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install LibreOffice and Word-compatible fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libreoffice-writer fonts-crosextra-carlito fonts-crosextra-caladea fonts-liberation2
+      - name: DOCX to ODT to DOCX
+        run: |
+          mkdir -p odt out
+          for f in Blood_Compliance_Report_Guidance_Notes_2026 LA_Self_Assessment_Tool; do
+            soffice --headless --convert-to odt --outdir odt "corpus/docx/$f.docx"
+            soffice --headless --convert-to 'docx:MS Word 2007 XML' --outdir out "odt/$f.odt"
+            mv "out/$f.docx" "out/libreoffice-$f.docx"
+          done
+          soffice --version
+          for f in out/*.docx; do
+            echo "== $f"
+            unzip -p "$f" docProps/app.xml | grep -o '<Application>[^<]*' || true
+            echo "rendered marks: $(unzip -p "$f" word/document.xml | grep -o 'lastRenderedPageBreak' | wc -l)"
+          done
+      - name: LibreOffice's own page counts (for reference)
+        run: |
+          sudo apt-get install -y --no-install-recommends poppler-utils
+          soffice --headless --convert-to pdf --outdir out out/*.docx
+          for p in out/*.pdf; do echo "$(basename "$p"): $(pdfinfo "$p" | awk '/^Pages:/ {print $2}') pages"; done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: docx-libreoffice
+          path: out/
