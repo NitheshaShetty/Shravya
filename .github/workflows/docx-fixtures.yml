@@ -1,0 +1,110 @@
+name: docx-fixtures
+
+# Two one-time LibreOffice jobs for ST-03, run in CI because the dev PC has
+# no LibreOffice:
+# - B2: a DOCX written by the test builder (tool/make_builder_sample.dart)
+#   opens in LibreOffice, and its text comes through.
+# - B4: the same file saved again by LibreOffice with a password, for the
+#   docx.encrypted test. The password is "shravya". The file is committed
+#   from the artifact to packages/shravya_extract_docx/test/fixtures/.
+on:
+  push:
+    paths:
+      - ".github/workflows/docx-fixtures.yml"
+  workflow_dispatch:
+
+jobs:
+  libreoffice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: "3.14.0"
+      - name: Install LibreOffice (with Python UNO) and poppler
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libreoffice-writer python3-uno poppler-utils \
+            fonts-crosextra-carlito fonts-liberation2
+          soffice --version
+      - name: Write the builder sample
+        working-directory: packages/shravya_extract_docx
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/out"
+          dart pub get
+          dart run tool/make_builder_sample.dart "$GITHUB_WORKSPACE/out/builder-sample.docx"
+      - name: "B2: LibreOffice opens it and reads the text"
+        working-directory: out
+        run: |
+          # Checked on the rendered PDF, which shows text boxes too.
+          soffice --headless --convert-to pdf builder-sample.docx
+          pdftotext builder-sample.pdf builder-sample.txt
+          echo "== Text of LibreOffice's rendering"
+          cat builder-sample.txt
+          echo "== Pages: $(pdfinfo builder-sample.pdf | awk '/^Pages:/ {print $2}')"
+          missing=0
+          for m in TITLE H1 H2 H3 BOLD LIST1 LIST2 BULLET SPAN MERGED CELL-A \
+                   NESTED NESTED2 INSERTED FIELD LINKTEXT ANCHOR TEXTBOX \
+                   FOOTNOTE-REF IMAGE PAGE2 RENDERED SECTION2; do
+            grep -q "BUILDER-$m\b" builder-sample.txt || { echo "MISSING: BUILDER-$m"; missing=1; }
+          done
+          exit $missing
+      - name: "B4: save it again with a password"
+        working-directory: out
+        run: |
+          soffice --headless --invisible --norestore \
+            --accept="socket,host=localhost,port=2002;urp;" &
+          cat > encrypt.py <<'EOF'
+          import sys, time, uno
+          from com.sun.star.beans import PropertyValue
+          from com.sun.star.connection import NoConnectException
+
+          def pv(name, value):
+              p = PropertyValue()
+              p.Name, p.Value = name, value
+              return p
+
+          local = uno.getComponentContext()
+          resolver = local.ServiceManager.createInstanceWithContext(
+              "com.sun.star.bridge.UnoUrlResolver", local)
+          for _ in range(60):
+              try:
+                  ctx = resolver.resolve(
+                      "uno:socket,host=localhost,port=2002;urp;StarOffice.ComponentContext")
+                  break
+              except NoConnectException:
+                  time.sleep(1)
+          desktop = ctx.ServiceManager.createInstanceWithContext(
+              "com.sun.star.frame.Desktop", ctx)
+          src, dst = (uno.systemPathToFileUrl(p) for p in sys.argv[1:3])
+
+          doc = desktop.loadComponentFromURL(src, "_blank", 0, (pv("Hidden", True),))
+          doc.storeToURL(dst, (pv("FilterName", "MS Word 2007 XML"),
+                               pv("Password", "shravya")))
+          doc.close(True)
+
+          # Prove the password is real: it opens with it and gives the text.
+          doc = desktop.loadComponentFromURL(
+              dst, "_blank", 0, (pv("Hidden", True), pv("Password", "shravya")))
+          text = doc.getText().getString()
+          doc.close(True)
+          assert "BUILDER-H1" in text, "encrypted file did not give its text back"
+          print("Reopened with the password; text found.")
+          EOF
+          python3 encrypt.py "$PWD/builder-sample.docx" "$PWD/password-protected.docx"
+          python3 - <<'EOF'
+          data = open("password-protected.docx", "rb").read()
+          assert data[:8] == bytes.fromhex("D0CF11E0A1B11AE1"), "not an OLE file"
+          assert "EncryptedPackage".encode("utf-16-le") in data, "no EncryptedPackage stream"
+          print(f"password-protected.docx: {len(data)} bytes, OLE with EncryptedPackage")
+          EOF
+      - uses: actions/upload-artifact@v4
+        with:
+          name: docx-fixtures
+          path: |
+            out/builder-sample.docx
+            out/builder-sample.txt
+            out/builder-sample.pdf
+            out/password-protected.docx

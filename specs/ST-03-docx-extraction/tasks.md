@@ -139,7 +139,7 @@ ST-02 must behave exactly as before. No DOCX code lands until A5 passes.
   - **Fixed 2026-12-02:** the report was not actually run in CI. Added the `docx-corpus` job to `extract.yml` (artifact `docx-corpus-report`); `corpus/docx/**` now triggers the workflow.
 - [x] **G1. Bench app.** Add DOCX files to `tools/extract_bench`: the generated 120-page DOCX plus 3 corpus files, including the longest. Add a format column. The JSON line stays `SHRAVYA_BENCH`.
   - **Done 2026-12-01:** `fixture-120-pages.docx` (committed, made by `tool/make_bench_fixture.dart`; 120 Word pages, 6 chunks) plus `LA_Self_Assessment_Tool` (tables), `Climate_Change_Agreements...` (166 pages) and the work capability handbook (195 pages, the longest). A DOCX isolate runs beside the PDF one; each JSON file entry has `format`. On the PC the fixture extracts in about 0.7 s.
-- [ ] **G2. Run on the OnePlus Nord 5G. (you)** Release build, 3 runs each, record the median. Use the GitHub pre-release route if you have no PC with you.
+- [x] **G2. Run on the OnePlus Nord 5G. (you)** Release build, 3 runs each, record the median. Use the GitHub pre-release route if you have no PC with you.
   - **Check:** first chunk ≤ 2 s, 120 pages ≤ 10 s, memory ≤ 150 MB (spec 4.6).
   - **Done 2026-12-02:** pre-release route, APK from `49b5926`. All budgets met: worst first chunk 0.37 s, 120-page fixture 0.30 s in total, worst memory +9.7 MB. The longest file (191 pages) takes 0.81 s. In `corpus/results/performance.md` with the screenshot `bench-nord-docx.jpg`.
 - [x] **G3. Run on the Pixel 10a. (you)** Record the numbers.
