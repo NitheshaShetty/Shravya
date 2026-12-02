@@ -182,6 +182,66 @@ void main() {
     });
   });
 
+  group('ST-05: chapter lines become sections', () {
+    test('chapter lines in a book; everything else is not', () async {
+      final text = [
+        'A Tale',
+        'Preface text before any chapter.',
+        'CHAPTER I.',
+        prose(300),
+        'Chapters are long. This line is not a chapter.',
+        'Chapter 12 The End',
+        prose(300),
+        'PART TWO',
+        'अध्याय ४',
+        'यह एक छोटा वाक्य है।',
+      ].join('\n\n');
+      final (r, sink) = await extractTxt(utf8.encode(text));
+      expect(
+        [for (final s in r.manifest.sections) (s.title, s.level)],
+        [('CHAPTER I.', 1), ('Chapter 12 The End', 1), ('अध्याय ४', 1)],
+      );
+      expect(r.sectionSource, SectionSource.chapterLines);
+      final b = blocks(sink);
+      final first = b.firstWhere((x) => x.text == 'CHAPTER I.');
+      expect(first.kind, BlockKind.heading);
+      expect(first.section, 's1');
+      expect(b.first.section, isNull); // 'A Tale', before any chapter
+      expect(b.firstWhere((x) => x.text == 'PART TWO').section, 's2');
+      expect(b.last.section, 's3');
+    });
+
+    test('a chapter line in line mode', () async {
+      final (r, _) = await extractTxt(
+        utf8.encode('Intro.\nCHAPTER 1\nText one.\nCHAPTER 2\nText two.'),
+      );
+      expect(r.mode, ParagraphMode.lines);
+      expect(r.manifest.sections.map((s) => s.title), [
+        'CHAPTER 1',
+        'CHAPTER 2',
+      ]);
+    });
+
+    test('a chapter line that ends a page on its full stop', () async {
+      // 400 words, then "CHAPTER II." right as the page fills.
+      final text =
+          '${List.filled(399, 'word').join(' ')} end.\n\nCHAPTER II.\n\n${prose(100)}';
+      final (r, sink) = await extractTxt(utf8.encode(text));
+      expect(r.manifest.sections.single.title, 'CHAPTER II.');
+      final ch = blocks(sink).firstWhere((x) => x.text == 'CHAPTER II.');
+      expect(ch.kind, BlockKind.heading);
+      expect(ch.continues, isFalse);
+    });
+
+    test('no chapter lines: no sections', () async {
+      final (r, sink) = await extractTxt(utf8.encode(prose(1000)));
+      expect(r.manifest.hasSections, isFalse);
+      expect(r.manifest.totals.sections, 0);
+      expect(r.sectionSource, SectionSource.none);
+      expect(blocks(sink).every((b) => b.section == null), isTrue);
+    });
+  });
+
   group('AC11: every error code', () {
     test('txt.encoding', () {
       return expectCode([

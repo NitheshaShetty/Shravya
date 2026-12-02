@@ -39,8 +39,14 @@ PDF code can't be tested on this PC (no C++ build tools for PDFium). Its tests r
 
 ## C. TXT (plan 4.6)
 
-- [ ] **C1. Chapter lines.** The paragraph-end item carries a chapter flag; the block becomes `heading` and is marked level 1. Build the manifest from the tracker. Version 0.2.0.
+- [x] **C1. Chapter lines.** The paragraph-end item carries a chapter flag; the block becomes `heading` and is marked level 1. Build the manifest from the tracker. Version 0.2.0.
   - **Check:** fixtures "CHAPTER I.", "Chapter 12 The End", "अध्याय ४", "PART TWO" (not a match: no number), "Chapters are long." (not a match), a chapter line in line mode. A file without chapter lines has `hasSections: false`. All existing TXT tests pass.
+  - **Done 2026-12-02:** in the TXT paginator. Two additions found on the corpus:
+    - **Contents lists:** a run of 2 or more chapter lines in a row is a contents list, and its marks are taken back while the pages are still pending. Moby Dick went from 260 sections to 130.
+    - **Titles:** an unbalanced closing bracket is dropped ("Chapter I.]" from Gutenberg's illustration markup).
+    - A page that closed on a paragraph's last word left the next paragraph looking mid-paragraph; fixed.
+    - 71 tests. Corpus: Pride and Prejudice 60 sections, Moby Dick 130.
+    - **Known misses under the 8-word rule:** 5 Moby Dick chapters with long titles (9 to 16 words, 3 wrapped over two lines). A Christmas Carol's "STAVE I:" is not in the word list. Both go to G2.
 
 ## D. PDF (plan 4.3, 4.4)
 

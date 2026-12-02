@@ -45,7 +45,16 @@ class _Word extends _Item {
   final bool sentenceEnd;
 }
 
-class _End extends _Item {}
+class _End extends _Item {
+  _End({required this.chapter});
+
+  /// The paragraph just ended is a chapter line (ST-05 spec 4.5). Cleared
+  /// again if it turns out to be part of a contents list.
+  bool chapter;
+
+  /// The block made for this paragraph's last part, once its page closed.
+  PendingBlock<void>? block;
+}
 
 /// Turns [TextEvent]s into pages of blocks, calling [onPage] for each.
 class VirtualPaginator {
@@ -63,6 +72,15 @@ class VirtualPaginator {
 
   final List<_Item> _page = [];
   int _words = 0;
+
+  /// The current page starts in the middle of a paragraph carried over
+  /// from the page before.
+  bool _midParagraph = false;
+
+  /// Undo actions for the chapter lines since the last other paragraph. A
+  /// run of 2 or more chapter lines in a row is a contents list, not
+  /// chapters: their marks are taken back (the pages are still pending).
+  final List<void Function()> _run = [];
 
   /// The last block sent, when it was marked `continues: true` because the
   /// page closed right after its last word, before its paragraph end was
@@ -95,6 +113,7 @@ class VirtualPaginator {
 
   /// Sends the last page. A file with no words gets one empty page.
   void finish() {
+    _endRun();
     if (_words > 0) _closeAt(_page.length);
     if (pages == 0) _send(const []);
   }
@@ -109,12 +128,43 @@ class VirtualPaginator {
 
   void _addEnd() {
     if (_page.isEmpty) {
-      _dangling?.continues = false;
+      // The paragraph ended exactly where the last page closed, so this
+      // page starts with a new paragraph after all.
+      _midParagraph = false;
+      final d = _dangling;
+      if (d != null) {
+        d.continues = false;
+        // A chapter line whose page closed on its full stop (ST-05 4.6).
+        if (isChapterLine(d.text)) {
+          _markChapter(d);
+          _run.add(() => _unmark(d));
+        } else {
+          _endRun();
+        }
+      }
       _dangling = null;
       return;
     }
     if (_page.last is _End) return;
-    _page.add(_End());
+    var from = _page.length;
+    while (from > 0 && _page[from - 1] is _Word) {
+      from--;
+    }
+    final whole = from > 0 || !_midParagraph;
+    _midParagraph = false;
+    final text = [for (final w in _page.skip(from)) (w as _Word).text]
+        .join(' ');
+    final end = _End(chapter: whole && isChapterLine(text));
+    if (end.chapter) {
+      _run.add(() {
+        end.chapter = false;
+        final b = end.block;
+        if (b != null) _unmark(b);
+      });
+    } else {
+      _endRun();
+    }
+    _page.add(end);
     final last = (_page[_page.length - 2] as _Word);
     // In line mode a line end is a place to break only after a sentence end
     // (plan 4.4, step 4); in blank-line mode every paragraph end is.
@@ -188,7 +238,12 @@ class VirtualPaginator {
       if (item is _Word) {
         words.add(item.text);
       } else if (words.isNotEmpty) {
-        blocks.add(PendingBlock(BlockKind.paragraph, words.join(' ')));
+        final b = PendingBlock<void>(BlockKind.paragraph, words.join(' '));
+        if (item is _End) {
+          if (item.chapter) _markChapter(b);
+          item.block = b;
+        }
+        blocks.add(b);
         words.clear();
       }
     }
@@ -205,6 +260,7 @@ class VirtualPaginator {
     _page.clear();
     _stops.clear();
     _words = 0;
+    _midParagraph = words.isNotEmpty;
     _send(blocks);
     for (final item in rest) {
       if (item is _Word) {
@@ -213,6 +269,27 @@ class VirtualPaginator {
         _addEnd();
       }
     }
+  }
+
+  /// Makes [b] a heading that starts a level-1 section (ST-05 spec 4.5).
+  void _markChapter(PendingBlock<void> b) {
+    b.kind = BlockKind.heading;
+    b.startsSection = SectionStart(_chapterTitle(b.text), 1);
+  }
+
+  void _unmark(PendingBlock<void> b) {
+    b.kind = BlockKind.paragraph;
+    b.startsSection = null;
+  }
+
+  /// A paragraph that is not a chapter line ends a run of chapter lines.
+  void _endRun() {
+    if (_run.length >= 2) {
+      for (final undo in _run) {
+        undo();
+      }
+    }
+    _run.clear();
   }
 
   void _send(List<PendingBlock<void>> blocks) {
@@ -226,3 +303,12 @@ final _endChars = RegExp(r'''[.!?।][")'\]”’]*$''');
 
 bool _endsSentence(String word) =>
     _endChars.hasMatch(word) && sentenceEnds('$word x').isNotEmpty;
+
+/// A chapter line's title, without a closing bracket left over from markup
+/// around it ("Chapter I.]" in "[Illustration: … Chapter I.]").
+String _chapterTitle(String text) {
+  var t = text;
+  if (t.endsWith(']') && !t.contains('[')) t = t.substring(0, t.length - 1);
+  if (t.endsWith(')') && !t.contains('(')) t = t.substring(0, t.length - 1);
+  return t.trimRight();
+}

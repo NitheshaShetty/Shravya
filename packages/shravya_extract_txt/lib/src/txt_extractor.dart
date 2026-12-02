@@ -12,7 +12,7 @@ import 'virtual_paginator.dart';
 /// Name and version recorded in every manifest (spec 4.4). Bump the version
 /// whenever extraction output changes, so stored maps can be regenerated.
 const txtExtractorName = 'shravya-txt';
-const txtExtractorVersion = '0.1.0';
+const txtExtractorVersion = '0.2.0';
 
 /// A finished TXT extraction: the result plus facts kept outside the map.
 class TxtExtractionResult extends ExtractionResult {
@@ -23,6 +23,7 @@ class TxtExtractionResult extends ExtractionResult {
     required this.hadBom,
     required this.mode,
     required this.droppedControls,
+    required this.sectionSource,
   });
 
   /// The encoding the file was read in (spec 4.1).
@@ -36,6 +37,9 @@ class TxtExtractionResult extends ExtractionResult {
 
   /// Control characters dropped from the text (spec 4.1).
   final int droppedControls;
+
+  /// `chapterLines` when chapter lines gave sections, else `none` (ST-05).
+  final SectionSource sectionSource;
 }
 
 /// Extracts a plain text file on the device (ST-04).
@@ -137,10 +141,14 @@ class TxtExtractor implements Extractor {
         createdAt: manifestTimestamp((clock ?? DateTime.now)().toUtc()),
         pageKind: PageKind.virtual,
         chunkPages: options.chunkPages,
-        totals: Totals(pages: n, sections: 0, words: run.words),
-        hasSections: false,
+        totals: Totals(
+          pages: n,
+          sections: run.sections.length,
+          words: run.words,
+        ),
+        hasSections: run.sections.isNotEmpty,
         pages: run.pageInfos,
-        sections: const [],
+        sections: run.sections,
       );
 
       if (options.validateOutput) {
@@ -169,6 +177,9 @@ class TxtExtractor implements Extractor {
         hadBom: probe.bomLength > 0,
         mode: probe.mode,
         droppedControls: reader.droppedControls,
+        sectionSource: run.sections.isEmpty
+            ? SectionSource.none
+            : SectionSource.chapterLines,
       );
     } on ExtractionException {
       await sink.abort();
