@@ -1,15 +1,28 @@
 import 'package:shravya_contracts/shravya_contracts.dart';
 
 import 'extractor.dart';
+import 'sections.dart';
 
 /// One block of a page, before it gets its ID. [text] is already normalised
 /// and not empty. [extra] carries extractor-specific facts kept outside the
 /// map (PDF font styles, DOCX heading levels).
 class PendingBlock<T> {
-  PendingBlock(this.kind, this.text, {this.continues = false, this.extra});
+  PendingBlock(
+    this.kind,
+    this.text, {
+    this.continues = false,
+    this.extra,
+    this.startsSection,
+  });
 
-  final BlockKind kind;
+  /// Settable: a PDF block found to start a section becomes a `heading`
+  /// before it is sent (ST-05 plan 4.3, 4.4).
+  BlockKind kind;
   final String text;
+
+  /// Set when this block starts a section (ST-05 plan 4.1). Can be set up to
+  /// the moment the block's chunk is sent.
+  SectionStart? startsSection;
 
   /// Set by the extractor, possibly after the next page is known (PDF).
   bool continues;
@@ -47,6 +60,17 @@ class ChunkAssembler<T> {
 
   final List<PendingPage<T>> _pending = [];
   final List<PageInfo> pageInfos = [];
+
+  /// Sections, built as blocks are sent (ST-05 plan 4.1).
+  final SectionTracker _sections = SectionTracker();
+
+  /// Sections opened so far, in document order. Complete after the last
+  /// flush.
+  List<Section> get sections => _sections.sections;
+
+  /// The pages added but not yet sent, oldest first. Their blocks can still
+  /// be changed (`continues`, `kind`, `startsSection`).
+  List<PendingPage<T>> get pending => List.unmodifiable(_pending);
 
   /// Chunks sent so far; kept only when `options.validateOutput` is on.
   final List<TextChunk> sentChunks = [];
@@ -117,7 +141,7 @@ class ChunkAssembler<T> {
       kind: b.kind,
       text: b.text,
       page: p.n,
-      section: null,
+      section: _sections.onBlock(id, p.n, b.startsSection),
       role: BlockRole.body,
       continues: b.continues,
     );

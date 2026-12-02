@@ -18,14 +18,18 @@ PDF code can't be tested on this PC (no C++ build tools for PDFium). Its tests r
 
 ## A. Shared: the mark, the tracker, numbering (plan 4.1, 4.2)
 
-- [ ] **A1. `SectionStart` and the mark.** `PendingBlock` gains `SectionStart? startsSection` (title, level 1 to 3) and a settable `kind`.
+- [x] **A1. `SectionStart` and the mark.** `PendingBlock` gains `SectionStart? startsSection` (title, level 1 to 3) and a settable `kind`.
   - **Check:** existing core, DOCX and TXT tests pass unchanged.
-- [ ] **A2. `SectionTracker`** in `core/lib/src/sections.dart`, used by `ChunkAssembler` when it sends each block: IDs `s1`, `s2`…, parents, the level rule (no jump of more than one level), titles cut at 120 characters with "…", start block and page, and each block's `section`.
+  - **Done 2026-12-02:** in `core/lib/src/chunking.dart`; `ChunkAssembler.pending` also lists the pages not yet sent, for PDF detection.
+- [x] **A2. `SectionTracker`** in `core/lib/src/sections.dart`, used by `ChunkAssembler` when it sends each block: IDs `s1`, `s2`…, parents, the level rule (no jump of more than one level), titles cut at 120 characters with "…", start block and page, and each block's `section`.
   - **Check:** unit tests: nested levels 1-2-3-2-1; a jump 1 to 3 becomes 2; blocks before the first section get null; a long title is cut on a word boundary; a chunk boundary in the middle of a section.
-- [ ] **A3. `sectionNumbering`** in `core/lib/src/text/numbering.dart`: depth from "2", "2.1", "2.1.3", "Chapter 4", "Part II", "Book 3", "Appendix A", "अध्याय ४", Devanagari digits; null for ordinary text ("2 apples", "In 2024…").
+  - **Done 2026-12-02:** `core/lib/src/sections.dart`; an empty title is never a section; a first section at level 2 becomes level 1.
+- [x] **A3. `sectionNumbering`** in `core/lib/src/text/numbering.dart`: depth from "2", "2.1", "2.1.3", "Chapter 4", "Part II", "Book 3", "Appendix A", "अध्याय ४", Devanagari digits; null for ordinary text ("2 apples", "In 2024…").
   - **Check:** a table-driven test of at least 25 cases.
-- [ ] **A4. Gate: nothing else changes yet.** No extractor marks blocks, so every map still has no sections.
+  - **Done 2026-12-02:** `sectionNumbering` and `isChapterLine` (the TXT rule) in `core/lib/src/text/numbering.dart`; 26 numbering and 10 chapter-line cases. Devanagari needed a Unicode-aware end check (`` does not see `४` as a digit).
+- [x] **A4. Gate: nothing else changes yet.** No extractor marks blocks, so every map still has no sections.
   - **Check:** core, DOCX and TXT tests pass locally; the DOCX and TXT corpus reports are identical to the last ones, apart from timings.
+  - **Done 2026-12-02:** core 82, DOCX 122, TXT 67 tests pass; DOCX and TXT reports identical apart from timings.
 
 ## B. DOCX (plan 4.5)
 
