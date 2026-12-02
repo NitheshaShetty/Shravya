@@ -61,7 +61,10 @@ class OutlineMarker {
     var lastPage = -1;
     final seen = <String>{};
     for (final e in outline) {
-      final title = cutTitle(e.title);
+      // Some outlines hold control characters (a BEL after a number).
+      final title = cutTitle(
+        e.title.replaceAll(RegExp(r'[\x00-\x1F\x7F]'), ' '),
+      );
       if (e.depth < 1 || e.depth > 3 || title.isEmpty) continue;
       if (e.pageIndex < 0 || e.pageIndex >= pageCount) continue;
       if (e.pageIndex < lastPage) continue; // out of order
@@ -80,6 +83,10 @@ class OutlineMarker {
   int _next = 0;
   final List<OutlineEntry> _waiting = [];
 
+  /// Entries whose page had no text, or no free block: they mark the first
+  /// blocks of the next page with text (spec 5).
+  final List<OutlineEntry> _carried = [];
+
   /// The marks for page [pageIndex]'s blocks (null where a block starts no
   /// section). Matched blocks should become headings: see [headings].
   List<SectionStart?> marksFor(int pageIndex, List<String> blockTexts) {
@@ -88,31 +95,49 @@ class OutlineMarker {
     }
     final marks = List<SectionStart?>.filled(blockTexts.length, null);
     headings = List<bool>.filled(blockTexts.length, false);
-    if (blockTexts.isEmpty) return marks; // entries wait for a page with text
-    var after = 0; // marks keep document order
+    if (blockTexts.isEmpty) {
+      _carried.addAll(_waiting); // they wait for a page with text
+      _waiting.clear();
+      return marks;
+    }
+    // Each entry takes the first free block on the page that matches its
+    // title, wherever it is: on two-column pages the reading order need not
+    // follow the outline's order.
+    var first = 0;
+    for (final e in _carried) {
+      marks[first] = SectionStart(e.title, e.depth);
+      if (++first >= blockTexts.length) break;
+    }
+    _carried.clear();
+    final unmatched = <OutlineEntry>[];
     for (final e in _waiting) {
       var at = -1;
-      for (var i = after; i < blockTexts.length; i++) {
+      for (var i = 0; i < blockTexts.length; i++) {
         if (marks[i] == null && _matches(e.title, blockTexts[i])) {
           at = i;
           break;
         }
       }
-      final matched = at >= 0;
-      if (!matched) {
-        for (var i = after; i < blockTexts.length; i++) {
-          if (marks[i] == null) {
-            at = i;
-            break;
-          }
-        }
+      if (at < 0) {
+        unmatched.add(e);
+        continue;
       }
-      if (at < 0) continue; // no block left on this page: dropped
       marks[at] = SectionStart(e.title, e.depth);
-      headings[at] = matched;
-      after = at;
+      headings[at] = true;
+    }
+    // An entry with no matching block takes the first free block; with
+    // none left on the page, it waits for the next page with text.
+    final carried = <OutlineEntry>[];
+    for (final e in unmatched) {
+      final at = marks.indexOf(null);
+      if (at < 0) {
+        carried.add(e);
+        continue;
+      }
+      marks[at] = SectionStart(e.title, e.depth);
     }
     _waiting.clear();
+    _carried.addAll(carried);
     return marks;
   }
 

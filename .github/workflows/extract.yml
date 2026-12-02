@@ -317,6 +317,22 @@ jobs:
           path: macos
       - name: Linux and macOS outputs match
         run: |
-          echo "Pages compared: $(ls linux | wc -l)"
-          diff -r linux macos
+          echo "Pages compared: $(ls linux | grep -vc -- '-sections.txt$')"
+          diff -r -x '*-sections.txt' linux macos
           echo "macOS output matches Linux on every page."
+      - name: Sections found on Linux and macOS (reported only, ST-05)
+        run: |
+          # Sections depend on block layout, which can differ where a PDF
+          # does not embed its fonts (each system substitutes its own). Text
+          # is gated above; section differences are only reported.
+          same=0; differ=0
+          for f in linux/*-sections.txt; do
+            if diff -q "$f" "macos/$(basename "$f")" > /dev/null; then
+              same=$((same + 1))
+            else
+              differ=$((differ + 1))
+              echo "== $(basename "$f")"
+              diff "$f" "macos/$(basename "$f")" || true
+            fi
+          done
+          echo "Section lists: $same the same, $differ different."

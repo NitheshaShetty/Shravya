@@ -67,38 +67,54 @@ SectionScore scoreSections(
   List<Section> produced,
 ) {
   final score = SectionScore(expected.length, produced.length);
-  final used = List<bool>.filled(produced.length, false);
-  var from = 0;
-  for (final e in expected) {
-    var at = -1;
-    for (var i = from; i < produced.length; i++) {
-      if (!used[i] &&
-          produced[i].level == e.level &&
-          titlesMatch(e.title, produced[i].title)) {
-        at = i;
-        break;
-      }
-    }
-    if (at < 0) {
-      score.missing.add(e.title);
-      continue;
-    }
-    used[at] = true;
-    from = at + 1;
-    score.found++;
-    if (e.page != null) {
-      score.pageChecked++;
-      if (produced[at].startPage == e.page) score.pageOk++;
+  // The longest in-order matching (a longest common subsequence), so one
+  // repeated title ("Introduction" in every chapter) can't pull the
+  // matching out of step.
+  final n = expected.length, m = produced.length;
+  bool same(int i, int j) =>
+      produced[j].level == expected[i].level &&
+      titlesMatch(expected[i].title, produced[j].title);
+  final best = List.generate(n + 1, (_) => List<int>.filled(m + 1, 0));
+  for (var i = n - 1; i >= 0; i--) {
+    for (var j = m - 1; j >= 0; j--) {
+      best[i][j] = same(i, j)
+          ? best[i + 1][j + 1] + 1
+          : (best[i + 1][j] > best[i][j + 1] ? best[i + 1][j] : best[i][j + 1]);
     }
   }
-  for (var i = 0; i < produced.length; i++) {
-    if (!used[i]) score.extra.add(produced[i].title);
+  final used = List<bool>.filled(m, false);
+  var i = 0, j = 0;
+  while (i < n && j < m) {
+    if (same(i, j) && best[i][j] == best[i + 1][j + 1] + 1) {
+      used[j] = true;
+      score.found++;
+      final e = expected[i];
+      if (e.page != null) {
+        score.pageChecked++;
+        if (produced[j].startPage == e.page) score.pageOk++;
+      }
+      i++;
+      j++;
+    } else if (best[i + 1][j] >= best[i][j + 1]) {
+      score.missing.add(expected[i].title);
+      i++;
+    } else {
+      j++;
+    }
+  }
+  for (; i < n; i++) {
+    score.missing.add(expected[i].title);
+  }
+  for (var k = 0; k < m; k++) {
+    if (!used[k]) score.extra.add(produced[k].title);
   }
   return score;
 }
 
 String _key(String s) =>
     s.toLowerCase().replaceAll(RegExp(r'[^\p{L}\p{N}]+', unicode: true), '');
+
+final _control = RegExp(r'[\x00-\x1F\x7F]');
 
 /// Leading section or list numbering: "2.1 ", "7.2.10. ", "3) ".
 final _leadingNumber = RegExp(r'^[\p{N}.\s)]+(?=\p{L})', unicode: true);
@@ -112,6 +128,9 @@ final _leadingNumber = RegExp(r'^[\p{N}.\s)]+(?=\p{L})', unicode: true);
 ///   for at least 80% of the shorter one.
 /// Short titles must be equal, so "CHAPTER LX." never matches "CHAPTER LXI.".
 bool titlesMatch(String a, String b) {
+  // Control characters (a BEL in some outlines) count as spaces.
+  a = a.replaceAll(_control, ' ').trim();
+  b = b.replaceAll(_control, ' ').trim();
   final x = _key(a.replaceFirst(_leadingNumber, ''));
   final y = _key(b.replaceFirst(_leadingNumber, ''));
   if (x.isEmpty || y.isEmpty) return x == y;

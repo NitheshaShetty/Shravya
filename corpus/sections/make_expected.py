@@ -169,7 +169,8 @@ def pdf(jsondir):
             for o in items:
                 if depth <= 3:
                     out.append({
-                        "title": " ".join((o.get("title") or "").split()),
+                        # Some outlines hold control characters (a BEL).
+                        "title": " ".join(re.sub(r"[\x00-\x1f\x7f]", " ", o.get("title") or "").split()),
                         "level": depth,
                         "page": o.get("destpageposfrom1"),
                     })
