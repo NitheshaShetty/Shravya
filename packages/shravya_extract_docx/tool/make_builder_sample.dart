@@ -65,8 +65,11 @@ final features = <String, String>{
     run('BUILDER-ANCHOR anchor paragraph') +
         textBox([p('BUILDER-TEXTBOX text box content')]),
   ),
-  'footnote': para(
-    run('BUILDER-FOOTNOTE-REF footnote reference') + footnoteRef,
+  'notes': para(
+    run('BUILDER-FOOTNOTE-REF footnote, endnote and comment references') +
+        footnoteRef +
+        endnoteRef +
+        commentRef,
   ),
   'image': para(run('BUILDER-IMAGE image follows') + image),
   'breaks': [

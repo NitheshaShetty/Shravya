@@ -249,6 +249,13 @@ List<int> buildDocx(
   final document =
       '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
       '<w:document $docNs><w:body>$body${finalSectPr ?? sectPr()}</w:body></w:document>';
+  // A reference to a footnote, endnote or comment needs its part, or
+  // LibreOffice refuses the file (found by the B2 check). The extractor never
+  // reads these parts.
+  final notes = [
+    for (final n in _noteParts)
+      if (body.contains('<w:${n.reference} ')) n,
+  ];
   final contentTypes =
       '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
       '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
@@ -260,6 +267,7 @@ List<int> buildDocx(
       '<Override PartName="/word/numbering.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.numbering+xml"/>'
       '<Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/>'
       '<Override PartName="/docProps/app.xml" ContentType="application/vnd.openxmlformats-officedocument.extended-properties+xml"/>'
+      '${[for (final n in notes) '<Override PartName="/word/${n.part}" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.${n.contentType}+xml"/>'].join()}'
       '</Types>';
   const rels =
       '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
@@ -268,12 +276,13 @@ List<int> buildDocx(
       '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/>'
       '<Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/extended-properties" Target="docProps/app.xml"/>'
       '</Relationships>';
-  const docRels =
+  final docRels =
       '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
       '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
       '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>'
       '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/numbering" Target="numbering.xml"/>'
       '<Relationship Id="rId9" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink" Target="https://example.org" TargetMode="External"/>'
+      '${[for (final n in notes) '<Relationship Id="${n.relId}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/${n.relType}" Target="${n.part}"/>'].join()}'
       '</Relationships>';
   final core =
       '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
@@ -303,11 +312,61 @@ List<int> buildDocx(
   );
   add('docProps/core.xml', core);
   add('docProps/app.xml', app);
+  for (final n in notes) {
+    add(
+      'word/${n.part}',
+      '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>${n.xml}',
+    );
+  }
   extraParts.forEach(
     (name, bytes) => archive.add(ArchiveFile.bytes(name, bytes)),
   );
   return ZipEncoder().encodeBytes(archive);
 }
+
+/// The part that a footnote, endnote or comment reference (id 1, or 0 for
+/// comments, as in the helpers above) points to.
+typedef _NotePart = ({
+  String reference,
+  String part,
+  String contentType,
+  String relType,
+  String relId,
+  String xml,
+});
+
+const List<_NotePart> _noteParts = [
+  (
+    reference: 'footnoteReference',
+    part: 'footnotes.xml',
+    contentType: 'footnotes',
+    relType: 'footnotes',
+    relId: 'rId20',
+    xml:
+        '<w:footnotes $_ns><w:footnote w:id="1"><w:p><w:r>'
+        '<w:t>A footnote.</w:t></w:r></w:p></w:footnote></w:footnotes>',
+  ),
+  (
+    reference: 'endnoteReference',
+    part: 'endnotes.xml',
+    contentType: 'endnotes',
+    relType: 'endnotes',
+    relId: 'rId21',
+    xml:
+        '<w:endnotes $_ns><w:endnote w:id="1"><w:p><w:r>'
+        '<w:t>An endnote.</w:t></w:r></w:p></w:endnote></w:endnotes>',
+  ),
+  (
+    reference: 'commentReference',
+    part: 'comments.xml',
+    contentType: 'comments',
+    relType: 'comments',
+    relId: 'rId22',
+    xml:
+        '<w:comments $_ns><w:comment w:id="0" w:author="t"><w:p><w:r>'
+        '<w:t>A comment.</w:t></w:r></w:p></w:comment></w:comments>',
+  ),
+];
 
 /// Writes [bytes] to a new temp file named [name] and returns its path. The
 /// directory is deleted when the test ends if [cleanup] registers it.
