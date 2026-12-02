@@ -1,0 +1,957 @@
+{
+  "file": "Climate_Change_Agreements_Operations_Manual__Target_Periods_1_to_6_.docx",
+  "source": "styles",
+  "checkedBy": "Drafted by make_expected.py from the file itself (XML styles for DOCX, chapter headings for TXT), independent of the extractor; differences with the extractor checked one by one against the file by Claude, 2026-12-02.",
+  "sections": [
+    {
+      "title": "1. Introduction",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "1.1. Using the manual",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "2. Getting started – important information for all operators",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "2.1. Overview of the application process",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "2.2. CCA register",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "2.3. Key roles",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "2.3.1. The operator",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "2.3.2. The responsible person",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "2.3.3. The administrative contact",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "2.4. Which processes and products are eligible for a climate change agreement?",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "2.4.1. What makes a site eligible for a CCA?",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "2.4.2. Changes to eligibility and tax exemptions",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "3. Eligible energy in the CCA scheme",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "3.1. How to account for energy use",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "3.1.1. Fossil fuels",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "3.1.2. General electricity imports",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "3.1.3. Green electricity tariffs",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "3.1.4. Renewable electricity",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "3.1.5. Renewable or waste fuels",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "3.1.6. Combined heat and power",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "3.1.7. Steam",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "3.1.8. Accounting for oxygen imports",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "3.1.9. Accounting for liquid nitrogen or solid carbon dioxide used for cooling",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "3.1.10. Accounting for transport fuel",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "3.2. What energy can't be counted in CCAs",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "3.2.1. Fuel used as a chemical feedstock",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "3.2.2. Heat recovered from exothermic reactions",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "3.2.3. Electricity generated from recovered heat",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "3.3. Defining and calculating the energy consumption of the eligible facility and target facility on a site",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "3.3.1. Step 1: Define the site",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "3.3.2. Step 2: Calculate energy consumed by different categories of activity",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "3.3.3. Step 3: Apply the 70% rule",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "3.3.4. Step 4: Calculate the energy consumption relevant for CCA target setting and performance reporting (defining the target facility)",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "3.3.5 Step 5: Calculate base year performance",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "3.4. How to manage energy recording and reporting when a meter fails",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "4. Setting up a target unit",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "4.1. Target and certification periods",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "4.2. Sector commitments and target unit targets",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "4.2.1. Sector commitment",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "4.2.2. Target unit targets",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "4.3. Brownfield and greenfield facilities",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "4.3.1. Brownfield facilities",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "4.3.2. Greenfield facilities",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "4.4. Target setting for new entrants",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "4.4.1. Calculating a target for a new scheme entrant",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "4.4.2. Setting a target profile for new entrants",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "4.4.3. How to calculate a Novem target",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "4.5. Deciding how to structure a target unit",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "4.5.1. Including a facility in a target unit",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "4.5.2. Excluding a facility from a target unit",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "4.5.3. Conditions for including and excluding facilities",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "4.5.4. How to calculate a target for a target unit when including and excluding facilities",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "5. Annual charges and billing",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "5.1. Annual charges for holding a CCA",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "5.1.1. How have charges been made?",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "5.1.2. What are the charges?",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "5.1.3. Paying the charges",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "5.2. Collection of charges by sector associations",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "5.3. What action will we take if charges are not paid?",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "6. Application process",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "6.1. What should operators do next?",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "6.1.1. Evidence required for submission to the register during application",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "6.1.2. Application process",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "6.2. Email assent",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "6.2.1. Can anyone else give the email assent?",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "7. Changing an agreement",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "7.1. An operator takes over a facility from another operator",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "7.1.1. Revising the target when including/excluding a new facility to an existing TU",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "7.1.2. Amending the target when a facility leaves the scheme but remains operating",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "7.1.3. When the operator should not revise the baseline",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "7.2. An operator changes ownership and includes all its facilities within one agreement",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "7.3. The company name of an operator changes",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "7.3.1. When the legal entity has changed for the operator",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "7.3.2. When you need to change the operator/facility name",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "7.4. The address of the responsible person for the target unit changes",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "7.5. Review of the baseline due to structural change, or review of the 70% provision",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "7.5.1. Structural change",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "7.5.2. Review of the baseline following the discovery of an error",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "7.6. Updating the baseline from estimated to actual values",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "7.7. Changing the target currency (Novem to relative)",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "7.8. Variations for reporting",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "7.9. Other types of variation",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "7.10. What cannot be changed by a variation",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "7.10.1. Target currency (absolute to relative)",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "7.10.2. Throughput currency",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "7.10.3. The 12-month base year period",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "7.10.4. Changing sector",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "7.11. Timescale for notifying us of a change",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "8. Application of financial penalties and termination",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "8.1. CCA penalties",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "8.1.1. What are the penalties in the CCA scheme?",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "8.1.2. Method 1 – specific to regulation 15(1)(a), (c) and (d)",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "8.1.3. Method 2 – specific to regulation 15(1)(b)",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "8.2. Issuing penalties",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "8.2.1. Notice of a financial penalty",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "8.3. Termination of agreements",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "8.3.1. Voluntary termination – when a facility leaves the scheme or closes",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "8.3.2. Termination by the Environment Agency",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "8.3.3. Re-entry following termination",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "8.3.4. New operator for a previously terminated facility",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "8.4. Appeals process",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "9. Auditing the CCA scheme",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "9.1. What is a CCA audit?",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "9.2. How we select a facility for audit",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "9.2.1. Risk-based selection",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "9.2.2. Random selection",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "9.3. How we carry out audits",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "9.3.1. Desktop audits",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "9.3.2. Full site audits",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "9.3.3. Questions we will ask in a CCA facility audit",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "9.3.4. What we look for in a CCA Sector Audit",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "9.4. Possible audit outcomes",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "9.4.1. What happens next",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "10. Target period reporting",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "10.1. Introduction",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "10.2. What is target period reporting?",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "10.3. The reporting process",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "10.3.1. What to report",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "10.3.2. What not to report",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "10.3.3. Format for reporting",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "10.3.4. Who is responsible for reporting?",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "10.3.5. Timeframes for reporting",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "10.4. Target adjustments for previous target periods",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "10.4.2. Buy-out and surplus mechanisms",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "10.4.3. Recertification",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "10.4.5. Calculation of surplus and buy-out for relative target units",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "10.4.6. How to report",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "10.4.7. Reporting requirements for non-standard circumstances",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "10.5. Treatment of errors",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "10.5.1. Resubmissions prior to 1 May reporting deadline",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "10.5.2. Resubmissions through secondary reporting",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "10.5.3. Re-assessing performance against the target and changes to surplus or buy-out following secondary reporting",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "11. List of abbreviations",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "12. Glossary",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "Appendix A: Eligible processes",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "Appendix B: Register user guide for operators",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "B.1 Requesting access to the register",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "B.2 Logging in to the register",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "B.3 Navigating around the register",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Appendix C: Qualifying renewable fuels",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "Table D.1: Qualifying renewable fuels",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "Appendix D: Calculation methods",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "D.1 Accounting for CHP in the CCA scheme",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "CHP – where all fuel input is non-renewable",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "CHP – where all fuel input is renewable",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "CHP – where fuel input is mix of renewable and non-renewable",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Example",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "D.2 CHP special reporting methodology",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "D.3 Inclusion and exclusion of facilities in a target unit",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "Step 1",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Step 2",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Step 3",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Step 4",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "D.4 How to vary the target when including and excluding a facility",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "Appendix E: Definition of an installation in the CCA scheme",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "Limb (i) of the definition",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "Limb (ii) of the definition",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "Appendix F: Estimation techniques for meter failure or fault",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "F.1 Introduction",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "F.2 What are the estimation techniques?",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "Technique 1: Estimated energy bills",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Technique 2: Pro rata calculation",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Technique 3: Direct comparison",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Technique 4: Price settlement",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Appendix G: Facility eligibility form",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "Section 1 – CCA eligibility",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "1) Facility",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "2) Related agreements",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "3) Previous agreements",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "4) EU emissions trading scheme (EU ETS) coverage",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "5) Agreement type",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Section 2 – EPR or IPC (Integrated Pollution Control)",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "6) EPR authorisation – where applicable",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Section 3 – Information on the extent of the facility",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "7) The manufacturing process",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "8) The eligible process",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "9). Directly associated activities",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Section 4 – Application of the 70% rule (on basis of most recent 12 month continuous data)",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "70% evidence",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Section 5 – Submission",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "Appendix H: Workbook tools",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "New entrant and variation target calculators",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "Reporting variation target calculators",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "Reporting spreadsheet templates",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "Appendix I: The reporting workbook",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "I.1 Completing the reporting workbook",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "I.2 Submitting data for reporting",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "I.3 IT compatibility",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "I.4 Register information",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "I.5 Secondary reporting",
+      "level": 2,
+      "page": null
+    }
+  ]
+}

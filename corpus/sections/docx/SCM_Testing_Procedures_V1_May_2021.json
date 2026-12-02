@@ -1,0 +1,1242 @@
+{
+  "file": "SCM_Testing_Procedures_V1_May_2021.docx",
+  "source": "styles",
+  "checkedBy": "Drafted by make_expected.py from the file itself (XML styles for DOCX, chapter headings for TXT), independent of the extractor; differences with the extractor checked one by one against the file by Claude, 2026-12-02.",
+  "sections": [
+    {
+      "title": "Context",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "Introduction",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "Testing a model is not a one person, 30-minute, tick box exercise. It is an important activity intended to rigorously challenge a model and is fundamental to producing an SCM that provides appropriate, high quality, insight.",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "This document is relevant to anyone wanting to understand the model review process, testing good practice or details of specific test procedures. It is equally applicable to model developers, Model SRO’s or practitioners performing testing.",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "This document details testing principles, the testing process and some key test procedures that can be applied when testing a model.",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "In many cases, the majority of testing will take place towards the end of the model development lifecycle. However, in addition to testing, Quality Assurance (QA) should take place throughout the model development lifecycle (see Figure 1). QA requirements should be considered at the model planning stage and documented in an QA Plan for approval.",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "Testing Principles",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "Quality Assurance (QA) and testing",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "QA is predominantly centred on helping to ensure that a model is developed to a sufficiently high standard. It refers to the governance, control, review and test procedures in relation to a model. Testing is an important part of QA and includes:",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Checking the model for errors and alignment with the model Specification (Verification); and",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Checking that the model is appropriate, i.e. fit for the purpose for which it is being used (Validation).",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Whilst, testing is only a subset of the full suite of QA that should be performed over a model, it is very important. See Aqua Book for further details.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Roles and Responsibilities and the Principle of Independence",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "The model development process will invariably involve several different roles and stakeholders, typically including some or all of the following:",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Further details on Roles & Responsibilities can be found in the SCM Development Guidance.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Fundamental to testing is the Principle of Independence. Regardless of the test procedure being performed, it is critical that the quality assurer is independent of the model developer and, ideally, independent of other stakeholders associated with model development.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Quality assurers should be suitably qualified and experienced to discharge their responsibilities. The Review of Quality Assurance of Government Models notes that there is no substitute for expertise and experience. The effective performance of testing is essential and it should not be viewed as a task for junior resources alone.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Basis for Comparison",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "When testing a model, it is important to have a Basis for Comparison to test the model against. For example, if performing Verification, the quality assurer would need to know what the logic of the model should be (as documented in the model Specification) in order to effectively test the model. Similarly, when performing an Analytical Review, the review should be performed against documented expectations of the results of each test.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Without testing ‘against’ a Basis for Comparison, there is a risk that testing will not be effective. Further details on the Basis for Comparison for each type of test can be found in the detailed test procedure chapters below.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Documentation",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "Documenting what testing has been performed, when it was performed, who undertook it and the results of the testing is an important activity. It provides an audit trail and supports communication of testing activities to key stakeholders, including the Model SRO as part of the model sign off process. Without evidence of a sufficient and robust testing process a model should not be signed off for use. This will involve setting out what testing has been performed on the model, along with the findings from the tests and clearly documenting any outstanding or unresolved issues.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Testing should be clearly documented and in sufficient detail to enable reperformance, if necessary, by an independent person. Clarity over what testing has been performed and the results of that testing, including any outstanding issues, helps to:",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Ensure that there is a full audit trail and provides a mechanism by which QA and testing can be signed off;",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Support further or incremental testing by clearly documenting what and how prior testing has been performed; and",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Support third party scrutiny of the model development process and the steps taken to help ensure that a model is developed to a sufficiently high standard;",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Support the model being signed off for use by the Model SRO.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Notably, a model that has been through QA and testing does not necessarily mean that it is appropriate to use. There are a number of factors that should be considered when signing off a model for use. For example:",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Models are built for a specific purpose and if requirements change or if a model is used for something other than what it was originally designed for, it may not be fit for purpose;",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "The model may have limitations, including those identified during or relating to QA and testing (e.g. the scope of QA and testing), that constrain how it should be used or what it should be used for; and",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Models may be modified after having been subjected to formal QA and testing. These modifications include both structural alterations or additions, and updates or changes to the model’s data or assumptions.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "During the Plan phase of the model development lifecycle (see Figure 1: Model Development Lifecycle), the overall QA, including test procedures, expected to be performed on the model should be set out in a QA Plan. The QA Plan should be reviewed and signed off as part of the Plan phase. The QA required throughout the model development lifecycle may change and, as such, the QA Plan should be reviewed periodically and updated accordingly.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Included within the QA Plan should be a Test Plan, which sets out the specific test procedures that will be performed on the model.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "There is no prescribed format for a QA Plan but it is suggested that it covers the following:",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "During the Test phase of the model development lifecycle (see Figure 1: Model Development Lifecycle), test procedures will be performed on the model. A QA Report, aligned to the QA Plan, should be produced to show what QA and testing has been performed and any key findings, including any deviations from the original QA Plan. It is suggested that a QA Report covers the following:",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Each test procedure should be documented to provide clear evidence of the testing that has been performed. This would usually be in the form of a Test Memo, although it could be set out in an email.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Testing should be documented in sufficient detail to enable reperformance, if necessary, by an independent person.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "A model is likely to undergo several different test procedures that may be performed by different quality assurers. As such, it is likely that there will be multiple Test Memos to support the QA Report, although these could be combined. For example, a Test Memo prepared by one quality assurer to cover Verification and a separate Test Memo to cover Analytical Review prepared by a different quality assurer.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "There is no prescribed format for a Test Memo, however it is suggested that it covers the following:",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "It is usually the responsibility of the model developer to coordinate the testing and documentation, but this may vary from project to project. Regardless, it is essential that the Model SRO is ultimately satisfied with the QA and testing performed on the model.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Query Logs",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "Query Logs should be completed for all testing performed on a model. They record and track the history of queries raised by the quality assurer in relation to potential issues with the model and/or its associated documentation. They help to ensure that they are appropriately investigated and resolved by the model developer and, thereafter, that that changes are checked and closed by the quality assurer.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Query Logs should be sufficiently detailed so that the model developer can understand what the potential issue is and, in-turn, what action may be required. There is no set format for a Query Log, but suggested areas for inclusion are:",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Query Reference Number",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Query Type (e.g. Category 1/2/3/Clarification – see below)",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Model Filename, Version and Date",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Worksheet Name",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Cell Range (e.g. AA12:CO16)",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Label (e.g. Inflation Index)",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Formula (Top left cell only if a repeatable calculation block)",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Query (e.g. \"The formula is not consistent across the full timeline\")",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Model Developer Response (to support the checking of changes by the quality assurer and enable queries to be closed, e.g. \"Formula updated to be consistent across the timeline\")",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Query Status (Open/Closed)",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "The Table below lists indicative Query Type classifications:",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Whilst the Query Log should clearly articulate the quality assurer’s concern it must not suggest any form of solution for the model developer to implement as this could effectively then lead to self-review.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "File Management and Version Control",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "File Management and Version Control is critically important, both during and after testing.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "The model developer will always hold the master version of the model up until its formal release. Once the model is submitted for testing the model developer should not make any changes to the model until the quality assurer has completed their ‘review cycle’. This will allow for an audit trail to be maintained.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "If changes are required following a ‘review cycle’ they should be minimised and only made in relation to queries raised by the quality assurer. It should not be seen as an opportunity to ‘tweak’ other areas of the model. It is important to limit, as far as possible, structural changes such as adding and, in particular, deleting columns or rows, as this can substantially increase the time required by the quality assurer to check the changes.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Any changes should be made in a new version of the model (increased version number) and a model Version Control Log should be updated with details of all the changes made.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "It is likely that several ‘review cycles’ will be required for each test procedure. This is where queries raised by the quality assurer are rectified by the model developer and the updated model is passed back to the quality assurer to check whether queries can be closed. The number of review cycles is driven by both the extent to which queries are resolved and the (potential) introduction of new issues as a result of changes to the model. Being able to trace the history of queries and changes through the review cycle requires robust approaches to File Management and Version Control.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "It is likely that several different test procedures will be required for each model and this further increases the importance of robust approaches to File Management and Version Control. For example, the following sequence of events may occur:",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Version 046 of the model is provided to a quality assurer to perform Verification;",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Queries from Verification are resolved by the model developer in version 047 of the model and checked and signed off as closed by the quality assurer;",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Version 047 is then is then provided to a different quality assurer to perform an Analytical Review; and",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "The queries from the Analytical Review are resolved and updated in version 048 of the model and checked and signed off as closed by the quality assurer.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "As such, it is important that each version of the model is maintained for traceability and a clear record is maintained of what testing was performed and what changes were made on what version of the model. Further details of documentation can be found in Section 3.4.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Testing Folder Structure",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "To support File Management and Version Control it is helpful to set up a logical and consistent folder structure to save the files associated with each test procedure (e.g. Model XYZ Verification Testing). There is no prescribed format, however, the following is an indicative folder structure for the quality assurer:",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Determining what testing to apply",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "There is no one size fits all rule for testing a model and the measures taken should be proportionate to the significance or criticality of the decision and the risk presented by the model. More complex or sophisticated models generally have a higher likelihood of error and may require the application of more advanced or rigorous testing. Ultimately, the testing performed on a model will be guided by the level of certainty required over the model and its output and the level of risk tolerance towards errors that is acceptable.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "The IMA Tool can be used to inform the selection of appropriate QA and testing. This is however a guide and provides an indicative set of test procedures to apply. Consider, on a case-by-case basis as part of QA planning, whether more stringent QA and testing is appropriate.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Ultimately the extent of testing performed on the model will need to be agreed and signed off by the Model SRO (or other appropriate governance). The test procedures to be applied to a model should be determined during model planning (see Section 3.4.3).",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "When determining which test procedures should be applied to a model the following key factors should be considered:",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "The agreed test procedures should be documented in the QA Plan and revised as required during the model development lifecycle.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Incremental testing",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "Incremental testing is the process of performing additional testing ‘on-top’ of what has already been tested. For example, if Verification was performed on version 046 of a model, and then further changes were made to the model and incorporated in version 050, incremental Verification testing may be required. ‘Incremental’ testing would only test the new changes made (between version 046 and 050) and would place reliance on the previously performed testing of model version 046.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Incremental testing may also be applicable to models that have been tested but subsequently been adapted or repurposed to support a different decision.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Performing incremental testing generally requires the use of software to identify the changes between model versions. Where software is unavailable it is hard to confirm with certainty exactly which changes have been made to the model and, in turn, this makes it difficult to rely on prior testing. The risk that changes made to areas of the model already tested, and not subject to incremental testing, needs to be carefully managed.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "When performing incremental testing it is important to not only test the change made, but also to check that the change does not impact on any other areas of the model already tested and introduce new issues.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Where incremental testing is performed, Version Control is critical, as is documenting clearly what was tested in each version of the model. See section 3.4 for further details on QA Documentation.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Depending on the nature of the changes, incremental testing may not be appropriate and it may be necessary to perform the test procedure in full. For example, if there have been substantial structural changes between model versions.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Testing Process",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "The model testing process will vary depending on the test procedure(s) selected. However, Figure 2 below depicts indicative steps that are common to most model test procedures:",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "Steps 1 to 5 in Figure 2 represent one ‘Review Cycle’.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Step 1 (see Figure 2) – The Draft model and associated documentation should be sent to the quality assurer to perform the test procedure",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "The model and the associated documentation (e.g. model Specification) should be provided to the quality assurer.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "In addition, the test procedure required to be performed (as documented in the QA Plan) should be communicated to the quality assurer along with expected timescales for completion.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "The model and associated documentation should only be provided to the quality assurer once the model/documentation is ready to be tested. This is normally (although not always in the case of interim testing) towards the end of the development lifecycle, during the Test phase (see Figure 1).",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "The effectiveness of testing will be affected by the absence of real data within the model as, for example, the model may only behave as intended between certain ranges/thresholds. As such, where possible the model should not be submitted for testing until it is populated with real data. For Validation (see Section 7) in particular, the model will most likely need to be populated with real data.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "The model/documentation provided by the model developer should be saved by the quality assurer and the version number of the model/documentation provided noted. This information will be included in the testing documentation (see Section 3.4 and 3.6 for further details on Documentation and File Management and Version Control).",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Once the model/documentation has been shared with the quality assurer, no further changes should be made to that version of the model/documentation by the model developer. Any changes required to the model/documentation as a result of the testing process should be made in an updated version number of the model/documentation. Changes should be kept to the minimum necessary to address the queries raised by the quality assurer.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "For example, if version 046 is shared with the quality assurer for testing, no further changes should ever be made to version 046 of the model. Any subsequent changes to the model should be made in higher versions of the model (e.g. version 047 of the model). This is to help maintain an effective audit trail.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Step 2 (see Figure 2) – Testing performed by the quality assurer in line with QA Plan/agreed test procedures",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "The quality assurer should save two copies of the model/documentation provided by the model developer for testing (see Section 3.6 for further details on File Management and Version Control); one copy for reference purposes and one copy for testing purposes. When testing the model, the quality assurer may want to change aspects of the model (e.g. flexing inputs). By saving a reference version, the quality assurer can always return to an original copy if needed.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Testing should be performed in line with the QA Plan/agreed test procedures. This will involve testing the model/documentation against the relevant Basis for Comparison to which the testing is being conducted. See section 3.3 for further details.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "The exact procedures performed in this step will vary depending on what test procedure is being performed.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Step 3 (see Figure 2) – Quality assurer documents queries resulting from testing and shares them with model developer",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "Through the process of testing, the quality assurer will likely have a number of queries (e.g. comments, findings, observations, clarifications). All of these are likely to require some form of response by the model developer and some are likely to require changes to the model/documentation. The quality assurer should document these queries in a Query Log that can be shared with the model developer (see Section 3.5 for further details of Query Logs).",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "The Query Log should be shared with the model developer so that they can respond to queries and update the model/documentation as appropriate.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Step 4 (see Figure 2) – Queries are resolved by the model developer in an updated version of the model/documentation",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "The model developer should resolve the queries raised by the quality assurer and, where necessary, make changes to the model/documentation. Any changes to the model/documentation should be made in a new version of the model/documentation (e.g. increase the version number) and updated in the model’s Version Control Log to maintain an audit trail.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "In resolving the queries, the model developer may require clarification from the quality assurer. As such, discussions may be required between the model developer and quality assurer so that the model developer clearly understands the queries raised. The drafting, by the quality assurer, of clear unambiguous queries can help to reduce the number of clarifications and, in-turn, help to expedite the testing process.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "The model developer should review each query raised and document, within the Query Log, an explanation of what has been done to address it or why no action has been taken. This is an important step; it formalises the model developer’s responses and provides a mechanism by which the quality assurer can check responses and changes in the model/documentation and, in turn, close the queries. The responses to the queries should be saved in an updated version of the Query Log file. Once all queries have been closed the quality assurer should be able to sign off the test procedure as complete.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Changes made by the model developer to the model/documentation should be minimised and only made in relation to queries raised by the quality assurer. It should not be seen as an opportunity to ‘tweak’ other areas of the model as this would likely require additional incremental testing. It is important to limit, as far as possible, structural changes such as adding and, in particular, deleting columns or rows as this can substantially increase the time required by the quality assurer to check the changes and close the queries.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Step 5 (see Figure 2) – The amended model and associated documentation are checked by quality assurer",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "The model developer should provide the quality assurer with an updated version of the model/documentation and an updated version of the Query Log setting out responses to each query raised. The quality assurer should then check through the responses to the queries and review the changes in the model/documentation. The quality assurer should check the queries have been appropriately resolved and no new issues have been introduced as a result of changes. If satisfied, the quality assurer should mark the queries as closed.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "If the quality assurer is not satisfied with the response/changes, further iterations (review cycles) of the testing process may be required. This will require repeating the steps documented above.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "The status of each query should be updated in the Query Log and saved in a new version of the Query Log file in order to maintain an appropriate audit trail.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "The end goal of this process is to arrive at a position where all queries have been closed. In the event that some queries are awaiting closure or are not going to be closed this should be clearly documented in the Test Memo prepared by the quality assurer.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Step 6 (see Figure 2) – Test procedure and outcomes documented in Test Memo",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "In order to facilitate model sign off, the Test procedure followed should be clearly documented in a Test Memo. This will involve setting out what testing has been performed on the model/documentation, along with the findings from the tests and clearly documenting any unclosed queries or other outstanding issues. See 3.4 for further details.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Verification",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "Introduction",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "This chapter covers Verification and includes:",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Overview of Verification",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "Verification is the process of checking the model for errors and alignment with its stated objectives, as set out in model documentation (e.g. the model Specification and Design). Whilst it will not provide a guarantee that all errors will be identified, it can provide a reasonably high degree of comfort in a model’s logical integrity and should be considered as part of QA planning. It involves the independent application of a broad range of analytical techniques. The specific underlying test procedures performed within Verification may vary depending on the model being tested and may include the following test procedures:",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Whilst the above is a list of the key test procedures it is not exhaustive and it may, on a case-by-case basis, be appropriate/necessary to perform additional test procedures.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "There is no ‘one-size fits all’ approach to Verification and it may be appropriate to perform more or less test procedures than those listed above. Performing a subset of the above procedures or only performing the above procedures on specific aspects, sections or worksheets within the model (e.g. not on the full model) would constitute ‘Partial Verification’. When performing any of the Verification procedures, it is important that the coverage is agreed between the model development team (including the Model SRO) and the quality assurer prior to testing commencing.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Verification is recommended for sophisticated and/or high-risk models and may also be appropriate for lower risk models. For a higher degree of comfort over a model’s logical integrity it may also be appropriate to consider a Recomputation/Parallel Build. This is covered in Chapter 6.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Review of all unique formulae on a cell-by-cell basis",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "This is the process of confirming that:",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "This should include review of in-built error checks/the error check network within the model.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "The Basis of Comparison for this test is twofold; comparing the formula within the model back to what has been documented in the model Specification and comparing it to the quality assurer’s knowledge of the subject area (e.g. does the formula make sense?).",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "A unique formula is one that is not the same as the formula in an adjacent cell.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Depending on the number of unique formulas, their complexity and the ability to identify them (see below) this can be a time intensive exercise and the effort required to perform this test procedure should not be underestimated.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "The performance of this test procedure is best supported by spreadsheet auditing software that (as a minimum) generates a list of all unique formula in a model and their location. In the absence of software, the quality assurer would need to review every single formula, and this could increase the time taken significantly. The approach set out herein assumes software is available.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "This test should be performed in conjunction with A structural review (model maps) (see Section 5.5).",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Review of formula consistency within the model",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "This is the process of confirming that all formula within the model are consistently applied. This includes:",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Consistency within calculation blocks should be made with reference to the top left cell of each block.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Consistency between calculation blocks should be made with reference to other repeat calculation blocks within the model.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Modelling good practice states that calculation blocks should use a consistent formula that works from left to right and top to bottom across the entire block.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Confirming that formulae within calculation blocks are consistent is only effective if the unique formula has been confirmed as correct (see Section 5.3).",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Confirming the consistency of formulae within calculation blocks is best achieved by running and reviewing model maps (see Section 5.5).",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "A structural review (model maps)",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "This is the process of looking for formulaic inconsistences, hardcoded constants in calculation blocks, misalignments, erroneous formula etc.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "The basis of comparison in this test is consistency. This test requires subjective judgement and relies on the knowledge and experience of the quality assurer.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "This test requires the use of model auditing software to run model maps. Model maps provide a visual representation of the location of all labels, numerical inputs and formulas within a model. They can be used to, for example, help identify:",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Where formulae have/haven’t been copied down/across calculation blocks consistently;",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "The presence of hardcoded values within areas of the model that are expected to contain formulas;",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "The presence of calculations within areas of the model that are expected to contain inputs;",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "The alignment/misalignment of input/calculation blocks within and across different worksheets within the model.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Review of the overall model logic and design",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "This is the process of identifying modelling issues from a logic and design perspective, including inefficiency or inflexibility. It is focussed at a level above that of individual formulas within the model.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "The Basis of Comparison for this test is to modelling good practice (see SCM Technical Build Guidance), the quality assurer’s knowledge and experience and the model’s documentation (e.g. model objectives, model Design).",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "This test looks at potential issues such as:",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Review of inter and intra-sheet data flows",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "This is the process of confirming that the data flows are logical and efficient.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "The Basis of Comparison for this test is to modelling good practice (see SCM Technical Build Guidance) and the quality assurer’s knowledge and experience.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "An SCM should ‘read like a book’. The logic and calculations within a worksheet should generally flow from left to right and top to bottom and within a workbook from front to back.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Counterflows, where logic feeds upwards or from right to left within a worksheet should be avoided. Worksheets should be organised so that data flows from inputs at the front of the workbook through calculations to outputs at the back of the workbook. This helps usability and aids detection of errors in calculation logic. Acceptable deviations include summary sections within worksheets and summary output sheets at the front of the workbook, which can aid understanding and usability.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "The process of reviewing intra sheet data flows can be aided by software (some model auditing software can produce data flow maps that show the number of connections between different worksheets).",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Review of any VBA code/macros",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "This is the process of confirming that any VBA (macros) within the model work correctly and is both efficient and robust.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "The Basis of Comparison for this test is to modelling good practice (see SCM Technical Build Guidance), the quality assurer’s knowledge and experience and the model Specification.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "VBA typically presents an elevated risk of error compared to native Excel and, as set out in the SCM Technical Build Guidance, should be avoided for performing calculations that impact model outputs.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Where included, the review of VBA should be performed by suitably qualified and experienced specialists.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Review of named ranges for errors",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "This is the process of confirming there are no errors contained within Named Ranges.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "The Basis of Comparison for this test is to modelling good practice (see SCM Technical Build Guidance), the quality assurer’s knowledge and experience and, with reference to the unique formula list (see Section 5.3), how named ranges are used within formulas.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Errors in Named Ranges can erroneously affect modelling outputs.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Review of external links for appropriateness",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "This is the process of confirming that all external links in the model are appropriate.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "The Basis of Comparison for this test is to modelling good practice (see SCM Technical Build Guidance), the quality assurer’s knowledge and experience and the model Specification.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "It is generally advisable to avoid the use of external links. The SCM Technical Build Guidance provides details of good practice principles where external links are deemed as necessary.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "A good practice critique",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "This is the process of confirming that the model is constructed in line with modelling good practice.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "The Basis of Comparison for this test is to modelling good practice (see SCM Technical Build Guidance) and the quality assurer’s knowledge and experience.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "An SCM Good Practice Build Toolkit has been produced by Cabinet Office to support the performance of a good practice critique.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Good practice points, against which the model should be reviewed, range from avoiding the use of complex formulae to consistency of labelling and model layout. Models that fall short of good practice can be more difficult to understand and use and can present a significantly greater risk of error. This is an important review to perform when seeking to upskill and develop modelling capability within contracting authorities.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Documentation",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "In line with the principles of section 3.4, a Test Memo should be produced that documents what testing has been performed as part of Verification and the outcomes of those tests.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Key information to include within a Verification Test Memo includes:",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "The Test Memo should describe each test in enough detail to enable reperformance, if necessary, by an independent person.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Key supporting documentation to the Test Memo, which should be retained on file may include:",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "More than one quality assurer may perform testing on the Model. In these cases, it may be appropriate to have a separate Test Memo, prepared by each quality assurer, to document the testing that they have each performed.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Recomputation/Parallel Build",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "Introduction",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "This is a rigorous test procedure that uses recomputation to test the mathematical operation of a model. It should be considered as part of QA planning, especially given the time taken to undertake a parallel build.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "It involves the independent development of a parallel model, to the same specification, followed by a comparison of the results produced by each model.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "In some situations, it may be preferable to Verification as, for example, it can help to mitigate risks of omission (e.g. the model does not include aspects that were set out in the model Specification) and interpretation and can provide independence of mind.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "For models that require very high levels of comfort it may be also considered in addition to Verification.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "This process may require multiple iterations to complete and to understand and resolve any differences that may arise between the original model and the parallel model.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "The SCM Development Guidance provides further information on parallel build, including the circumstances under which it may be considered appropriate.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Basis of Comparison",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "Parallel model outputs are compared to the original model outputs",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Key steps",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "Documentation",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "In line with the principles of section 3.4, a Test Memo should be produced that documents what testing has been performed as part of the Recomputation/Parallel Build and the outcomes of those tests.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Key information to include within a Recomputation/Parallel Build Test Memo includes:",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Key supporting documentation to the Test Memo, which should be retained on file may include:",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Validation",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "Introduction",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "This chapter covers Validation and includes:",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Overview of Validation",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "Validation is the process of checking the extent to which the model is reflective of the real-world situation and is appropriate to support its intended purpose, as set out in model documentation (e.g. the model Specification and Design). It is a test performed on the data and assumptions that feed into the model, the way that they are manipulated, and the outputs produced. It also includes a Commercial Review and Analytical Review as well as a more granular review of model input data and assumptions and model methodology.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "The specific underlying test procedures performed within Validation may vary depending on the model being tested and may include the following test procedures:",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Whilst the above is a list of the key test procedures it is not exhaustive and it may, on a case-by-case basis, be appropriate/necessary to perform additional test procedures.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "There is no ‘one-size fits all’ approach to Validation and it may be appropriate to perform more or less test procedures than those listed above. Performing a subset of the above procedures or only performing the above procedures on specific aspects, sections or worksheets within the model (e.g. only looking at a subset of data) would constitute ‘Partial Validation’. When performing any of the Validation procedures, it is important that the coverage is agreed between the model development team (including the Model SRO) and the quality assurer prior to testing commencing.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Review of modelling methodology",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "This is the process of checking the extent to which the model is reflective of the real-world situation it is designed to represent and that is appropriate to support its intended purpose.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "It is an assessment of the model’s overall methodology against its intended purpose.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "The Basis of Comparison for this test is the quality assurer’s knowledge and experience of the subject area.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "This test looks at the overarching modelling methodology and seeks to confirm it is appropriate.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "This test should also consider the approach taken to modelling risk and uncertainty and whether this is appropriate.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Review of data and assumptions",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "This is the process of checking the extent to which the data and assumptions used within the model are appropriate. This will include an assessment of the maturity and appropriate use of data.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "This will include an assessment of the completeness of the Book of Assumptions / Data Log.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "The Basis of Comparison for this test is the quality assurer’s knowledge and experience of the subject area, the Book of Assumptions / Data Log and the model Specification.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "This test involves looking at the underlying data within a model and confirming its appropriateness.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Depending on data volumes, a statistically significant data sample may be employed over full sampling.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Analytical Review",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "This is the process of confirming the model operates in line with the intended logic.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "This technique requires an initial test plan covering the input values (or value ranges) and the ‘expected’ outputs (in absolute or range and behaviour terms).",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "This technique is input-output focussed and examines the outputs generated by the model under different input conditions.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "It is used to inform an understanding of the model’s analytical behaviour, often without reference to the underlying calculations themselves.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Analytical Review often makes use of graphing and charting and can be aided by the use of software.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "It is complementary to other, more granular, QA and testing approaches.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "This test procedure will require changing the model (e.g. changing inputs) and therefore should be done in a copy of the original model.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Commercial Review",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "This is the process of confirming the appropriateness of the model’s overarching methodology in the context of the service, project or programme being costed.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "This is the process of confirming the model’s input and output values lie within expected ranges.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "A Commercial Review aims to provide a degree of comfort at an order of magnitude level and should not be relied upon to identify model errors directly.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "The Basis of Comparison for this test is the quality assurer’s knowledge and experience of the subject area.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "This test requires the quality assurer to be a commercial specialist with subject matter expertise of the area being modelled.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "It is complementary to other, more granular, QA and testing approaches.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Analytical techniques, such as regression and comparative analysis, and the construction of parallel ‘10 Line Models’ for components of the service, project or programme could be employed in support of the Commercial Review.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "This test procedure may require changing the model (e.g. changing inputs) and therefore should be done in a copy of the original model.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Documentation",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "In line with the principles of section 3.4, a Test Memo should be produced that documents what testing has been performed as part of Validation and the outcomes of those tests.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Key information to include within a Validation Test Memo includes:",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "The Test Memo should describe each test in enough detail to enable reperformance, if necessary, by an independent person.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Key supporting documentation to the Test Memo, which should be retained on file may include:",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "More than one quality assurer may perform testing on the Model. In these cases, it may be appropriate to have a separate Test Memo, prepared by each quality assurer, to document the testing that they have each performed.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Other Testing",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "Introduction",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "This section covers the following additional test procedures that a model should typically be subject to:",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "In general, the requirement for User Testing and System Testing will depend on how the model will be used and who will operate it.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Developer Testing",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "Having the model tested by the developer prior to formal QA and testing is an important activity that both helps to reduce the risk of error and streamline the review cycle. Prior to release for testing the developer should undertake and document a self-review of all aspects of the model and any associated documentation. This should include, although may not be limited to, checking that:",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "User Testing",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "This is the process of having a model tested by the end user(s) to confirm that it meets their requirements and that, following the application of protection, it operates as intended and its use has not been constrained. This may, for example, include checking that:",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "User testing may not be relevant if the model user is also the model developer (e.g. if the model is not being ‘handed over’).",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "System Testing",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "Appendix 1 – QA Report Template",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "Appendix 2 – Test Memo Template",
+      "level": 1,
+      "page": null
+    }
+  ]
+}

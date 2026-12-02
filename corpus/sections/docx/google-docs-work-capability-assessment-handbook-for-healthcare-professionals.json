@@ -1,0 +1,12 @@
+{
+  "file": "google-docs-work-capability-assessment-handbook-for-healthcare-professionals.docx",
+  "source": "styles",
+  "checkedBy": "Drafted by make_expected.py from the file itself (XML styles for DOCX, chapter headings for TXT), independent of the extractor; differences with the extractor checked one by one against the file by Claude, 2026-12-02.",
+  "sections": [
+    {
+      "title": "1.4.1 Overview of the ESA claim process",
+      "level": 1,
+      "page": null
+    }
+  ]
+}

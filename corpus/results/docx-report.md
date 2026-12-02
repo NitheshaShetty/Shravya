@@ -1,23 +1,23 @@
 # DOCX corpus report (committed files)
 
-Extractor shravya-docx 0.1.1. 14 files.
+Extractor shravya-docx 0.2.0. 14 files.
 
 | File | Word pages | Auto pages | Estimated pages | Estimate vs Word | Passages on Word's page | Estimate within ±1 | Words | ms | Not read |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| 2025_1812_MMR_v7.0_FINAL.docx | 20 | 23 (est.) | 23 | 15% | - | 2/3 | 7729 | 1270 | fn 2, eq 0, img 3 |
-| ASOEM_Issue_2.docx | 14 | 13 | 12 | -14% | 1/4 | 1/1 | 1800 | 341 | fn 3, eq 0, img 8 |
-| Blood_Compliance_Report_Guidance_Notes_2026.docx | 11 | 11 (est.) | 11 | - | - | - | 3192 | 170 | fn 0, eq 0, img 0 |
-| Climate_Change_Agreements_Operations_Manual__Target_Periods_1_to_6_.docx | 166 | 165 | 162 | -2% | 1/6 | 1/3 | 52103 | 1501 | fn 0, eq 48, img 8 |
-| DAM_Issue_11.docx | 25 | 17 (est.) | 17 | - | - | - | 6370 | 373 | fn 28, eq 0, img 8 |
-| LA_Self_Assessment_Tool.docx | 42 | 42 | 37 | -12% | 0/5 | 0/2 | 7187 | 566 | fn 1, eq 0, img 0 |
-| SCM_Testing_Procedures_V1_May_2021.docx | 8 | 53 (est.) | 53 | - | - | - | 12229 | 320 | fn 0, eq 0, img 8 |
-| dgsa-annual-audit-report-dangerous-goods.docx | 16 | 16 | 18 | 13% | 3/3 | 3/3 | 1609 | 433 | fn 0, eq 0, img 2 |
-| google-docs-master-dfe-research-report-template.docx | - | 10 (est.) | 10 | - | - | - | 1234 | 115 | fn 1, eq 0, img 10 |
-| google-docs-work-capability-assessment-handbook-for-healthcare-professionals.docx | - | 195 (est.) | 195 | - | - | - | 74300 | 1612 | fn 18, eq 0, img 1 |
-| libreoffice-Blood_Compliance_Report_Guidance_Notes_2026.docx | 3 | 11 (est.) | 11 | - | - | - | 3192 | 107 | fn 0, eq 0, img 0 |
-| libreoffice-LA_Self_Assessment_Tool.docx | 3 | 35 (est.) | 35 | - | - | - | 7187 | 301 | fn 1, eq 0, img 0 |
-| master-dfe-research-report-template.docx | 10 | 10 | 10 | 0% | 2/5 | 3/3 | 1234 | 130 | fn 1, eq 0, img 10 |
-| work-capability-assessment-handbook-for-healthcare-professionals.docx | 195 | 191 | 189 | -3% | 0/6 | 0/3 | 74301 | 1631 | fn 18, eq 0, img 1 |
+| 2025_1812_MMR_v7.0_FINAL.docx | 20 | 23 (est.) | 23 | 15% | - | 2/3 | 7729 | 1427 | fn 2, eq 0, img 3 |
+| ASOEM_Issue_2.docx | 14 | 13 | 12 | -14% | 1/4 | 1/1 | 1800 | 380 | fn 3, eq 0, img 8 |
+| Blood_Compliance_Report_Guidance_Notes_2026.docx | 11 | 11 (est.) | 11 | - | - | - | 3192 | 181 | fn 0, eq 0, img 0 |
+| Climate_Change_Agreements_Operations_Manual__Target_Periods_1_to_6_.docx | 166 | 165 | 162 | -2% | 1/6 | 1/3 | 52103 | 1693 | fn 0, eq 48, img 8 |
+| DAM_Issue_11.docx | 25 | 17 (est.) | 17 | - | - | - | 6370 | 410 | fn 28, eq 0, img 8 |
+| LA_Self_Assessment_Tool.docx | 42 | 42 | 37 | -12% | 0/5 | 0/2 | 7187 | 643 | fn 1, eq 0, img 0 |
+| SCM_Testing_Procedures_V1_May_2021.docx | 8 | 53 (est.) | 53 | - | - | - | 12229 | 435 | fn 0, eq 0, img 8 |
+| dgsa-annual-audit-report-dangerous-goods.docx | 16 | 16 | 18 | 13% | 3/3 | 3/3 | 1609 | 452 | fn 0, eq 0, img 2 |
+| google-docs-master-dfe-research-report-template.docx | - | 10 (est.) | 10 | - | - | - | 1234 | 122 | fn 1, eq 0, img 10 |
+| google-docs-work-capability-assessment-handbook-for-healthcare-professionals.docx | - | 195 (est.) | 195 | - | - | - | 74300 | 1666 | fn 18, eq 0, img 1 |
+| libreoffice-Blood_Compliance_Report_Guidance_Notes_2026.docx | 3 | 11 (est.) | 11 | - | - | - | 3192 | 109 | fn 0, eq 0, img 0 |
+| libreoffice-LA_Self_Assessment_Tool.docx | 3 | 35 (est.) | 35 | - | - | - | 7187 | 343 | fn 1, eq 0, img 0 |
+| master-dfe-research-report-template.docx | 10 | 10 | 10 | 0% | 2/5 | 3/3 | 1234 | 137 | fn 1, eq 0, img 10 |
+| work-capability-assessment-handbook-for-healthcare-professionals.docx | 195 | 191 | 189 | -3% | 0/6 | 0/3 | 74301 | 1730 | fn 18, eq 0, img 1 |
 
 ## Spec section 6
 
@@ -56,3 +56,28 @@ Extractor shravya-docx 0.1.1. 14 files.
 - work-capability-assessment-handbook-for-healthcare-professionals.docx, Word for the web page 40: found on page 37: "When a person is called to assessment, the HCP conducting th"
 - work-capability-assessment-handbook-for-healthcare-professionals.docx, Word for the web page 100: found on page 93: "In Sb and Sc, the person does not have to stand or sit for m"
 - work-capability-assessment-handbook-for-healthcare-professionals.docx, Word for the web page 159: found on page 46: "The claimant is suffering from a life-threatening disease in"
+
+## Sections (ST-05)
+
+| File | Expected from | Found by | Sections | Expected | Found | Recall | Precision |
+|---|---|---|---:|---:|---:|---:|---:|
+| 2025_1812_MMR_v7.0_FINAL.docx | styles | styles | 6 | 6 | 6 | 100.0% | 100.0% |
+| ASOEM_Issue_2.docx | styles | styles | 2 | 2 | 2 | 100.0% | 100.0% |
+| Blood_Compliance_Report_Guidance_Notes_2026.docx | styles | none | 0 | 0 | 0 | 100.0% | 100.0% |
+| Climate_Change_Agreements_Operations_Manual__Target_Periods_1_to_6_.docx | styles | styles | 190 | 190 | 190 | 100.0% | 100.0% |
+| DAM_Issue_11.docx | styles | styles | 4 | 4 | 4 | 100.0% | 100.0% |
+| LA_Self_Assessment_Tool.docx | styles | styles | 21 | 21 | 21 | 100.0% | 100.0% |
+| SCM_Testing_Procedures_V1_May_2021.docx | styles | styles | 247 | 247 | 247 | 100.0% | 100.0% |
+| dgsa-annual-audit-report-dangerous-goods.docx | styles | styles | 11 | 11 | 11 | 100.0% | 100.0% |
+| google-docs-master-dfe-research-report-template.docx | styles | styles | 13 | 13 | 13 | 100.0% | 100.0% |
+| google-docs-work-capability-assessment-handbook-for-healthcare-professionals.docx | styles | styles | 1 | 1 | 1 | 100.0% | 100.0% |
+| libreoffice-Blood_Compliance_Report_Guidance_Notes_2026.docx | styles | none | 0 | 0 | 0 | 100.0% | 100.0% |
+| libreoffice-LA_Self_Assessment_Tool.docx | styles | styles | 21 | 21 | 21 | 100.0% | 100.0% |
+| master-dfe-research-report-template.docx | styles | styles | 13 | 13 | 13 | 100.0% | 100.0% |
+| work-capability-assessment-handbook-for-healthcare-professionals.docx | styles | styles | 88 | 88 | 88 | 100.0% | 100.0% |
+
+| Measure | Result | Threshold | Verdict |
+|---|---|---|---|
+| DOCX Heading 1 to 3 found as sections | 100.0% | 100% | PASS |
+| Found sections on the expected start page | - | 100% | no data |
+| Files with no sections reported as having none | 100.0% | 100% | PASS |

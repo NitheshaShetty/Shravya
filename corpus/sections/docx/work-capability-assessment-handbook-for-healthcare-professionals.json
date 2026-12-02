@@ -1,0 +1,447 @@
+{
+  "file": "work-capability-assessment-handbook-for-healthcare-professionals.docx",
+  "source": "styles",
+  "checkedBy": "Drafted by make_expected.py from the file itself (XML styles for DOCX, chapter headings for TXT), independent of the extractor; differences with the extractor checked one by one against the file by Claude, 2026-12-02.",
+  "sections": [
+    {
+      "title": "Introduction",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "Introduction",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "Background to Employment and Support Allowance",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "The Work Capability Assessment Structure",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "The Financial Structure of ESA/UC",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "1.4.1 Overview of the ESA claim process",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Universal Credit",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "The Role of the Approved HCP",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "Maintaining the Standard – Audit",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "The Decision Maker’s Perspective",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "Filework",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "Special Rules for End of Life (SREL) (formerly referred to as Terminal Illness (TI) Check)",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "Pre-board Check",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "Limited capability for work related activity (Previously known as The Support Group in ESA)",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "Limited capability for work and work-related activity (LCW/LCWRA) - Severe Functional Limitation",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Treat as Having limited capability for work related activity (LCWRA) Criteria – Special Circumstances",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Certain claimants treated as having limited capability for work/work-related activity",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "Re-referral Scrutiny",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "IB-Re-assessment Filework",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "Request and Provision of Advice to the WCA Decision Maker (DM) when the Claimant submits further evidence",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "Advice provided by Supplier HCPs",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "The Role of the HCP",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "The Functional Assessment",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "The Functional Assessment (The limited capability for work and limited capability for work-related activity functional assessment)",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "Introduction",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Reading the Documents",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Interviewing the Claimant",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Clinical Examination of the Claimant",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Dealing with Unexpected Findings at the Assessment",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Completing the LCW/LCWRA Assessment Report Form: An Overview",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Choosing and Justifying Descriptors: The Overall Approach",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Completion of Functional Activity Area Pages",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Variable and Fluctuating Conditions",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Activities of Daily Living",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Behaviour Observed during the Assessment",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Clinical findings",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Functional Categories (Physical)",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "Introduction",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Mobilising unaided by another person with or without a walking stick, manual wheelchair or other aid if such aid is normally, or could reasonably be, worn or used – Activity 1",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Standing and sitting – Activity 2",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Reaching – Activity 3",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Picking up and moving or transferring by use of the upper body and arms - Activity 4",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Manual Dexterity – Activity 5",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Navigation and maintaining safety, using a guide dog or other aid if either is or both are normally, or could reasonably be, used – Activity 8",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Making self understood through speaking, writing, typing, or other means which are normally, or could reasonably be, used, unaided by another person – Activity 6",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Understanding Communication by",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Absence or loss of control whilst conscious leading to extensive evacuation of the bowel and/or bladder, other than enuresis (bedwetting), despite the wearing or use of any aids or adaptations which are normally, or could reasonably be, worn or used – Activity 9",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Consciousness during waking moments – Activity 10",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Examination of the Musculoskeletal System",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "Guidance on Specific Conditions – Physical",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "Functional Categories (Mental)",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "Introduction",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Learning tasks – (Understanding and focus) - Activity 11",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Awareness of everyday hazards (such as boiling water or sharp objects) – (Understanding and focus) - Activity 12",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Initiating and completing personal action (which means planning, organisation, problem solving, prioritising or switching tasks) – (Understanding and Focus) – Activity 13",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Coping with change – (Adapting to change) – Activity 14",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Getting About - (Adapting to change) – Activity 15",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Coping with social engagement due to cognitive impairment or mental disorder - (Social Interaction) – Activity 16",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Appropriateness of behaviour with other people, due to cognitive impairment or mental disorder - (Social Interaction) - Activity 17",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Guidance on Specific Conditions – Mental Health",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "The Mental State Examination (MSE)",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "Exceptional Circumstances (Non-Functional Descriptors) in the LCW/LCWRA Assessment",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "Life-Threatening, Uncontrolled Disease.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Substantial Risk",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Personal Summary Statement",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "Clarify the medical basis for the choice of descriptors",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Justifying advice on LCWRA",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Efficient use of Time in the LCW/LCWRA Assessment",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Medical Advice on the Re-referral Period or Prognosis at Assessment",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "LCW/LCWRA – Advice on when work could be considered",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Miscellaneous",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "Exceptional Situations at Assessment",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "Clients Unfit to be seen",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Lack of an Interpreter",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Audio recording of WCA assessments",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Taking of Notes during an Assessment by Claimant or Companion",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Retention of Notes containing Claimant Details",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Functional assessment of pregnant women",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Sensitive Information",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "Harmful Information",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Embarrassing Information",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Unauthorised vs. authorised information",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Confidential Information",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Information brought by the claimant to the assessment or referenced by the claimant at assessment.",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Identification of Claimants",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "Home Consultation(s) (HCs)",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "Policy on Passive Smoking",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Evidence gathering after the Assessment",
+      "level": 2,
+      "page": null
+    }
+  ]
+}

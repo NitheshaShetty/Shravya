@@ -1,0 +1,72 @@
+{
+  "file": "master-dfe-research-report-template.docx",
+  "source": "styles",
+  "checkedBy": "Drafted by make_expected.py from the file itself (XML styles for DOCX, chapter headings for TXT), independent of the extractor; differences with the extractor checked one by one against the file by Claude, 2026-12-02.",
+  "sections": [
+    {
+      "title": "List of figures",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "Formatting content",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "Bullet points",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "Quotes",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "Page break",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "Footnote",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "Heading 1",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "Heading 2",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "Heading 3",
+      "level": 3,
+      "page": null
+    },
+    {
+      "title": "Colour",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "Approved colour palette",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "Tables",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "Charts",
+      "level": 1,
+      "page": null
+    }
+  ]
+}

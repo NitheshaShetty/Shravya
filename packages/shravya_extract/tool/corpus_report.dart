@@ -54,6 +54,8 @@ class _DocResult {
   int falseContinues = 0;
   int breaksChecked = 0;
   final List<PageScore> scores = [];
+  List<Section> sections = const [];
+  String sectionSource = '-';
 }
 
 class _MemorySink implements ExtractionSink {
@@ -112,6 +114,25 @@ Future<_DocResult> _runOne(File f, String truthDir) async {
       ..likelyScanned = result.report.likelyScanned;
     final blocks = [for (final c in sink.chunks) ...c.blocks];
     r.continuesCount = blocks.where((b) => b.continues).length;
+    r
+      ..sections = result.manifest.sections
+      ..sectionSource = result.sectionSource.name;
+    // The sections found, for writing and checking expected lists (ST-05,
+    // CI artifact).
+    if (!truthDir.contains('/local/')) {
+      File(
+          '${truthDir.replaceAll('/ground-truth', '')}/../results/extracted/'
+          '${name.replaceAll('.pdf', '')}-sections.txt',
+        )
+        ..createSync(recursive: true)
+        ..writeAsStringSync(
+          [
+            'Found by: ${r.sectionSource}',
+            for (final x in r.sections)
+              '${'  ' * (x.level - 1)}${x.title}  (level ${x.level}, page ${x.startPage})',
+          ].join('\n'),
+        );
+    }
 
     final truthFile = File(
       '$truthDir/$name.json'.replaceAll('.pdf.json', '.json'),
@@ -282,5 +303,20 @@ String _render(String title, List<_DocResult> docs) {
       );
     }
   }
+  final sections = SectionReport();
+  for (final d in docs) {
+    if (d.error != null) continue;
+    sections.add(
+      d.file,
+      d.sections,
+      d.sectionSource,
+      readExpectedSections(
+        '../../corpus/sections/pdf/${d.file.replaceAll('.pdf', '')}.json',
+      ),
+    );
+  }
+  b
+    ..writeln()
+    ..write(sections.markdown());
   return b.toString();
 }

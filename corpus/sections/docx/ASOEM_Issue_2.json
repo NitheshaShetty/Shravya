@@ -1,0 +1,17 @@
+{
+  "file": "ASOEM_Issue_2.docx",
+  "source": "styles",
+  "checkedBy": "Drafted by make_expected.py from the file itself (XML styles for DOCX, chapter headings for TXT), independent of the extractor; differences with the extractor checked one by one against the file by Claude, 2026-12-02.",
+  "sections": [
+    {
+      "title": "Safe Operating MANUAL",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "For",
+      "level": 2,
+      "page": null
+    }
+  ]
+}

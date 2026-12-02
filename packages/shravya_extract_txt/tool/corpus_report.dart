@@ -117,6 +117,7 @@ Future<String> _runSet({
           ..sort((a, b) => a.path.compareTo(b.path)))
       : <File>[];
   final rows = StringBuffer();
+  final sections = SectionReport();
   final notes = StringBuffer();
   var valid = 0, encOk = 0, encChecked = 0;
   var passages = 0, orderOk = 0;
@@ -230,6 +231,12 @@ Future<String> _runSet({
       '${_pct(fileIn, sizes.length)} | $fileForced | $charCell | '
       '${identical ? 'yes' : 'NO'} | ${run.ms} |',
     );
+    sections.add(
+      name,
+      r.manifest.sections,
+      r.sectionSource.name,
+      readExpectedSections('../../corpus/sections/txt/$base.json'),
+    );
   }
 
   final out = StringBuffer()
@@ -293,6 +300,9 @@ Future<String> _runSet({
       ..writeln()
       ..write(notes);
   }
+  out
+    ..writeln()
+    ..write(sections.markdown());
   return out.toString();
 }
 

@@ -1,0 +1,112 @@
+{
+  "file": "libreoffice-LA_Self_Assessment_Tool.docx",
+  "source": "styles",
+  "checkedBy": "Drafted by make_expected.py from the file itself (XML styles for DOCX, chapter headings for TXT), independent of the extractor; differences with the extractor checked one by one against the file by Claude, 2026-12-02.",
+  "sections": [
+    {
+      "title": "Executive Summary",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "Introduction",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "Toolkit Scoring Instructions",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "1. Universal Prevention- tackling the root causes of youth homelessness",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "A. Joint Strategic Partnerships & Governance",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "B. Access to Sustainable and Affordable Housing",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "C. Community, Skills and Advocacy",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "D. Early Identification of Homelessness Risks",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "2. Targeted Prevention - support for people at higher risk of homelessness",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "E. Duty to Refer",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "F. Preventing Crisis and Targeted Support",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "G. Homelessness Support for Children Aged 16 and 17",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "H. Preventing Care Leaver Homelessness",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "I. Young People in the Criminal Justice System",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "3. Improving Emergency Response",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "J. Young People in Housing Crisis",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "4. Recovery & Preventing Repeat Homelessness",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "K. Commissioning, Resettlement and Successful Independent Living",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "Glossary",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "Annex A – Good Practice Examples",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "Annex B – Summary of Strategies with Youth Focus",
+      "level": 1,
+      "page": null
+    }
+  ]
+}

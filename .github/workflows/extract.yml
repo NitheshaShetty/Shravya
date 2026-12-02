@@ -11,6 +11,7 @@ on:
       - "corpus/pdf/**"
       - "corpus/docx/**"
       - "corpus/txt/**"
+      - "corpus/sections/**"
       - "corpus/results/**"
       - ".github/workflows/extract.yml"
   pull_request:
@@ -23,6 +24,7 @@ on:
       - "corpus/pdf/**"
       - "corpus/docx/**"
       - "corpus/txt/**"
+      - "corpus/sections/**"
       - "corpus/results/**"
       - ".github/workflows/extract.yml"
 
@@ -163,12 +165,26 @@ jobs:
       - uses: dart-lang/setup-dart@v1
         with:
           sdk: "3.14.0"
-      - run: sudo apt-get install -y poppler-utils
+      - run: sudo apt-get install -y poppler-utils qpdf
         if: matrix.os == 'ubuntu-latest'
       - run: dart pub get
       - run: dart run tool/corpus_report.dart
       - run: dart run tool/draft_ground_truth.dart
         if: matrix.os == 'ubuntu-latest'
+      - name: Draft expected section lists from each PDF's outline (ST-05)
+        if: matrix.os == 'ubuntu-latest'
+        run: |
+          # qpdf reads the outline independently of PDFium. Drafts go to a
+          # scratch folder and the artifact, to be checked by hand.
+          out="$RUNNER_TEMP/sections"
+          mkdir -p "$out/json"
+          cp "$GITHUB_WORKSPACE/corpus/sections/make_expected.py" "$out/"
+          for f in "$GITHUB_WORKSPACE"/corpus/pdf/*.pdf; do
+            qpdf --json=2 --json-key=outlines "$f" > "$out/json/$(basename "$f" .pdf).json" || true
+          done
+          cd "$out" && python3 -I make_expected.py pdf json
+          mkdir -p "$GITHUB_WORKSPACE/corpus/results/section-drafts"
+          cp -r "$out/pdf" "$GITHUB_WORKSPACE/corpus/results/section-drafts/" || true
       - name: Render each drafted page as an image, for checking the drafts
         if: matrix.os == 'ubuntu-latest'
         working-directory: corpus/pdf
@@ -189,6 +205,7 @@ jobs:
             ${{ github.workspace }}/corpus/results/report.md
             ${{ github.workspace }}/corpus/results/extracted/
             ${{ github.workspace }}/corpus/pdf/ground-truth/drafts/
+            ${{ github.workspace }}/corpus/results/section-drafts/
           if-no-files-found: ignore
       - name: Keep the extracted text for the Linux and macOS comparison
         uses: actions/upload-artifact@v4

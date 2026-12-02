@@ -1,0 +1,62 @@
+{
+  "file": "dgsa-annual-audit-report-dangerous-goods.docx",
+  "source": "styles",
+  "checkedBy": "Drafted by make_expected.py from the file itself (XML styles for DOCX, chapter headings for TXT), independent of the extractor; differences with the extractor checked one by one against the file by Claude, 2026-12-02.",
+  "sections": [
+    {
+      "title": "Company details",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "DGSA contact details",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "Risk rating",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "Executive summary",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "Activities",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "Training",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "High Consequence Dangerous Goods",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "Transportation",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "Practices and procedures",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "This report was prepared by:",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "Checklist",
+      "level": 2,
+      "page": null
+    }
+  ]
+}

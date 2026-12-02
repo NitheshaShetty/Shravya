@@ -1,0 +1,37 @@
+{
+  "file": "2025_1812_MMR_v7.0_FINAL.docx",
+  "source": "styles",
+  "checkedBy": "Drafted by make_expected.py from the file itself (XML styles for DOCX, chapter headings for TXT), independent of the extractor; differences with the extractor checked one by one against the file by Claude, 2026-12-02.",
+  "sections": [
+    {
+      "title": "UKHSA publications gateway number: GOV-20085",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "Measles, mumps and rubella vaccine Patient Group Direction (PGD)",
+      "level": 2,
+      "page": null
+    },
+    {
+      "title": "Change history",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "MMR vaccine PGD v7.0 Valid from: 1 January 2026 Expiry: 30 November 2028",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "Practitioner",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "Authorising manager",
+      "level": 1,
+      "page": null
+    }
+  ]
+}

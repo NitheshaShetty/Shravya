@@ -157,6 +157,7 @@ Future<String> _runSet({
           ..sort((a, b) => a.path.compareTo(b.path)))
       : <File>[];
   final rows = StringBuffer();
+  final sections = SectionReport();
   var valid = 0, latin = 0;
   var passages = 0, complete = 0.0, orderOk = 0;
   var wordPassages = 0, onWordPage = 0; // checked in Word for the web
@@ -257,6 +258,12 @@ Future<String> _runSet({
       '${auto.result.manifest.totals.words} | ${auto.ms + est.ms} | '
       'fn ${counts.footnotes}, eq ${counts.equations}, img ${counts.images} |',
     );
+    sections.add(
+      name,
+      auto.result.manifest.sections,
+      auto.result.sectionSource.name,
+      readExpectedSections('../../corpus/sections/docx/$base.json'),
+    );
   }
 
   String verdict(double v, double t) => v >= t ? 'PASS' : 'FAIL';
@@ -322,5 +329,8 @@ Future<String> _runSet({
       ..writeln()
       ..write(misses);
   }
+  b
+    ..writeln()
+    ..write(sections.markdown());
   return b.toString();
 }

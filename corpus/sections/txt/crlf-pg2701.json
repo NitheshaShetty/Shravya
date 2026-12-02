@@ -1,0 +1,682 @@
+{
+  "file": "crlf-pg2701.txt",
+  "source": "chapters",
+  "checkedBy": "Drafted by make_expected.py from the file itself (XML styles for DOCX, chapter headings for TXT), independent of the extractor; differences with the extractor checked one by one against the file by Claude, 2026-12-02.",
+  "sections": [
+    {
+      "title": "CHAPTER 1. Loomings.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 2. The Carpet-Bag.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 3. The Spouter-Inn.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 4. The Counterpane.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 5. Breakfast.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 6. The Street.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 7. The Chapel.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 8. The Pulpit.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 9. The Sermon.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 10. A Bosom Friend.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 11. Nightgown.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 12. Biographical.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 13. Wheelbarrow.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 14. Nantucket.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 15. Chowder.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 16. The Ship.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 17. The Ramadan.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 18. His Mark.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 19. The Prophet.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 20. All Astir.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 21. Going Aboard.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 22. Merry Christmas.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 23. The Lee Shore.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 24. The Advocate.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 25. Postscript.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 26. Knights and Squires.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 27. Knights and Squires.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 28. Ahab.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 29. Enter Ahab; to Him, Stubb.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 30. The Pipe.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 31. Queen Mab.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 32. Cetology.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 33. The Specksnyder.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 34. The Cabin-Table.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 35. The Mast-Head.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 36. The Quarter-Deck.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 37. Sunset.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 38. Dusk.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 39. First Night-Watch.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 40. Midnight, Forecastle.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 41. Moby Dick.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 42. The Whiteness of the Whale.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 43. Hark!",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 44. The Chart.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 45. The Affidavit.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 46. Surmises.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 47. The Mat-Maker.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 48. The First Lowering.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 49. The Hyena.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 50. Ahab’s Boat and Crew. Fedallah.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 51. The Spirit-Spout.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 52. The Albatross.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 53. The Gam.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 54. The Town-Ho’s Story.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 55. Of the Monstrous Pictures of Whales.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 56. Of the Less Erroneous Pictures of Whales, and the True Pictures of Whaling Scenes.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 57. Of Whales in Paint; in Teeth; in Wood; in Sheet-Iron; in Stone; in Mountains; in Stars.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 58. Brit.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 59. Squid.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 60. The Line.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 61. Stubb Kills a Whale.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 62. The Dart.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 63. The Crotch.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 64. Stubb’s Supper.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 65. The Whale as a Dish.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 66. The Shark Massacre.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 67. Cutting In.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 68. The Blanket.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 69. The Funeral.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 70. The Sphynx.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 71. The Jeroboam’s Story.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 72. The Monkey-Rope.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 73. Stubb and Flask kill a Right Whale; and Then Have a Talk over Him.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 74. The Sperm Whale’s Head—Contrasted View.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 75. The Right Whale’s Head—Contrasted View.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 76. The Battering-Ram.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 77. The Great Heidelburgh Tun.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 78. Cistern and Buckets.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 79. The Prairie.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 80. The Nut.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 81. The Pequod Meets The Virgin.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 82. The Honor and Glory of Whaling.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 83. Jonah Historically Regarded.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 84. Pitchpoling.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 85. The Fountain.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 86. The Tail.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 87. The Grand Armada.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 88. Schools and Schoolmasters.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 89. Fast-Fish and Loose-Fish.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 90. Heads or Tails.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 91. The Pequod Meets The Rose-Bud.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 92. Ambergris.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 93. The Castaway.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 94. A Squeeze of the Hand.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 95. The Cassock.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 96. The Try-Works.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 97. The Lamp.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 98. Stowing Down and Clearing Up.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 99. The Doubloon.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 100. Leg and Arm.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 101. The Decanter.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 102. A Bower in the Arsacides.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 103. Measurement of The Whale’s Skeleton.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 104. The Fossil Whale.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 105. Does the Whale’s Magnitude Diminish?—Will He Perish?",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 106. Ahab’s Leg.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 107. The Carpenter.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 108. Ahab and the Carpenter.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 109. Ahab and Starbuck in the Cabin.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 110. Queequeg in His Coffin.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 111. The Pacific.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 112. The Blacksmith.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 113. The Forge.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 114. The Gilder.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 115. The Pequod Meets The Bachelor.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 116. The Dying Whale.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 117. The Whale Watch.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 118. The Quadrant.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 119. The Candles.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 120. The Deck Towards the End of the First Night Watch.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 121. Midnight.—The Forecastle Bulwarks.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 122. Midnight Aloft.—Thunder and Lightning.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 123. The Musket.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 124. The Needle.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 125. The Log and Line.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 126. The Life-Buoy.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 127. The Deck.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 128. The Pequod Meets The Rachel.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 129. The Cabin.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 130. The Hat.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 131. The Pequod Meets The Delight.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 132. The Symphony.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 133. The Chase—First Day.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 134. The Chase—Second Day.",
+      "level": 1,
+      "page": null
+    },
+    {
+      "title": "CHAPTER 135. The Chase.—Third Day.",
+      "level": 1,
+      "page": null
+    }
+  ]
+}

@@ -199,11 +199,19 @@ void main() {
         ],
       );
       for (final b in blocks(sink)) {
+        final part = ((b.page - 1) ~/ 5) + 1;
         if (b.text == 'A Study of Things') {
           expect(b.kind, isNot(BlockKind.heading));
+          // The header comes before the page's heading: on a part's first
+          // page it is still in the part before (none before part 1).
+          final starts = (b.page - 1) % 5 == 0;
+          expect(
+            b.section,
+            starts ? (part == 1 ? null : 's${part - 1}') : 's$part',
+          );
+        } else {
+          expect(b.section, 's$part');
         }
-        // Every block from page 1 on is in the section of its part.
-        expect(b.section, 's${((b.page - 1) ~/ 5) + 1}');
       }
     });
 
