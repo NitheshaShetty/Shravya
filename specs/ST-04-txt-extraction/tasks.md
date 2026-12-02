@@ -71,12 +71,15 @@ DOCX must behave exactly as before. No TXT code lands until A3 passes.
 
 ## E. Virtual paginator (plan 4.4)
 
-- [ ] **E1. Settings and the simple case.** `VirtualPageSettings(targetWords: 400, closeEnoughWords: 350, maxWords: 800)`. Whole paragraphs fill a page; a paragraph end at 350 words or more closes it.
+- [x] **E1. Settings and the simple case.** `VirtualPageSettings(targetWords: 400, closeEnoughWords: 350, maxWords: 800)`. Whole paragraphs fill a page; a paragraph end at 350 words or more closes it.
   - **Check:** 100 paragraphs of 50 words make pages of 350 to 400 words, every break at a paragraph end.
-- [ ] **E2. Splitting a paragraph at the closest sentence end.** Look ahead up to `maxWords`; close at the sentence end closest to `targetWords`; `continues: true` on the cut block; the rest starts the next page.
+  - **Done 2026-12-02:** `VirtualPaginator` in `virtual_paginator.dart`; holds only the current page's words.
+- [x] **E2. Splitting a paragraph at the closest sentence end.** Look ahead up to `maxWords`; close at the sentence end closest to `targetWords`; `continues: true` on the cut block; the rest starts the next page.
   - **Check:** a 3,000-word paragraph gives about 8 pages, every break after a sentence end, `continues: true` on all parts but the last; a Hindi paragraph splits after `।`.
-- [ ] **E3. Line mode, forced breaks, form feeds, empty file.** In line mode, a line end closes a page only when it ends a sentence; 800 words with no sentence end break at the last line break or space; a form feed closes the page at once without creating empty pages; no words gives one page with `hasText: false`.
+  - **Done 2026-12-02:** a place before the target is used only if it leaves at least half a page (200 words); a tie goes to the later place. A page that closes on a paragraph's last word before its end is seen gets `continues` cleared when the end arrives.
+- [x] **E3. Line mode, forced breaks, form feeds, empty file.** In line mode, a line end closes a page only when it ends a sentence; 800 words with no sentence end break at the last line break or space; a form feed closes the page at once without creating empty pages; no words gives one page with `hasText: false`.
   - **Check:** a test for each, and a custom `targetWords: 100`.
+  - **Done 2026-12-02:** forced breaks use the last line break past half a page, else the 800th word. 11 tests for group E.
 
 ## F. The extractor (plan 4.6, 4.7)
 
