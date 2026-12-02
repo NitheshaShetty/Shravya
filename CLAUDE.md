@@ -34,6 +34,8 @@ Shravya turns documents (PDF, DOCX, TXT) into audio. The PRD is `docs/PRD_v1.2.m
 
 - This account gets **one macOS runner at a time**. A queued macOS job is cancelled after 15 minutes without running. `extract.yml` therefore has one combined `macos` job. Avoid starting two macOS jobs at once, and cancel superseded runs.
 - `bench-ios` (iOS simulator build) has not got a runner since ST-03 started. Re-run it by hand when nothing else is queued.
+- The PDFium build hook downloads binaries from GitHub and sometimes gets HTTP 403 (seen on macOS, 2026-12-02). Re-run the failed job (`gh run rerun <id> --failed`); it is not a code fault.
+- Creating a release tag starts every workflow again on that tag. Cancel those duplicate runs (they hold the macOS runner).
 - `packages/shravya_extract/dart_test.yaml` sets `concurrency: 1`: PDFium is process-global and crashed when test files ran in parallel.
 
 ## Phones
