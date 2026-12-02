@@ -1,0 +1,4502 @@
+{
+  "file": "libreoffice-7.4-getting-started.pdf",
+  "source": "outline",
+  "checkedBy": "Drafted in CI from qpdf's reading of the outline (independent of PDFium), with the spec 4.2 rules (depth 1 to 3, out-of-order and duplicate entries dropped), by Claude, 2026-12-02.",
+  "sections": [
+    {
+      "title": "Copyright",
+      "level": 1,
+      "page": 2
+    },
+    {
+      "title": "Contributors",
+      "level": 2,
+      "page": 2
+    },
+    {
+      "title": "Feedback",
+      "level": 2,
+      "page": 2
+    },
+    {
+      "title": "Publication date and software version",
+      "level": 2,
+      "page": 2
+    },
+    {
+      "title": "Who is this book for?",
+      "level": 1,
+      "page": 10
+    },
+    {
+      "title": "What’s in this book?",
+      "level": 1,
+      "page": 10
+    },
+    {
+      "title": "What is LibreOffice?",
+      "level": 1,
+      "page": 10
+    },
+    {
+      "title": "Writer (word processor)",
+      "level": 2,
+      "page": 10
+    },
+    {
+      "title": "Calc (spreadsheet)",
+      "level": 2,
+      "page": 10
+    },
+    {
+      "title": "Impress (presentations)",
+      "level": 2,
+      "page": 11
+    },
+    {
+      "title": "Draw (vector graphics)",
+      "level": 2,
+      "page": 11
+    },
+    {
+      "title": "Base (database)",
+      "level": 2,
+      "page": 11
+    },
+    {
+      "title": "Math (formula editor)",
+      "level": 2,
+      "page": 11
+    },
+    {
+      "title": "Advantages of LibreOffice",
+      "level": 1,
+      "page": 11
+    },
+    {
+      "title": "Minimum requirements",
+      "level": 1,
+      "page": 12
+    },
+    {
+      "title": "How to get the software",
+      "level": 1,
+      "page": 13
+    },
+    {
+      "title": "How to install the software",
+      "level": 1,
+      "page": 13
+    },
+    {
+      "title": "Extensions and add-ons",
+      "level": 1,
+      "page": 13
+    },
+    {
+      "title": "Where to get more help",
+      "level": 1,
+      "page": 13
+    },
+    {
+      "title": "Help system",
+      "level": 2,
+      "page": 13
+    },
+    {
+      "title": "Other free online support",
+      "level": 2,
+      "page": 14
+    },
+    {
+      "title": "Paid support and training",
+      "level": 2,
+      "page": 15
+    },
+    {
+      "title": "What you see may be different",
+      "level": 1,
+      "page": 15
+    },
+    {
+      "title": "Illustrations",
+      "level": 2,
+      "page": 15
+    },
+    {
+      "title": "Icons",
+      "level": 2,
+      "page": 15
+    },
+    {
+      "title": "Using LibreOffice on macOS",
+      "level": 1,
+      "page": 16
+    },
+    {
+      "title": "What are all these things called?",
+      "level": 1,
+      "page": 16
+    },
+    {
+      "title": "Frequently asked questions",
+      "level": 1,
+      "page": 17
+    },
+    {
+      "title": "What is new in LibreOffice 7.4 Community?",
+      "level": 1,
+      "page": 18
+    },
+    {
+      "title": "Starting LibreOffice",
+      "level": 1,
+      "page": 21
+    },
+    {
+      "title": "Closing LibreOffice",
+      "level": 2,
+      "page": 21
+    },
+    {
+      "title": "Parts of the main window",
+      "level": 1,
+      "page": 22
+    },
+    {
+      "title": "Title bar",
+      "level": 2,
+      "page": 22
+    },
+    {
+      "title": "Menu bar",
+      "level": 2,
+      "page": 22
+    },
+    {
+      "title": "Toolbars",
+      "level": 2,
+      "page": 23
+    },
+    {
+      "title": "Displaying or hiding toolbars",
+      "level": 3,
+      "page": 23
+    },
+    {
+      "title": "Sub-menus and tool palettes",
+      "level": 3,
+      "page": 23
+    },
+    {
+      "title": "Locking and unlocking toolbars",
+      "level": 3,
+      "page": 24
+    },
+    {
+      "title": "Moving toolbars",
+      "level": 3,
+      "page": 24
+    },
+    {
+      "title": "Floating toolbars",
+      "level": 3,
+      "page": 25
+    },
+    {
+      "title": "Customizing toolbars",
+      "level": 3,
+      "page": 25
+    },
+    {
+      "title": "Context menus",
+      "level": 2,
+      "page": 26
+    },
+    {
+      "title": "Status bar",
+      "level": 2,
+      "page": 26
+    },
+    {
+      "title": "Sidebar",
+      "level": 2,
+      "page": 28
+    },
+    {
+      "title": "Working with documents",
+      "level": 1,
+      "page": 29
+    },
+    {
+      "title": "Starting new documents",
+      "level": 2,
+      "page": 29
+    },
+    {
+      "title": "Opening existing documents",
+      "level": 2,
+      "page": 29
+    },
+    {
+      "title": "Opening files not in an OpenDocument format",
+      "level": 3,
+      "page": 30
+    },
+    {
+      "title": "Saving documents",
+      "level": 2,
+      "page": 30
+    },
+    {
+      "title": "Save command",
+      "level": 3,
+      "page": 31
+    },
+    {
+      "title": "Save As command",
+      "level": 3,
+      "page": 31
+    },
+    {
+      "title": "Saving documents automatically",
+      "level": 3,
+      "page": 31
+    },
+    {
+      "title": "Using the Navigator",
+      "level": 2,
+      "page": 31
+    },
+    {
+      "title": "Displaying multiple view of a document",
+      "level": 2,
+      "page": 32
+    },
+    {
+      "title": "Undoing and redoing changes",
+      "level": 2,
+      "page": 33
+    },
+    {
+      "title": "Reloading a document",
+      "level": 2,
+      "page": 33
+    },
+    {
+      "title": "Closing a document",
+      "level": 2,
+      "page": 33
+    },
+    {
+      "title": "Printing",
+      "level": 1,
+      "page": 34
+    },
+    {
+      "title": "Quick printing",
+      "level": 2,
+      "page": 34
+    },
+    {
+      "title": "Printer settings",
+      "level": 2,
+      "page": 34
+    },
+    {
+      "title": "Controlling printing",
+      "level": 2,
+      "page": 34
+    },
+    {
+      "title": "Selecting general printing options",
+      "level": 3,
+      "page": 35
+    },
+    {
+      "title": "Selecting printer and print job options",
+      "level": 3,
+      "page": 35
+    },
+    {
+      "title": "Printing multiple pages on a single sheet of paper",
+      "level": 3,
+      "page": 36
+    },
+    {
+      "title": "Selecting pages/sheets/slides to print",
+      "level": 3,
+      "page": 36
+    },
+    {
+      "title": "Choices on the component tabs",
+      "level": 3,
+      "page": 38
+    },
+    {
+      "title": "Printing a brochure",
+      "level": 3,
+      "page": 41
+    },
+    {
+      "title": "Printing envelopes, labels, business cards",
+      "level": 3,
+      "page": 43
+    },
+    {
+      "title": "Previewing pages/sheets before printing",
+      "level": 2,
+      "page": 43
+    },
+    {
+      "title": "Writer",
+      "level": 3,
+      "page": 43
+    },
+    {
+      "title": "Calc",
+      "level": 3,
+      "page": 43
+    },
+    {
+      "title": "Printing in black and white (on a color printer)",
+      "level": 3,
+      "page": 44
+    },
+    {
+      "title": "Basic LibreOffice Configuration",
+      "level": 1,
+      "page": 44
+    },
+    {
+      "title": "LibreOffice Options",
+      "level": 2,
+      "page": 44
+    },
+    {
+      "title": "User data",
+      "level": 3,
+      "page": 45
+    },
+    {
+      "title": "General",
+      "level": 3,
+      "page": 45
+    },
+    {
+      "title": "View",
+      "level": 3,
+      "page": 45
+    },
+    {
+      "title": "Print",
+      "level": 3,
+      "page": 45
+    },
+    {
+      "title": "Paths",
+      "level": 3,
+      "page": 46
+    },
+    {
+      "title": "Fonts",
+      "level": 3,
+      "page": 46
+    },
+    {
+      "title": "Security",
+      "level": 3,
+      "page": 46
+    },
+    {
+      "title": "Personalization",
+      "level": 3,
+      "page": 46
+    },
+    {
+      "title": "Application colors",
+      "level": 3,
+      "page": 46
+    },
+    {
+      "title": "Accessibility",
+      "level": 3,
+      "page": 46
+    },
+    {
+      "title": "Advanced",
+      "level": 3,
+      "page": 46
+    },
+    {
+      "title": "Online update",
+      "level": 3,
+      "page": 46
+    },
+    {
+      "title": "OpenCL",
+      "level": 3,
+      "page": 46
+    },
+    {
+      "title": "Options for Loading and Saving",
+      "level": 2,
+      "page": 46
+    },
+    {
+      "title": "General",
+      "level": 3,
+      "page": 46
+    },
+    {
+      "title": "VBA properties",
+      "level": 3,
+      "page": 47
+    },
+    {
+      "title": "Microsoft Office",
+      "level": 3,
+      "page": 47
+    },
+    {
+      "title": "HTML compatibility",
+      "level": 3,
+      "page": 47
+    },
+    {
+      "title": "Language Settings",
+      "level": 2,
+      "page": 47
+    },
+    {
+      "title": "Languages",
+      "level": 3,
+      "page": 47
+    },
+    {
+      "title": "Writing Aids",
+      "level": 3,
+      "page": 47
+    },
+    {
+      "title": "English Sentence Checking",
+      "level": 3,
+      "page": 47
+    },
+    {
+      "title": "Problem solving using Safe Mode",
+      "level": 1,
+      "page": 48
+    },
+    {
+      "title": "What is Writer?",
+      "level": 1,
+      "page": 52
+    },
+    {
+      "title": "The Writer interface",
+      "level": 1,
+      "page": 52
+    },
+    {
+      "title": "Status bar",
+      "level": 2,
+      "page": 53
+    },
+    {
+      "title": "Sidebar",
+      "level": 2,
+      "page": 55
+    },
+    {
+      "title": "Properties deck",
+      "level": 3,
+      "page": 55
+    },
+    {
+      "title": "Styles deck",
+      "level": 3,
+      "page": 56
+    },
+    {
+      "title": "Gallery deck",
+      "level": 3,
+      "page": 56
+    },
+    {
+      "title": "Navigator deck",
+      "level": 3,
+      "page": 56
+    },
+    {
+      "title": "Page deck",
+      "level": 3,
+      "page": 56
+    },
+    {
+      "title": "Style Inspector deck",
+      "level": 3,
+      "page": 57
+    },
+    {
+      "title": "Changing document views",
+      "level": 1,
+      "page": 57
+    },
+    {
+      "title": "Working with documents",
+      "level": 1,
+      "page": 57
+    },
+    {
+      "title": "Saving as a Microsoft Word file",
+      "level": 2,
+      "page": 58
+    },
+    {
+      "title": "Exchanging documents with users of Apple Pages",
+      "level": 2,
+      "page": 58
+    },
+    {
+      "title": "Moving quickly through a document",
+      "level": 2,
+      "page": 59
+    },
+    {
+      "title": "Using the Navigator",
+      "level": 3,
+      "page": 59
+    },
+    {
+      "title": "Using the Go to Page dialog",
+      "level": 3,
+      "page": 59
+    },
+    {
+      "title": "Working with text",
+      "level": 1,
+      "page": 60
+    },
+    {
+      "title": "Selecting items that are not consecutive",
+      "level": 2,
+      "page": 60
+    },
+    {
+      "title": "Selecting a vertical block of text",
+      "level": 2,
+      "page": 61
+    },
+    {
+      "title": "Cutting, copying, and moving text",
+      "level": 2,
+      "page": 61
+    },
+    {
+      "title": "Pasting text",
+      "level": 2,
+      "page": 61
+    },
+    {
+      "title": "Finding and replacing text and formatting",
+      "level": 2,
+      "page": 62
+    },
+    {
+      "title": "Using the Find toolbar",
+      "level": 3,
+      "page": 62
+    },
+    {
+      "title": "Using the Find and Replace dialog",
+      "level": 3,
+      "page": 62
+    },
+    {
+      "title": "Inserting special characters",
+      "level": 2,
+      "page": 64
+    },
+    {
+      "title": "Inserting non-breaking spaces and hyphens",
+      "level": 2,
+      "page": 65
+    },
+    {
+      "title": "Inserting en and em dashes",
+      "level": 2,
+      "page": 66
+    },
+    {
+      "title": "Checking spelling and grammar",
+      "level": 2,
+      "page": 66
+    },
+    {
+      "title": "Checking spelling and grammar automatically",
+      "level": 3,
+      "page": 66
+    },
+    {
+      "title": "Using the Spelling dialog",
+      "level": 3,
+      "page": 67
+    },
+    {
+      "title": "Checking grammar",
+      "level": 3,
+      "page": 68
+    },
+    {
+      "title": "Using synonyms and the thesaurus",
+      "level": 2,
+      "page": 68
+    },
+    {
+      "title": "Using AutoCorrect",
+      "level": 2,
+      "page": 68
+    },
+    {
+      "title": "Using Word Completion",
+      "level": 2,
+      "page": 69
+    },
+    {
+      "title": "Using AutoText",
+      "level": 2,
+      "page": 69
+    },
+    {
+      "title": "Changing the case of selected text",
+      "level": 2,
+      "page": 70
+    },
+    {
+      "title": "Formatting text",
+      "level": 1,
+      "page": 71
+    },
+    {
+      "title": "Using styles is highly recommended",
+      "level": 2,
+      "page": 71
+    },
+    {
+      "title": "Formatting paragraphs using styles",
+      "level": 2,
+      "page": 71
+    },
+    {
+      "title": "Formatting paragraphs directly",
+      "level": 2,
+      "page": 71
+    },
+    {
+      "title": "Removing direct formatting",
+      "level": 3,
+      "page": 72
+    },
+    {
+      "title": "Formatting characters using styles",
+      "level": 2,
+      "page": 72
+    },
+    {
+      "title": "Formatting characters directly",
+      "level": 2,
+      "page": 72
+    },
+    {
+      "title": "Formatting tables",
+      "level": 2,
+      "page": 73
+    },
+    {
+      "title": "Autoformatting",
+      "level": 2,
+      "page": 73
+    },
+    {
+      "title": "Creating lists with styles",
+      "level": 2,
+      "page": 73
+    },
+    {
+      "title": "Creating unordered (bulleted) and ordered (numbered) lists",
+      "level": 3,
+      "page": 74
+    },
+    {
+      "title": "Creating nested lists using styles",
+      "level": 3,
+      "page": 74
+    },
+    {
+      "title": "Creating lists with direct formatting",
+      "level": 2,
+      "page": 75
+    },
+    {
+      "title": "Creating unordered and ordered lists",
+      "level": 3,
+      "page": 75
+    },
+    {
+      "title": "Creating nested lists",
+      "level": 3,
+      "page": 75
+    },
+    {
+      "title": "Setting tab stops and indents",
+      "level": 2,
+      "page": 75
+    },
+    {
+      "title": "Changing the default tab stop interval",
+      "level": 2,
+      "page": 76
+    },
+    {
+      "title": "Changing measurement units for tab stops and rulers",
+      "level": 2,
+      "page": 76
+    },
+    {
+      "title": "Hyphenating words",
+      "level": 2,
+      "page": 77
+    },
+    {
+      "title": "Automatic hyphenation using styles",
+      "level": 3,
+      "page": 77
+    },
+    {
+      "title": "Setting hyphenation with Writing Aids",
+      "level": 3,
+      "page": 77
+    },
+    {
+      "title": "Manual hyphenation",
+      "level": 3,
+      "page": 78
+    },
+    {
+      "title": "Formatting pages",
+      "level": 1,
+      "page": 78
+    },
+    {
+      "title": "Creating headers and footers",
+      "level": 2,
+      "page": 79
+    },
+    {
+      "title": "Inserting a header or footer",
+      "level": 3,
+      "page": 79
+    },
+    {
+      "title": "Displaying different headers on right and left pages",
+      "level": 3,
+      "page": 79
+    },
+    {
+      "title": "Determining header and footer appearance",
+      "level": 3,
+      "page": 80
+    },
+    {
+      "title": "Inserting document title in headers and footers",
+      "level": 3,
+      "page": 80
+    },
+    {
+      "title": "Numbering pages",
+      "level": 2,
+      "page": 80
+    },
+    {
+      "title": "Displaying the page number",
+      "level": 3,
+      "page": 80
+    },
+    {
+      "title": "Including the total number of pages",
+      "level": 3,
+      "page": 81
+    },
+    {
+      "title": "Restarting page numbering",
+      "level": 3,
+      "page": 81
+    },
+    {
+      "title": "Line numbering",
+      "level": 2,
+      "page": 81
+    },
+    {
+      "title": "Changing page margins",
+      "level": 2,
+      "page": 82
+    },
+    {
+      "title": "Choosing a page background",
+      "level": 2,
+      "page": 83
+    },
+    {
+      "title": "Adding a custom watermark to the page background",
+      "level": 2,
+      "page": 83
+    },
+    {
+      "title": "Defining a different first page for a document",
+      "level": 2,
+      "page": 83
+    },
+    {
+      "title": "Adding comments to a document",
+      "level": 1,
+      "page": 84
+    },
+    {
+      "title": "Formatting comments",
+      "level": 2,
+      "page": 84
+    },
+    {
+      "title": "Navigating through comments",
+      "level": 2,
+      "page": 85
+    },
+    {
+      "title": "Printing comments",
+      "level": 2,
+      "page": 85
+    },
+    {
+      "title": "Using built-in language tools",
+      "level": 1,
+      "page": 85
+    },
+    {
+      "title": "Options for applying languages",
+      "level": 2,
+      "page": 85
+    },
+    {
+      "title": "Using styles",
+      "level": 3,
+      "page": 85
+    },
+    {
+      "title": "Using direct formatting",
+      "level": 3,
+      "page": 85
+    },
+    {
+      "title": "Preventing text from being checked for spelling",
+      "level": 2,
+      "page": 86
+    },
+    {
+      "title": "Obtaining resources for additional languages",
+      "level": 2,
+      "page": 86
+    },
+    {
+      "title": "Creating a table of contents",
+      "level": 1,
+      "page": 86
+    },
+    {
+      "title": "Creating indexes and bibliographies",
+      "level": 1,
+      "page": 87
+    },
+    {
+      "title": "Using footnotes and endnotes",
+      "level": 1,
+      "page": 87
+    },
+    {
+      "title": "Inserting material from other documents",
+      "level": 1,
+      "page": 87
+    },
+    {
+      "title": "Working with images (graphics)",
+      "level": 1,
+      "page": 88
+    },
+    {
+      "title": "Working with tables",
+      "level": 1,
+      "page": 88
+    },
+    {
+      "title": "Printing and exporting to PDF or EPUB",
+      "level": 1,
+      "page": 88
+    },
+    {
+      "title": "Using mail merge",
+      "level": 1,
+      "page": 88
+    },
+    {
+      "title": "Tracking changes to a document",
+      "level": 1,
+      "page": 89
+    },
+    {
+      "title": "Using fields",
+      "level": 1,
+      "page": 90
+    },
+    {
+      "title": "Linking and cross-referencing within a document",
+      "level": 1,
+      "page": 90
+    },
+    {
+      "title": "Using hyperlinks",
+      "level": 2,
+      "page": 90
+    },
+    {
+      "title": "Creating and using cross-references",
+      "level": 2,
+      "page": 90
+    },
+    {
+      "title": "Using bookmarks",
+      "level": 2,
+      "page": 91
+    },
+    {
+      "title": "Using master documents",
+      "level": 1,
+      "page": 92
+    },
+    {
+      "title": "Creating fill-in forms",
+      "level": 1,
+      "page": 92
+    },
+    {
+      "title": "What is Calc?",
+      "level": 1,
+      "page": 94
+    },
+    {
+      "title": "Compatibility with other spreadsheet applications",
+      "level": 1,
+      "page": 94
+    },
+    {
+      "title": "Wildcards",
+      "level": 2,
+      "page": 94
+    },
+    {
+      "title": "Formula syntax",
+      "level": 2,
+      "page": 94
+    },
+    {
+      "title": "Macros",
+      "level": 2,
+      "page": 94
+    },
+    {
+      "title": "Spreadsheets, sheets, and cells",
+      "level": 1,
+      "page": 95
+    },
+    {
+      "title": "Calc main window",
+      "level": 1,
+      "page": 95
+    },
+    {
+      "title": "Title bar",
+      "level": 2,
+      "page": 95
+    },
+    {
+      "title": "Menu bar",
+      "level": 2,
+      "page": 96
+    },
+    {
+      "title": "Toolbars",
+      "level": 2,
+      "page": 96
+    },
+    {
+      "title": "Formula bar",
+      "level": 2,
+      "page": 96
+    },
+    {
+      "title": "Status bar",
+      "level": 2,
+      "page": 97
+    },
+    {
+      "title": "Sidebar",
+      "level": 2,
+      "page": 98
+    },
+    {
+      "title": "Spreadsheet layout",
+      "level": 2,
+      "page": 99
+    },
+    {
+      "title": "Individual cells",
+      "level": 3,
+      "page": 99
+    },
+    {
+      "title": "Sheet tabs",
+      "level": 3,
+      "page": 99
+    },
+    {
+      "title": "Opening a CSV file",
+      "level": 1,
+      "page": 99
+    },
+    {
+      "title": "Saving spreadsheets",
+      "level": 1,
+      "page": 101
+    },
+    {
+      "title": "Saving in other spreadsheet formats",
+      "level": 2,
+      "page": 101
+    },
+    {
+      "title": "Exporting values and formulas as a CSV file",
+      "level": 2,
+      "page": 102
+    },
+    {
+      "title": "Exporting contents as an image",
+      "level": 2,
+      "page": 103
+    },
+    {
+      "title": "Exporting a whole sheet as one page",
+      "level": 2,
+      "page": 103
+    },
+    {
+      "title": "Importing external data – Web Query",
+      "level": 1,
+      "page": 104
+    },
+    {
+      "title": "Navigating within spreadsheets",
+      "level": 1,
+      "page": 105
+    },
+    {
+      "title": "Cell navigation",
+      "level": 2,
+      "page": 105
+    },
+    {
+      "title": "Sheet navigation",
+      "level": 2,
+      "page": 106
+    },
+    {
+      "title": "Keyboard navigation",
+      "level": 2,
+      "page": 107
+    },
+    {
+      "title": "Customizing the Enter key",
+      "level": 2,
+      "page": 107
+    },
+    {
+      "title": "Selecting items in a spreadsheet",
+      "level": 1,
+      "page": 107
+    },
+    {
+      "title": "Selecting cells",
+      "level": 2,
+      "page": 107
+    },
+    {
+      "title": "Selecting columns and rows",
+      "level": 2,
+      "page": 108
+    },
+    {
+      "title": "Selecting sheets",
+      "level": 2,
+      "page": 109
+    },
+    {
+      "title": "Working with columns and rows",
+      "level": 1,
+      "page": 110
+    },
+    {
+      "title": "Inserting columns and rows",
+      "level": 2,
+      "page": 110
+    },
+    {
+      "title": "Hiding and showing columns and rows",
+      "level": 2,
+      "page": 110
+    },
+    {
+      "title": "Deleting columns or rows",
+      "level": 2,
+      "page": 110
+    },
+    {
+      "title": "Deleting cells",
+      "level": 2,
+      "page": 111
+    },
+    {
+      "title": "Working with sheets",
+      "level": 1,
+      "page": 111
+    },
+    {
+      "title": "Inserting new sheets",
+      "level": 2,
+      "page": 111
+    },
+    {
+      "title": "Moving and copying sheets",
+      "level": 2,
+      "page": 112
+    },
+    {
+      "title": "Hiding and showing sheets",
+      "level": 2,
+      "page": 113
+    },
+    {
+      "title": "Renaming sheets",
+      "level": 2,
+      "page": 114
+    },
+    {
+      "title": "Deleting sheets",
+      "level": 2,
+      "page": 114
+    },
+    {
+      "title": "Viewing a spreadsheet",
+      "level": 1,
+      "page": 114
+    },
+    {
+      "title": "Changing document view",
+      "level": 2,
+      "page": 114
+    },
+    {
+      "title": "Freezing rows and columns",
+      "level": 2,
+      "page": 114
+    },
+    {
+      "title": "Unfreezing",
+      "level": 3,
+      "page": 115
+    },
+    {
+      "title": "Splitting the screen",
+      "level": 2,
+      "page": 115
+    },
+    {
+      "title": "Splitting horizontally or vertically",
+      "level": 3,
+      "page": 116
+    },
+    {
+      "title": "Removing split views",
+      "level": 3,
+      "page": 116
+    },
+    {
+      "title": "Entering data using the keyboard",
+      "level": 1,
+      "page": 117
+    },
+    {
+      "title": "Numbers",
+      "level": 2,
+      "page": 117
+    },
+    {
+      "title": "Negative numbers",
+      "level": 3,
+      "page": 117
+    },
+    {
+      "title": "Leading zeroes",
+      "level": 3,
+      "page": 117
+    },
+    {
+      "title": "Numbers as text",
+      "level": 3,
+      "page": 119
+    },
+    {
+      "title": "Text",
+      "level": 2,
+      "page": 119
+    },
+    {
+      "title": "Date and time",
+      "level": 2,
+      "page": 120
+    },
+    {
+      "title": "Cell fields",
+      "level": 2,
+      "page": 120
+    },
+    {
+      "title": "AutoCorrect Options",
+      "level": 2,
+      "page": 120
+    },
+    {
+      "title": "Deactivating automatic changes",
+      "level": 3,
+      "page": 121
+    },
+    {
+      "title": "Speeding up data entry",
+      "level": 1,
+      "page": 121
+    },
+    {
+      "title": "AutoInput tool",
+      "level": 2,
+      "page": 122
+    },
+    {
+      "title": "Fill tool",
+      "level": 2,
+      "page": 122
+    },
+    {
+      "title": "Using a fill series",
+      "level": 3,
+      "page": 123
+    },
+    {
+      "title": "Defining a fill series",
+      "level": 3,
+      "page": 123
+    },
+    {
+      "title": "Selection lists",
+      "level": 2,
+      "page": 124
+    },
+    {
+      "title": "Sharing content between sheets",
+      "level": 1,
+      "page": 124
+    },
+    {
+      "title": "Validating cell contents",
+      "level": 1,
+      "page": 125
+    },
+    {
+      "title": "Editing data",
+      "level": 1,
+      "page": 125
+    },
+    {
+      "title": "Deleting data",
+      "level": 2,
+      "page": 125
+    },
+    {
+      "title": "Deleting data only",
+      "level": 3,
+      "page": 125
+    },
+    {
+      "title": "Deleting data and formatting",
+      "level": 3,
+      "page": 125
+    },
+    {
+      "title": "Replacing data",
+      "level": 2,
+      "page": 126
+    },
+    {
+      "title": "Changing data",
+      "level": 2,
+      "page": 126
+    },
+    {
+      "title": "Using the keyboard",
+      "level": 3,
+      "page": 126
+    },
+    {
+      "title": "Using the mouse",
+      "level": 3,
+      "page": 126
+    },
+    {
+      "title": "Paste Special function",
+      "level": 3,
+      "page": 127
+    },
+    {
+      "title": "Formatting data",
+      "level": 1,
+      "page": 128
+    },
+    {
+      "title": "Multiple lines of text",
+      "level": 2,
+      "page": 128
+    },
+    {
+      "title": "Automatic wrapping",
+      "level": 3,
+      "page": 128
+    },
+    {
+      "title": "Manual line breaks",
+      "level": 3,
+      "page": 129
+    },
+    {
+      "title": "Shrinking text to fit the cell",
+      "level": 2,
+      "page": 130
+    },
+    {
+      "title": "Merging cells",
+      "level": 2,
+      "page": 130
+    },
+    {
+      "title": "Splitting cells",
+      "level": 2,
+      "page": 130
+    },
+    {
+      "title": "Formatting numbers",
+      "level": 2,
+      "page": 131
+    },
+    {
+      "title": "Formatting fonts and text in cells",
+      "level": 2,
+      "page": 131
+    },
+    {
+      "title": "Formatting cell borders",
+      "level": 2,
+      "page": 132
+    },
+    {
+      "title": "Formatting cell background",
+      "level": 2,
+      "page": 132
+    },
+    {
+      "title": "Formatting default cell styles",
+      "level": 2,
+      "page": 132
+    },
+    {
+      "title": "AutoFormatting of cells",
+      "level": 1,
+      "page": 132
+    },
+    {
+      "title": "Using AutoFormat",
+      "level": 2,
+      "page": 132
+    },
+    {
+      "title": "Defining a new AutoFormat",
+      "level": 2,
+      "page": 133
+    },
+    {
+      "title": "Using themes",
+      "level": 1,
+      "page": 134
+    },
+    {
+      "title": "Using conditional formatting",
+      "level": 1,
+      "page": 135
+    },
+    {
+      "title": "Filtering data",
+      "level": 1,
+      "page": 135
+    },
+    {
+      "title": "Cell protection",
+      "level": 1,
+      "page": 135
+    },
+    {
+      "title": "Sorting records",
+      "level": 1,
+      "page": 136
+    },
+    {
+      "title": "Cell comments",
+      "level": 1,
+      "page": 137
+    },
+    {
+      "title": "Using formulas and functions",
+      "level": 1,
+      "page": 138
+    },
+    {
+      "title": "Creating formulas",
+      "level": 2,
+      "page": 138
+    },
+    {
+      "title": "Analyzing data",
+      "level": 1,
+      "page": 139
+    },
+    {
+      "title": "Pivot tables and pivot charts",
+      "level": 1,
+      "page": 139
+    },
+    {
+      "title": "Pivot charts",
+      "level": 2,
+      "page": 140
+    },
+    {
+      "title": "Printing",
+      "level": 1,
+      "page": 140
+    },
+    {
+      "title": "Print ranges",
+      "level": 2,
+      "page": 140
+    },
+    {
+      "title": "Defining a print range",
+      "level": 3,
+      "page": 140
+    },
+    {
+      "title": "Adding to a print range",
+      "level": 3,
+      "page": 141
+    },
+    {
+      "title": "Removing a print range",
+      "level": 3,
+      "page": 141
+    },
+    {
+      "title": "Editing a print range",
+      "level": 3,
+      "page": 141
+    },
+    {
+      "title": "Printing options",
+      "level": 2,
+      "page": 141
+    },
+    {
+      "title": "Repeat printing of rows or columns",
+      "level": 2,
+      "page": 142
+    },
+    {
+      "title": "Page breaks",
+      "level": 2,
+      "page": 143
+    },
+    {
+      "title": "Inserting a break",
+      "level": 3,
+      "page": 143
+    },
+    {
+      "title": "Deleting a break",
+      "level": 3,
+      "page": 143
+    },
+    {
+      "title": "Headers and footers",
+      "level": 2,
+      "page": 143
+    },
+    {
+      "title": "Setting a header or footer",
+      "level": 3,
+      "page": 144
+    },
+    {
+      "title": "Introduction",
+      "level": 1,
+      "page": 146
+    },
+    {
+      "title": "Using styles is highly recommended",
+      "level": 2,
+      "page": 146
+    },
+    {
+      "title": "What are styles?",
+      "level": 1,
+      "page": 146
+    },
+    {
+      "title": "Types of styles in LibreOffice",
+      "level": 2,
+      "page": 147
+    },
+    {
+      "title": "Applying styles",
+      "level": 1,
+      "page": 147
+    },
+    {
+      "title": "Styles deck on the Sidebar",
+      "level": 2,
+      "page": 148
+    },
+    {
+      "title": "Styles menu (Writer and Calc)",
+      "level": 2,
+      "page": 148
+    },
+    {
+      "title": "Set Paragraph Style list (Writer) and Apply Style list (Calc)",
+      "level": 2,
+      "page": 149
+    },
+    {
+      "title": "Context (right-click) menu (Writer and Calc)",
+      "level": 2,
+      "page": 149
+    },
+    {
+      "title": "Fill Format mode (Writer and Calc)",
+      "level": 2,
+      "page": 150
+    },
+    {
+      "title": "Keyboard shortcuts",
+      "level": 2,
+      "page": 150
+    },
+    {
+      "title": "Modifying styles",
+      "level": 1,
+      "page": 150
+    },
+    {
+      "title": "Changing a style using the Styles deck",
+      "level": 2,
+      "page": 150
+    },
+    {
+      "title": "Updating a style from a selection",
+      "level": 2,
+      "page": 151
+    },
+    {
+      "title": "Using AutoUpdate (Writer)",
+      "level": 2,
+      "page": 152
+    },
+    {
+      "title": "Creating new (custom) styles",
+      "level": 1,
+      "page": 152
+    },
+    {
+      "title": "Creating a new style using the Style dialog",
+      "level": 2,
+      "page": 152
+    },
+    {
+      "title": "Creating a new style from a selection",
+      "level": 2,
+      "page": 152
+    },
+    {
+      "title": "Dragging and dropping to create a style",
+      "level": 2,
+      "page": 153
+    },
+    {
+      "title": "Adding table styles in Writer",
+      "level": 2,
+      "page": 153
+    },
+    {
+      "title": "Copying styles from a template or document (Writer)",
+      "level": 1,
+      "page": 154
+    },
+    {
+      "title": "Renaming styles",
+      "level": 1,
+      "page": 155
+    },
+    {
+      "title": "Deleting styles",
+      "level": 1,
+      "page": 155
+    },
+    {
+      "title": "Using the Style Inspector (Writer)",
+      "level": 1,
+      "page": 156
+    },
+    {
+      "title": "What are templates? Why use them?",
+      "level": 1,
+      "page": 156
+    },
+    {
+      "title": "Creating a document from a template",
+      "level": 1,
+      "page": 156
+    },
+    {
+      "title": "Creating a template",
+      "level": 1,
+      "page": 158
+    },
+    {
+      "title": "Creating a template from a document",
+      "level": 2,
+      "page": 158
+    },
+    {
+      "title": "Creating a template using a wizard (Writer)",
+      "level": 2,
+      "page": 159
+    },
+    {
+      "title": "Adding templates obtained from other sources",
+      "level": 1,
+      "page": 160
+    },
+    {
+      "title": "Installing templates",
+      "level": 2,
+      "page": 161
+    },
+    {
+      "title": "Editing a template",
+      "level": 1,
+      "page": 161
+    },
+    {
+      "title": "Updating a document from a changed template",
+      "level": 2,
+      "page": 161
+    },
+    {
+      "title": "Changing the template assigned to a document",
+      "level": 1,
+      "page": 162
+    },
+    {
+      "title": "Setting a default template",
+      "level": 1,
+      "page": 162
+    },
+    {
+      "title": "Setting a template as the default",
+      "level": 2,
+      "page": 162
+    },
+    {
+      "title": "Resetting the default template",
+      "level": 2,
+      "page": 163
+    },
+    {
+      "title": "Organizing templates",
+      "level": 1,
+      "page": 163
+    },
+    {
+      "title": "Creating a template category",
+      "level": 2,
+      "page": 163
+    },
+    {
+      "title": "Deleting a template category",
+      "level": 2,
+      "page": 164
+    },
+    {
+      "title": "Renaming a template category",
+      "level": 2,
+      "page": 164
+    },
+    {
+      "title": "Renaming a template",
+      "level": 2,
+      "page": 164
+    },
+    {
+      "title": "Moving a template",
+      "level": 2,
+      "page": 164
+    },
+    {
+      "title": "Deleting a template",
+      "level": 2,
+      "page": 164
+    },
+    {
+      "title": "Exporting a template",
+      "level": 2,
+      "page": 165
+    },
+    {
+      "title": "Other ways to manage templates",
+      "level": 1,
+      "page": 165
+    },
+    {
+      "title": "Creating a document from a template",
+      "level": 2,
+      "page": 165
+    },
+    {
+      "title": "Creating a template from a document",
+      "level": 2,
+      "page": 165
+    },
+    {
+      "title": "Examples of style use",
+      "level": 1,
+      "page": 166
+    },
+    {
+      "title": "Defining a different first page for a document",
+      "level": 2,
+      "page": 166
+    },
+    {
+      "title": "Dividing a document into chapters",
+      "level": 2,
+      "page": 166
+    },
+    {
+      "title": "Changing page orientation within a document",
+      "level": 2,
+      "page": 166
+    },
+    {
+      "title": "Controlling page breaks automatically",
+      "level": 2,
+      "page": 167
+    },
+    {
+      "title": "Compiling an automatic table of contents",
+      "level": 2,
+      "page": 167
+    },
+    {
+      "title": "Defining a sequence of paragraph styles",
+      "level": 2,
+      "page": 167
+    },
+    {
+      "title": "Hyperlinks",
+      "level": 1,
+      "page": 167
+    },
+    {
+      "title": "Relative and absolute hyperlinks",
+      "level": 2,
+      "page": 167
+    },
+    {
+      "title": "Creating hyperlinks",
+      "level": 2,
+      "page": 168
+    },
+    {
+      "title": "Using the Navigator",
+      "level": 3,
+      "page": 169
+    },
+    {
+      "title": "Using the Hyperlink dialog",
+      "level": 3,
+      "page": 170
+    },
+    {
+      "title": "Editing hyperlinks",
+      "level": 2,
+      "page": 174
+    },
+    {
+      "title": "Removing hyperlinks",
+      "level": 2,
+      "page": 174
+    },
+    {
+      "title": "Introduction",
+      "level": 1,
+      "page": 176
+    },
+    {
+      "title": "Creating and editing images",
+      "level": 1,
+      "page": 176
+    },
+    {
+      "title": "Adding images to a document",
+      "level": 1,
+      "page": 176
+    },
+    {
+      "title": "Inserting an image file",
+      "level": 2,
+      "page": 176
+    },
+    {
+      "title": "Drag and drop",
+      "level": 3,
+      "page": 176
+    },
+    {
+      "title": "Insert Image dialog",
+      "level": 3,
+      "page": 176
+    },
+    {
+      "title": "Copy and paste",
+      "level": 3,
+      "page": 177
+    },
+    {
+      "title": "Linking an image file",
+      "level": 2,
+      "page": 178
+    },
+    {
+      "title": "Embedding linked images",
+      "level": 3,
+      "page": 179
+    },
+    {
+      "title": "Inserting an image using a scanner",
+      "level": 2,
+      "page": 179
+    },
+    {
+      "title": "Inserting an image from the Gallery",
+      "level": 2,
+      "page": 179
+    },
+    {
+      "title": "Modifying, handling, and positioning images",
+      "level": 1,
+      "page": 180
+    },
+    {
+      "title": "Using the Image toolbar",
+      "level": 2,
+      "page": 180
+    },
+    {
+      "title": "Cropping images",
+      "level": 2,
+      "page": 181
+    },
+    {
+      "title": "Resizing an image",
+      "level": 2,
+      "page": 181
+    },
+    {
+      "title": "Rotating or flipping an image",
+      "level": 2,
+      "page": 181
+    },
+    {
+      "title": "Other settings",
+      "level": 2,
+      "page": 181
+    },
+    {
+      "title": "Exporting (saving) images",
+      "level": 2,
+      "page": 182
+    },
+    {
+      "title": "Compressing images",
+      "level": 2,
+      "page": 182
+    },
+    {
+      "title": "Positioning images",
+      "level": 2,
+      "page": 183
+    },
+    {
+      "title": "Adding captions to images",
+      "level": 2,
+      "page": 184
+    },
+    {
+      "title": "Managing the LibreOffice Gallery",
+      "level": 1,
+      "page": 184
+    },
+    {
+      "title": "Adding a new theme to the Gallery",
+      "level": 2,
+      "page": 184
+    },
+    {
+      "title": "Adding objects to the Gallery",
+      "level": 2,
+      "page": 185
+    },
+    {
+      "title": "Deleting images and themes from the Gallery",
+      "level": 2,
+      "page": 186
+    },
+    {
+      "title": "Location of the Gallery and the objects in it",
+      "level": 2,
+      "page": 186
+    },
+    {
+      "title": "Creating an image map",
+      "level": 1,
+      "page": 186
+    },
+    {
+      "title": "Using LibreOffice’s drawing tools",
+      "level": 1,
+      "page": 188
+    },
+    {
+      "title": "Creating drawing objects",
+      "level": 2,
+      "page": 188
+    },
+    {
+      "title": "Setting or changing properties for drawing objects",
+      "level": 2,
+      "page": 189
+    },
+    {
+      "title": "Resizing a drawing object",
+      "level": 2,
+      "page": 190
+    },
+    {
+      "title": "Grouping drawing objects",
+      "level": 2,
+      "page": 190
+    },
+    {
+      "title": "Using Fontwork",
+      "level": 1,
+      "page": 191
+    },
+    {
+      "title": "Creating a Fontwork object",
+      "level": 2,
+      "page": 191
+    },
+    {
+      "title": "Editing a Fontwork object",
+      "level": 2,
+      "page": 192
+    },
+    {
+      "title": "Using the Fontwork toolbar",
+      "level": 3,
+      "page": 192
+    },
+    {
+      "title": "Using the Formatting toolbar",
+      "level": 3,
+      "page": 194
+    },
+    {
+      "title": "Using menu options",
+      "level": 3,
+      "page": 194
+    },
+    {
+      "title": "Using the 3D-Settings toolbar",
+      "level": 3,
+      "page": 194
+    },
+    {
+      "title": "Moving and resizing Fontwork objects",
+      "level": 2,
+      "page": 194
+    },
+    {
+      "title": "Generating a barcode or QR code",
+      "level": 1,
+      "page": 195
+    },
+    {
+      "title": "What is Impress?",
+      "level": 1,
+      "page": 198
+    },
+    {
+      "title": "Starting Impress",
+      "level": 1,
+      "page": 198
+    },
+    {
+      "title": "Main Impress window",
+      "level": 1,
+      "page": 199
+    },
+    {
+      "title": "Menu bar",
+      "level": 2,
+      "page": 200
+    },
+    {
+      "title": "Workspace",
+      "level": 2,
+      "page": 200
+    },
+    {
+      "title": "Slides pane",
+      "level": 2,
+      "page": 200
+    },
+    {
+      "title": "Sidebar",
+      "level": 2,
+      "page": 201
+    },
+    {
+      "title": "Properties",
+      "level": 3,
+      "page": 201
+    },
+    {
+      "title": "Styles",
+      "level": 3,
+      "page": 201
+    },
+    {
+      "title": "Gallery",
+      "level": 3,
+      "page": 201
+    },
+    {
+      "title": "Navigator",
+      "level": 3,
+      "page": 201
+    },
+    {
+      "title": "Shapes",
+      "level": 3,
+      "page": 202
+    },
+    {
+      "title": "Slide transition",
+      "level": 3,
+      "page": 202
+    },
+    {
+      "title": "Animation",
+      "level": 3,
+      "page": 202
+    },
+    {
+      "title": "Master slides",
+      "level": 3,
+      "page": 202
+    },
+    {
+      "title": "Rulers",
+      "level": 2,
+      "page": 202
+    },
+    {
+      "title": "Status bar",
+      "level": 2,
+      "page": 203
+    },
+    {
+      "title": "Navigator",
+      "level": 2,
+      "page": 204
+    },
+    {
+      "title": "Toolbars",
+      "level": 2,
+      "page": 205
+    },
+    {
+      "title": "Workspace views",
+      "level": 1,
+      "page": 205
+    },
+    {
+      "title": "Normal view",
+      "level": 2,
+      "page": 206
+    },
+    {
+      "title": "Outline view",
+      "level": 2,
+      "page": 206
+    },
+    {
+      "title": "Notes view",
+      "level": 2,
+      "page": 207
+    },
+    {
+      "title": "Slide sorter view",
+      "level": 2,
+      "page": 207
+    },
+    {
+      "title": "Customizing Slide Sorter view",
+      "level": 3,
+      "page": 207
+    },
+    {
+      "title": "Changing slide order",
+      "level": 3,
+      "page": 207
+    },
+    {
+      "title": "Selecting a group of slides",
+      "level": 3,
+      "page": 208
+    },
+    {
+      "title": "Working in Slide Sorter view",
+      "level": 3,
+      "page": 208
+    },
+    {
+      "title": "Creating presentations",
+      "level": 1,
+      "page": 209
+    },
+    {
+      "title": "New presentation",
+      "level": 2,
+      "page": 209
+    },
+    {
+      "title": "Inserting new slide",
+      "level": 3,
+      "page": 209
+    },
+    {
+      "title": "Duplicating slides",
+      "level": 3,
+      "page": 209
+    },
+    {
+      "title": "Slide format",
+      "level": 2,
+      "page": 210
+    },
+    {
+      "title": "Slide layout",
+      "level": 2,
+      "page": 210
+    },
+    {
+      "title": "Selecting slide layout",
+      "level": 3,
+      "page": 211
+    },
+    {
+      "title": "Changing slide layout",
+      "level": 3,
+      "page": 211
+    },
+    {
+      "title": "Slide contents",
+      "level": 3,
+      "page": 211
+    },
+    {
+      "title": "Modifying slide elements",
+      "level": 2,
+      "page": 212
+    },
+    {
+      "title": "Moving contents box",
+      "level": 3,
+      "page": 212
+    },
+    {
+      "title": "Resizing contents box",
+      "level": 3,
+      "page": 212
+    },
+    {
+      "title": "Removing elements",
+      "level": 3,
+      "page": 212
+    },
+    {
+      "title": "Adding text",
+      "level": 2,
+      "page": 213
+    },
+    {
+      "title": "Adding images or objects",
+      "level": 2,
+      "page": 213
+    },
+    {
+      "title": "Modifying slide appearance",
+      "level": 2,
+      "page": 213
+    },
+    {
+      "title": "Modifying presentations",
+      "level": 2,
+      "page": 214
+    },
+    {
+      "title": "Adding and formatting text",
+      "level": 1,
+      "page": 214
+    },
+    {
+      "title": "AutoLayout text boxes",
+      "level": 2,
+      "page": 215
+    },
+    {
+      "title": "Text boxes",
+      "level": 2,
+      "page": 215
+    },
+    {
+      "title": "Vertical text",
+      "level": 2,
+      "page": 216
+    },
+    {
+      "title": "Quick font resizing",
+      "level": 2,
+      "page": 216
+    },
+    {
+      "title": "Pasting text",
+      "level": 2,
+      "page": 217
+    },
+    {
+      "title": "Unformatted text",
+      "level": 3,
+      "page": 217
+    },
+    {
+      "title": "AutoLayout text box formatting of pasted text",
+      "level": 3,
+      "page": 217
+    },
+    {
+      "title": "Text box formatting of pasted text",
+      "level": 3,
+      "page": 218
+    },
+    {
+      "title": "Creating lists",
+      "level": 2,
+      "page": 218
+    },
+    {
+      "title": "AutoLayout text boxes",
+      "level": 3,
+      "page": 219
+    },
+    {
+      "title": "Changing outline level",
+      "level": 3,
+      "page": 219
+    },
+    {
+      "title": "Text boxes",
+      "level": 3,
+      "page": 220
+    },
+    {
+      "title": "Changing list type",
+      "level": 3,
+      "page": 221
+    },
+    {
+      "title": "Changing bullet or number format",
+      "level": 3,
+      "page": 221
+    },
+    {
+      "title": "Text columns",
+      "level": 2,
+      "page": 222
+    },
+    {
+      "title": "Inserting images, tables, charts, or media",
+      "level": 1,
+      "page": 223
+    },
+    {
+      "title": "Inserting images",
+      "level": 2,
+      "page": 223
+    },
+    {
+      "title": "Inserting tables",
+      "level": 2,
+      "page": 224
+    },
+    {
+      "title": "Using the Menu bar",
+      "level": 3,
+      "page": 224
+    },
+    {
+      "title": "Using Insert or Standard toolbar",
+      "level": 3,
+      "page": 226
+    },
+    {
+      "title": "Inserting charts",
+      "level": 2,
+      "page": 226
+    },
+    {
+      "title": "Inserting audio or video",
+      "level": 2,
+      "page": 228
+    },
+    {
+      "title": "Using file browser",
+      "level": 3,
+      "page": 228
+    },
+    {
+      "title": "Using the Gallery",
+      "level": 3,
+      "page": 228
+    },
+    {
+      "title": "Inserting graphics, spreadsheets, and OLE objects",
+      "level": 2,
+      "page": 229
+    },
+    {
+      "title": "Graphics",
+      "level": 3,
+      "page": 229
+    },
+    {
+      "title": "Spreadsheets",
+      "level": 3,
+      "page": 229
+    },
+    {
+      "title": "OLE objects",
+      "level": 3,
+      "page": 229
+    },
+    {
+      "title": "Working with master slides",
+      "level": 1,
+      "page": 229
+    },
+    {
+      "title": "Styles",
+      "level": 2,
+      "page": 229
+    },
+    {
+      "title": "Master slides",
+      "level": 2,
+      "page": 230
+    },
+    {
+      "title": "Creating master slides",
+      "level": 3,
+      "page": 231
+    },
+    {
+      "title": "Applying master slides",
+      "level": 3,
+      "page": 232
+    },
+    {
+      "title": "Loading additional master slides",
+      "level": 3,
+      "page": 232
+    },
+    {
+      "title": "Modifying master slides",
+      "level": 3,
+      "page": 233
+    },
+    {
+      "title": "Adding text, footers, and fields to master slides",
+      "level": 2,
+      "page": 235
+    },
+    {
+      "title": "Text",
+      "level": 3,
+      "page": 235
+    },
+    {
+      "title": "Default footers",
+      "level": 3,
+      "page": 235
+    },
+    {
+      "title": "Custom footers",
+      "level": 3,
+      "page": 237
+    },
+    {
+      "title": "Manual fields",
+      "level": 3,
+      "page": 237
+    },
+    {
+      "title": "Adding comments",
+      "level": 1,
+      "page": 237
+    },
+    {
+      "title": "Printing handouts",
+      "level": 1,
+      "page": 240
+    },
+    {
+      "title": "Creating a photo album",
+      "level": 1,
+      "page": 241
+    },
+    {
+      "title": "Presentations (slide shows)",
+      "level": 1,
+      "page": 242
+    },
+    {
+      "title": "Multiple presentations – single set of slides",
+      "level": 2,
+      "page": 243
+    },
+    {
+      "title": "Hiding slides",
+      "level": 3,
+      "page": 243
+    },
+    {
+      "title": "Custom slide shows",
+      "level": 3,
+      "page": 243
+    },
+    {
+      "title": "Slide transition",
+      "level": 2,
+      "page": 244
+    },
+    {
+      "title": "Playing sounds or music",
+      "level": 2,
+      "page": 245
+    },
+    {
+      "title": "Animation effects",
+      "level": 2,
+      "page": 246
+    },
+    {
+      "title": "Running presentations",
+      "level": 2,
+      "page": 248
+    },
+    {
+      "title": "Presenter Console",
+      "level": 2,
+      "page": 248
+    },
+    {
+      "title": "What is Draw?",
+      "level": 1,
+      "page": 252
+    },
+    {
+      "title": "Draw main window",
+      "level": 1,
+      "page": 253
+    },
+    {
+      "title": "Workspace",
+      "level": 2,
+      "page": 253
+    },
+    {
+      "title": "Pages pane",
+      "level": 2,
+      "page": 253
+    },
+    {
+      "title": "Layers bar",
+      "level": 2,
+      "page": 253
+    },
+    {
+      "title": "Sidebar",
+      "level": 2,
+      "page": 253
+    },
+    {
+      "title": "Rulers",
+      "level": 2,
+      "page": 254
+    },
+    {
+      "title": "Status bar",
+      "level": 2,
+      "page": 255
+    },
+    {
+      "title": "Toolbars",
+      "level": 2,
+      "page": 255
+    },
+    {
+      "title": "Drawing basic shapes",
+      "level": 1,
+      "page": 256
+    },
+    {
+      "title": "Straight lines",
+      "level": 2,
+      "page": 257
+    },
+    {
+      "title": "Arrows",
+      "level": 2,
+      "page": 259
+    },
+    {
+      "title": "Rectangles",
+      "level": 2,
+      "page": 260
+    },
+    {
+      "title": "Squares",
+      "level": 2,
+      "page": 260
+    },
+    {
+      "title": "Ellipses (ovals)",
+      "level": 2,
+      "page": 261
+    },
+    {
+      "title": "Circles",
+      "level": 2,
+      "page": 261
+    },
+    {
+      "title": "Dimension lines",
+      "level": 2,
+      "page": 262
+    },
+    {
+      "title": "Curves",
+      "level": 2,
+      "page": 263
+    },
+    {
+      "title": "Polygons",
+      "level": 2,
+      "page": 264
+    },
+    {
+      "title": "Polygons 45°",
+      "level": 2,
+      "page": 264
+    },
+    {
+      "title": "Freeform lines",
+      "level": 2,
+      "page": 264
+    },
+    {
+      "title": "Glue points and connectors",
+      "level": 1,
+      "page": 264
+    },
+    {
+      "title": "Glue points",
+      "level": 2,
+      "page": 264
+    },
+    {
+      "title": "Connectors",
+      "level": 2,
+      "page": 265
+    },
+    {
+      "title": "Geometric shapes",
+      "level": 1,
+      "page": 266
+    },
+    {
+      "title": "Basic shapes",
+      "level": 2,
+      "page": 266
+    },
+    {
+      "title": "Symbol shapes",
+      "level": 2,
+      "page": 267
+    },
+    {
+      "title": "Block arrows",
+      "level": 2,
+      "page": 267
+    },
+    {
+      "title": "Flowchart",
+      "level": 2,
+      "page": 267
+    },
+    {
+      "title": "Callout Shapes",
+      "level": 2,
+      "page": 268
+    },
+    {
+      "title": "Stars and banners",
+      "level": 2,
+      "page": 268
+    },
+    {
+      "title": "3D objects",
+      "level": 2,
+      "page": 268
+    },
+    {
+      "title": "Adding and formatting text",
+      "level": 1,
+      "page": 268
+    },
+    {
+      "title": "Text mode",
+      "level": 2,
+      "page": 269
+    },
+    {
+      "title": "Text boxes",
+      "level": 2,
+      "page": 269
+    },
+    {
+      "title": "Vertical text",
+      "level": 2,
+      "page": 270
+    },
+    {
+      "title": "Text in Draw objects",
+      "level": 2,
+      "page": 270
+    },
+    {
+      "title": "Creating lists",
+      "level": 2,
+      "page": 271
+    },
+    {
+      "title": "Text columns",
+      "level": 2,
+      "page": 271
+    },
+    {
+      "title": "Selecting objects",
+      "level": 1,
+      "page": 272
+    },
+    {
+      "title": "Direct selection",
+      "level": 2,
+      "page": 272
+    },
+    {
+      "title": "Selection by framing",
+      "level": 2,
+      "page": 272
+    },
+    {
+      "title": "Selecting hidden objects",
+      "level": 2,
+      "page": 272
+    },
+    {
+      "title": "Arranging objects",
+      "level": 2,
+      "page": 272
+    },
+    {
+      "title": "Positioning and adjusting objects",
+      "level": 1,
+      "page": 273
+    },
+    {
+      "title": "Using zoom",
+      "level": 2,
+      "page": 273
+    },
+    {
+      "title": "Moving objects",
+      "level": 2,
+      "page": 273
+    },
+    {
+      "title": "Adjusting object size",
+      "level": 2,
+      "page": 274
+    },
+    {
+      "title": "Rotating or slanting objects",
+      "level": 2,
+      "page": 274
+    },
+    {
+      "title": "Rotation",
+      "level": 3,
+      "page": 275
+    },
+    {
+      "title": "Slanting",
+      "level": 3,
+      "page": 275
+    },
+    {
+      "title": "Flipping objects",
+      "level": 2,
+      "page": 276
+    },
+    {
+      "title": "Object distortion",
+      "level": 2,
+      "page": 276
+    },
+    {
+      "title": "Dynamic gradients",
+      "level": 2,
+      "page": 276
+    },
+    {
+      "title": "Duplication",
+      "level": 2,
+      "page": 277
+    },
+    {
+      "title": "Cross-fading",
+      "level": 2,
+      "page": 278
+    },
+    {
+      "title": "Grouping and combining multiple objects",
+      "level": 1,
+      "page": 279
+    },
+    {
+      "title": "Grouping",
+      "level": 2,
+      "page": 279
+    },
+    {
+      "title": "Temporary grouping",
+      "level": 3,
+      "page": 279
+    },
+    {
+      "title": "Permanent grouping",
+      "level": 3,
+      "page": 280
+    },
+    {
+      "title": "Editing within groups",
+      "level": 3,
+      "page": 280
+    },
+    {
+      "title": "Ungrouping",
+      "level": 3,
+      "page": 281
+    },
+    {
+      "title": "Nesting groups",
+      "level": 3,
+      "page": 281
+    },
+    {
+      "title": "Combining objects",
+      "level": 2,
+      "page": 281
+    },
+    {
+      "title": "Merging, subtracting, and intersection",
+      "level": 2,
+      "page": 281
+    },
+    {
+      "title": "Arranging, aligning, and distributing objects",
+      "level": 2,
+      "page": 281
+    },
+    {
+      "title": "Inserting and exporting images",
+      "level": 1,
+      "page": 282
+    },
+    {
+      "title": "Inserting",
+      "level": 2,
+      "page": 282
+    },
+    {
+      "title": "Exporting",
+      "level": 2,
+      "page": 282
+    },
+    {
+      "title": "Working with 3D objects",
+      "level": 1,
+      "page": 282
+    },
+    {
+      "title": "Working with layers",
+      "level": 1,
+      "page": 282
+    },
+    {
+      "title": "Adding layers",
+      "level": 2,
+      "page": 283
+    },
+    {
+      "title": "Modifying layers",
+      "level": 2,
+      "page": 284
+    },
+    {
+      "title": "Selecting colors",
+      "level": 1,
+      "page": 284
+    },
+    {
+      "title": "Color palette",
+      "level": 2,
+      "page": 284
+    },
+    {
+      "title": "Sidebar Color",
+      "level": 2,
+      "page": 286
+    },
+    {
+      "title": "Toolbar Color change",
+      "level": 2,
+      "page": 287
+    },
+    {
+      "title": "Adding comments to a drawing",
+      "level": 1,
+      "page": 287
+    },
+    {
+      "title": "Introduction",
+      "level": 1,
+      "page": 289
+    },
+    {
+      "title": "Planning a database",
+      "level": 1,
+      "page": 290
+    },
+    {
+      "title": "Creating a new database",
+      "level": 1,
+      "page": 291
+    },
+    {
+      "title": "Creating database tables",
+      "level": 1,
+      "page": 293
+    },
+    {
+      "title": "Using the Table Wizard to create a table",
+      "level": 2,
+      "page": 293
+    },
+    {
+      "title": "Creating a table by copying an existing table",
+      "level": 2,
+      "page": 298
+    },
+    {
+      "title": "Creating tables in Design View",
+      "level": 2,
+      "page": 299
+    },
+    {
+      "title": "Defining relationships",
+      "level": 2,
+      "page": 303
+    },
+    {
+      "title": "Creating a database form",
+      "level": 1,
+      "page": 304
+    },
+    {
+      "title": "Using the Form Wizard to create a form",
+      "level": 2,
+      "page": 305
+    },
+    {
+      "title": "Modifying a form",
+      "level": 1,
+      "page": 309
+    },
+    {
+      "title": "Entering data in a form",
+      "level": 1,
+      "page": 321
+    },
+    {
+      "title": "Quickly populate a table with data from a spreadsheet",
+      "level": 2,
+      "page": 324
+    },
+    {
+      "title": "Creating queries",
+      "level": 1,
+      "page": 325
+    },
+    {
+      "title": "Using the Wizard to create a query",
+      "level": 2,
+      "page": 325
+    },
+    {
+      "title": "Using Design View to create a query",
+      "level": 2,
+      "page": 328
+    },
+    {
+      "title": "Creating reports",
+      "level": 1,
+      "page": 334
+    },
+    {
+      "title": "Creating a report: Example",
+      "level": 2,
+      "page": 335
+    },
+    {
+      "title": "Report Wizard vs Report Design View",
+      "level": 3,
+      "page": 335
+    },
+    {
+      "title": "Vacations table report",
+      "level": 3,
+      "page": 335
+    },
+    {
+      "title": "Report Builder: another way to create reports",
+      "level": 2,
+      "page": 338
+    },
+    {
+      "title": "Accessing other data sources",
+      "level": 1,
+      "page": 338
+    },
+    {
+      "title": "Accessing a spreadsheet as a data source",
+      "level": 2,
+      "page": 338
+    },
+    {
+      "title": "Registering *.odb databases",
+      "level": 2,
+      "page": 339
+    },
+    {
+      "title": "Using data sources in LibreOffice",
+      "level": 1,
+      "page": 339
+    },
+    {
+      "title": "Viewing data sources",
+      "level": 2,
+      "page": 339
+    },
+    {
+      "title": "Editing data sources",
+      "level": 2,
+      "page": 340
+    },
+    {
+      "title": "Launching Base to work on data sources",
+      "level": 2,
+      "page": 340
+    },
+    {
+      "title": "Using data sources in Writer and Calc",
+      "level": 2,
+      "page": 341
+    },
+    {
+      "title": "Writer documents",
+      "level": 3,
+      "page": 341
+    },
+    {
+      "title": "Calc spreadsheets",
+      "level": 3,
+      "page": 344
+    },
+    {
+      "title": "Introduction",
+      "level": 1,
+      "page": 346
+    },
+    {
+      "title": "Getting started",
+      "level": 1,
+      "page": 346
+    },
+    {
+      "title": "Formulas as separate documents or files",
+      "level": 2,
+      "page": 346
+    },
+    {
+      "title": "Formulas in LibreOffice documents",
+      "level": 2,
+      "page": 348
+    },
+    {
+      "title": "Creating formulas",
+      "level": 1,
+      "page": 349
+    },
+    {
+      "title": "Elements dock",
+      "level": 2,
+      "page": 349
+    },
+    {
+      "title": "Context menu",
+      "level": 2,
+      "page": 350
+    },
+    {
+      "title": "Markup language",
+      "level": 2,
+      "page": 351
+    },
+    {
+      "title": "Greek characters",
+      "level": 2,
+      "page": 351
+    },
+    {
+      "title": "Using markup language",
+      "level": 3,
+      "page": 351
+    },
+    {
+      "title": "Symbols dialog",
+      "level": 3,
+      "page": 352
+    },
+    {
+      "title": "Formula examples",
+      "level": 2,
+      "page": 352
+    },
+    {
+      "title": "Editing formulas",
+      "level": 1,
+      "page": 354
+    },
+    {
+      "title": "Formula layout",
+      "level": 1,
+      "page": 354
+    },
+    {
+      "title": "Using braces",
+      "level": 2,
+      "page": 354
+    },
+    {
+      "title": "Brackets (parentheses) and matrices",
+      "level": 2,
+      "page": 355
+    },
+    {
+      "title": "Unpaired brackets",
+      "level": 2,
+      "page": 356
+    },
+    {
+      "title": "Non scalable brackets",
+      "level": 3,
+      "page": 356
+    },
+    {
+      "title": "Scalable brackets",
+      "level": 3,
+      "page": 356
+    },
+    {
+      "title": "Recognizing functions",
+      "level": 2,
+      "page": 357
+    },
+    {
+      "title": "Formulas over multiple lines",
+      "level": 2,
+      "page": 357
+    },
+    {
+      "title": "Spacing within formulas",
+      "level": 2,
+      "page": 357
+    },
+    {
+      "title": "Adding limits to sum/integral commands",
+      "level": 2,
+      "page": 358
+    },
+    {
+      "title": "Writing derivatives",
+      "level": 2,
+      "page": 358
+    },
+    {
+      "title": "Markup language characters as normal characters",
+      "level": 2,
+      "page": 359
+    },
+    {
+      "title": "Text in formulas",
+      "level": 2,
+      "page": 359
+    },
+    {
+      "title": "Formatting text in formulas",
+      "level": 2,
+      "page": 360
+    },
+    {
+      "title": "Aligning formulas using equals sign",
+      "level": 2,
+      "page": 360
+    },
+    {
+      "title": "Changing formula appearance",
+      "level": 1,
+      "page": 360
+    },
+    {
+      "title": "Formula font size",
+      "level": 2,
+      "page": 361
+    },
+    {
+      "title": "Current formula font size",
+      "level": 3,
+      "page": 361
+    },
+    {
+      "title": "Default formula font size",
+      "level": 3,
+      "page": 362
+    },
+    {
+      "title": "Font size options",
+      "level": 3,
+      "page": 362
+    },
+    {
+      "title": "Formula fonts",
+      "level": 2,
+      "page": 362
+    },
+    {
+      "title": "Current formula fonts",
+      "level": 3,
+      "page": 362
+    },
+    {
+      "title": "Default formula fonts",
+      "level": 3,
+      "page": 363
+    },
+    {
+      "title": "Formula font options",
+      "level": 3,
+      "page": 363
+    },
+    {
+      "title": "Adjusting formula spacing",
+      "level": 2,
+      "page": 364
+    },
+    {
+      "title": "Current formula spacing",
+      "level": 3,
+      "page": 364
+    },
+    {
+      "title": "Default formula spacing",
+      "level": 3,
+      "page": 364
+    },
+    {
+      "title": "Spacing options",
+      "level": 3,
+      "page": 365
+    },
+    {
+      "title": "Adjusting formula alignment",
+      "level": 2,
+      "page": 366
+    },
+    {
+      "title": "Current formula alignment",
+      "level": 3,
+      "page": 366
+    },
+    {
+      "title": "Default formula alignment",
+      "level": 3,
+      "page": 367
+    },
+    {
+      "title": "Changing formula color",
+      "level": 2,
+      "page": 367
+    },
+    {
+      "title": "Named colors",
+      "level": 3,
+      "page": 367
+    },
+    {
+      "title": "RGB values",
+      "level": 3,
+      "page": 367
+    },
+    {
+      "title": "Hex values",
+      "level": 3,
+      "page": 368
+    },
+    {
+      "title": "Background color",
+      "level": 2,
+      "page": 368
+    },
+    {
+      "title": "Formula library",
+      "level": 1,
+      "page": 368
+    },
+    {
+      "title": "Using Math",
+      "level": 2,
+      "page": 368
+    },
+    {
+      "title": "Using Writer, Calc, Draw, or Impress",
+      "level": 2,
+      "page": 368
+    },
+    {
+      "title": "Using a formula library",
+      "level": 2,
+      "page": 369
+    },
+    {
+      "title": "Formulas in Writer",
+      "level": 1,
+      "page": 369
+    },
+    {
+      "title": "Automatic formula numbering",
+      "level": 2,
+      "page": 369
+    },
+    {
+      "title": "Cross-referencing",
+      "level": 2,
+      "page": 369
+    },
+    {
+      "title": "Anchoring formulas",
+      "level": 2,
+      "page": 370
+    },
+    {
+      "title": "Vertical alignment",
+      "level": 2,
+      "page": 371
+    },
+    {
+      "title": "Object spacing",
+      "level": 2,
+      "page": 372
+    },
+    {
+      "title": "Text mode",
+      "level": 2,
+      "page": 372
+    },
+    {
+      "title": "Background and borders",
+      "level": 2,
+      "page": 373
+    },
+    {
+      "title": "Quick insertion of formulas",
+      "level": 2,
+      "page": 375
+    },
+    {
+      "title": "Formulas in Calc, Draw, and Impress",
+      "level": 1,
+      "page": 375
+    },
+    {
+      "title": "Anchoring formulas",
+      "level": 2,
+      "page": 376
+    },
+    {
+      "title": "Calc",
+      "level": 3,
+      "page": 376
+    },
+    {
+      "title": "Draw and Impress",
+      "level": 3,
+      "page": 376
+    },
+    {
+      "title": "Formula object properties",
+      "level": 2,
+      "page": 376
+    },
+    {
+      "title": "Formulas in charts",
+      "level": 2,
+      "page": 377
+    },
+    {
+      "title": "Chemical formulas",
+      "level": 2,
+      "page": 377
+    },
+    {
+      "title": "Customization",
+      "level": 1,
+      "page": 377
+    },
+    {
+      "title": "Floating dialogs",
+      "level": 2,
+      "page": 377
+    },
+    {
+      "title": "Adding keyboard shortcuts",
+      "level": 2,
+      "page": 378
+    },
+    {
+      "title": "Catalog customization",
+      "level": 2,
+      "page": 378
+    },
+    {
+      "title": "Adding symbols",
+      "level": 3,
+      "page": 378
+    },
+    {
+      "title": "Editing symbols",
+      "level": 2,
+      "page": 380
+    },
+    {
+      "title": "Modifying symbol names",
+      "level": 3,
+      "page": 380
+    },
+    {
+      "title": "Moving symbols",
+      "level": 3,
+      "page": 381
+    },
+    {
+      "title": "Deleting symbols",
+      "level": 3,
+      "page": 381
+    },
+    {
+      "title": "Formula spacing",
+      "level": 2,
+      "page": 381
+    },
+    {
+      "title": "Scaling of code in the Formula Editor input window",
+      "level": 2,
+      "page": 382
+    },
+    {
+      "title": "Extensions",
+      "level": 2,
+      "page": 382
+    },
+    {
+      "title": "Exporting and Importing",
+      "level": 1,
+      "page": 382
+    },
+    {
+      "title": "Math ML format",
+      "level": 2,
+      "page": 382
+    },
+    {
+      "title": "Microsoft file formats",
+      "level": 2,
+      "page": 383
+    },
+    {
+      "title": "[L]: Load and convert the object",
+      "level": 3,
+      "page": 383
+    },
+    {
+      "title": "[S]: Convert and save the object",
+      "level": 3,
+      "page": 383
+    },
+    {
+      "title": "File formats LibreOffice can open",
+      "level": 1,
+      "page": 385
+    },
+    {
+      "title": "Opening text documents",
+      "level": 2,
+      "page": 385
+    },
+    {
+      "title": "Opening spreadsheets",
+      "level": 2,
+      "page": 385
+    },
+    {
+      "title": "Opening presentations",
+      "level": 2,
+      "page": 386
+    },
+    {
+      "title": "Opening graphic files",
+      "level": 2,
+      "page": 386
+    },
+    {
+      "title": "Opening formula files",
+      "level": 2,
+      "page": 386
+    },
+    {
+      "title": "File formats LibreOffice can save to",
+      "level": 1,
+      "page": 386
+    },
+    {
+      "title": "Saving text documents",
+      "level": 2,
+      "page": 387
+    },
+    {
+      "title": "Saving spreadsheet files",
+      "level": 2,
+      "page": 387
+    },
+    {
+      "title": "Saving presentations",
+      "level": 2,
+      "page": 387
+    },
+    {
+      "title": "Saving drawings",
+      "level": 2,
+      "page": 388
+    },
+    {
+      "title": "Saving Writer/Web documents",
+      "level": 2,
+      "page": 388
+    },
+    {
+      "title": "Exporting files",
+      "level": 1,
+      "page": 388
+    },
+    {
+      "title": "Quick export to PDF",
+      "level": 2,
+      "page": 389
+    },
+    {
+      "title": "Controlling PDF content and quality",
+      "level": 2,
+      "page": 389
+    },
+    {
+      "title": "General tab of PDF Options dialog",
+      "level": 3,
+      "page": 389
+    },
+    {
+      "title": "Initial View tab of PDF Options dialog",
+      "level": 3,
+      "page": 392
+    },
+    {
+      "title": "User Interface tab of PDF Options dialog",
+      "level": 3,
+      "page": 392
+    },
+    {
+      "title": "Links tab of PDF Options dialog",
+      "level": 3,
+      "page": 393
+    },
+    {
+      "title": "Security tab of PDF Options dialog",
+      "level": 3,
+      "page": 394
+    },
+    {
+      "title": "Digital Signatures tab of PDF Options dialog",
+      "level": 3,
+      "page": 394
+    },
+    {
+      "title": "Exporting to EPUB format (Writer only)",
+      "level": 1,
+      "page": 396
+    },
+    {
+      "title": "Quick export to EPUB",
+      "level": 2,
+      "page": 396
+    },
+    {
+      "title": "Controlling export to EPUB",
+      "level": 2,
+      "page": 396
+    },
+    {
+      "title": "Saving and exporting documents as HTML files",
+      "level": 1,
+      "page": 397
+    },
+    {
+      "title": "Writer documents",
+      "level": 2,
+      "page": 398
+    },
+    {
+      "title": "Saving a Writer document as HTML",
+      "level": 3,
+      "page": 398
+    },
+    {
+      "title": "Exporting a single web page",
+      "level": 3,
+      "page": 398
+    },
+    {
+      "title": "Saving as a series of web pages",
+      "level": 3,
+      "page": 399
+    },
+    {
+      "title": "Calc spreadsheets",
+      "level": 2,
+      "page": 400
+    },
+    {
+      "title": "Impress presentations",
+      "level": 2,
+      "page": 400
+    },
+    {
+      "title": "Draw documents",
+      "level": 2,
+      "page": 404
+    },
+    {
+      "title": "Creating, editing, and saving HTML files using Writer/Web",
+      "level": 1,
+      "page": 404
+    },
+    {
+      "title": "Writer/Web display modes",
+      "level": 2,
+      "page": 404
+    },
+    {
+      "title": "Creating and editing a HTML document",
+      "level": 2,
+      "page": 406
+    },
+    {
+      "title": "Checking a web page in a browser",
+      "level": 1,
+      "page": 406
+    },
+    {
+      "title": "Emailing documents",
+      "level": 1,
+      "page": 406
+    },
+    {
+      "title": "Emailing a document to several recipients",
+      "level": 2,
+      "page": 407
+    },
+    {
+      "title": "Opening and saving files on remote servers",
+      "level": 1,
+      "page": 407
+    },
+    {
+      "title": "Digital signing of documents",
+      "level": 1,
+      "page": 408
+    },
+    {
+      "title": "Applying a digital signature",
+      "level": 2,
+      "page": 408
+    },
+    {
+      "title": "Including a signature line (Writer and Calc)",
+      "level": 2,
+      "page": 410
+    },
+    {
+      "title": "Using document properties",
+      "level": 1,
+      "page": 411
+    },
+    {
+      "title": "General",
+      "level": 2,
+      "page": 411
+    },
+    {
+      "title": "Description",
+      "level": 2,
+      "page": 412
+    },
+    {
+      "title": "Custom Properties",
+      "level": 2,
+      "page": 412
+    },
+    {
+      "title": "CMIS Properties",
+      "level": 2,
+      "page": 412
+    },
+    {
+      "title": "Security",
+      "level": 2,
+      "page": 412
+    },
+    {
+      "title": "Font",
+      "level": 2,
+      "page": 413
+    },
+    {
+      "title": "Statistics",
+      "level": 2,
+      "page": 413
+    },
+    {
+      "title": "Classifying document contents",
+      "level": 1,
+      "page": 413
+    },
+    {
+      "title": "Removing personal data",
+      "level": 1,
+      "page": 413
+    },
+    {
+      "title": "Redaction",
+      "level": 1,
+      "page": 414
+    },
+    {
+      "title": "Auto-redaction",
+      "level": 2,
+      "page": 414
+    },
+    {
+      "title": "Using password protection and OpenPGP encryption",
+      "level": 1,
+      "page": 415
+    },
+    {
+      "title": "Password protection",
+      "level": 2,
+      "page": 415
+    },
+    {
+      "title": "Changing the password",
+      "level": 3,
+      "page": 416
+    },
+    {
+      "title": "OpenPGP encryption",
+      "level": 2,
+      "page": 417
+    },
+    {
+      "title": "Introduction",
+      "level": 1,
+      "page": 419
+    },
+    {
+      "title": "Your first macros",
+      "level": 1,
+      "page": 419
+    },
+    {
+      "title": "Adding a macro",
+      "level": 2,
+      "page": 419
+    },
+    {
+      "title": "Recording a macro",
+      "level": 2,
+      "page": 424
+    },
+    {
+      "title": "Running a macro",
+      "level": 2,
+      "page": 424
+    },
+    {
+      "title": "Viewing and editing macros",
+      "level": 2,
+      "page": 425
+    },
+    {
+      "title": "Commenting with REM",
+      "level": 3,
+      "page": 426
+    },
+    {
+      "title": "Defining subroutines with SUB",
+      "level": 3,
+      "page": 426
+    },
+    {
+      "title": "Defining variables using DIM",
+      "level": 3,
+      "page": 426
+    },
+    {
+      "title": "Explaining macro code",
+      "level": 3,
+      "page": 426
+    },
+    {
+      "title": "Creating a macro",
+      "level": 1,
+      "page": 428
+    },
+    {
+      "title": "A more complex example of a macro",
+      "level": 2,
+      "page": 428
+    },
+    {
+      "title": "Running a macro quickly",
+      "level": 2,
+      "page": 431
+    },
+    {
+      "title": "Limitations of the macro recorder",
+      "level": 1,
+      "page": 432
+    },
+    {
+      "title": "Dispatch framework",
+      "level": 2,
+      "page": 432
+    },
+    {
+      "title": "How the macro recorder uses the dispatch framework",
+      "level": 2,
+      "page": 433
+    },
+    {
+      "title": "Other options",
+      "level": 2,
+      "page": 433
+    },
+    {
+      "title": "Macro organization",
+      "level": 1,
+      "page": 433
+    },
+    {
+      "title": "Where are macros stored?",
+      "level": 2,
+      "page": 435
+    },
+    {
+      "title": "Exporting macros",
+      "level": 2,
+      "page": 435
+    },
+    {
+      "title": "Importing macros",
+      "level": 2,
+      "page": 435
+    },
+    {
+      "title": "Downloading macros to import",
+      "level": 2,
+      "page": 437
+    },
+    {
+      "title": "How to run a macro",
+      "level": 1,
+      "page": 437
+    },
+    {
+      "title": "Toolbars, menu items, and keyboard shortcuts",
+      "level": 2,
+      "page": 438
+    },
+    {
+      "title": "Events",
+      "level": 2,
+      "page": 438
+    },
+    {
+      "title": "Using extensions",
+      "level": 1,
+      "page": 439
+    },
+    {
+      "title": "Writing macros without the recorder",
+      "level": 1,
+      "page": 440
+    },
+    {
+      "title": "An example of a macro for Writer",
+      "level": 2,
+      "page": 440
+    },
+    {
+      "title": "An example of a macro for Calc",
+      "level": 2,
+      "page": 440
+    },
+    {
+      "title": "The ScriptForge library",
+      "level": 1,
+      "page": 442
+    },
+    {
+      "title": "UNO Object Inspector",
+      "level": 1,
+      "page": 443
+    },
+    {
+      "title": "Overview of Python, BeanShell, and JavaScript macros",
+      "level": 1,
+      "page": 444
+    },
+    {
+      "title": "Python macros",
+      "level": 2,
+      "page": 446
+    },
+    {
+      "title": "BeanShell macros",
+      "level": 2,
+      "page": 447
+    },
+    {
+      "title": "JavaScript macros",
+      "level": 2,
+      "page": 448
+    },
+    {
+      "title": "Finding more information",
+      "level": 1,
+      "page": 450
+    },
+    {
+      "title": "Included material",
+      "level": 2,
+      "page": 450
+    },
+    {
+      "title": "Online resources",
+      "level": 2,
+      "page": 451
+    },
+    {
+      "title": "Printed and ebook materials",
+      "level": 2,
+      "page": 451
+    },
+    {
+      "title": "Introduction",
+      "level": 1,
+      "page": 453
+    },
+    {
+      "title": "Choosing options for all of LibreOffice",
+      "level": 1,
+      "page": 453
+    },
+    {
+      "title": "User data",
+      "level": 2,
+      "page": 454
+    },
+    {
+      "title": "General",
+      "level": 2,
+      "page": 454
+    },
+    {
+      "title": "View",
+      "level": 2,
+      "page": 456
+    },
+    {
+      "title": "Print",
+      "level": 2,
+      "page": 458
+    },
+    {
+      "title": "Paths",
+      "level": 2,
+      "page": 459
+    },
+    {
+      "title": "Fonts",
+      "level": 2,
+      "page": 460
+    },
+    {
+      "title": "Security",
+      "level": 2,
+      "page": 461
+    },
+    {
+      "title": "Security options and warnings",
+      "level": 3,
+      "page": 462
+    },
+    {
+      "title": "Personalization",
+      "level": 2,
+      "page": 463
+    },
+    {
+      "title": "Application colors",
+      "level": 2,
+      "page": 464
+    },
+    {
+      "title": "Accessibility",
+      "level": 2,
+      "page": 465
+    },
+    {
+      "title": "Advanced",
+      "level": 2,
+      "page": 465
+    },
+    {
+      "title": "Online update",
+      "level": 2,
+      "page": 467
+    },
+    {
+      "title": "OpenCL",
+      "level": 2,
+      "page": 467
+    },
+    {
+      "title": "Choosing options for loading and saving documents",
+      "level": 1,
+      "page": 467
+    },
+    {
+      "title": "General",
+      "level": 2,
+      "page": 467
+    },
+    {
+      "title": "VBA properties",
+      "level": 2,
+      "page": 470
+    },
+    {
+      "title": "Microsoft Office",
+      "level": 2,
+      "page": 470
+    },
+    {
+      "title": "HTML compatibility",
+      "level": 2,
+      "page": 471
+    },
+    {
+      "title": "Choosing language settings",
+      "level": 1,
+      "page": 473
+    },
+    {
+      "title": "Install the required dictionaries",
+      "level": 2,
+      "page": 473
+    },
+    {
+      "title": "Change some locale and language settings",
+      "level": 2,
+      "page": 473
+    },
+    {
+      "title": "Choose spelling options",
+      "level": 2,
+      "page": 475
+    },
+    {
+      "title": "LanguageTool Server Settings",
+      "level": 2,
+      "page": 476
+    },
+    {
+      "title": "English sentence checking",
+      "level": 2,
+      "page": 476
+    },
+    {
+      "title": "Grammar checking",
+      "level": 3,
+      "page": 477
+    },
+    {
+      "title": "Punctuation",
+      "level": 3,
+      "page": 477
+    },
+    {
+      "title": "Others",
+      "level": 3,
+      "page": 478
+    },
+    {
+      "title": "Sentence checking in other languages",
+      "level": 2,
+      "page": 478
+    },
+    {
+      "title": "Choosing Internet options",
+      "level": 1,
+      "page": 478
+    },
+    {
+      "title": "Controlling LibreOffice’s AutoCorrect functions",
+      "level": 1,
+      "page": 479
+    },
+    {
+      "title": "Introduction",
+      "level": 1,
+      "page": 481
+    },
+    {
+      "title": "Customizing menu content",
+      "level": 1,
+      "page": 481
+    },
+    {
+      "title": "Modifying an existing menu",
+      "level": 2,
+      "page": 482
+    },
+    {
+      "title": "Creating a new menu",
+      "level": 2,
+      "page": 483
+    },
+    {
+      "title": "Creating an accelerator",
+      "level": 2,
+      "page": 484
+    },
+    {
+      "title": "Customizing toolbars",
+      "level": 1,
+      "page": 485
+    },
+    {
+      "title": "Modifying existing toolbars",
+      "level": 2,
+      "page": 485
+    },
+    {
+      "title": "Creating a new toolbar",
+      "level": 2,
+      "page": 486
+    },
+    {
+      "title": "Choosing icons for toolbar commands",
+      "level": 2,
+      "page": 487
+    },
+    {
+      "title": "Customizing user interface variants",
+      "level": 1,
+      "page": 487
+    },
+    {
+      "title": "Assigning shortcut keys",
+      "level": 1,
+      "page": 488
+    },
+    {
+      "title": "Saving changes to a file",
+      "level": 2,
+      "page": 489
+    },
+    {
+      "title": "Loading a saved keyboard configuration",
+      "level": 2,
+      "page": 490
+    },
+    {
+      "title": "Resetting the shortcut keys",
+      "level": 2,
+      "page": 490
+    },
+    {
+      "title": "Assigning macros to events",
+      "level": 1,
+      "page": 490
+    },
+    {
+      "title": "Adding functionality with extensions",
+      "level": 1,
+      "page": 490
+    },
+    {
+      "title": "Installing extensions",
+      "level": 2,
+      "page": 490
+    },
+    {
+      "title": "Updating extensions",
+      "level": 2,
+      "page": 491
+    },
+    {
+      "title": "Removing and disabling extensions",
+      "level": 2,
+      "page": 491
+    },
+    {
+      "title": "Adding custom colors",
+      "level": 1,
+      "page": 492
+    },
+    {
+      "title": "Adding fonts",
+      "level": 1,
+      "page": 493
+    },
+    {
+      "title": "Finding free-licensed fonts",
+      "level": 2,
+      "page": 493
+    },
+    {
+      "title": "User interface variants",
+      "level": 1,
+      "page": 493
+    },
+    {
+      "title": "Selecting the user interface",
+      "level": 2,
+      "page": 494
+    },
+    {
+      "title": "Standard interfaces",
+      "level": 2,
+      "page": 494
+    },
+    {
+      "title": "Tabbed interface",
+      "level": 2,
+      "page": 495
+    },
+    {
+      "title": "Icon bar",
+      "level": 3,
+      "page": 495
+    },
+    {
+      "title": "Quick menu",
+      "level": 3,
+      "page": 496
+    },
+    {
+      "title": "Example: File tab in Writer",
+      "level": 3,
+      "page": 496
+    },
+    {
+      "title": "Tabbed Compact interface",
+      "level": 2,
+      "page": 497
+    },
+    {
+      "title": "Groupedbar Compact interface",
+      "level": 2,
+      "page": 498
+    },
+    {
+      "title": "Contextual Single interface",
+      "level": 2,
+      "page": 498
+    },
+    {
+      "title": "Introduction",
+      "level": 1,
+      "page": 500
+    },
+    {
+      "title": "Assistive tools in LibreOffice",
+      "level": 1,
+      "page": 502
+    },
+    {
+      "title": "Information for macOS users",
+      "level": 1,
+      "page": 503
+    },
+    {
+      "title": "Keyboard shortcuts",
+      "level": 1,
+      "page": 503
+    },
+    {
+      "title": "Using keyboard shortcuts",
+      "level": 2,
+      "page": 503
+    },
+    {
+      "title": "Opening menus and menu items",
+      "level": 2,
+      "page": 503
+    },
+    {
+      "title": "Accessing menu commands",
+      "level": 2,
+      "page": 504
+    },
+    {
+      "title": "Accessing toolbar commands",
+      "level": 2,
+      "page": 505
+    },
+    {
+      "title": "Navigation and selection",
+      "level": 2,
+      "page": 505
+    },
+    {
+      "title": "Controlling dialogs",
+      "level": 2,
+      "page": 506
+    },
+    {
+      "title": "Controlling documents and windows",
+      "level": 2,
+      "page": 507
+    },
+    {
+      "title": "Editing or formatting documents",
+      "level": 2,
+      "page": 508
+    },
+    {
+      "title": "Sidebar keyboard shortcuts",
+      "level": 1,
+      "page": 509
+    },
+    {
+      "title": "General",
+      "level": 2,
+      "page": 509
+    },
+    {
+      "title": "Gallery",
+      "level": 2,
+      "page": 509
+    },
+    {
+      "title": "Database table keyboard shortcuts",
+      "level": 1,
+      "page": 510
+    },
+    {
+      "title": "Controlling macros",
+      "level": 1,
+      "page": 510
+    },
+    {
+      "title": "Entering Unicode numbers",
+      "level": 1,
+      "page": 510
+    },
+    {
+      "title": "Defining keyboard shortcuts",
+      "level": 1,
+      "page": 510
+    },
+    {
+      "title": "Further reading",
+      "level": 1,
+      "page": 511
+    },
+    {
+      "title": "Introduction",
+      "level": 1,
+      "page": 513
+    },
+    {
+      "title": "A short history of LibreOffice",
+      "level": 1,
+      "page": 513
+    },
+    {
+      "title": "The LibreOffice community",
+      "level": 1,
+      "page": 513
+    },
+    {
+      "title": "How is LibreOffice licensed?",
+      "level": 1,
+      "page": 514
+    },
+    {
+      "title": "What is open source?",
+      "level": 1,
+      "page": 514
+    },
+    {
+      "title": "What are open standards?",
+      "level": 1,
+      "page": 514
+    },
+    {
+      "title": "What is OpenDocument?",
+      "level": 1,
+      "page": 515
+    },
+    {
+      "title": "OpenDocument filename extensions",
+      "level": 2,
+      "page": 515
+    }
+  ]
+}

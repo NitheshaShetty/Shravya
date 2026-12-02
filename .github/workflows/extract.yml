@@ -185,6 +185,14 @@ jobs:
           cd "$out" && python3 -I make_expected.py pdf json
           mkdir -p "$GITHUB_WORKSPACE/corpus/results/section-drafts"
           cp -r "$out/pdf" "$GITHUB_WORKSPACE/corpus/results/section-drafts/" || true
+          # Full text (poppler, not PDFium) of each PDF without a usable
+          # outline, for writing its expected list by hand.
+          mkdir -p "$GITHUB_WORKSPACE/corpus/results/section-drafts/text"
+          for j in "$out"/pdf/*.json; do
+            [ "$(jq -r .source "$j")" = hand ] || continue
+            b=$(basename "$j" .json)
+            pdftotext -layout "$GITHUB_WORKSPACE/corpus/pdf/$b.pdf"               "$GITHUB_WORKSPACE/corpus/results/section-drafts/text/$b.txt" || true
+          done
       - name: Render each drafted page as an image, for checking the drafts
         if: matrix.os == 'ubuntu-latest'
         working-directory: corpus/pdf

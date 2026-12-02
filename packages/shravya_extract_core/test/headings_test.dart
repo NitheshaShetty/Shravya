@@ -89,8 +89,26 @@ void main() {
         blk('A list item', size: 16, kind: BlockKind.listItem),
         blk('A row, cells', size: 16, kind: BlockKind.tableRow),
         blk('Same size, not bold'),
+        blk('A _ C _ E', size: 16),
+        blk('B D', size: 16),
+        blk('<s> A B C D', size: 16),
       ]);
       expect(marks, everyElement(isNull));
+    });
+
+    test('an unnumbered heading takes the level of numbered ones its size', () {
+      final d2 = HeadingDetector()
+        ..learn([
+          [blk('Paper title', size: 20), blk('1 Intro', size: 14), body],
+        ]);
+      final marks = d2.marksFor([
+        blk('1 Introduction', size: 14),
+        blk('2.1 Data', size: 12, weight: 700),
+        blk('References', size: 14),
+        blk('Appendix notes', size: 12, weight: 700),
+        body,
+      ]);
+      expect([for (final m in marks) m?.level], [1, 2, 1, 2, null]);
     });
 
     test('a numbered heading keeps its own dot: "2." is allowed', () {

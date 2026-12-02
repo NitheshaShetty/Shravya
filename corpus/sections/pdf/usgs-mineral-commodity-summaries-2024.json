@@ -1,0 +1,597 @@
+{
+  "file": "usgs-mineral-commodity-summaries-2024.pdf",
+  "source": "outline",
+  "checkedBy": "Drafted in CI from qpdf's reading of the outline (independent of PDFium), with the spec 4.2 rules (depth 1 to 3, out-of-order and duplicate entries dropped), by Claude, 2026-12-02.",
+  "sections": [
+    {
+      "title": "Contents",
+      "level": 1,
+      "page": 5
+    },
+    {
+      "title": "Introduction",
+      "level": 1,
+      "page": 7
+    },
+    {
+      "title": "Figure 1.—The Role of Nonfuel Mineral Commodities in the U.S. Economy",
+      "level": 1,
+      "page": 8
+    },
+    {
+      "title": "Significant Events, Trends, and Issues",
+      "level": 1,
+      "page": 9
+    },
+    {
+      "title": "Figure 2.—2023 U.S. Net Import Reliance",
+      "level": 1,
+      "page": 11
+    },
+    {
+      "title": "Figure 3.—Leading Import Sources (2019–22) of Nonfuel Mineral Commodities for Which the United States Was Greater Than 50% Net Import Reliant",
+      "level": 1,
+      "page": 12
+    },
+    {
+      "title": "Table 1.—U.S. Mineral Industry Trends",
+      "level": 1,
+      "page": 13
+    },
+    {
+      "title": "Table 2.—U.S. Mineral-Related Economic Trends",
+      "level": 1,
+      "page": 13
+    },
+    {
+      "title": "Table 3.—Value of Nonfuel Mineral Production in the United States and Principal Nonfuel Mineral Commodities Produced in 2023",
+      "level": 1,
+      "page": 14
+    },
+    {
+      "title": "Figure 4.—Value of Nonfuel Mineral Commodities Produced in 2023, by State",
+      "level": 1,
+      "page": 16
+    },
+    {
+      "title": "Figure 5.—Value of Metals and Metallic Minerals Produced in 2023, by Region",
+      "level": 1,
+      "page": 17
+    },
+    {
+      "title": "Figure 6.—Value of Other Industrial Minerals Produced in 2023, by Region",
+      "level": 1,
+      "page": 18
+    },
+    {
+      "title": "Figure 7.—Value of Crushed Stone Produced in 2023, by State",
+      "level": 1,
+      "page": 19
+    },
+    {
+      "title": "Figure 8.—Value of Construction Sand and Gravel Produced in 2023, by State",
+      "level": 1,
+      "page": 20
+    },
+    {
+      "title": "Table 4.—The 2022 U.S. Critical Minerals List",
+      "level": 1,
+      "page": 21
+    },
+    {
+      "title": "U.S. Critical Minerals Update",
+      "level": 1,
+      "page": 22
+    },
+    {
+      "title": "Table 5.—Estimated Salient Critical Minerals Statistics in 2023",
+      "level": 1,
+      "page": 27
+    },
+    {
+      "title": "Figure 9.—20-Year Trend of U.S. Net Import Reliance for Critical Minerals",
+      "level": 1,
+      "page": 28
+    },
+    {
+      "title": "Figure 10.—Estimated 1-Year Percent Change and 5-Year Compound Annual Growth Rate (CAGR) in Prices of Critical Minerals",
+      "level": 1,
+      "page": 29
+    },
+    {
+      "title": "Figure 11.—Change in U.S. Consumption of Nonfuel Mineral Commodities From 2022 to 2023",
+      "level": 1,
+      "page": 30
+    },
+    {
+      "title": "Figure 12.—Change in U.S. Consumption of Nonfuel Mineral Commodities From 2019 to 2023",
+      "level": 1,
+      "page": 31
+    },
+    {
+      "title": "Figure 13.—Value of Old Scrap Domestically Recycled, Imported, and Exported, as a Percentage of Total Old Scrap Value",
+      "level": 1,
+      "page": 32
+    },
+    {
+      "title": "Figure 14.—Relation Between Byproduct Elements and Host Metals",
+      "level": 1,
+      "page": 33
+    },
+    {
+      "title": "Mineral Commodities",
+      "level": 1,
+      "page": 34
+    },
+    {
+      "title": "Abrasives (Manufactured)",
+      "level": 2,
+      "page": 34
+    },
+    {
+      "title": "Aluminum",
+      "level": 2,
+      "page": 36
+    },
+    {
+      "title": "Antimony",
+      "level": 2,
+      "page": 38
+    },
+    {
+      "title": "Arsenic",
+      "level": 2,
+      "page": 40
+    },
+    {
+      "title": "Asbestos",
+      "level": 2,
+      "page": 42
+    },
+    {
+      "title": "Barite",
+      "level": 2,
+      "page": 44
+    },
+    {
+      "title": "Bauxite and alumina",
+      "level": 2,
+      "page": 46
+    },
+    {
+      "title": "Beryllium",
+      "level": 2,
+      "page": 48
+    },
+    {
+      "title": "Bismuth",
+      "level": 2,
+      "page": 50
+    },
+    {
+      "title": "Boron",
+      "level": 2,
+      "page": 52
+    },
+    {
+      "title": "Bromine",
+      "level": 2,
+      "page": 54
+    },
+    {
+      "title": "Cadmium",
+      "level": 2,
+      "page": 56
+    },
+    {
+      "title": "Cement",
+      "level": 2,
+      "page": 58
+    },
+    {
+      "title": "Cesium",
+      "level": 2,
+      "page": 60
+    },
+    {
+      "title": "Chromium",
+      "level": 2,
+      "page": 62
+    },
+    {
+      "title": "Clays",
+      "level": 2,
+      "page": 64
+    },
+    {
+      "title": "Cobalt",
+      "level": 2,
+      "page": 66
+    },
+    {
+      "title": "Copper",
+      "level": 2,
+      "page": 68
+    },
+    {
+      "title": "Diamond (Industrial)",
+      "level": 2,
+      "page": 70
+    },
+    {
+      "title": "Diatomite",
+      "level": 2,
+      "page": 72
+    },
+    {
+      "title": "Feldspar",
+      "level": 2,
+      "page": 74
+    },
+    {
+      "title": "Fluorspar",
+      "level": 2,
+      "page": 76
+    },
+    {
+      "title": "Gallium",
+      "level": 2,
+      "page": 78
+    },
+    {
+      "title": "Garnet (Industrial)",
+      "level": 2,
+      "page": 80
+    },
+    {
+      "title": "Gemstones",
+      "level": 2,
+      "page": 82
+    },
+    {
+      "title": "Germanium",
+      "level": 2,
+      "page": 84
+    },
+    {
+      "title": "Gold",
+      "level": 2,
+      "page": 86
+    },
+    {
+      "title": "Graphite",
+      "level": 2,
+      "page": 88
+    },
+    {
+      "title": "Gypsum",
+      "level": 2,
+      "page": 90
+    },
+    {
+      "title": "Helium",
+      "level": 2,
+      "page": 92
+    },
+    {
+      "title": "Indium",
+      "level": 2,
+      "page": 94
+    },
+    {
+      "title": "Iodine",
+      "level": 2,
+      "page": 96
+    },
+    {
+      "title": "Iron and steel",
+      "level": 2,
+      "page": 98
+    },
+    {
+      "title": "Iron and steel scrap",
+      "level": 2,
+      "page": 100
+    },
+    {
+      "title": "Iron and steel slag",
+      "level": 2,
+      "page": 102
+    },
+    {
+      "title": "Iron ore",
+      "level": 2,
+      "page": 104
+    },
+    {
+      "title": "Iron oxide pigments",
+      "level": 2,
+      "page": 106
+    },
+    {
+      "title": "Kyanite and related minerals",
+      "level": 2,
+      "page": 108
+    },
+    {
+      "title": "Lead",
+      "level": 2,
+      "page": 110
+    },
+    {
+      "title": "Lime",
+      "level": 2,
+      "page": 112
+    },
+    {
+      "title": "Lithium",
+      "level": 2,
+      "page": 114
+    },
+    {
+      "title": "Magnesium compounds",
+      "level": 2,
+      "page": 116
+    },
+    {
+      "title": "Magnesium metal",
+      "level": 2,
+      "page": 118
+    },
+    {
+      "title": "Manganese",
+      "level": 2,
+      "page": 120
+    },
+    {
+      "title": "Mercury",
+      "level": 2,
+      "page": 122
+    },
+    {
+      "title": "Mica (Natural)",
+      "level": 2,
+      "page": 124
+    },
+    {
+      "title": "Molybdenum",
+      "level": 2,
+      "page": 126
+    },
+    {
+      "title": "Nickel",
+      "level": 2,
+      "page": 128
+    },
+    {
+      "title": "Niobium (columbium)",
+      "level": 2,
+      "page": 130
+    },
+    {
+      "title": "Nitrogen",
+      "level": 2,
+      "page": 132
+    },
+    {
+      "title": "Peat",
+      "level": 2,
+      "page": 134
+    },
+    {
+      "title": "Perlite",
+      "level": 2,
+      "page": 136
+    },
+    {
+      "title": "Phosphate Rock",
+      "level": 2,
+      "page": 138
+    },
+    {
+      "title": "Platinum-group metals",
+      "level": 2,
+      "page": 140
+    },
+    {
+      "title": "Potash",
+      "level": 2,
+      "page": 142
+    },
+    {
+      "title": "Pumice and pumicite",
+      "level": 2,
+      "page": 144
+    },
+    {
+      "title": "Quartz",
+      "level": 2,
+      "page": 146
+    },
+    {
+      "title": "Rare Earths",
+      "level": 2,
+      "page": 148
+    },
+    {
+      "title": "Rhenium",
+      "level": 2,
+      "page": 150
+    },
+    {
+      "title": "Rubidium",
+      "level": 2,
+      "page": 152
+    },
+    {
+      "title": "Salt",
+      "level": 2,
+      "page": 154
+    },
+    {
+      "title": "Sand and gravel (construction)",
+      "level": 2,
+      "page": 156
+    },
+    {
+      "title": "Sand and gravel (industrial)",
+      "level": 2,
+      "page": 158
+    },
+    {
+      "title": "Scandium",
+      "level": 2,
+      "page": 160
+    },
+    {
+      "title": "Selenium",
+      "level": 2,
+      "page": 162
+    },
+    {
+      "title": "Silicon",
+      "level": 2,
+      "page": 164
+    },
+    {
+      "title": "Silver",
+      "level": 2,
+      "page": 166
+    },
+    {
+      "title": "Soda Ash",
+      "level": 2,
+      "page": 168
+    },
+    {
+      "title": "Stone (Crushed)",
+      "level": 2,
+      "page": 170
+    },
+    {
+      "title": "Stone (Dimension)",
+      "level": 2,
+      "page": 172
+    },
+    {
+      "title": "Strontium",
+      "level": 2,
+      "page": 174
+    },
+    {
+      "title": "Sulfur",
+      "level": 2,
+      "page": 176
+    },
+    {
+      "title": "Talc",
+      "level": 2,
+      "page": 178
+    },
+    {
+      "title": "Tantalum",
+      "level": 2,
+      "page": 180
+    },
+    {
+      "title": "Tellurium",
+      "level": 2,
+      "page": 182
+    },
+    {
+      "title": "Thallium",
+      "level": 2,
+      "page": 184
+    },
+    {
+      "title": "Thorium",
+      "level": 2,
+      "page": 186
+    },
+    {
+      "title": "Tin",
+      "level": 2,
+      "page": 188
+    },
+    {
+      "title": "Titanium and titanium dioxide",
+      "level": 2,
+      "page": 190
+    },
+    {
+      "title": "Titanium mineral concentrates",
+      "level": 2,
+      "page": 192
+    },
+    {
+      "title": "Tungsten",
+      "level": 2,
+      "page": 194
+    },
+    {
+      "title": "Vanadium",
+      "level": 2,
+      "page": 196
+    },
+    {
+      "title": "Vermiculite",
+      "level": 2,
+      "page": 198
+    },
+    {
+      "title": "Wollastonite",
+      "level": 2,
+      "page": 200
+    },
+    {
+      "title": "Yttrium",
+      "level": 2,
+      "page": 202
+    },
+    {
+      "title": "Zeolites",
+      "level": 2,
+      "page": 204
+    },
+    {
+      "title": "Zinc",
+      "level": 2,
+      "page": 206
+    },
+    {
+      "title": "Zirconium and hafnium",
+      "level": 2,
+      "page": 208
+    },
+    {
+      "title": "Appendix A. Abbreviations and Units of Measure",
+      "level": 1,
+      "page": 210
+    },
+    {
+      "title": "Appendix B. Definitions of Selected Terms Used in This Report",
+      "level": 1,
+      "page": 210
+    },
+    {
+      "title": "Appendix C. Reserves and Resources",
+      "level": 1,
+      "page": 211
+    },
+    {
+      "title": "Part A—Resource and Reserve Classification for Minerals",
+      "level": 2,
+      "page": 211
+    },
+    {
+      "title": "Part B—Sources of Reserves Data",
+      "level": 2,
+      "page": 214
+    },
+    {
+      "title": "Appendix D. Country Specialists Directory",
+      "level": 1,
+      "page": 215
+    }
+  ]
+}

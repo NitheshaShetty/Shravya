@@ -1,0 +1,157 @@
+{
+  "file": "nist-ai-100-1.pdf",
+  "source": "outline",
+  "checkedBy": "Drafted in CI from qpdf's reading of the outline (independent of PDFium), with the spec 4.2 rules (depth 1 to 3, out-of-order and duplicate entries dropped), by Claude, 2026-12-02.",
+  "sections": [
+    {
+      "title": "Executive Summary",
+      "level": 1,
+      "page": 1
+    },
+    {
+      "title": "Part 1: Foundational Information",
+      "level": 1,
+      "page": 1
+    },
+    {
+      "title": "Framing Risk",
+      "level": 1,
+      "page": 9
+    },
+    {
+      "title": "Understanding and Addressing Risks, Impacts, and Harms",
+      "level": 2,
+      "page": 9
+    },
+    {
+      "title": "Challenges for AI Risk Management",
+      "level": 2,
+      "page": 10
+    },
+    {
+      "title": "Risk Measurement",
+      "level": 3,
+      "page": 10
+    },
+    {
+      "title": "Risk Tolerance",
+      "level": 3,
+      "page": 12
+    },
+    {
+      "title": "Risk Prioritization",
+      "level": 3,
+      "page": 12
+    },
+    {
+      "title": "Organizational Integration and Management of Risk",
+      "level": 3,
+      "page": 13
+    },
+    {
+      "title": "Audience",
+      "level": 1,
+      "page": 14
+    },
+    {
+      "title": "AI Risks and Trustworthiness",
+      "level": 1,
+      "page": 17
+    },
+    {
+      "title": "Valid and Reliable",
+      "level": 2,
+      "page": 18
+    },
+    {
+      "title": "Safe",
+      "level": 2,
+      "page": 19
+    },
+    {
+      "title": "Secure and Resilient",
+      "level": 2,
+      "page": 20
+    },
+    {
+      "title": "Accountable and Transparent",
+      "level": 2,
+      "page": 20
+    },
+    {
+      "title": "Explainable and Interpretable",
+      "level": 2,
+      "page": 21
+    },
+    {
+      "title": "Privacy-Enhanced",
+      "level": 2,
+      "page": 22
+    },
+    {
+      "title": "Fair – with Harmful Bias Managed",
+      "level": 2,
+      "page": 22
+    },
+    {
+      "title": "Effectiveness of the AI RMF",
+      "level": 1,
+      "page": 24
+    },
+    {
+      "title": "Part 2: Core and Profiles",
+      "level": 1,
+      "page": 24
+    },
+    {
+      "title": "AI RMF Core",
+      "level": 1,
+      "page": 25
+    },
+    {
+      "title": "Govern",
+      "level": 2,
+      "page": 26
+    },
+    {
+      "title": "Map",
+      "level": 2,
+      "page": 29
+    },
+    {
+      "title": "Measure",
+      "level": 2,
+      "page": 33
+    },
+    {
+      "title": "Manage",
+      "level": 2,
+      "page": 36
+    },
+    {
+      "title": "AI RMF Profiles",
+      "level": 1,
+      "page": 38
+    },
+    {
+      "title": "Appendix A: Descriptions of AI Actor Tasks from Figures 2 and 3",
+      "level": 1,
+      "page": 38
+    },
+    {
+      "title": "Appendix B: How AI Risks Differ from Traditional Software Risks",
+      "level": 1,
+      "page": 38
+    },
+    {
+      "title": "Appendix C: AI Risk Management and Human-AI Interaction",
+      "level": 1,
+      "page": 38
+    },
+    {
+      "title": "Appendix D: Attributes of the AI RMF",
+      "level": 1,
+      "page": 46
+    }
+  ]
+}

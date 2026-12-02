@@ -1,0 +1,597 @@
+{
+  "file": "irs-p334-small-business.pdf",
+  "source": "outline",
+  "checkedBy": "Drafted in CI from qpdf's reading of the outline (independent of PDFium), with the spec 4.2 rules (depth 1 to 3, out-of-order and duplicate entries dropped), by Claude, 2026-12-02.",
+  "sections": [
+    {
+      "title": "Contents",
+      "level": 1,
+      "page": 2
+    },
+    {
+      "title": "Future Developments",
+      "level": 1,
+      "page": 2
+    },
+    {
+      "title": "Introduction",
+      "level": 1,
+      "page": 2
+    },
+    {
+      "title": "Are You Self-Employed?",
+      "level": 1,
+      "page": 2
+    },
+    {
+      "title": "Are You a Statutory Employee?",
+      "level": 1,
+      "page": 3
+    },
+    {
+      "title": "Business Owned and Operated by Spouses",
+      "level": 1,
+      "page": 3
+    },
+    {
+      "title": "Additional Information",
+      "level": 1,
+      "page": 3
+    },
+    {
+      "title": "What’s New for 2025",
+      "level": 1,
+      "page": 4
+    },
+    {
+      "title": "What’s New for 2026",
+      "level": 1,
+      "page": 5
+    },
+    {
+      "title": "Reminders",
+      "level": 1,
+      "page": 5
+    },
+    {
+      "title": "Photographs of Missing Children",
+      "level": 1,
+      "page": 5
+    },
+    {
+      "title": "Chapter 1 Filing and Paying Business Taxes",
+      "level": 1,
+      "page": 6
+    },
+    {
+      "title": "Introduction",
+      "level": 2,
+      "page": 6
+    },
+    {
+      "title": "Identification Numbers",
+      "level": 2,
+      "page": 6
+    },
+    {
+      "title": "Income Tax",
+      "level": 2,
+      "page": 7
+    },
+    {
+      "title": "Do I Have To File an Income Tax Return?",
+      "level": 3,
+      "page": 7
+    },
+    {
+      "title": "How Do I File?",
+      "level": 3,
+      "page": 7
+    },
+    {
+      "title": "IRS e⁠-⁠file (Electronic Filing)",
+      "level": 3,
+      "page": 7
+    },
+    {
+      "title": "When Is My Tax Return Due?",
+      "level": 3,
+      "page": 9
+    },
+    {
+      "title": "How Do I Pay Income Tax?",
+      "level": 3,
+      "page": 9
+    },
+    {
+      "title": "Self-Employment (SE) Tax",
+      "level": 2,
+      "page": 9
+    },
+    {
+      "title": "Employment Taxes",
+      "level": 2,
+      "page": 11
+    },
+    {
+      "title": "Excise Taxes",
+      "level": 2,
+      "page": 11
+    },
+    {
+      "title": "Information Returns",
+      "level": 2,
+      "page": 12
+    },
+    {
+      "title": "Chapter 2 Accounting Periods and Methods",
+      "level": 1,
+      "page": 13
+    },
+    {
+      "title": "Introduction",
+      "level": 2,
+      "page": 13
+    },
+    {
+      "title": "Accounting Periods",
+      "level": 2,
+      "page": 13
+    },
+    {
+      "title": "Accounting Methods",
+      "level": 2,
+      "page": 14
+    },
+    {
+      "title": "Cash Method",
+      "level": 3,
+      "page": 14
+    },
+    {
+      "title": "Accrual Method",
+      "level": 3,
+      "page": 15
+    },
+    {
+      "title": "Combination Method",
+      "level": 3,
+      "page": 16
+    },
+    {
+      "title": "Inventories",
+      "level": 3,
+      "page": 16
+    },
+    {
+      "title": "Uniform Capitalization Rules",
+      "level": 3,
+      "page": 17
+    },
+    {
+      "title": "Special Methods",
+      "level": 3,
+      "page": 17
+    },
+    {
+      "title": "Change in Accounting Method",
+      "level": 3,
+      "page": 17
+    },
+    {
+      "title": "Chapter 3 Dispositions of Business Property",
+      "level": 1,
+      "page": 17
+    },
+    {
+      "title": "Introduction",
+      "level": 2,
+      "page": 17
+    },
+    {
+      "title": "What Is a Disposition of Property?",
+      "level": 2,
+      "page": 18
+    },
+    {
+      "title": "How Do I Figure a Gain or Loss?",
+      "level": 2,
+      "page": 18
+    },
+    {
+      "title": "Is My Gain or Loss Ordinary or Capital?",
+      "level": 3,
+      "page": 19
+    },
+    {
+      "title": "Is My Capital Gain or Loss Short Term or Long Term?",
+      "level": 3,
+      "page": 19
+    },
+    {
+      "title": "Where Do I Report Gains and Losses?",
+      "level": 2,
+      "page": 19
+    },
+    {
+      "title": "Chapter 4 General Business Credits",
+      "level": 1,
+      "page": 19
+    },
+    {
+      "title": "Introduction",
+      "level": 2,
+      "page": 19
+    },
+    {
+      "title": "Business Credits",
+      "level": 2,
+      "page": 19
+    },
+    {
+      "title": "How To Claim the Credit",
+      "level": 2,
+      "page": 21
+    },
+    {
+      "title": "Chapter 5 Business Income",
+      "level": 1,
+      "page": 21
+    },
+    {
+      "title": "Introduction",
+      "level": 2,
+      "page": 21
+    },
+    {
+      "title": "Kinds of Income",
+      "level": 2,
+      "page": 21
+    },
+    {
+      "title": "Bartering for Property or Services",
+      "level": 3,
+      "page": 21
+    },
+    {
+      "title": "Real Estate Rents",
+      "level": 3,
+      "page": 22
+    },
+    {
+      "title": "Personal Property Rents",
+      "level": 3,
+      "page": 23
+    },
+    {
+      "title": "Interest and Dividend Income",
+      "level": 3,
+      "page": 23
+    },
+    {
+      "title": "Canceled Debt",
+      "level": 3,
+      "page": 23
+    },
+    {
+      "title": "Other Income",
+      "level": 3,
+      "page": 24
+    },
+    {
+      "title": "Items That Are Not Income",
+      "level": 2,
+      "page": 25
+    },
+    {
+      "title": "Guidelines for Selected Occupations",
+      "level": 2,
+      "page": 26
+    },
+    {
+      "title": "Accounting for Your Income",
+      "level": 2,
+      "page": 28
+    },
+    {
+      "title": "Chapter 6 How To Figure Cost of Goods Sold",
+      "level": 1,
+      "page": 28
+    },
+    {
+      "title": "Introduction",
+      "level": 2,
+      "page": 28
+    },
+    {
+      "title": "Figuring Cost of Goods Sold on Schedule C, Lines 35 Through 42",
+      "level": 2,
+      "page": 28
+    },
+    {
+      "title": "Line 35—Inventory at Beginning of Year",
+      "level": 3,
+      "page": 29
+    },
+    {
+      "title": "Line 36—Purchases Less Cost of Items Withdrawn for Personal Use",
+      "level": 3,
+      "page": 29
+    },
+    {
+      "title": "Line 37—Cost of Labor",
+      "level": 3,
+      "page": 30
+    },
+    {
+      "title": "Line 38—Materials and Supplies",
+      "level": 3,
+      "page": 30
+    },
+    {
+      "title": "Line 39—Other Costs",
+      "level": 3,
+      "page": 30
+    },
+    {
+      "title": "Line 40—Add Lines 35 Through 39",
+      "level": 3,
+      "page": 30
+    },
+    {
+      "title": "Line 41—Inventory at End of Year",
+      "level": 3,
+      "page": 30
+    },
+    {
+      "title": "Line 42—Cost of Goods Sold",
+      "level": 3,
+      "page": 30
+    },
+    {
+      "title": "Chapter 7 Figuring Gross Profit",
+      "level": 1,
+      "page": 30
+    },
+    {
+      "title": "Introduction",
+      "level": 2,
+      "page": 30
+    },
+    {
+      "title": "Items To Check",
+      "level": 2,
+      "page": 31
+    },
+    {
+      "title": "Testing Gross Profit Accuracy",
+      "level": 2,
+      "page": 31
+    },
+    {
+      "title": "Additions to Gross Profit",
+      "level": 2,
+      "page": 31
+    },
+    {
+      "title": "Chapter 8 Business Expenses",
+      "level": 1,
+      "page": 32
+    },
+    {
+      "title": "Introduction",
+      "level": 2,
+      "page": 32
+    },
+    {
+      "title": "Bad Debts",
+      "level": 2,
+      "page": 32
+    },
+    {
+      "title": "Types of Business Bad Debts",
+      "level": 3,
+      "page": 32
+    },
+    {
+      "title": "When a Debt Becomes Worthless",
+      "level": 3,
+      "page": 33
+    },
+    {
+      "title": "How To Claim a Business Bad Debt",
+      "level": 3,
+      "page": 33
+    },
+    {
+      "title": "Nonaccrual-Experience Method",
+      "level": 3,
+      "page": 34
+    },
+    {
+      "title": "Recovery of a Bad Debt",
+      "level": 3,
+      "page": 34
+    },
+    {
+      "title": "Nonbusiness Bad Debts",
+      "level": 3,
+      "page": 34
+    },
+    {
+      "title": "Car and Truck Expenses",
+      "level": 2,
+      "page": 34
+    },
+    {
+      "title": "Methods for Deducting Car and Truck Expenses",
+      "level": 3,
+      "page": 35
+    },
+    {
+      "title": "Reimbursing Your Employees for Expenses",
+      "level": 3,
+      "page": 36
+    },
+    {
+      "title": "Depreciation",
+      "level": 2,
+      "page": 36
+    },
+    {
+      "title": "Employees’ Pay",
+      "level": 2,
+      "page": 37
+    },
+    {
+      "title": "Insurance",
+      "level": 2,
+      "page": 37
+    },
+    {
+      "title": "Interest",
+      "level": 2,
+      "page": 38
+    },
+    {
+      "title": "Legal and Professional Fees",
+      "level": 2,
+      "page": 39
+    },
+    {
+      "title": "Pension Plans",
+      "level": 2,
+      "page": 39
+    },
+    {
+      "title": "Rent Expense",
+      "level": 2,
+      "page": 39
+    },
+    {
+      "title": "Taxes",
+      "level": 2,
+      "page": 40
+    },
+    {
+      "title": "Travel and Meals",
+      "level": 2,
+      "page": 40
+    },
+    {
+      "title": "Business Use of Your Home",
+      "level": 2,
+      "page": 41
+    },
+    {
+      "title": "De Minimis Safe Harbor for Tangible Property",
+      "level": 2,
+      "page": 42
+    },
+    {
+      "title": "Other Expenses You Can Deduct",
+      "level": 2,
+      "page": 42
+    },
+    {
+      "title": "Expenses You Cannot Deduct",
+      "level": 2,
+      "page": 42
+    },
+    {
+      "title": "Chapter 9 Figuring Net Profit or Loss",
+      "level": 1,
+      "page": 43
+    },
+    {
+      "title": "Introduction",
+      "level": 2,
+      "page": 43
+    },
+    {
+      "title": "Net Operating Losses (NOLs)",
+      "level": 2,
+      "page": 43
+    },
+    {
+      "title": "Activities Not Engaged in for Profit",
+      "level": 2,
+      "page": 43
+    },
+    {
+      "title": "Chapter 10 Self-Employment (SE) Tax",
+      "level": 1,
+      "page": 43
+    },
+    {
+      "title": "Who Must Pay SE Tax?",
+      "level": 2,
+      "page": 43
+    },
+    {
+      "title": "Special Rules and Exceptions",
+      "level": 3,
+      "page": 44
+    },
+    {
+      "title": "Figuring Earnings Subject to SE Tax",
+      "level": 3,
+      "page": 45
+    },
+    {
+      "title": "Farm Optional Method",
+      "level": 3,
+      "page": 46
+    },
+    {
+      "title": "Using Both Optional Methods",
+      "level": 3,
+      "page": 46
+    },
+    {
+      "title": "Reporting SE Tax",
+      "level": 2,
+      "page": 47
+    },
+    {
+      "title": "Chapter 11 Your Rights as a Taxpayer",
+      "level": 1,
+      "page": 48
+    },
+    {
+      "title": "Examinations, Appeals, Collections, and Refunds",
+      "level": 2,
+      "page": 48
+    },
+    {
+      "title": "Chapter 12 How To Get More Information",
+      "level": 1,
+      "page": 49
+    },
+    {
+      "title": "How To Get Tax Help",
+      "level": 2,
+      "page": 49
+    },
+    {
+      "title": "The Taxpayer Advocate Service (TAS) Is Here To Help You",
+      "level": 3,
+      "page": 52
+    },
+    {
+      "title": "Small Business Administration",
+      "level": 2,
+      "page": 52
+    },
+    {
+      "title": "Other Federal Agencies",
+      "level": 2,
+      "page": 53
+    },
+    {
+      "title": "Index",
+      "level": 1,
+      "page": 54
+    }
+  ]
+}

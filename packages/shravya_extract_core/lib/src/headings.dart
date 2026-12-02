@@ -151,6 +151,9 @@ class HeadingDetector {
   final Map<String, int> _marginCounts = {};
   final Set<String> _running = {};
   final Set<String> _titles = {};
+
+  /// Font size (rounded) to the level its numbered headings have.
+  final Map<double, int> _numberedLevel = {};
   bool _learned = false;
 
   bool get learned => _learned;
@@ -220,7 +223,15 @@ class HeadingDetector {
 
   SectionStart _mark(StyledBlock b) {
     _titles.add(_key(b.text));
-    return SectionStart(b.text, sectionNumbering(b.text) ?? _rankLevel(b));
+    final size = _round(b.fontSize);
+    final numbered = sectionNumbering(b.text);
+    if (numbered != null) {
+      _numberedLevel.putIfAbsent(size, () => numbered);
+      return SectionStart(b.text, numbered);
+    }
+    // An unnumbered heading ("Abstract", "References") takes the level of
+    // the numbered headings in its font size, when there are any.
+    return SectionStart(b.text, _numberedLevel[size] ?? _rankLevel(b));
   }
 
   int _rankLevel(StyledBlock b) {
@@ -248,14 +259,33 @@ class HeadingDetector {
     if (_contentsLine.hasMatch(t)) return false;
     if (RegExp(r'[,:;]$').hasMatch(t)) return false;
     if (t.endsWith('.') && !_numberDot.hasMatch(t)) return false;
+    if (!_wordy(t)) return false;
     if (_bodySize <= 0) return false;
-    final larger = b.fontSize >= 1.15 * _bodySize;
+    // Sizes are compared after rounding to half a point, so the same file
+    // gives the same headings on every PDFium build (Linux, Android, macOS,
+    // iOS report sizes that differ in the last decimals).
+    final size = _round(b.fontSize);
+    final larger = size >= _round(1.15 * _bodySize);
     final bolder = b.fontWeight >= 600 && _bodyWeight < 600;
     final numbered =
         sectionNumbering(t) != null &&
-        b.fontSize >= _bodySize * 0.98 &&
+        size >= _bodySize &&
         (larger || b.fontWeight >= 600);
     return larger || bolder || numbered;
+  }
+
+  /// Text made of words, not a diagram's labels ("A _ C _ E", "B D",
+  /// "<s> A B C"): at least one word of 3 or more letters, and at least half
+  /// the words with 2 or more letters.
+  static bool _wordy(String t) {
+    final words = t.split(' ');
+    var long = 0, some = 0;
+    for (final w in words) {
+      final letters = _letter.allMatches(w).length;
+      if (letters >= 3) long++;
+      if (letters >= 2) some++;
+    }
+    return long >= 1 && some * 2 >= words.length;
   }
 }
 

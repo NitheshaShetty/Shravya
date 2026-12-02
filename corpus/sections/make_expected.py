@@ -143,6 +143,20 @@ def txt(name):
 
 # ------------------------------------------------------------------- PDF
 
+def spec_outline_rules(entries):
+    """ST-05 spec 4.2: drop entries out of order (a page before the last
+    kept entry's) and duplicates (same page and title)."""
+    kept, last, seen = [], 0, set()
+    for e in entries:
+        key = (e["page"], re.sub(r"[^\w]+", "", e["title"].lower()))
+        if e["page"] < last or key in seen:
+            continue
+        seen.add(key)
+        last = e["page"]
+        kept.append(e)
+    return kept
+
+
 def pdf(jsondir):
     for f in sorted(os.listdir(jsondir)):
         if not f.endswith(".json"):
@@ -162,7 +176,7 @@ def pdf(jsondir):
                     walk(o.get("kids", []), depth + 1)
 
         walk(data.get("outlines", []), 1)
-        out = [s for s in out if s["title"] and s["page"]]
+        out = spec_outline_rules([s for s in out if s["title"] and s["page"]])
         source = "outline" if len(out) >= 2 else "hand"
         save("pdf", f[:-5] + ".pdf", source, fix_levels(out) if source == "outline" else [])
 

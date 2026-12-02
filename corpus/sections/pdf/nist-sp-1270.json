@@ -1,0 +1,117 @@
+{
+  "file": "nist-sp-1270.pdf",
+  "source": "outline",
+  "checkedBy": "Drafted in CI from qpdf's reading of the outline (independent of PDFium), with the spec 4.2 rules (depth 1 to 3, out-of-order and duplicate entries dropped), by Claude, 2026-12-02.",
+  "sections": [
+    {
+      "title": "Purpose and Scope",
+      "level": 1,
+      "page": 10
+    },
+    {
+      "title": "AI Bias: Context and Terminology",
+      "level": 1,
+      "page": 12
+    },
+    {
+      "title": "Characterizing AI bias",
+      "level": 2,
+      "page": 12
+    },
+    {
+      "title": "Contexts for addressing AI bias",
+      "level": 3,
+      "page": 12
+    },
+    {
+      "title": "Categories of AI bias",
+      "level": 3,
+      "page": 15
+    },
+    {
+      "title": "How AI bias contributes to harms",
+      "level": 2,
+      "page": 18
+    },
+    {
+      "title": "A Socio-technical Systems Approach",
+      "level": 2,
+      "page": 19
+    },
+    {
+      "title": "An Updated AI Lifecycle",
+      "level": 2,
+      "page": 21
+    },
+    {
+      "title": "AI Bias: Challenges and Guidance",
+      "level": 1,
+      "page": 23
+    },
+    {
+      "title": "Who is Counted? Datasets in AI Bias",
+      "level": 2,
+      "page": 24
+    },
+    {
+      "title": "Dataset Challenges",
+      "level": 3,
+      "page": 24
+    },
+    {
+      "title": "Dataset Guidance",
+      "level": 3,
+      "page": 26
+    },
+    {
+      "title": "How do we know what is right? TEVV Considerations for AI Bias",
+      "level": 2,
+      "page": 29
+    },
+    {
+      "title": "TEVV Challenges",
+      "level": 3,
+      "page": 29
+    },
+    {
+      "title": "TEVV Guidance",
+      "level": 3,
+      "page": 36
+    },
+    {
+      "title": "Who makes decisions and how do they make them? Human Factors in AI Bias",
+      "level": 2,
+      "page": 41
+    },
+    {
+      "title": "Human Factors Challenges",
+      "level": 3,
+      "page": 41
+    },
+    {
+      "title": "Human Factors Guidance",
+      "level": 3,
+      "page": 44
+    },
+    {
+      "title": "How do we manage and provide oversight? Governance and AI Bias",
+      "level": 2,
+      "page": 51
+    },
+    {
+      "title": "Governance Guidance",
+      "level": 3,
+      "page": 51
+    },
+    {
+      "title": "Conclusions",
+      "level": 1,
+      "page": 56
+    },
+    {
+      "title": "Glossary",
+      "level": 1,
+      "page": 58
+    }
+  ]
+}

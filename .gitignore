@@ -15,3 +15,6 @@ Thumbs.db
 
 # Corpus: your own PDFs, tested only on your machine (ST-02 spec Q2)
 corpus/local/
+
+# Python bytecode
+__pycache__/

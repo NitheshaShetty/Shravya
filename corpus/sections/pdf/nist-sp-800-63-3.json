@@ -1,0 +1,237 @@
+{
+  "file": "nist-sp-800-63-3.pdf",
+  "source": "outline",
+  "checkedBy": "Drafted in CI from qpdf's reading of the outline (independent of PDFium), with the spec 4.2 rules (depth 1 to 3, out-of-order and duplicate entries dropped), by Claude, 2026-12-02.",
+  "sections": [
+    {
+      "title": "NIST SP 800-63-3, Digital Identity Guidelines",
+      "level": 1,
+      "page": 2
+    },
+    {
+      "title": "Executive Summary",
+      "level": 1,
+      "page": 7
+    },
+    {
+      "title": "1 Purpose",
+      "level": 1,
+      "page": 14
+    },
+    {
+      "title": "2 Introduction",
+      "level": 1,
+      "page": 15
+    },
+    {
+      "title": "2.1 Applicability",
+      "level": 2,
+      "page": 17
+    },
+    {
+      "title": "2.2 Considerations, Other Requirements, and Flexibilities",
+      "level": 2,
+      "page": 18
+    },
+    {
+      "title": "2.3 A Few Limitations",
+      "level": 2,
+      "page": 18
+    },
+    {
+      "title": "2.4 How to Use this Suite of SPs",
+      "level": 2,
+      "page": 18
+    },
+    {
+      "title": "2.5 Change History",
+      "level": 2,
+      "page": 19
+    },
+    {
+      "title": "2.5.1 SP 800-63-1",
+      "level": 3,
+      "page": 19
+    },
+    {
+      "title": "2.5.2 SP 800-63-2",
+      "level": 3,
+      "page": 19
+    },
+    {
+      "title": "2.5.3 SP 800-63-3",
+      "level": 3,
+      "page": 19
+    },
+    {
+      "title": "3 Definitions and Abbreviations",
+      "level": 1,
+      "page": 21
+    },
+    {
+      "title": "4 Digital Identity Model",
+      "level": 1,
+      "page": 22
+    },
+    {
+      "title": "4.1 Overview",
+      "level": 2,
+      "page": 22
+    },
+    {
+      "title": "4.2 Enrollment and Identity Proofing",
+      "level": 2,
+      "page": 25
+    },
+    {
+      "title": "4.3 Authentication and Lifecycle Management",
+      "level": 2,
+      "page": 25
+    },
+    {
+      "title": "4.3.1 Authenticators",
+      "level": 3,
+      "page": 25
+    },
+    {
+      "title": "4.3.2 Credentials",
+      "level": 3,
+      "page": 27
+    },
+    {
+      "title": "4.3.3 Authentication Process",
+      "level": 3,
+      "page": 27
+    },
+    {
+      "title": "4.4 Federation and Assertions",
+      "level": 2,
+      "page": 27
+    },
+    {
+      "title": "4.4.1 Assertions",
+      "level": 3,
+      "page": 28
+    },
+    {
+      "title": "4.4.2 Relying Parties",
+      "level": 3,
+      "page": 29
+    },
+    {
+      "title": "5 Digital Identity Risk Management",
+      "level": 1,
+      "page": 30
+    },
+    {
+      "title": "5.1 Overview",
+      "level": 2,
+      "page": 30
+    },
+    {
+      "title": "5.2 Assurance Levels",
+      "level": 2,
+      "page": 31
+    },
+    {
+      "title": "5.3 Risk and Impacts",
+      "level": 2,
+      "page": 32
+    },
+    {
+      "title": "5.3.1 Business Process vs. Online Transaction",
+      "level": 3,
+      "page": 33
+    },
+    {
+      "title": "5.3.2 Impacts per Category",
+      "level": 3,
+      "page": 34
+    },
+    {
+      "title": "5.4 Risk Acceptance and Compensating Controls",
+      "level": 2,
+      "page": 35
+    },
+    {
+      "title": "5.5 Digital Identity Acceptance Statement",
+      "level": 2,
+      "page": 36
+    },
+    {
+      "title": "5.6 Migrating Identities",
+      "level": 2,
+      "page": 36
+    },
+    {
+      "title": "6 Selecting Assurance Levels",
+      "level": 1,
+      "page": 38
+    },
+    {
+      "title": "6.1 Selecting IAL",
+      "level": 2,
+      "page": 39
+    },
+    {
+      "title": "6.2 Selecting AAL",
+      "level": 2,
+      "page": 42
+    },
+    {
+      "title": "6.3 Selecting FAL",
+      "level": 2,
+      "page": 44
+    },
+    {
+      "title": "6.4 Combining xALs",
+      "level": 2,
+      "page": 46
+    },
+    {
+      "title": "7 Federation Considerations",
+      "level": 1,
+      "page": 48
+    },
+    {
+      "title": "8 References",
+      "level": 1,
+      "page": 49
+    },
+    {
+      "title": "8.1 General References",
+      "level": 2,
+      "page": 49
+    },
+    {
+      "title": "8.2 Standards",
+      "level": 2,
+      "page": 50
+    },
+    {
+      "title": "8.3 NIST Special Publications",
+      "level": 2,
+      "page": 50
+    },
+    {
+      "title": "8.4 Federal Information Processing Standards",
+      "level": 2,
+      "page": 50
+    },
+    {
+      "title": "Appendix A— Definitions and Abbreviations",
+      "level": 1,
+      "page": 52
+    },
+    {
+      "title": "A.1 Definitions",
+      "level": 2,
+      "page": 52
+    },
+    {
+      "title": "A.2 Abbreviations",
+      "level": 2,
+      "page": 71
+    }
+  ]
+}
