@@ -14,6 +14,14 @@ Downloaded on 2026-12-02 from Project Gutenberg's official mirror (`gutenberg.pg
 | pg1952.txt | The Yellow Wallpaper | Charlotte Perkins Gilman (1935) | 1952 | UTF-8 | LF | 6,000 | short story |
 | pg46.txt | A Christmas Carol | Charles Dickens (1870) | 46 | UTF-8 with a BOM | CRLF | 32,000 | novella, with Gutenberg's licence |
 
+## Hindi
+
+| File | Text | Author (died) | Source | Encoding | Words | Category |
+|---|---|---|---|---|---:|---|
+| hi-premchand-idgah.txt | ईदगाह (Idgah), from मानसरोवर १ | Premchand (1936) | Hindi Wikisource, page `मानसरोवर १/ईदगाह` (page 81996, revision 600322 of 2023-07-30) | UTF-8 | 4,900 | short story, Devanagari |
+
+Downloaded on 2026-12-02 through the Wikisource API (the rendered page). Its paragraphs were saved as text, with a blank line between them. The Wikisource header, page numbers and editing notes were left out. Premchand's works are in the public domain in India (60 years after his death), the UK and the US. The text is Wikisource's proofread transcription of a scanned book, so a few typos from the scan remain near the end (for example "वात" for "बात"). They are kept as they are.
+
 ## Made from them (task G2)
 
 Made with `make_variants.py` (Python's own codecs), so our decoders are checked against an independent encoder. The licence is the same as the source.
@@ -24,10 +32,8 @@ Made with `make_variants.py` (Python's own codecs), so our decoders are checked 
 | utf16le-bom-pg1952.txt | pg1952.txt | UTF-16 LE with a BOM, CRLF | What Windows Notepad saves as "Unicode" |
 | utf16be-pg46.txt | pg46.txt | UTF-16 BE, no BOM | UTF-16 found from its byte pattern |
 | lines-pg1952.txt | pg1952.txt | UTF-8 | One line per paragraph, no blank lines |
+| crlf-pg2701.txt | pg2701.txt | UTF-8, CRLF | CRLF line ends throughout, in a long file |
 
-## Still to add
-
-- **Hindi** (spec 6: 1 file, reported only). It needs a source with a clear licence.
-- One more file, to reach the spec's 10.
+10 files in all.
 
 `.gitattributes` marks `corpus/txt/*.txt` as binary, so git never changes their bytes or line endings.

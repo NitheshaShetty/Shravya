@@ -47,3 +47,6 @@ write("utf16be-pg46.txt", read("pg46.txt"), "utf-16-be")
 
 # One line per paragraph, no blank lines (UTF-8).
 write("lines-pg1952.txt", one_line_per_paragraph(read("pg1952.txt")), "utf-8")
+
+# CRLF line ends throughout (UTF-8, no BOM), from the longest book.
+write("crlf-pg2701.txt", read("pg2701.txt").replace("\n", "\r\n"), "utf-8")

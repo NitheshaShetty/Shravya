@@ -33,13 +33,15 @@ ENCODINGS = {
     "utf16le-bom-pg1952.txt": "utf-16",
     "utf16be-pg46.txt": "utf-16-be",
     "lines-pg1952.txt": "utf-8",
+    "crlf-pg2701.txt": "utf-8",
+    "hi-premchand-idgah.txt": "utf-8",
 }
 
 
 def decode(name):
     with open(name, "rb") as f:
         text = f.read().decode(ENCODINGS[name])
-    return text.lstrip("﻿")
+    return text.lstrip("\ufeff")
 
 
 def paragraphs(text):
@@ -71,7 +73,7 @@ def drafts():
         draft = {
             "file": name,
             "encoding": ENCODINGS[name],
-            "script": "latin",
+            "script": "devanagari" if name.startswith("hi-") else "latin",
             "checkedBy": None,
             "passages": passages,
         }
