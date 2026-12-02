@@ -114,6 +114,32 @@ met.**
   ST-02 run above (slightly faster), so the split into `shravya_extract_core`
   did not slow PDF down.
 
+### OnePlus Nord, again after the H3 fix (extractor 0.1.1)
+
+The H3 fix (ST-03 plan 4.4) lays a file with Word's layout out once from
+Word's marks before sending anything, to check the total against Word's saved
+page count. That adds one pass before the first chunk, for files of up to 300
+saved pages. Run on 2026-12-02 from the release APK built at commit `5f9279c`
+(temporary pre-release `bench-st03-h3`), read from the screen
+(`bench-nord-docx-h3.jpg`). **Every budget is still met.**
+
+| DOCX | Pages | First chunk | Total | Peak extra memory |
+|---|---:|---:|---:|---:|
+| fixture-120-pages | 120 | 0.34 s | 0.57 s | 3.0 MB |
+| LA_Self_Assessment_Tool | 42 | 0.41 s | 0.46 s | 7.7 MB |
+| Climate_Change_Agreements_Operations_Manual | 165 | 0.81 s | 1.18 s | 5.5 MB |
+| work-capability-assessment-handbook | 191 | 0.96 s | 1.40 s | 1.8 MB |
+
+| Budget | Worst on the Nord | Verdict |
+|---|---|---|
+| First chunk ≤ 2 s | 0.96 s (handbook) | PASS |
+| 120 pages ≤ 10 s | 0.57 s (fixture) | PASS |
+| Peak extra memory ≤ 150 MB | 7.7 MB (LA toolkit) | PASS |
+
+- The check costs about 3 ms a page on the Nord. At the 300-page limit the
+  first chunk would be about 1.4 s, still under 2 s. Longer files skip it.
+- The PDF cards in the same run are within the ST-02 range.
+
 ### Pixel 10a — G3
 
 Not run for DOCX (decided 2026-12-02). The Pixel is recorded only, not

@@ -158,7 +158,7 @@ ST-02 must behave exactly as before. No DOCX code lands until A5 passes.
 - [x] **H2. Compare against spec 6.** Every threshold, with the misses listed.
   - **Done 2026-12-02:** `spec6-comparison.md`.
 - [x] **H3. Decision. (you)** If all thresholds and budgets are met, ST-03 is done. If not, list the misses and decide: tune further, accept, or change the approach.
-  - **Decided 2026-12-02:** accept the misses, with one fix. Passage pages (checked in Word for the web) are reported, not gated, because Word for the web's layout differs from desktop Word's. Fix: when Word's marks give a total more than 10% and more than 1 page from Word's saved count, estimate instead; checked only up to 300 saved pages (a dry run of the layout costs one extra pass before the first chunk). MMR: 28 pages to 23 (Word: 20). Extractor version 0.1.1. 3 new tests (122 in all). The report's "estimate within 10%" now counts files by the ground truth's `wordLayout`, so MMR stays in it.
+  - **Decided 2026-12-02:** accept the misses, with one fix. Passage pages (checked in Word for the web) are reported, not gated, because Word for the web's layout differs from desktop Word's. Fix: when Word's marks give a total more than 10% and more than 1 page from Word's saved count, estimate instead; checked only up to 300 saved pages (a dry run of the layout costs one extra pass before the first chunk). MMR: 28 pages to 23 (Word: 20). Extractor version 0.1.1. 3 new tests (122 in all). Nord rerun with 0.1.1: worst first chunk 0.96 s (budget 2 s), see `performance.md`. The report's "estimate within 10%" now counts files by the ground truth's `wordLayout`, so MMR stays in it.
 
 ## I. Finish
 
