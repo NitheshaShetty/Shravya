@@ -136,7 +136,8 @@ ST-02 must behave exactly as before. No DOCX code lands until A5 passes.
 ## G. Performance on devices
 
   - **Done 2026-12-01:** `tool/corpus_report.dart` writes `corpus/results/docx-report.md`; `--drafts OUT.md` scores unchecked drafts.
-- [ ] **G1. Bench app.** Add DOCX files to `tools/extract_bench`: the generated 120-page DOCX plus 3 corpus files, including the longest. Add a format column. The JSON line stays `SHRAVYA_BENCH`.
+- [x] **G1. Bench app.** Add DOCX files to `tools/extract_bench`: the generated 120-page DOCX plus 3 corpus files, including the longest. Add a format column. The JSON line stays `SHRAVYA_BENCH`.
+  - **Done 2026-12-01:** `fixture-120-pages.docx` (committed, made by `tool/make_bench_fixture.dart`; 120 Word pages, 6 chunks) plus `LA_Self_Assessment_Tool` (tables), `Climate_Change_Agreements...` (166 pages) and the work capability handbook (195 pages, the longest). A DOCX isolate runs beside the PDF one; each JSON file entry has `format`. On the PC the fixture extracts in about 0.7 s.
 - [ ] **G2. Run on the OnePlus Nord 5G. (you)** Release build, 3 runs each, record the median. Use the GitHub pre-release route if you have no PC with you.
   - **Check:** first chunk ≤ 2 s, 120 pages ≤ 10 s, memory ≤ 150 MB (spec 4.6).
 - [ ] **G3. Run on the Pixel 10a. (you)** Record the numbers.
