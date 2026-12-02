@@ -1,0 +1,18 @@
+name: shravya_extract_txt
+description: Shravya TXT extraction (ST-04) - plain text files to the ST-01 document map with virtual pages. Pure Dart.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  meta: ^1.19.0
+  shravya_contracts:
+    path: ../shravya_contracts
+  shravya_extract_core:
+    path: ../shravya_extract_core
+
+dev_dependencies:
+  lints: ^6.0.0
+  test: ^1.25.6

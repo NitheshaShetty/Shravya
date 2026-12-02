@@ -35,14 +35,17 @@ DOCX must behave exactly as before. No TXT code lands until A3 passes.
 
 ## B. Package, test builder and decoders
 
-- [ ] **B1. Create `txt/`.** A pure-Dart package, SDK `^3.14.0`, depending on `shravya_extract_core` and `shravya_contracts` (paths) and `meta`. A `TxtExtractor implements Extractor` stub that throws `extract.internal`.
+- [x] **B1. Create `txt/`.** A pure-Dart package, SDK `^3.14.0`, depending on `shravya_extract_core` and `shravya_contracts` (paths) and `meta`. A `TxtExtractor implements Extractor` stub that throws `extract.internal`.
   - Add the error codes to `ExtractionErrors` in `core/`: `txt.encoding`, `txt.unsupported`, `txt.tooLarge`.
   - CI: a `txt` job (format, analyze, test) on Linux and **Windows** in `extract.yml`; add `packages/shravya_extract_txt/**` and `corpus/txt/**` to its path filters.
   - **Check:** the no-network job covers `txt/` (it checks every `packages/shravya_extract*`); CI green.
-- [ ] **B2. Test builder** `txt/test/support/txt_builder.dart`: writes a string as UTF-8 (with or without a BOM), UTF-16 LE or BE (with or without a BOM) or Windows-1252, with `\n`, `\r\n` or `\r` line endings.
+  - **Done 2026-12-02:** package, stub, the 3 error codes in core, a `txt` CI job on Linux and Windows, TXT tests added to the `macos` job, path filters. CI runs on the next push.
+- [x] **B2. Test builder** `txt/test/support/txt_builder.dart`: writes a string as UTF-8 (with or without a BOM), UTF-16 LE or BE (with or without a BOM) or Windows-1252, with `\n`, `\r\n` or `\r` line endings.
   - **Check:** a test for each encoding against bytes written out by hand (for example `é` is `C3 A9` in UTF-8 and `E9` in Windows-1252).
-- [ ] **B3. Decoders** `txt/lib/src/decoders.dart`: chunked UTF-16 LE and BE, and Windows-1252 (`latin1` plus the 32-entry table for `80` to `9F`).
+  - **Done 2026-12-02:** `txtBytes(text, encoding:, bom:, newline:)`.
+- [x] **B3. Decoders** `txt/lib/src/decoders.dart`: chunked UTF-16 LE and BE, and Windows-1252 (`latin1` plus the 32-entry table for `80` to `9F`).
   - **Check:** every string in the tests decodes the same whichever byte the 64 KB piece boundary falls on, including a split inside a surrogate pair (an emoji) and inside a UTF-8 Devanagari character.
+  - **Done 2026-12-02:** `ChunkDecoder` for UTF-8 (Dart's chunked decoder), UTF-16 LE/BE (keeps a split byte and a split surrogate pair) and Windows-1252. Every sample decodes the same at every split position. The encoding is a `TxtEncoding` enum plus a separate "had a BOM" flag, rather than the plan's `utf8Bom` value.
 
 ## C. Pass 1: check the bytes (plan 4.1)
 

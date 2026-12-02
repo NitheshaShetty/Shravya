@@ -122,7 +122,7 @@ class ExtractionResult {
   final ExtractionReport report;
 }
 
-/// Error codes (ST-02 spec 7, ST-03 spec 7). ST-07 turns them into messages
+/// Error codes (ST-02, ST-03 and ST-04 spec 7). ST-07 turns them into messages
 /// for the user.
 abstract final class ExtractionErrors {
   static const encrypted = 'pdf.encrypted';
@@ -136,6 +136,11 @@ abstract final class ExtractionErrors {
   static const docxCorrupted = 'docx.corrupted';
   static const docxUnsupported = 'docx.unsupported';
   static const docxTooLarge = 'docx.tooLarge';
+
+  /// TXT errors (ST-04 spec 7).
+  static const txtEncoding = 'txt.encoding';
+  static const txtUnsupported = 'txt.unsupported';
+  static const txtTooLarge = 'txt.tooLarge';
 
   /// A bug or an unexpected failure inside the extractor, not the file's
   /// fault. Not part of spec 7; reported so it is never silent.
