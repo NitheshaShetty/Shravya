@@ -21,14 +21,17 @@ Package shorthand:
 
 DOCX must behave exactly as before. No TXT code lands until A3 passes.
 
-- [ ] **A1. `core/lib/src/text/sentences.dart`.** `sentenceEnds(String text)` returns the positions where a sentence ends: `.`, `!`, `?` or `।`, then any closing quotes or brackets, then whitespace or the end of the text (plan 4.5). Exported from `shravya_extract_core.dart`.
+- [x] **A1. `core/lib/src/text/sentences.dart`.** `sentenceEnds(String text)` returns the positions where a sentence ends: `.`, `!`, `?` or `।`, then any closing quotes or brackets, then whitespace or the end of the text (plan 4.5). Exported from `shravya_extract_core.dart`.
   - **Check:** unit tests for each mark, closing quotes and brackets, the end of the text, and no end inside `3.5` or `e.g.x`.
-- [ ] **A2. DOCX uses it.** Replace the private `_sentenceEnd` regex in `docx/lib/src/paginator.dart` with `sentenceEnds`.
+  - **Done 2026-12-02:** `sentenceEnds` in core, with ST-03's abbreviation rule (e.g., Dr., initials) kept. 4 tests.
+- [x] **A2. DOCX uses it.** Replace the private `_sentenceEnd` regex in `docx/lib/src/paginator.dart` with `sentenceEnds`.
   - **Check:** `docxExtractorVersion` stays 0.1.1.
-- [ ] **A3. Gate: DOCX is unchanged.**
+  - **Done 2026-12-02:** `splitPoint` in the DOCX paginator calls it.
+- [x] **A3. Gate: DOCX is unchanged.**
   - **Check:**
     - All 122 `docx/` tests and the `core/` tests pass locally.
     - The DOCX corpus report is identical to the last one, apart from the timing column.
+  - **Done 2026-12-02:** core 40 tests, DOCX 122 tests pass; DOCX corpus report identical apart from timings.
 
 ## B. Package, test builder and decoders
 

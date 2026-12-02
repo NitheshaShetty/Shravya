@@ -271,12 +271,6 @@ class Paginator {
   }
 }
 
-final _sentenceEnd = RegExp(r'''[.!?।][")'\]”’]*\s+''');
-final _abbreviation = RegExp(
-  r'(?:^|\s)(?:e\.g|i\.e|etc|vs|cf|approx|Dr|Mr|Mrs|Ms|Prof|St|No|Nos|Fig|Figs|'
-  r'Vol|pp|p|Inc|Ltd|Co|Jr|Sr|Dept|Rs|[A-Z])\.$',
-);
-
 /// Where to split [text] so the first part has at most [maxChars]
 /// characters: after the last sentence end that fits (spec 4.3). With
 /// [allowWordBreak], falls back to the last space when no sentence end fits
@@ -284,11 +278,9 @@ final _abbreviation = RegExp(
 int? splitPoint(String text, int maxChars, {bool allowWordBreak = false}) {
   if (maxChars <= 0) return null;
   int? best;
-  for (final m in _sentenceEnd.allMatches(text)) {
-    if (m.end > maxChars) break;
-    final before = text.substring(0, m.start + 1);
-    if (_abbreviation.hasMatch(before)) continue;
-    if (m.end < text.length) best = m.end;
+  for (final end in sentenceEnds(text)) {
+    if (end > maxChars) break;
+    if (end < text.length) best = end;
   }
   if (best != null || !allowWordBreak) return best;
   final space = text.lastIndexOf(

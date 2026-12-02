@@ -9,3 +9,4 @@ export 'src/fingerprint.dart';
 export 'src/isolate_runner.dart';
 export 'src/text/language.dart';
 export 'src/text/normalize.dart';
+export 'src/text/sentences.dart';
