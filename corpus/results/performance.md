@@ -1,4 +1,4 @@
-# Extraction performance (ST-02 tasks G2 to G5)
+# Extraction performance (ST-02 and ST-03, tasks G2 to G5)
 
 Measured with `tools/extract_bench`: release build, extractor 0.8.0, 6 PDFs,
 3 runs each, median shown. Budgets from spec 4.6:
@@ -73,3 +73,43 @@ installed without a PC. Numbers are read from the app's screen
   proves PDFium links into an iOS app.
 - **On a real iPhone:** pending until an iPhone or a Mac is available. That
   covers both the iOS performance budgets and a run on a device.
+
+## DOCX (ST-03 tasks G2 to G4)
+
+Measured with the same bench app, now also running the DOCX extractor
+(`shravya-docx 0.1.0`) in its own background isolate: release build, 4 DOCX
+files, 3 runs each, median shown. Budgets from ST-03 spec 4.6:
+
+| Measure | Budget |
+|---|---|
+| First 20-page chunk ready | ≤ 2 s |
+| 120-page DOCX, whole document | ≤ 10 s |
+| Peak extra memory during extraction | ≤ 150 MB |
+
+### OnePlus Nord 5G (reference phone, Android 12) — G2
+
+Run on 2026-12-02 from the release APK built at commit `49b5926`
+(temporary pre-release `bench-st03-g2`), installed without a PC. Numbers are
+read from the app's screen (`bench-nord-docx.jpg`). The last card is partly
+hidden behind the Run button, but its numbers can be read. **Every budget is
+met.**
+
+| DOCX | Pages | First chunk | Total | Peak extra memory |
+|---|---:|---:|---:|---:|
+| fixture-120-pages | 120 | 0.07 s | 0.30 s | 1.8 MB |
+| LA_Self_Assessment_Tool | 42 | 0.28 s | 0.32 s | 5.0 MB |
+| Climate_Change_Agreements_Operations_Manual | 165 | 0.34 s | 0.71 s | 9.7 MB |
+| work-capability-assessment-handbook | 191 | 0.37 s | 0.81 s | 3.0 MB |
+
+| Budget | Worst on the Nord | Verdict |
+|---|---|---|
+| First chunk ≤ 2 s | 0.37 s (handbook) | PASS |
+| 120 pages ≤ 10 s | 0.30 s (fixture) | PASS |
+| Peak extra memory ≤ 150 MB | 9.7 MB (Climate Change manual) | PASS |
+
+- DOCX is much faster than PDF: the longest file (191 pages) takes 0.81 s,
+  and memory stays under 10 MB. Reading the ZIP and the XML is cheap next to
+  laying out PDF pages.
+- The same run repeated the PDF files. Their times are within about 2% of the
+  ST-02 run above (slightly faster), so the split into `shravya_extract_core`
+  did not slow PDF down.
