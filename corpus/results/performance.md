@@ -113,3 +113,8 @@ met.**
 - The same run repeated the PDF files. Their times are within about 2% of the
   ST-02 run above (slightly faster), so the split into `shravya_extract_core`
   did not slow PDF down.
+
+### Pixel 10a — G3
+
+Not run for DOCX (decided 2026-12-02). The Pixel is recorded only, not
+gated, and the Nord met every DOCX budget by a wide margin.

@@ -141,8 +141,10 @@ ST-02 must behave exactly as before. No DOCX code lands until A5 passes.
 - [ ] **G2. Run on the OnePlus Nord 5G. (you)** Release build, 3 runs each, record the median. Use the GitHub pre-release route if you have no PC with you.
   - **Check:** first chunk ≤ 2 s, 120 pages ≤ 10 s, memory ≤ 150 MB (spec 4.6).
   - **Done 2026-12-02:** pre-release route, APK from `49b5926`. All budgets met: worst first chunk 0.37 s, 120-page fixture 0.30 s in total, worst memory +9.7 MB. The longest file (191 pages) takes 0.81 s. In `corpus/results/performance.md` with the screenshot `bench-nord-docx.jpg`.
-- [ ] **G3. Run on the Pixel 10a. (you)** Record the numbers.
-- [ ] **G4. Results** go into `corpus/results/performance.md`, under a DOCX heading.
+- [x] **G3. Run on the Pixel 10a. (you)** Record the numbers.
+  - **Skipped 2026-12-02 (your decision):** the Pixel is recorded only, not gated, and the Nord met every budget by a wide margin. The temporary pre-release and its tag are deleted.
+- [x] **G4. Results** go into `corpus/results/performance.md`, under a DOCX heading.
+  - **Done 2026-12-02:** section "DOCX (ST-03 tasks G2 to G4)", Nord only.
 
 ## H. Tuning and decision
 
