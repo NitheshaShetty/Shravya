@@ -42,6 +42,8 @@ dependencies:
     path: ../../packages/shravya_contracts
   shravya_extract_docx:
     path: ../../packages/shravya_extract_docx
+  shravya_extract_txt:
+    path: ../../packages/shravya_extract_txt
 
 dev_dependencies:
   flutter_test:

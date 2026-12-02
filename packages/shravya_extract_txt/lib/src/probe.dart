@@ -184,26 +184,39 @@ class Probe {
       if (i < bytes.length) _oddByte = bytes[i];
       return;
     }
+    // 8-bit: the hot loop of pass 1, kept cheap for big files (task H3).
+    // Lines are counted only in the first [_modeUnits] bytes.
+    final countTo = _units >= _modeUnits
+        ? from
+        : (from + _modeUnits - _units).clamp(from, bytes.length);
+    for (var i = from; i < countTo; i++) {
+      _line(bytes[i]);
+    }
+    _units += bytes.length - from;
     for (var i = from; i < bytes.length; i++) {
       final b = bytes[i];
-      if (_utf8Valid) _utf8(b);
-      if (_undefined1252.contains(b)) _has1252Undefined = true;
-      _unit(b);
+      if (b < 0x80) {
+        if (_need > 0) _utf8Valid = false;
+        if (b < 0x20 || b == 0x7F) _low(b);
+      } else {
+        if (_utf8Valid) _utf8(b);
+        if (b <= 0x9D && _undefined1252.contains(b)) _has1252Undefined = true;
+      }
     }
   }
 
-  int _pair(int a, int b) => _littleEndian ? a | (b << 8) : (a << 8) | b;
-
-  /// Counts one byte (8-bit encodings) or one UTF-16 code unit.
-  void _unit(int u) {
-    _units++;
+  /// Counts a zero or a control character.
+  void _low(int u) {
     if (u == 0) {
       _zeros++;
     } else if ((u < 0x20 && u != 0x09 && u != 0x0A && u != 0x0C && u != 0x0D) ||
         u == 0x7F) {
       _controls++;
     }
-    if (_units > _modeUnits) return;
+  }
+
+  /// Counts lines and blank lines, for the paragraph mode.
+  void _line(int u) {
     if (u == 0x0A) {
       if (!_afterCr) _endLine();
       _afterCr = false;
@@ -214,6 +227,15 @@ class Probe {
       _afterCr = false;
       if (u != 0x20 && u != 0x09 && u != 0x0C) _lineHasText = true;
     }
+  }
+
+  int _pair(int a, int b) => _littleEndian ? a | (b << 8) : (a << 8) | b;
+
+  /// Counts one UTF-16 code unit.
+  void _unit(int u) {
+    _units++;
+    if (u < 0x20 || u == 0x7F) _low(u);
+    if (_units <= _modeUnits) _line(u);
   }
 
   void _endLine() {

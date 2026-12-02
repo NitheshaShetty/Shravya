@@ -47,9 +47,11 @@ app.*.map.json
 # Widget Preview related
 .widget_preview/
 
-# Corpus copies for the benchmark (copy from corpus/pdf and corpus/docx before
-# building; see README). The two 120-page fixtures are committed.
+# Corpus copies for the benchmark (copy from corpus/pdf, corpus/docx and
+# corpus/txt before building; see README). The two 120-page fixtures are
+# committed. The big TXT files are generated on the phone.
 assets/bench/*.pdf
 assets/bench/*.docx
+assets/bench/*.txt
 !assets/bench/fixture-120-pages.pdf
 !assets/bench/fixture-120-pages.docx

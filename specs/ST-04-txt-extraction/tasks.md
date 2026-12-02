@@ -113,11 +113,13 @@ DOCX must behave exactly as before. No TXT code lands until A3 passes.
 
 ## H. Performance (spec 4.5)
 
-- [ ] **H1. Bench.** `txt/tool/make_bench_fixture.dart` writes a 500,000-word file. The bench app runs the TXT extractor too (`format: txt` in its report), on that file and the largest corpus book.
+- [x] **H1. Bench.** `txt/tool/make_bench_fixture.dart` writes a 500,000-word file. The bench app runs the TXT extractor too (`format: txt` in its report), on that file and the largest corpus book.
   - **Check:** the bench builds locally (`flutter build apk --release`) and in `bench-ios`.
+  - **Done 2026-12-02:** the bench writes 2 TXT files on the phone (500,000 words, and 49 MB with `maxPages` raised to 30,000), and runs Moby Dick (`pg2701.txt`, copied into `assets/bench`, git-ignored). `flutter analyze` clean.
 - [ ] **H2. Nord run. (you)** Release APK by the pre-release route (or adb), then delete the release and its tag. Record the numbers in `corpus/results/performance.md`.
   - **Check:** first 20 pages ≤ 1 s, 500,000 words ≤ 10 s, peak memory ≤ 150 MB.
 - [ ] **H3. Pass 1 on a 50 MB file.** Measure pass 1 alone on the Nord. If it passes 1 s, apply the fallback in plan risk 8. **(you)** decide if it is needed.
+  - **2026-12-02, on the PC (compiled build):** pass 1 took 1.95 s for 48 MB, so its byte loop was rewritten (ASCII fast path, the UTF-8 check only on non-ASCII bytes, lines counted only in the first 64 KB): now 0.58 s. First chunk 1.06 s, of which the SHA-256 fingerprint is a separate full read. Such a file has about 26,000 pages and is refused with `txt.tooLarge` anyway; the largest file under 2,000 pages is about 5 MB. Waiting for the Nord numbers.
 
 ## I. Compare and decide
 
