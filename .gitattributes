@@ -3,3 +3,5 @@
 *.jpg binary
 *.pdf binary
 *.docx binary
+# TXT corpus files are test data: keep their bytes exactly (encodings, BOMs, CRLF).
+corpus/txt/*.txt binary

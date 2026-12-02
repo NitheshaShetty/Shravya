@@ -100,12 +100,16 @@ DOCX must behave exactly as before. No TXT code lands until A3 passes.
 
 - [ ] **G1. Collect openly licensed TXT files** into `corpus/txt/`, recorded in `corpus/txt/SOURCES.md` with URL, licence, encoding and category. At least: 3 UTF-8 files, 2 of them 100,000 words or more (Project Gutenberg, authors who died before 1955); 2 hard-wrapped with blank lines; 1 one line per paragraph (for example GOV.UK text under the Open Government Licence); 1 Hindi (public domain).
   - **Check:** every licence allows redistribution and commercial use; Gutenberg's licence text inside each file is kept.
+  - **2026-12-02:** 4 public-domain books from Gutenberg's official mirror (the main site refused automated downloads). Their Gutenberg marker lines were removed where the licence was not included. **Open:** the Hindi file.
 - [ ] **G2. Make the encoding variants** from corpus files with a script (Python codecs, in CI or locally): UTF-8 with a BOM, UTF-16 LE and BE, Windows-1252. Recorded in `SOURCES.md` as made from their source.
   - **Check:** 10 or more files in all, covering every row of the spec 6 table.
-- [ ] **G3. Ground truth.** `txt/tool/draft_ground_truth.dart` drafts 3 passages per file at about 20%, 50% and 80%. A CI step decodes each file with Python (independent of our decoders) for the "every character" check.
+  - **Done 2026-12-02 (8 files so far):** `corpus/txt/make_variants.py`: Windows-1252 (from Pride and Prejudice), UTF-16 LE with a BOM and CRLF, UTF-16 BE without a BOM, and one line per paragraph. A Christmas Carol is a real UTF-8 file with a BOM and CRLF. `.gitattributes` marks `corpus/txt/*.txt` binary, so git keeps their bytes. **Open:** a Hindi file, and one more file to reach 10.
+- [x] **G3. Ground truth.** `txt/tool/draft_ground_truth.dart` drafts 3 passages per file at about 20%, 50% and 80%. A CI step decodes each file with Python (independent of our decoders) for the "every character" check.
   - **Check:** each passage checked by hand against the file in a text editor (by me; you can spot-check).
-- [ ] **G4. Corpus report** `txt/tool/corpus_report.dart` writes `corpus/results/txt-report.md`: encoding, text completeness, order, every character, page sizes and break kinds, same output, validation. A `txt-corpus` CI job runs it and uploads the report (reports only, never fails on thresholds).
+  - **Done 2026-12-02:** in Python (`corpus/txt/reference.py drafts`), not Dart, so the drafts and the reference text both come from Python's codecs. Each passage found word for word in its raw file, with its 2 paragraphs next to each other.
+- [x] **G4. Corpus report** `txt/tool/corpus_report.dart` writes `corpus/results/txt-report.md`: encoding, text completeness, order, every character, page sizes and break kinds, same output, validation. A `txt-corpus` CI job runs it and uploads the report (reports only, never fails on thresholds).
   - **Check:** the report runs locally and in CI.
+  - **Done 2026-12-02:** `txt/tool/corpus_report.dart --reference DIR`; CI job `txt-corpus` runs `reference.py text` first. All 8 files pass every spec 6 measure (pages in range 99.9%).
 
 ## H. Performance (spec 4.5)
 

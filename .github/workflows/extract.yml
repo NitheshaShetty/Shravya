@@ -216,6 +216,29 @@ jobs:
           name: docx-corpus-report
           path: ${{ github.workspace }}/corpus/results/docx-report.md
 
+  txt-corpus:
+    # TXT quality report over the corpus (ST-04 spec section 6, task G4).
+    # Python's codecs read every file independently first, for the "every
+    # character" check. Reports only: thresholds are judged in task I.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: "3.14.0"
+      - name: Reference text from Python's codecs
+        working-directory: corpus/txt
+        run: python3 -I reference.py text "$RUNNER_TEMP/txt-reference"
+      - name: Report
+        working-directory: packages/shravya_extract_txt
+        run: |
+          dart pub get
+          dart run tool/corpus_report.dart --reference "$RUNNER_TEMP/txt-reference"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: txt-corpus-report
+          path: ${{ github.workspace }}/corpus/results/txt-report.md
+
   macos:
     # Everything that runs on macOS, standing in for iOS until a real iPhone
     # is available (ST-02 spec 4.6, ST-03): PDF tests and corpus report on the

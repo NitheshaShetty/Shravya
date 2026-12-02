@@ -1,0 +1,26 @@
+{
+  "file": "pg46.txt",
+  "encoding": "utf-8-sig",
+  "script": "latin",
+  "checkedBy": "Drafted by reference.py (Python's codecs, independent of the extractor); each passage found word for word, with its two paragraphs next to each other, in the raw file, by Claude, 2026-12-02.",
+  "passages": [
+    {
+      "paragraphs": [
+        "\"You might have got over a great quantity of ground in seven years,\" said Scrooge.",
+        "The Ghost, on hearing this, set up another cry, and clanked its chain so hideously in the dead silence of the night, that the Ward would have been justified in indicting it for a nuisance."
+      ]
+    },
+    {
+      "paragraphs": [
+        "\"We'd a deal of work to finish up last night,\" replied the girl, \"and had to clear away this morning, mother!\"",
+        "\"Well! Never mind so long as you are come,\" said Mrs. Cratchit. \"Sit ye down before the fire, my dear, and have a warm, Lord bless ye!\""
+      ]
+    },
+    {
+      "paragraphs": [
+        "Mrs. Cratchit kissed him, his daughters kissed him, the two young Cratchits kissed him, and Peter and himself shook hands. Spirit of Tiny Tim, thy childish essence was from God!",
+        "\"Spectre,\" said Scrooge, \"something informs me that our parting moment is at hand. I know it, but I know not how. Tell me what man that was whom we saw lying dead?\""
+      ]
+    }
+  ]
+}
