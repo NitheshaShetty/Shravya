@@ -62,10 +62,12 @@ DOCX must behave exactly as before. No TXT code lands until A3 passes.
 
 ## D. Pass 2: lines and paragraphs (plan 4.2, 4.3)
 
-- [ ] **D1. Decode and split lines.** Read the file in 64 KB pieces after the BOM, through the chosen decoder and `LineSplitter`; drop control characters other than tab and form feed; `cancel.checkpoint()` per piece.
+- [x] **D1. Decode and split lines.** Read the file in 64 KB pieces after the BOM, through the chosen decoder and `LineSplitter`; drop control characters other than tab and form feed; `cancel.checkpoint()` per piece.
   - **Check:** mixed `\r\n`, `\n` and `\r` in one file give the same lines; `\r\n` split across two pieces gives one line break.
-- [ ] **D2. Paragraphs.** Blank-line mode joins lines with a space until a blank line; line mode makes each line a paragraph; a form feed ends the paragraph and sends a "new page" mark (Q3). Text goes out line by line with a paragraph-end mark, never as a whole paragraph.
+  - **Done 2026-12-02:** `readLines` in `paragraphs.dart` (chunked decoder, then Dart's chunked `LineSplitter`). Tests read with pieces of 4 and 7 bytes.
+- [x] **D2. Paragraphs.** Blank-line mode joins lines with a space until a blank line; line mode makes each line a paragraph; a form feed ends the paragraph and sends a "new page" mark (Q3). Text goes out line by line with a paragraph-end mark, never as a whole paragraph.
   - **Check:** tests for both modes, form feeds at the start, in the middle of a line and twice in a row, and indentation dropped.
+  - **Done 2026-12-02:** `ParagraphReader` sends `LineText`, `ParagraphEnd` and `PageBreak` events. A stray U+FEFF is dropped too.
 
 ## E. Virtual paginator (plan 4.4)
 
