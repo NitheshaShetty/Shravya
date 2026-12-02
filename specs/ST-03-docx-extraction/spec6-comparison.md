@@ -1,17 +1,17 @@
 # ST-03: comparison against spec section 6 (task H2)
 
-**Draft, 2026-12-02.** Two inputs are still missing: the Google Docs files
-(F2) and the pages checked in Word for the web (F5). The rows they change are
-marked **pending**. Numbers are from `corpus/results/docx-report.md` (12
-committed files) and `corpus/results/performance.md`.
+**Draft, 2026-12-02.** One input is still missing: the pages checked in Word
+for the web (F5). The rows it changes are marked **pending**. Numbers are from
+`corpus/results/docx-report.md` (14 committed files) and
+`corpus/results/performance.md`.
 
 ## Corpus
 
 | Kind | Needed | Have | Verdict |
 |---|---|---|---|
-| Real DOCX files | 12 | 12 (10 Word, 2 LibreOffice) | PASS (14 with F2) |
+| Real DOCX files | 12 | 14 (10 Word, 2 LibreOffice, 2 Google Docs) | PASS |
 | Saved by Word, with Word's last page layout | 5, 2 of them 50+ pages | 8 with layout marks; 166 and 195 pages | PASS |
-| Exported from Google Docs | 2 | 0 | **pending (F2)** |
+| Exported from Google Docs | 2 | 2 (DfE template, work capability handbook) | PASS |
 | Saved by LibreOffice | 2 | 2 | PASS |
 | With tables | 3 | 4 (Climate Change, dgsa, LA, MMR) | PASS |
 | With numbered and bulleted lists | 3 | 5 (Blood, Climate Change, MMR, SCM, work capability) | PASS |
@@ -24,6 +24,10 @@ committed files) and `corpus/results/performance.md`.
   covered by generated test files (inserted text kept, deleted text dropped).
 - **Indic script:** none in the corpus. A generated test covers mixed English
   and Hindi. ST-02 had the same gap for PDF.
+- **Google Docs files:** they carry no page count and no layout marks, so
+  their pages are always estimated and not gated. The estimate gives 10 and
+  195 pages; Word counts 10 and 195 for the same documents saved by Word.
+  Text and order pass, and both pass ST-01 validation.
 
 ## Thresholds
 

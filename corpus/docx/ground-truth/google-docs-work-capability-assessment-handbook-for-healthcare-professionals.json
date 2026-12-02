@@ -1,0 +1,40 @@
+{
+  "file": "google-docs-work-capability-assessment-handbook-for-healthcare-professionals.docx",
+  "category": "handbook (long)",
+  "script": "latin",
+  "wordPages": null,
+  "wordLayout": false,
+  "checkedBy": "Text checked against the LibreOffice rendering (docx-render CI run 46904994812) by Claude, 2026-12-02. Google Docs export: no Word layout and no saved page count, so pages are not gated.",
+  "pages": [
+    {
+      "page": null,
+      "pageFrom": null,
+      "paragraphs": [
+        "Infectious disease exclusion by Public Health Order",
+        "(Note the wording of this criterion is slightly different in UC, however; the policy intent remains the same)",
+        "“The claimant is excluded or abstains from work, or from work of such a kind, pursuant to a request or notice in writing lawfully made under an enactment; or otherwise prevented from working pursuant to an enactment, by reason of his being a carrier, or having been in contact with a case, of a relevant disease”."
+      ],
+      "checkedInWord": false
+    },
+    {
+      "page": null,
+      "pageFrom": null,
+      "paragraphs": [
+        "This activity relates to lower limb and back function. It is intended to reflect the need to be able to remain in one place, through either sitting or standing. When standing, a person would not be expected to need to stand absolutely still but would have freedom to move around at the workstation or shift position whilst standing. Similarly, it is considered reasonable that a person would be able to move around when sitting. The reference to an “adjustable chair” reflects the advances in ergonomics over the years. Those with some difficulty/discomfort on sitting can often be significantly aided by provision of an adjustable chair. This type of adaptation is likely to be considered a reasonable adjustment under the Equality Act.",
+        "Sa “Moving between adjacent seated positions” is intended to reflect a wheelchair user who is unable to transfer, without help, from the wheelchair. It reflects a substantial restriction of function important within the workplace and therefore the inability to transfer without assistance from another person implies the person has LCWRA. In considering their ability to transfer the use of “reasonable aids” such as a transfer board should be taken into account. Use of situation specific aids such as a hoist should not be considered.",
+        "In Sb and Sc, the person does not have to stand or sit for more than 30 or 60 minutes. They can alternate between the two. For example, a person may only be able to sit for 30 minutes, but then stand for 15 and then sit for another 30 minutes, before standing again. In this case they would not attract a scoring descriptor as they are able to remain at the workplace for in excess of 60 minutes."
+      ],
+      "checkedInWord": false
+    },
+    {
+      "page": null,
+      "pageFrom": null,
+      "paragraphs": [
+        "IBa Has, on a daily basis, uncontrollable episodes of aggressive or disinhibited behaviour that would be unreasonable in any workplace.",
+        "IBb Frequently has uncontrollable episodes of aggressive or disinhibited behaviour that would be unreasonable in any workplace.",
+        "IBc Occasionally has uncontrollable episodes of aggressive or disinhibited behaviour that would be unreasonable in any workplace."
+      ],
+      "checkedInWord": false
+    }
+  ]
+}

@@ -29,3 +29,12 @@ Made in CI by the `docx-libreoffice` workflow (run 46703624468, 2026-12-01): the
 |---|---|---:|---:|---:|
 | libreoffice-Blood_Compliance_Report_Guidance_Notes_2026.docx | Blood_Compliance_Report_Guidance_Notes_2026.docx | 3,192 | 11 | 11 |
 | libreoffice-LA_Self_Assessment_Tool.docx | LA_Self_Assessment_Tool.docx | 7,187 | 42 | 46 |
+
+## Exported from Google Docs (task F2)
+
+Made on 2026-12-02: the Word-saved file was uploaded to Google Drive, saved as a Google Doc (File → Save as Google Docs), and downloaded as DOCX (File → Download → Microsoft Word). Same content and licence as the source (Open Government Licence v3.0). Google's files have no `docProps/app.xml` (no producer and no page count) and no Word layout marks, so these files always use the estimate.
+
+| File | Source | Words (ours) | Word's pages for the source | Our estimate | LibreOffice's pages |
+|---|---|---:|---:|---:|---:|
+| google-docs-master-dfe-research-report-template.docx | master-dfe-research-report-template.docx | 1,234 | 10 | 10 | 10 |
+| google-docs-work-capability-assessment-handbook-for-healthcare-professionals.docx | work-capability-assessment-handbook-for-healthcare-professionals.docx | 74,300 | 195 | 195 | 206 |

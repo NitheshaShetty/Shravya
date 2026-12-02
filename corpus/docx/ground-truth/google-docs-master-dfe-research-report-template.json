@@ -1,0 +1,38 @@
+{
+  "file": "google-docs-master-dfe-research-report-template.docx",
+  "category": "report template",
+  "script": "latin",
+  "wordPages": null,
+  "wordLayout": false,
+  "checkedBy": "Text checked against the LibreOffice rendering (docx-render CI run 46904994812) by Claude, 2026-12-02. Google Docs export: no Word layout and no saved page count, so pages are not gated.",
+  "pages": [
+    {
+      "page": null,
+      "pageFrom": null,
+      "paragraphs": [
+        "Use Insert > Page break to start a new page. Do not use returns to space out content.",
+        "Insert footnotes using the Reference > Insert footnote tool. Do not insert footnotes manually by any other method or they will not be accessible to all users.",
+        "Headings are signposts to help your audience find and return to information they’re seeking. Use clear, descriptive language to tell users what content can be found under each heading."
+      ],
+      "checkedInWord": false
+    },
+    {
+      "page": null,
+      "pageFrom": null,
+      "paragraphs": [
+        "Colour should only be used for the header row(s) of a table. Choose the lightest blue in the palette. Do not use a coloured background, as this will cause accessibility issues.",
+        "If you want to insert an emphasis box to highlight key content, choose the lightest blue for the background and apply the Coloured box headline and Normal styles to the text, as shown here."
+      ],
+      "checkedInWord": false
+    },
+    {
+      "page": null,
+      "pageFrom": null,
+      "paragraphs": [
+        "Try to use the same colour for the same dataset throughout your report. If there’s room and you want users to know the figures for each data set, label the data points. If you label each data point, you do not need gridlines. Remove as many marks as possible so the graph is clear and uncluttered, and the focus remains on the data.",
+        "Make sure labels are legible and horizontal. Avoid reducing the font size – the text should be 12pt Arial."
+      ],
+      "checkedInWord": false
+    }
+  ]
+}
