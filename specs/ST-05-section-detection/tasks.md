@@ -1,0 +1,75 @@
+# ST-05 · Section detection and fallback: Tasks
+
+| | |
+|---|---|
+| **Spec** | [spec.md](spec.md) (approved 2026-12-02) |
+| **Plan** | [plan.md](plan.md) (approved 2026-12-02) |
+| **Status** | Tasks: approved 2026-12-02, in progress |
+
+Work top to bottom. Each task ends with a **Check** that must pass before ticking it. Commit after each group with the message prefix `ST-05:`. **Ask before pushing.**
+
+Package shorthand: `core/`, `pdf/` (`packages/shravya_extract`), `docx/`, `txt/`.
+
+**(you)** marks steps that need you: a phone, or a judgement call.
+
+PDF code can't be tested on this PC (no C++ build tools for PDFium). Its tests run in CI, so PDF groups need a push to check; I ask first.
+
+---
+
+## A. Shared: the mark, the tracker, numbering (plan 4.1, 4.2)
+
+- [ ] **A1. `SectionStart` and the mark.** `PendingBlock` gains `SectionStart? startsSection` (title, level 1 to 3) and a settable `kind`.
+  - **Check:** existing core, DOCX and TXT tests pass unchanged.
+- [ ] **A2. `SectionTracker`** in `core/lib/src/sections.dart`, used by `ChunkAssembler` when it sends each block: IDs `s1`, `s2`…, parents, the level rule (no jump of more than one level), titles cut at 120 characters with "…", start block and page, and each block's `section`.
+  - **Check:** unit tests: nested levels 1-2-3-2-1; a jump 1 to 3 becomes 2; blocks before the first section get null; a long title is cut on a word boundary; a chunk boundary in the middle of a section.
+- [ ] **A3. `sectionNumbering`** in `core/lib/src/text/numbering.dart`: depth from "2", "2.1", "2.1.3", "Chapter 4", "Part II", "Book 3", "Appendix A", "अध्याय ४", Devanagari digits; null for ordinary text ("2 apples", "In 2024…").
+  - **Check:** a table-driven test of at least 25 cases.
+- [ ] **A4. Gate: nothing else changes yet.** No extractor marks blocks, so every map still has no sections.
+  - **Check:** core, DOCX and TXT tests pass locally; the DOCX and TXT corpus reports are identical to the last ones, apart from timings.
+
+## B. DOCX (plan 4.5)
+
+- [ ] **B1. Mark Heading 1 to 3.** Build the manifest from the tracker. Version 0.2.0.
+  - **Check:** builder fixtures: Title not a section; Heading 1, 2, 3 at levels 1 to 3; Heading 4 inside its level-3 parent; Heading 1 then Heading 3 gives level 2; a document with no headings has `hasSections: false`. Every block's `section` checked. All existing DOCX tests pass.
+
+## C. TXT (plan 4.6)
+
+- [ ] **C1. Chapter lines.** The paragraph-end item carries a chapter flag; the block becomes `heading` and is marked level 1. Build the manifest from the tracker. Version 0.2.0.
+  - **Check:** fixtures "CHAPTER I.", "Chapter 12 The End", "अध्याय ४", "PART TWO" (not a match: no number), "Chapters are long." (not a match), a chapter line in line mode. A file without chapter lines has `hasSections: false`. All existing TXT tests pass.
+
+## D. PDF (plan 4.3, 4.4)
+
+- [ ] **D1. Read the outline** (`pdf/lib/src/pdf/outline.dart`): depth 1 to 3, target pages through `GetDest` or the action's destination; drop entries outside the document, out of order, or duplicated; usable at 2 or more.
+  - **Check (CI):** a test PDF with a 3-level outline, made in CI with qpdf or the fixture builder; a one-entry outline is not usable.
+- [ ] **D2. Outline matching.** Mark the block on each entry's page that best matches its title (make it `heading`), else the page's first text block; an entry on a page with no text waits for the next page with text.
+  - **Check (CI):** corpus PDFs with outlines: every entry at depth 1 to 3 becomes a section on its target page.
+- [ ] **D3. Heading detection.** The learning step over the first 20 pages (body style, running text, size ranks), then per-page classification; the rules of plan 4.4.
+  - **Check (local):** unit tests on synthetic blocks, written so they need no PDFium (the detector takes plain block facts: text, size, weight, box, kind, page height). **(CI):** corpus papers and slides.
+- [ ] **D4. Manifest from the tracker, version 0.9.0, report field.** ST-02's text must not change.
+  - **Check (CI):** all PDF tests pass on Linux and macOS; the PDF corpus report's text scores are the same as before; the macOS comparison job is green.
+
+## E. Corpus (spec 6, plan 6)
+
+- [ ] **E1. `corpus/sections/make_expected.py`:** drafts expected lists for DOCX (headings from the XML) and TXT (chapter lines) locally, and for PDF outlines in CI (`qpdf --json`).
+- [ ] **E2. Hand-written lists** for PDFs without an outline: the papers, the slides and the Hindi PDFs (level-1 headings at least), and `sections: []` for files with no sections.
+  - **Check:** the spec 6 table is covered: 6 PDFs with an outline, 5 without but with headings, 1 with none, 4 DOCX with headings, 1 DOCX without, 2 TXT with chapters, 1 without, 1 Hindi.
+- [ ] **E3. Section scoring** in `core/lib/corpus.dart` (found by level, page and title at 80%; recall, precision, start pages), and a "Sections" part in the PDF, DOCX and TXT corpus reports.
+  - **Check:** unit tests for the scoring; the DOCX and TXT reports run locally, the PDF one in CI.
+
+## F. Tuning and performance
+
+- [ ] **F1. Tune detection on the whole corpus** (never one file) until recall and precision are at least 90%, or the misses are understood. Keep a log in `corpus/results/sections-tuning.md`.
+- [ ] **F2. Nord run. (you)** Release APK (pre-release route), then delete the release and its tag. Compare with the ST-02 to ST-04 numbers in `corpus/results/performance.md`.
+  - **Check:** every earlier budget still met; whole-document time up by at most 10%.
+
+## G. Compare and decide
+
+- [ ] **G1. Compare against spec 6** in `spec6-comparison.md`.
+- [ ] **G2. Decision. (you)** If everything is met, ST-05 is done. If not: tune, accept, or change the approach.
+
+## H. Close out
+
+- [ ] **H1. READMEs:** sections in the core, PDF, DOCX and TXT READMEs.
+- [ ] **H2. Full CI run.** All green, including Windows and macOS.
+- [ ] **H3. Verify against spec section 8**, criteria 1 to 10, in `verification.md`.
+- [ ] **H4. Close out.** ST-05 **Done** in `docs/story.md` and the spec, plan and tasks headers. Close issue #8 if nothing else remains in it (PDF, DOCX and TXT extraction and section detection are then all done), or comment. Push (after asking).
