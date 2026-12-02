@@ -4,7 +4,7 @@
 |---|---|
 | **Spec** | [spec.md](spec.md) (approved 2026-12-02) |
 | **Plan** | [plan.md](plan.md) (approved 2026-12-02) |
-| **Status** | Tasks: approved 2026-12-02, in progress |
+| **Status** | Done, 2026-12-02. See [verification](verification.md) |
 
 Work top to bottom. Each task ends with a **Check** that must pass before ticking it. Commit after each group with the message prefix `ST-04:`. **Ask before pushing** (rule for ST-04 onwards).
 
@@ -136,10 +136,12 @@ DOCX must behave exactly as before. No TXT code lands until A3 passes.
 
 - [x] **J1. READMEs.** Write `txt/README.md`; note TXT in `core/README.md`.
   - **Done 2026-12-02:** `txt/README.md`; TXT added to the core and bench READMEs.
-- [ ] **J2. Full CI run.** All green, including Windows and macOS.
+- [x] **J2. Full CI run.** All green, including Windows and macOS.
+  - **Done 2026-12-02:** `extract` run 46930564382 on commit `4907f2c`: every job green (Linux, Windows, macOS, `txt-corpus`, compare).
 - [x] **J3. Verify against spec section 8**, criteria 1 to 11, with evidence, in `verification.md`.
   - **Done 2026-12-02:** all 11 met (criteria 8 and 9 with the H3 decision).
-- [ ] **J4. Close out.**
+- [x] **J4. Close out.**
+  - **Done 2026-12-02.**
   - Set ST-04 to **Done** in `docs/story.md` and in the spec, plan and tasks headers.
   - Comment on issue #8: PDF, DOCX and TXT extraction are done. The issue also covers section detection (ST-05), so it stays open until then.
   - Push (after asking).
