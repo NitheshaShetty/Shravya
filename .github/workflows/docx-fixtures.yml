@@ -29,26 +29,34 @@ jobs:
             libreoffice-writer python3-uno poppler-utils \
             fonts-crosextra-carlito fonts-liberation2
           soffice --version
-      - name: Write the builder sample
+      - name: Write the builder sample and one probe file per feature
         working-directory: packages/shravya_extract_docx
         run: |
-          mkdir -p "$GITHUB_WORKSPACE/out"
           dart pub get
-          dart run tool/make_builder_sample.dart "$GITHUB_WORKSPACE/out/builder-sample.docx"
-      - name: "B2: LibreOffice opens it and reads the text"
+          dart run tool/make_builder_sample.dart "$GITHUB_WORKSPACE/out"
+          ls -la "$GITHUB_WORKSPACE/out"
+      - name: Which files LibreOffice opens (each probe alone)
+        working-directory: out
+        run: |
+          for f in probe-*.docx builder-sample.docx; do
+            if soffice --headless --convert-to pdf "$f" > /dev/null 2>&1 && [ -s "${f%.docx}.pdf" ]; then
+              echo "OPENS:  $f"
+            else
+              echo "FAILS:  $f"
+            fi
+          done
+      - name: "B2: LibreOffice opens the full sample and reads the text"
         working-directory: out
         run: |
           # Checked on the rendered PDF, which shows text boxes too.
-          soffice --headless --convert-to pdf builder-sample.docx
+          [ -s builder-sample.pdf ] || { echo "builder-sample.docx did not open"; exit 1; }
           pdftotext builder-sample.pdf builder-sample.txt
           echo "== Text of LibreOffice's rendering"
           cat builder-sample.txt
           echo "== Pages: $(pdfinfo builder-sample.pdf | awk '/^Pages:/ {print $2}')"
           missing=0
-          for m in TITLE H1 H2 H3 BOLD LIST1 LIST2 BULLET SPAN MERGED CELL-A \
-                   NESTED NESTED2 INSERTED FIELD LINKTEXT ANCHOR TEXTBOX \
-                   FOOTNOTE-REF IMAGE PAGE2 RENDERED SECTION2; do
-            grep -q "BUILDER-$m\b" builder-sample.txt || { echo "MISSING: BUILDER-$m"; missing=1; }
+          for m in TITLE H1 H2 H3 BOLD LIST1 LIST2 BULLET SPAN MERGED CELL-A NESTED NESTED2 INSERTED FIELD LINKTEXT ANCHOR TEXTBOX FOOTNOTE-REF IMAGE PAGE2 RENDERED SECTION2; do
+            grep -qw "BUILDER-$m" builder-sample.txt || { echo "MISSING: BUILDER-$m"; missing=1; }
           done
           exit $missing
       - name: "B4: save it again with a password"
@@ -101,10 +109,10 @@ jobs:
           print(f"password-protected.docx: {len(data)} bytes, OLE with EncryptedPackage")
           EOF
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: docx-fixtures
           path: |
-            out/builder-sample.docx
+            out/*.docx
+            out/*.pdf
             out/builder-sample.txt
-            out/builder-sample.pdf
-            out/password-protected.docx

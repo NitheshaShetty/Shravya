@@ -3,7 +3,7 @@
 // again with a password for the encrypted fixture (task B4).
 //
 // Run from packages/shravya_extract_docx:
-//   dart run tool/make_builder_sample.dart OUT.docx
+//   dart run tool/make_builder_sample.dart OUTDIR
 //
 // Each feature carries a marker word (BUILDER-...), so the text LibreOffice
 // reads back can be checked with grep.
@@ -15,19 +15,25 @@ import 'package:xml/xml.dart';
 
 import '../test/support/docx_builder.dart';
 
-String sample() => [
-  p('BUILDER-TITLE sample', style: 'Title'),
-  p('BUILDER-H1 heading one', style: 'Heading1'),
-  p('BUILDER-H2 heading two', style: 'Heading2'),
-  p('BUILDER-H3 heading three', style: 'Heading3'),
-  para(
+/// Each builder feature on its own, by name. The full sample is all of them
+/// in this order.
+final features = <String, String>{
+  'headings': [
+    p('BUILDER-TITLE sample', style: 'Title'),
+    p('BUILDER-H1 heading one', style: 'Heading1'),
+    p('BUILDER-H2 heading two', style: 'Heading2'),
+    p('BUILDER-H3 heading three', style: 'Heading3'),
+  ].join(),
+  'runs': para(
     run('BUILDER-BOLD bold run', bold: true) +
         run(' BUILDER-HIDDEN hidden run', hidden: true),
   ),
-  p('BUILDER-LIST1 first numbered item', numId: 1),
-  p('BUILDER-LIST2 nested numbered item', numId: 1, ilvl: 1),
-  p('BUILDER-BULLET bulleted item', numId: 2),
-  table([
+  'lists': [
+    p('BUILDER-LIST1 first numbered item', numId: 1),
+    p('BUILDER-LIST2 nested numbered item', numId: 1, ilvl: 1),
+    p('BUILDER-BULLET bulleted item', numId: 2),
+  ].join(),
+  'table': table([
     row([
       cell('BUILDER-SPAN spans two columns', span: 2),
       cell('BUILDER-MERGED merged down', vMerge: 'restart'),
@@ -46,32 +52,34 @@ String sample() => [
       cell('', vMerge: 'continue'),
     ]),
   ]),
-  para(
+  'tracked': para(
     run('BUILDER-INSERTED-BEFORE ') +
         inserted(run('BUILDER-INSERTED inserted text')) +
         deleted(' BUILDER-DELETED deleted text'),
   ),
-  para(run('Field: ') + field('DATE', 'BUILDER-FIELD field result')),
-  para(run('BUILDER-LINK ') + hyperlink(run('BUILDER-LINKTEXT link text'))),
-  para(
+  'field': para(run('Field: ') + field('DATE', 'BUILDER-FIELD field result')),
+  'link': para(
+    run('BUILDER-LINK ') + hyperlink(run('BUILDER-LINKTEXT link text')),
+  ),
+  'textbox': para(
     run('BUILDER-ANCHOR anchor paragraph') +
         textBox([p('BUILDER-TEXTBOX text box content')]),
   ),
-  para(run('BUILDER-FOOTNOTE-REF footnote reference') + footnoteRef),
-  para(run('BUILDER-IMAGE image follows') + image),
-  para(pageBreak + run('BUILDER-PAGE2 after a page break')),
-  para(renderedBreak + run('BUILDER-RENDERED after a rendered break')),
-  sectionEnd(),
-  p('BUILDER-SECTION2 after a section break'),
-].join();
+  'footnote': para(
+    run('BUILDER-FOOTNOTE-REF footnote reference') + footnoteRef,
+  ),
+  'image': para(run('BUILDER-IMAGE image follows') + image),
+  'breaks': [
+    para(pageBreak + run('BUILDER-PAGE2 after a page break')),
+    para(renderedBreak + run('BUILDER-RENDERED after a rendered break')),
+    sectionEnd(),
+    p('BUILDER-SECTION2 after a section break'),
+  ].join(),
+};
 
-void main(List<String> args) {
-  if (args.length != 1) {
-    stderr.writeln('Usage: dart run tool/make_builder_sample.dart OUT.docx');
-    exit(64);
-  }
+List<int> _build(String body) {
   final bytes = buildDocx(
-    sample(),
+    body,
     title: 'BUILDER-TITLE sample',
     appWords: 100,
     appPages: 3,
@@ -81,9 +89,25 @@ void main(List<String> args) {
   for (final f in zip.files.where((f) => f.name.endsWith('.xml'))) {
     XmlDocument.parse(utf8.decode(f.content));
   }
-  File(args.single).writeAsBytesSync(bytes);
-  stdout.writeln(
-    'Wrote ${args.single}: ${bytes.length} bytes, '
-    '${zip.files.length} parts, all XML parts parse.',
-  );
+  return bytes;
+}
+
+/// Writes OUTDIR/builder-sample.docx (every feature), plus
+/// OUTDIR/probe-NAME.docx for each feature alone and probe-plain.docx (one
+/// plain paragraph), so a file LibreOffice can't open can be narrowed down.
+void main(List<String> args) {
+  if (args.length != 1) {
+    stderr.writeln('Usage: dart run tool/make_builder_sample.dart OUTDIR');
+    exit(64);
+  }
+  final dir = Directory(args.single)..createSync(recursive: true);
+  void write(String name, String body) {
+    final bytes = _build(body);
+    File('${dir.path}/$name.docx').writeAsBytesSync(bytes);
+    stdout.writeln('$name.docx: ${bytes.length} bytes, all XML parts parse.');
+  }
+
+  write('builder-sample', features.values.join());
+  write('probe-plain', p('BUILDER-PLAIN one plain paragraph'));
+  features.forEach((name, body) => write('probe-$name', body));
 }
