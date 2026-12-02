@@ -1,9 +1,9 @@
 # ST-03 verification against spec section 8 (task I3)
 
-**Draft, 2026-12-02.** Criterion 8 waits for your decision (H3).
+**Draft, 2026-12-02.** Criteria 1 to 11 are met. Waiting for the final CI run (I2).
 The final CI run (I2) is recorded here when it is done.
 
-Extractor `shravya-docx 0.1.0`, 119 tests. Test names are from
+Extractor `shravya-docx 0.1.1`, 122 tests. Test names are from
 `packages/shravya_extract_docx/test/`.
 
 | # | Criterion | Status | Evidence |
@@ -15,7 +15,7 @@ Extractor `shravya-docx 0.1.0`, 119 tests. Test names are from
 | 5 | With Word's layout, a passage from Word's page 12 has `page: 12` | **Met** | Tests "AC5: with Word's layout, Word's page 12 is page 12" and "AC5: estimateOnly ignores the layout". On real files: where Word for the web and desktop Word agree on the total, dgsa's 3 phrases are on Word's page; elsewhere see criterion 8. |
 | 6 | A paragraph across a page boundary splits at a sentence end; the first part has `continues: true` | **Met** | Test "AC6: a paragraph across pages splits at a sentence end". |
 | 7 | Tables row by row, merged cells read once | **Met** | Test "AC7: tables row by row, merged cells once" (vMerge). `body_reader_test.dart`: "rows and cells, with spans, merges and widths". `blocks_test.dart`: "a nested table is flattened into its cell", "a one-column layout table is read as paragraphs". |
-| 8 | Corpus with ground truth; section 6 thresholds met, or misses recorded and decided | **Pending** | `spec6-comparison.md` (H2 draft). Misses: Word-layout totals for MMR and ASOEM; passages on Word for the web's page 4 of 18 (Word's layout) and within ±1 page 10 of 18 (estimate); the estimate within 10% on 3 of 7 files; no tracked-changes or Indic file in the corpus. Word for the web's own totals differ from desktop Word's on 4 of 7 files. Waits for H3. |
+| 8 | Corpus with ground truth; section 6 thresholds met, or misses recorded and decided | **Met (misses decided)** | `spec6-comparison.md` (H2 draft). Misses: Word-layout totals for MMR and ASOEM; passages on Word for the web's page 4 of 18 (Word's layout) and within ±1 page 10 of 18 (estimate); the estimate within 10% on 3 of 7 files; no tracked-changes or Indic file in the corpus. Word for the web's own totals differ from desktop Word's on 4 of 7 files. Decided 2026-12-02 (H3): misses accepted, passage pages reported only, and MMR fixed (Word's marks checked against Word's count; 28 pages to 23, Word 20). Tests in the group "Word's marks against Word's saved page count (H3)". |
 | 9 | Budgets met on the Nord (release build), recorded for the Pixel 10a | **Met on the Nord; Pixel not run** | Nord: first chunk at most 0.37 s, 120 pages in 0.30 s, peak memory at most +9.7 MB (`corpus/results/performance.md`). The Pixel run was skipped by your decision on 2026-12-02; it is recorded only, never gated. |
 | 10 | Cancel within 1 s, progress reported, no network, pure Dart | **Met** | Tests "runs in the background isolate, and cancels within 1 s", "extract.cancelled before the first page", "120 pages: chunks of 20 in order, progress to the end". CI step "No network code in any extraction package" covers this package. The CI job runs the tests on Windows, which proves no native code is needed. |
 | 11 | Each section 7 error comes from at least one test | **Met** | Group "AC11: every error code" and `package_reader_test.dart`: `docx.corrupted` (random bytes, truncated ZIP, no main part), `docx.encrypted` (a real file saved with a password by LibreOffice, plus a synthetic one), `docx.unsupported` (`.doc`, Strict Open XML), `docx.tooLarge` (over the byte limit, zip bomb), `extract.cancelled`. |

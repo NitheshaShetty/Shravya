@@ -240,7 +240,9 @@ Future<String> _runSet({
       }
     }
     String countCell = '-';
-    if (wordPages != null && wordPages > 0 && auto.result.usedWordLayout) {
+    // Files whose saved count is Word's own current layout (ground truth
+    // `wordLayout`), even when the extractor estimates them (H3: MMR).
+    if (wordPages != null && wordPages > 0 && truth?['wordLayout'] == true) {
       wordFiles++;
       final off = (estPages - wordPages).abs() / wordPages;
       if (off <= 0.10) countWithin10++;
@@ -250,7 +252,7 @@ Future<String> _runSet({
     rows.writeln(
       '| $name | ${wordPages ?? '-'} | ${auto.result.manifest.totals.pages}'
       '${auto.result.usedWordLayout ? '' : ' (est.)'} | $estPages | $countCell | '
-      '${filePaged == 0 ? '-' : '$fileOnPage/$filePaged'} | '
+      '${filePaged == 0 || !auto.result.usedWordLayout ? '-' : '$fileOnPage/$filePaged'} | '
       '${fileEst == 0 ? '-' : '$fileWithin/$fileEst'} | '
       '${auto.result.manifest.totals.words} | ${auto.ms + est.ms} | '
       'fn ${counts.footnotes}, eq ${counts.equations}, img ${counts.images} |',
@@ -292,17 +294,18 @@ Future<String> _runSet({
       '${totalFiles == 0 ? 'no data' : (totalWithin2 == totalFiles ? 'PASS' : 'FAIL: ${totalMisses.join(', ')}')} |',
     )
     ..writeln(
-      "| Word's layout: passage on the page Word for the web shows | "
-      '${_pct(onWordPage, wordPassages)} | 100% | '
-      '${wordPassages == 0 ? 'not checked yet' : verdict(onWordPage / wordPassages, 1)} |',
+      // Reported only since H3 (2026-12-02): Word for the web's layout is
+      // not desktop Word's, so its pages cannot gate.
+      "| Word's layout: passage on the page Word for the web shows (reported only) | "
+      '${_pct(onWordPage, wordPassages)} | - | - |',
     )
     ..writeln(
       "| Word's layout: passage on the drafted page (reported only) | "
       '${_pct(onDraftPage, draftPassages)} | - | - |',
     )
     ..writeln(
-      "| Estimated: passage within ±1 page of the page Word for the web shows | ${_pct(within1, estPassages)} | ≥ 80% | "
-      '${estPassages == 0 ? 'not checked yet' : verdict(within1 / estPassages, 0.8)} |',
+      "| Estimated: passage within ±1 page of the page Word for the web shows (reported only) | "
+      '${_pct(within1, estPassages)} | - | - |',
     )
     ..writeln(
       "| Estimated page count within 10% of Word's | ${_pct(countWithin10, wordFiles)} of files | ≥ 80% | "

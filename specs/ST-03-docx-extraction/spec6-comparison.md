@@ -1,7 +1,7 @@
 # ST-03: comparison against spec section 6 (task H2)
 
-**2026-12-02.** All inputs are in (F2 and F5). Waiting for your decision
-(H3, at the end). Numbers are from
+**2026-12-02.** All inputs are in (F2 and F5), and you decided (H3, at the
+end). Numbers are from
 `corpus/results/docx-report.md` (14 committed files) and
 `corpus/results/performance.md`.
 
@@ -37,10 +37,10 @@
 | Reading order on sample passages | 100% | 100.0% | PASS |
 | Headings marked `heading`, right level | 100% | Generated tests (AC3), including a translated style ID. Not scored on the corpus. | PASS (tests) |
 | Explicit page breaks respected | 100% | Generated tests (AC4). Not scored on the corpus. | PASS (tests) |
-| Word's layout, total within 2% of Word's saved count | all plausible files | 5 of 7 | **MISS:** MMR 28 against 20, ASOEM 13 against 14 |
-| Word's layout, passage on Word for the web's page | 100% of checked | 4 of 18 (22%) | **MISS** |
-| Estimated, passage within ±1 page of Word's page | ≥ 80% | 10 of 18 (56%) | **MISS** |
-| Estimated total within 10% of Word's | ≥ 80% of files | 3 of 7 (43%) | **MISS** |
+| Word's layout, total within 2% of Word's saved count | all plausible files | 5 of 6 | **MISS (accepted):** ASOEM 13 against 14. MMR is now estimated (see miss 1) |
+| Word's layout, passage on Word for the web's page | 100% of checked | 4 of 15 (27%) | **MISS (accepted):** now reported only |
+| Estimated, passage within ±1 page of Word's page | ≥ 80% | 10 of 18 (56%) | **MISS (accepted):** now reported only |
+| Estimated total within 10% of Word's | ≥ 80% of files | 3 of 7 (43%) | **MISS (accepted)** |
 | Passes ST-01 validation | 100% | 14 of 14 | PASS |
 | Performance budgets on the Nord | met | first chunk 0.37 s, 120 pages 0.30 s, +9.7 MB | PASS |
 
@@ -50,7 +50,8 @@
    layout marks for a 20-page count, so its own marks contradict its page
    count. Long table rows run over pages and are padded with empty
    paragraphs. F5 settled it: Word for the web also shows 20 pages, so the
-   marks are wrong and the saved count is right. Our estimate gives 23.
+   marks are wrong and the saved count is right. **Fixed (H3):** such files
+   are now estimated, giving 23.
 2. **ASOEM, 13 against 14.** One page short. Its layout marks are incomplete
    (8 marks for 14 pages) and it has 3 sections and text boxes.
 3. **Estimate within 10% on 3 of 7 files.** Mean error is 10% (it was 16%
@@ -112,7 +113,17 @@ What this shows:
   ST-02's PDF report uses the same loose check (a follow-up; PDF pages come
   from the file itself, so its results are less exposed).
 
-## For the decision (H3)
+## Decision (H3, 2026-12-02)
 
-The options from the tasks are: tune further, accept, or change the approach.
-Your answer is recorded here.
+**Accept the misses, with one fix.**
+
+- Passage pages checked in Word for the web are reported, not gated: that
+  layout is not desktop Word's (spec 6 amended).
+- The other misses are accepted. DOCX pages stay approximate. Text and order
+  pass at 100%, and a wrong page never loses or reorders text.
+- Fix: when Word's marks give a page total more than 10% and more than 1
+  page away from Word's saved count, the file is estimated instead (plan
+  4.4). This is checked only up to 300 saved pages, because it lays the file
+  out twice. MMR goes from 28 pages to 23 (Word: 20). On the PC the first
+  chunk of the 195-page handbook goes from 0.22 s to 0.70 s; the budget is
+  2 s on the Nord.

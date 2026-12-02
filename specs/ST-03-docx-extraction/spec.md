@@ -182,6 +182,8 @@ The same reference phone and release-build method as ST-02.
 
 The estimate is tested against Word's own layout by running the same files twice: once using Word's layout, and once ignoring it.
 
+**Decided 2026-12-02 (H3): misses accepted, with one fix.** Word for the web turned out not to lay pages out like desktop Word: on 4 of 7 files its page total differs from desktop Word's saved count (by up to 31%). So passage pages, checked there, are **reported, not gated**. The other misses are accepted too (listed in `spec6-comparison.md`). DOCX pages stay approximate; text and order are gated as before. The fix: when Word's layout marks give a page total more than 10% (and more than 1 page) away from Word's saved count, the file is estimated instead (plan 4.4).
+
 ## 7. Errors
 
 | Error | When |

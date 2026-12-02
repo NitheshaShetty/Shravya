@@ -147,6 +147,39 @@ void main() {
       expect(p12.text, 'This is Word page 12.');
     });
 
+    group("Word's marks against Word's saved page count (H3)", () {
+      List<int> marked(int pages, {required int saved}) => buildDocx(
+        [
+          for (var i = 1; i <= pages; i++)
+            para((i > 1 ? renderedBreak : '') + run('This is Word page $i.')),
+        ].join(),
+        appPages: saved,
+      );
+
+      test('marks giving 15 pages against 10 saved: estimated', () async {
+        final (r, _) = await extractDocx(marked(15, saved: 10));
+        expect(r.usedWordLayout, isFalse);
+        expect(r.manifest.totals.pages, 1); // 15 short lines fit one page
+      });
+
+      test('marks giving 11 pages against 10 saved: followed', () async {
+        final (r, _) = await extractDocx(marked(11, saved: 10));
+        expect(r.usedWordLayout, isTrue);
+        expect(r.manifest.totals.pages, 11);
+      });
+
+      test(
+        'over $wordLayoutCheckMaxPages saved pages the check is skipped',
+        () async {
+          final (r, _) = await extractDocx(
+            marked(200, saved: wordLayoutCheckMaxPages + 1),
+          );
+          expect(r.usedWordLayout, isTrue);
+          expect(r.manifest.totals.pages, 200);
+        },
+      );
+    });
+
     test("an out-of-date Word layout record is not trusted", () async {
       // Word says 11 pages, but only 1 rendered break was recorded.
       final body = [

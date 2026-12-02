@@ -111,6 +111,7 @@ The paginator receives blocks in order, plus break events, and decides on which 
 **Modes,** chosen once per document:
 - **Rendered:** the file has at least one `w:lastRenderedPageBreak`, and its rendered breaks are consistent (no more breaks than about 1 per 40 words, to guard against odd producers). Word's breaks plus explicit breaks decide every page. No estimate.
 - **Estimated:** otherwise. Explicit breaks plus the space model below.
+- **Check against Word's count (added 2026-12-02, H3):** before choosing Rendered, the file is laid out once from Word's marks with nothing sent. If that total is more than 10% and more than 1 page away from Word's saved page count, the file is Estimated. Done only when Word saved 300 pages or fewer (`wordLayoutCheckMaxPages`), because it reads the file twice and longer files would push the first chunk past 2 s. Found on the MMR file: its marks gave 28 pages, Word saved 20, and Word for the web shows 20.
 
 The extractor takes a `paginationMode` setting in its constructor (`auto`, `estimateOnly`), not in `ExtractionOptions`, so the shared interface stays unchanged. The corpus report runs each Word-saved file twice: `auto` and `estimateOnly` (spec 6).
 

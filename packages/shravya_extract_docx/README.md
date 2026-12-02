@@ -38,8 +38,10 @@ Spec, plan and tasks: `specs/ST-03-docx-extraction/`.
 order:
 
 1. Explicit page breaks and section breaks.
-2. Word's last layout (`lastRenderedPageBreak`), where the file has it.
-   `DocxExtractionResult.usedWordLayout` says whether it was used.
+2. Word's last layout (`lastRenderedPageBreak`), where the file has it
+   and it agrees with Word's saved page count (within 10%, checked for files
+   up to 300 pages). `DocxExtractionResult.usedWordLayout` says whether it
+   was used.
 3. Otherwise an estimate from the page size, margins, fonts, line spacing and
    paragraph spacing (`LayoutTuning`). Files saved by Google Docs and
    LibreOffice have no Word layout, so their pages are always estimated.

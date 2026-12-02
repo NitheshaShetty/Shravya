@@ -17,7 +17,12 @@ import 'styles.dart';
 /// Name and version recorded in every manifest (spec 4.5). Bump the version
 /// whenever extraction output changes, so stored maps can be regenerated.
 const docxExtractorName = 'shravya-docx';
-const docxExtractorVersion = '0.1.0';
+const docxExtractorVersion = '0.1.1';
+
+/// Word's marks are checked against Word's saved page count only up to this
+/// many saved pages: the check lays the file out twice, and longer files
+/// would push the first chunk past its 2 s budget on the reference phone.
+const wordLayoutCheckMaxPages = 300;
 
 /// A finished DOCX extraction: the result plus facts kept outside the map.
 class DocxExtractionResult extends ExtractionResult {
@@ -87,7 +92,22 @@ class DocxExtractor implements Extractor {
       final main = pkg.readText(pkg.mainPart)!;
       await cancel?.checkpoint();
 
-      final useRendered = _useWordLayout(main, app);
+      final appPages = int.tryParse(app['Pages'] ?? '');
+      var useRendered = _useWordLayout(main, app);
+      // Word's marks can contradict Word's own page count (a file with long
+      // table rows gave 28 pages from its marks against a saved count of
+      // 20, and Word shows 20). Lay the file out once from the marks,
+      // sending nothing, and estimate instead when the two disagree by more
+      // than 10% and more than 1 page (H3, decided 2026-12-02). Only up to
+      // [wordLayoutCheckMaxPages], so the first chunk stays within budget.
+      if (useRendered &&
+          appPages != null &&
+          appPages > 1 &&
+          appPages <= wordLayoutCheckMaxPages) {
+        final laidOut = await _pagesFromMarks(main, styles, numbering, cancel);
+        final off = (laidOut - appPages).abs();
+        if (off > 1 && off > 0.10 * appPages) useRendered = false;
+      }
       final counts = BodyCounts();
       final levels = <String, int>{};
       final run = ChunkAssembler<int>(
@@ -105,7 +125,6 @@ class DocxExtractor implements Extractor {
         onPage: (blocks) => run.addPage(blocks: blocks),
       );
       final builder = BlockBuilder(styles, numbering);
-      final appPages = int.tryParse(app['Pages'] ?? '');
       final appWords = int.tryParse(app['Words'] ?? '');
       final expected =
           appPages ?? (appWords == null ? null : (appWords / 500).ceil());
@@ -222,6 +241,33 @@ class DocxExtractor implements Extractor {
     } finally {
       pkg?.close();
     }
+  }
+
+  /// The number of pages Word's marks and explicit breaks give, from a dry
+  /// run of the same reading and paging, with nothing sent.
+  Future<int> _pagesFromMarks(
+    String main,
+    StyleSheet styles,
+    Numbering numbering,
+    CancelToken? cancel,
+  ) async {
+    var pages = 0;
+    final paginator = Paginator(
+      useRendered: true,
+      sections: scanSections(main),
+      model: LayoutModel(tuning),
+      onPage: (_) => pages++,
+    );
+    final builder = BlockBuilder(styles, numbering);
+    var items = 0;
+    for (final item in readBody(main, BodyCounts())) {
+      for (final e in builder.events(item)) {
+        paginator.add(e);
+      }
+      if (++items % 50 == 0) await cancel?.checkpoint();
+    }
+    paginator.finish();
+    return pages;
   }
 
   /// Whether to follow Word's last layout (plan 4.4). Only in auto mode,
