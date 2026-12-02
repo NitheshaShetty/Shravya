@@ -118,21 +118,27 @@ DOCX must behave exactly as before. No TXT code lands until A3 passes.
 - [x] **H1. Bench.** `txt/tool/make_bench_fixture.dart` writes a 500,000-word file. The bench app runs the TXT extractor too (`format: txt` in its report), on that file and the largest corpus book.
   - **Check:** the bench builds locally (`flutter build apk --release`) and in `bench-ios`.
   - **Done 2026-12-02:** the bench writes 2 TXT files on the phone (500,000 words, and 49 MB with `maxPages` raised to 30,000), and runs Moby Dick (`pg2701.txt`, copied into `assets/bench`, git-ignored). `flutter analyze` clean.
-- [ ] **H2. Nord run. (you)** Release APK by the pre-release route (or adb), then delete the release and its tag. Record the numbers in `corpus/results/performance.md`.
+- [x] **H2. Nord run. (you)** Release APK by the pre-release route (or adb), then delete the release and its tag. Record the numbers in `corpus/results/performance.md`.
   - **Check:** first 20 pages ≤ 1 s, 500,000 words ≤ 10 s, peak memory ≤ 150 MB.
-- [ ] **H3. Pass 1 on a 50 MB file.** Measure pass 1 alone on the Nord. If it passes 1 s, apply the fallback in plan risk 8. **(you)** decide if it is needed.
+  - **Done 2026-12-02:** pre-release `bench-st04-h2`, deleted afterwards. 500,000 words: first chunk 0.12 s, total 2.06 s, +5.3 MB. Moby Dick: 0.10 s, 1.08 s. 49 MB (page limit raised): first chunk 1.39 s, total 41.5 s, +13.9 MB. `corpus/results/performance.md`.
+- [x] **H3. Pass 1 on a 50 MB file.** Measure pass 1 alone on the Nord. If it passes 1 s, apply the fallback in plan risk 8. **(you)** decide if it is needed.
   - **2026-12-02, on the PC (compiled build):** pass 1 took 1.95 s for 48 MB, so its byte loop was rewritten (ASCII fast path, the UTF-8 check only on non-ASCII bytes, lines counted only in the first 64 KB): now 0.58 s. First chunk 1.06 s, of which the SHA-256 fingerprint is a separate full read. Such a file has about 26,000 pages and is refused with `txt.tooLarge` anyway; the largest file under 2,000 pages is about 5 MB. Waiting for the Nord numbers.
+  - **Decided 2026-12-02 (you): accept, no fallback.** The first-chunk budget applies to files within the page limit, and all of them meet it. Recorded in spec 4.5.
 
 ## I. Compare and decide
 
-- [ ] **I1. Compare against spec 6**, every threshold, misses listed, in `spec6-comparison.md`.
-- [ ] **I2. Decision. (you)** If everything is met, ST-04 is done. If not: tune, accept, or change the approach.
+- [x] **I1. Compare against spec 6**, every threshold, misses listed, in `spec6-comparison.md`.
+  - **Done 2026-12-02:** `spec6-comparison.md`. Every measure passes. The only miss is the 49 MB file's first chunk, accepted in H3.
+- [x] **I2. Decision. (you)** If everything is met, ST-04 is done. If not: tune, accept, or change the approach.
+  - **Decided 2026-12-02 (you):** accept (see H3). ST-04 can close.
 
 ## J. Close out
 
-- [ ] **J1. READMEs.** Write `txt/README.md`; note TXT in `core/README.md`.
+- [x] **J1. READMEs.** Write `txt/README.md`; note TXT in `core/README.md`.
+  - **Done 2026-12-02:** `txt/README.md`; TXT added to the core and bench READMEs.
 - [ ] **J2. Full CI run.** All green, including Windows and macOS.
-- [ ] **J3. Verify against spec section 8**, criteria 1 to 11, with evidence, in `verification.md`.
+- [x] **J3. Verify against spec section 8**, criteria 1 to 11, with evidence, in `verification.md`.
+  - **Done 2026-12-02:** all 11 met (criteria 8 and 9 with the H3 decision).
 - [ ] **J4. Close out.**
   - Set ST-04 to **Done** in `docs/story.md` and in the spec, plan and tasks headers.
   - Comment on issue #8: PDF, DOCX and TXT extraction are done. The issue also covers section detection (ST-05), so it stays open until then.

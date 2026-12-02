@@ -1,12 +1,15 @@
 # extract_bench
 
-Phone benchmark for the PDF extractor (ST-02) and the DOCX extractor (ST-03),
-tasks G1 to G3. It runs each real extractor in its own background isolate, in
-a release build, on 6 bundled PDFs and 4 bundled DOCX files, 3 times each. For
-each file it reports the median of:
+Phone benchmark for the PDF (ST-02), DOCX (ST-03) and TXT (ST-04)
+extractors. It runs each real extractor in its own background isolate, in a
+release build, 3 times on each file: 6 bundled PDFs, 4 bundled DOCX files, and
+3 TXT files (Moby Dick, bundled; a 500,000-word file and a 49 MB file, both
+written on the phone at the start of a run). For each file it reports the
+median of:
 
 - time until the first 20-page chunk is ready (budget: 2 s or less);
-- total time (budget for 120 pages: PDF 15 s or less, DOCX 10 s or less);
+- total time (budget for 120 pages: PDF 15 s or less, DOCX 10 s or less;
+  TXT: 500,000 words in 10 s or less, first chunk 1 s or less);
 - peak extra memory while extracting, sampled every 100 ms (budget: 150 MB or
   less).
 
@@ -32,6 +35,7 @@ the reference phone. The Pixel 10a's numbers are recorded too.
             work-capability-assessment-handbook-for-healthcare-professionals; do
      cp ../../corpus/docx/$f.docx assets/bench/
    done
+   cp ../../corpus/txt/pg2701.txt assets/bench/
    ```
 
 2. Build and install a release APK:
@@ -47,7 +51,7 @@ the reference phone. The Pixel 10a's numbers are recorded too.
 2. Open **Shravya extract bench** and tap **Run**. Keep the screen on and leave
    the phone alone until it finishes, which takes a few minutes.
 3. The results show on screen. They are also printed as one JSON line starting
-   with `SHRAVYA_BENCH`. Each file has a `format` field (`pdf` or `docx`).
+   with `SHRAVYA_BENCH`. Each file has a `format` field (`pdf`, `docx` or `txt`).
    Copy that line into
    `corpus/results/performance.md`.
 

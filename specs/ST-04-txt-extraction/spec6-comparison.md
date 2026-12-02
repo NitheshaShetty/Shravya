@@ -1,6 +1,6 @@
 # ST-04: comparison against spec section 6 (task I1)
 
-**Draft, 2026-12-02.** The performance row waits for the Nord run (H2).
+**2026-12-02.** All inputs are in, and you decided (H3).
 Numbers are from `corpus/results/txt-report.md` (10 committed files).
 
 ## Corpus
@@ -33,7 +33,7 @@ Numbers are from `corpus/results/txt-report.md` (10 committed files).
 | Pages of 300 to 500 words | ≥ 95% of pages | 99.8% of all pages but each file's last (the strict reading; the spec also leaves out pages ending at a paragraph end) | PASS |
 | Same output on every run | 100% of files | 10 of 10 | PASS |
 | Passes ST-01 validation | 100% of files | 10 of 10 | PASS |
-| Performance budgets (4.5) | Met on the Nord | pending (H2) | **pending** |
+| Performance budgets (4.5) | Met on the Nord | 500,000 words: first chunk 0.12 s, total 2.06 s, +5.3 MB. A 49 MB file (refused by the page limit; timed with it raised): first chunk 1.39 s | PASS for files within the page limit; the 49 MB miss is **accepted** (H3) |
 
 Notes:
 - **Page sizes:** the median page holds 367 to 399 words, depending on the
@@ -43,5 +43,6 @@ Notes:
   They end at a paragraph end before a very long paragraph.
 - **The Hindi story** is detected as `hi`, and its pages break after the
   danda (`।`).
-- **No misses so far.** The decision (I2) will only be needed if the Nord
-  misses a budget.
+- **Decision (H3, 2026-12-02): accept.** The 1 s first-chunk budget applies
+  to files within the page limit, and all of them meet it. A file too big
+  for the limit is refused with `txt.tooLarge` anyway.

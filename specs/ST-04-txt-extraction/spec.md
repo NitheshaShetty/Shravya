@@ -102,6 +102,7 @@ The same reference phone and release-build method as ST-02.
 | UI, cancel, progress | As ST-02: off the main thread, cancel within 1 s, progress reported as the work goes on |
 
 - The file is read and decoded **in pieces**, not loaded whole, so a 50 MB file stays within the memory budget.
+- **Decided 2026-12-02 (H3):** the 1 s first-chunk budget applies to files within the page limit (`maxPages`), and every such file meets it on the Nord (0.12 s for 500,000 words). A file over the limit, such as a 49 MB text file of about 26,000 pages, is refused with `txt.tooLarge`; in a test with the limit raised, its first chunk took 1.39 s, because the whole file is checked and fingerprinted first. Accepted.
 - 50 MB of plain text is about 8 million words, or about 20,000 virtual pages. This is past the shared page limit (`maxPages`, 2,000), so such a file stops with `txt.tooLarge` (Q4).
 
 ### 4.6 Interface, privacy and dependencies

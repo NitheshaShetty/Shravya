@@ -1,8 +1,8 @@
 # shravya_extract_core
 
 The shared part of Shravya's document extraction. The PDF extractor
-(`shravya_extract`) and the DOCX extractor (`shravya_extract_docx`) are both
-built on it. Pure Dart, no native code, no network.
+(`shravya_extract`), the DOCX extractor (`shravya_extract_docx`) and the TXT
+extractor (`shravya_extract_txt`) are all built on it. Pure Dart, no native code, no network.
 
 It was split out of `shravya_extract` in ST-03 (task A). The PDF output did
 not change: `shravya_extract` re-exports this package, so code that imports
@@ -12,8 +12,8 @@ it keeps working.
 
 | Library | Contents |
 |---|---|
-| `shravya_extract_core.dart` | The `Extractor` interface, `ExtractionInput`, `ExtractionOptions`, `ExtractionResult`, `ExtractionSink`, `ExtractionException` and the error codes in `ExtractionErrors`. `IsolateExtractor`, which runs any extractor in one background isolate. `CancelToken`. Chunking into 20-page chunks (`ChunkAssembler`). The file fingerprint (SHA-256). Text helpers: normalisation and language detection. |
-| `corpus.dart` | Scoring for the corpus reports: text completeness and reading order against hand-checked passages (ST-02 and ST-03 spec section 6). |
+| `shravya_extract_core.dart` | The `Extractor` interface, `ExtractionInput`, `ExtractionOptions`, `ExtractionResult`, `ExtractionSink`, `ExtractionException` and the error codes in `ExtractionErrors`. `IsolateExtractor`, which runs any extractor in one background isolate. `CancelToken`. Chunking into 20-page chunks (`ChunkAssembler`). The file fingerprint (SHA-256). Text helpers: normalisation, language detection, and the sentence-end rule (`sentenceEnds`, shared by DOCX and TXT since ST-04). |
+| `corpus.dart` | Scoring for the corpus reports: text completeness and reading order against hand-checked passages (spec section 6 of ST-02, ST-03 and ST-04). |
 | `testing.dart` | Test helpers: a fake extractor and a sink that records what it gets. |
 
 ## Interface
@@ -34,7 +34,8 @@ abstract interface class Extractor {
   `sink.complete(manifest)` is called. On an error or a cancel,
   `sink.abort()` is called and an `ExtractionException` is thrown.
 - Error codes: `pdf.*` and `docx.*` (`encrypted`, `corrupted`,
-  `unsupported`, `tooLarge`), `extract.cancelled`, and `extract.internal` for
+  `unsupported`, `tooLarge`), `txt.*` (`encoding`, `unsupported`,
+  `tooLarge`), `extract.cancelled`, and `extract.internal` for
   bugs.
 - `IsolateExtractor` takes a top-level factory function, because the
   extractor is created inside the worker isolate. Jobs run one at a time, in
