@@ -20,7 +20,7 @@ Downloaded on 2026-12-02 from Project Gutenberg's official mirror (`gutenberg.pg
 |---|---|---|---|---|---:|---|
 | hi-premchand-idgah.txt | ईदगाह (Idgah), from मानसरोवर १ | Premchand (1936) | Hindi Wikisource, page `मानसरोवर १/ईदगाह` (page 81996, revision 600322 of 2023-07-30) | UTF-8 | 4,900 | short story, Devanagari |
 
-Downloaded on 2026-12-02 through the Wikisource API (the rendered page). Its paragraphs were saved as text, with a blank line between them. The Wikisource header, page numbers and editing notes were left out. Premchand's works are in the public domain in India (60 years after his death), the UK and the US. The text is Wikisource's proofread transcription of a scanned book, so a few typos from the scan remain near the end (for example "वात" for "बात"). They are kept as they are.
+Downloaded on 2026-12-02 through the Wikisource API (the rendered page). Its paragraphs were saved as text, with a blank line between them. The Wikisource header, page numbers and editing notes were left out. Premchand's works are in the public domain in India (since 1997, 60 years after his death) and the UK (70 years). **In the US this story may still be protected until the end of 2028:** it was first published in 1933, and US law restored protection for foreign works that were still protected at home in 1996. It is used here only as test data in this private repository. Replace it before the repository or the corpus is shared outside India. The text is Wikisource's proofread transcription of a scanned book, so a few typos from the scan remain near the end (for example "वात" for "बात"). They are kept as they are.
 
 ## Made from them (task G2)
 
