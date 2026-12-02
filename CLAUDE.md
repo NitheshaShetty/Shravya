@@ -11,8 +11,8 @@ Shravya turns documents (PDF, DOCX, TXT) into audio. The PRD is `docs/PRD_v1.2.m
 
 ## Status
 
-- ST-01 (document map contract) and ST-02 (PDF extraction) are **Done**. ADR 0001 (extraction on the device) is confirmed.
-- ST-03 (DOCX extraction) is in progress. See `specs/ST-03-docx-extraction/STATUS.md`.
+- ST-01 (document map contract), ST-02 (PDF extraction) and ST-03 (DOCX extraction) are **Done**. ADR 0001 (extraction on the device) is confirmed.
+- Next: ST-04 (TXT). Pushing to `main` needs asking first from ST-04 on.
 
 ## Packages
 

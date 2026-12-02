@@ -1,5 +1,7 @@
 # ST-03 status (handoff, 2026-12-01)
 
+**ST-03 is Done (2026-12-02).** See `verification.md`. The notes below are the history.
+
 Spec, plan and tasks are approved. Read `tasks.md` for the ticked state and dated notes, and `corpus/results/docx-tuning.md` for what was learned about Word files.
 
 ## Done

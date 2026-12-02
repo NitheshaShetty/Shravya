@@ -4,7 +4,7 @@
 |---|---|
 | **Spec** | [spec.md](spec.md) (approved 2026-12-01) |
 | **Plan** | [plan.md](plan.md) (approved 2026-12-01) |
-| **Status** | Tasks: approved 2026-12-01, in progress |
+| **Status** | Done, 2026-12-02. See [verification](verification.md) |
 
 Work top to bottom. Each task ends with a **Check** that must pass before ticking it. Commit after each group with the message prefix `ST-03:`.
 
@@ -164,10 +164,12 @@ ST-02 must behave exactly as before. No DOCX code lands until A5 passes.
 
 - [x] **I1. READMEs.** Write `core/README.md` and `docx/README.md`, and update the `pdf/` README for the split.
   - **Done 2026-12-02:** `shravya_extract_core/README.md` and `shravya_extract_docx/README.md` written; the PDF README points to the core and the DOCX bench.
-- [ ] **I2. Full CI run.** Format, analyze and test in all three packages, both corpus reports, and the comparison job.
+- [x] **I2. Full CI run.** Format, analyze and test in all three packages, both corpus reports, and the comparison job.
   - **Check:** all green, including Windows.
-- [ ] **I3. Verify against spec section 8**, criteria 1 to 11, with evidence, in `verification.md`.
-- [ ] **I4. Close out.**
+  - **Done 2026-12-02:** `extract` run 46917097187 on commit `81497fd`: every job green (Linux, Windows, macOS, both corpus reports, compare).
+- [x] **I3. Verify against spec section 8**, criteria 1 to 11, with evidence, in `verification.md`.
+  - **Done 2026-12-02:** all 11 met; criterion 8 with the misses decided (H3), criterion 9 on the Nord only (Pixel skipped by decision).
+- [x] **I4. Close out.** Done 2026-12-02.
   - Set ST-03 to **Done** in `docs/story.md` and in the spec, plan and tasks headers.
   - Note issue #8: PDF and DOCX done, TXT remains.
   - Push.

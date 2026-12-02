@@ -6,7 +6,7 @@
 | **PRD** | 8.2, 8.3, 8.7.1 (Page definition by file type), 10, 11 (Performance) |
 | **Depends on** | [ST-01](../ST-01-document-map-contract/spec.md), Done: the document map contract. [ST-02](../ST-02-pdf-extraction/spec.md), Done: the `Extractor` interface, the isolate runner and the corpus tools. |
 | **Decision it follows** | [ADR 0001](../../docs/decisions/0001-on-device-extraction.md), confirmed by ST-02: extraction runs on the device. |
-| **Status** | Spec: approved 2026-12-01 |
+| **Status** | Done, 2026-12-02. See [verification](verification.md) |
 | **Next** | [plan.md](plan.md) |
 
 ## 1. Why
