@@ -4,7 +4,7 @@
   "script": "latin",
   "wordPages": 195,
   "wordLayout": true,
-  "checkedBy": "Text checked against the LibreOffice rendering (docx-render CI) by Claude, 2026-12-01. Pages are drafted from the file (reported only, spec 6) until checked in Word for the web.",
+  "checkedBy": "Text checked against the LibreOffice rendering (docx-render CI) by Claude, 2026-12-01. Pages are drafted from the file (reported only, spec 6) until checked in Word for the web. Pages of the passages marked checkedInWord, and wordWebPages, read in Word for the web (Print Layout, Ctrl+F) by the user, 2026-12-02.",
   "pages": [
     {
       "page": 48,
@@ -34,6 +34,32 @@
         "Social contact is not limited to contact for pleasure or leisure. It includes contact for the purposes of work (or WRA). The nature and quality of the claimant’s engagement with social contact needs to be considered, including elements of give and take, and initiation and response."
       ],
       "checkedInWord": false
+    },
+    {
+      "page": 40,
+      "pageFrom": null,
+      "paragraphs": [
+        "When a person is called to assessment, the HCP conducting the full assessment must always ensure they consider the possibility of the LCWRA (either functional LCWRA or Special Circumstances) criteria from the outset, especially in cases where the diagnosis may suggest a severe problem."
+      ],
+      "checkedInWord": true
+    },
+    {
+      "page": 100,
+      "pageFrom": null,
+      "paragraphs": [
+        "In Sb and Sc, the person does not have to stand or sit for more than 30 or 60 minutes."
+      ],
+      "checkedInWord": true
+    },
+    {
+      "page": 159,
+      "pageFrom": null,
+      "paragraphs": [
+        "The claimant is suffering from a life-threatening disease in relation to which:",
+        "(a) there is medical evidence that the disease is uncontrollable, or uncontrolled, by a recognised therapeutic procedure, and"
+      ],
+      "checkedInWord": true
     }
-  ]
+  ],
+  "wordWebPages": 200
 }

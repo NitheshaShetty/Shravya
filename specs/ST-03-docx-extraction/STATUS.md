@@ -20,7 +20,7 @@ Spec, plan and tasks are approved. Read `tasks.md` for the ticked state and date
 ## Open: what to do next
 
 1. **F2, Google Docs exports. Done 2026-12-02.** Two files in `corpus/docx/google-docs-*.docx`, with ground truth. Estimated at 10 and 195 pages, the same as Word's count for the originals.
-2. **F5, Word for the web page check. Waiting on the user.** The checklist is `corpus/docx/word-web-checklist.md` (7 files, 17 phrases, plus the totals). The pages Claude's extractor gives are in the session scratchpad only. When the numbers come back, add those passages to `corpus/docx/ground-truth/<file>.json` with `checkedInWord: true` and rerun the report.
+2. **F5, Word for the web page check. Done 2026-12-02.** 18 phrases checked; results in `spec6-comparison.md`. Earlier note: The checklist is `corpus/docx/word-web-checklist.md` (7 files, 17 phrases, plus the totals). The pages Claude's extractor gives are in the session scratchpad only. When the numbers come back, add those passages to `corpus/docx/ground-truth/<file>.json` with `checkedInWord: true` and rerun the report.
 3. **G, phone benchmarks. Done 2026-12-02.** Nord: every budget met (worst first chunk 0.37 s, 120 pages 0.30 s, memory +9.7 MB). Pixel skipped (user's decision). See `corpus/results/performance.md`.
 4. **H2 and H3.** Compare against spec 6, then the user decides. Misses to put to them:
    - Word-layout totals: MMR 28 against 20 (its own marks contradict its page count), ASOEM 13 against 14.

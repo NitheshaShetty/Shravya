@@ -4,7 +4,7 @@
   "script": "latin",
   "wordPages": 10,
   "wordLayout": true,
-  "checkedBy": "Text checked against the LibreOffice rendering (docx-render CI) by Claude, 2026-12-01. Pages are drafted from the file (reported only, spec 6) until checked in Word for the web.",
+  "checkedBy": "Text checked against the LibreOffice rendering (docx-render CI) by Claude, 2026-12-01. Pages are drafted from the file (reported only, spec 6) until checked in Word for the web. Pages of the passages marked checkedInWord, and wordWebPages, read in Word for the web (Print Layout, Ctrl+F) by the user, 2026-12-02.",
   "pages": [
     {
       "page": 4,
@@ -23,6 +23,31 @@
         "Use a Heading 2 for a sub-heading. Sub-headings break up the body text, making it easier to read. Heading 2sautomaticall"
       ],
       "checkedInWord": false
+    },
+    {
+      "page": 3,
+      "pageFrom": null,
+      "paragraphs": [
+        "If you’re copying and pasting text in from another document, paste it in without any formatting, then apply the styles embedded in this template."
+      ],
+      "checkedInWord": true
+    },
+    {
+      "page": 4,
+      "pageFrom": null,
+      "paragraphs": [
+        "Headings are signposts to help your audience find and return to information they’re seeking."
+      ],
+      "checkedInWord": true
+    },
+    {
+      "page": 7,
+      "pageFrom": null,
+      "paragraphs": [
+        "Label every column and row, and use the table format embedded within the template to correctly style up your table."
+      ],
+      "checkedInWord": true
     }
-  ]
+  ],
+  "wordWebPages": 11
 }

@@ -4,7 +4,7 @@
   "script": "latin",
   "wordPages": 42,
   "wordLayout": true,
-  "checkedBy": "Text checked against the LibreOffice rendering (docx-render CI) by Claude, 2026-12-01. Pages are drafted from the file (reported only, spec 6) until checked in Word for the web.",
+  "checkedBy": "Text checked against the LibreOffice rendering (docx-render CI) by Claude, 2026-12-01. Pages are drafted from the file (reported only, spec 6) until checked in Word for the web. Pages of the passages marked checkedInWord, and wordWebPages, read in Word for the web (Print Layout, Ctrl+F) by the user, 2026-12-02.",
   "pages": [
     {
       "page": 8,
@@ -32,6 +32,23 @@
         "K. Commissioning, Resettlement and Successful Independent Living"
       ],
       "checkedInWord": false
+    },
+    {
+      "page": 12,
+      "pageFrom": null,
+      "paragraphs": [
+        "All funding and development opportunities are maximised. Local areas maintain a range of accommodation pathways and work collaboratively with providers, services and voluntary organisations to maximise housing options."
+      ],
+      "checkedInWord": true
+    },
+    {
+      "page": 33,
+      "pageFrom": null,
+      "paragraphs": [
+        "Trained officers provide a rapid response of compassion and relationship-based support, and suitable emergency accommodation, to young people to prevent homelessness crisis and rough sleeping."
+      ],
+      "checkedInWord": true
     }
-  ]
+  ],
+  "wordWebPages": 55
 }

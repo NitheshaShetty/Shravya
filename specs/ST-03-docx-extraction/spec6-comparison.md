@@ -1,7 +1,7 @@
 # ST-03: comparison against spec section 6 (task H2)
 
-**Draft, 2026-12-02.** One input is still missing: the pages checked in Word
-for the web (F5). The rows it changes are marked **pending**. Numbers are from
+**2026-12-02.** All inputs are in (F2 and F5). Waiting for your decision
+(H3, at the end). Numbers are from
 `corpus/results/docx-report.md` (14 committed files) and
 `corpus/results/performance.md`.
 
@@ -38,10 +38,10 @@ for the web (F5). The rows it changes are marked **pending**. Numbers are from
 | Headings marked `heading`, right level | 100% | Generated tests (AC3), including a translated style ID. Not scored on the corpus. | PASS (tests) |
 | Explicit page breaks respected | 100% | Generated tests (AC4). Not scored on the corpus. | PASS (tests) |
 | Word's layout, total within 2% of Word's saved count | all plausible files | 5 of 7 | **MISS:** MMR 28 against 20, ASOEM 13 against 14 |
-| Word's layout, passage on Word for the web's page | 100% of checked | not checked yet | **pending (F5)** |
-| Estimated, passage within ±1 page of Word's page | ≥ 80% | not checked yet | **pending (F5)** |
+| Word's layout, passage on Word for the web's page | 100% of checked | 4 of 18 (22%) | **MISS** |
+| Estimated, passage within ±1 page of Word's page | ≥ 80% | 10 of 18 (56%) | **MISS** |
 | Estimated total within 10% of Word's | ≥ 80% of files | 3 of 7 (43%) | **MISS** |
-| Passes ST-01 validation | 100% | 12 of 12 | PASS |
+| Passes ST-01 validation | 100% | 14 of 14 | PASS |
 | Performance budgets on the Nord | met | first chunk 0.37 s, 120 pages 0.30 s, +9.7 MB | PASS |
 
 ## The misses, with what is known
@@ -49,7 +49,8 @@ for the web (F5). The rows it changes are marked **pending**. Numbers are from
 1. **MMR, Word's layout gives 28 pages, Word saved 20.** The file has 38
    layout marks for a 20-page count, so its own marks contradict its page
    count. Long table rows run over pages and are padded with empty
-   paragraphs. F5 will show which of the two is right.
+   paragraphs. F5 settled it: Word for the web also shows 20 pages, so the
+   marks are wrong and the saved count is right. Our estimate gives 23.
 2. **ASOEM, 13 against 14.** One page short. Its layout marks are incomplete
    (8 marks for 14 pages) and it has 3 sections and text boxes.
 3. **Estimate within 10% on 3 of 7 files.** Mean error is 10% (it was 16%
@@ -57,12 +58,61 @@ for the web (F5). The rows it changes are marked **pending**. Numbers are from
    +15%, ASOEM -14%, dgsa +13%, LA -12%). The long text-heavy files are
    within 3%.
 4. **No tracked-changes file and no Indic file** in the corpus (see above).
+5. **Passage pages (F5).** See the next section. The biggest cause is that
+   Word for the web lays pages out differently from desktop Word.
 
 What this means for listening: pages in a DOCX are a guide for finding your
 place, shown as approximate. A wrong page number never loses or reorders
 text; text and order pass at 100%.
 
+## Word for the web check (F5)
+
+You checked 18 phrases in 7 files. "Saved" is desktop Word's page count in the
+file. "Auto" uses Word's layout marks where the file has them; "Estimate"
+ignores them.
+
+| File | Saved | Web total | Our total | Phrase | Web page | Auto | Estimate |
+|---|---:|---:|---:|---|---:|---:|---:|
+| DfE template | 10 | 11 | 10 | "If you're copying and pasting" | 3 | 4 | 4 |
+| | | | | "Headings are signposts" | 4 | 5 | 5 |
+| | | | | "Label every column and row" | 7 | 8 | 8 |
+| ASOEM | 14 | 14 | 13 | "The Aviation Safe Operating Environment Manual" | 1 | 2 | 2 |
+| dgsa | 16 | 16 | 16 | "Please provide a brief summary" | 3 | **3** | 3 |
+| | | | | "Is there any maintenance" | 9 | **9** | 8 |
+| | | | | "Signature of responsible person" | 13 | **13** | 14 |
+| LA toolkit | 42 | **55** | 42 | "All funding and development" | 12 | 9 | 8 |
+| | | | | "Trained officers provide" | 33 | 22 | 22 |
+| MMR | 20 | 20 | 28 | "Clinical condition or situation" | 7 | 6 | 7 |
+| | | | | "the Green Book" | 7 | 6 | 7 |
+| | | | | "routine varicella (MMRV)" | 17 | 26 | 21 |
+| Climate Change | 166 | 161 | 165 | "both cases, 12 months" | 33 | 32 | 31 |
+| | | | | "When an Operator has made a notification" | 82 | **82** | 81 |
+| | | | | "1,500 MWh of delivered" | 132 | 135 | 134 |
+| Work capability | 195 | 200 | 191 | "When a person is called to assessment" | 40 | 37 | 37 |
+| | | | | "In Sb and Sc" | 100 | 93 | 95 |
+| | | | | "The claimant is suffering" | 159 | 151 | 151 |
+
+What this shows:
+
+- **Word for the web is a different layout from desktop Word.** On 4 of 7
+  files its total differs from desktop Word's own saved count: 11 against 10,
+  55 against 42, 161 against 166, 200 against 195. So the reference itself
+  moves by up to 31%, and a page-exact gate against it cannot be met by any
+  method that follows desktop Word.
+- **Where the two Words agree on the total** (dgsa, ASOEM, MMR), Word's marks
+  put all 3 dgsa phrases on the exact page. ASOEM is one page early. MMR's
+  marks are wrong (see miss 1).
+- **Our pages are close in proportion.** Scaled to Word for the web's total,
+  most auto pages land within 1 to 3 pages (for example the handbook: 37, 93
+  and 151 of 191 become 39, 97 and 158 of 200, against 40, 100 and 159).
+- **The report's page check was too loose and is fixed.** It scored a passage
+  as on a page when its letters appeared in order anywhere on that page,
+  which almost any full page satisfies. It now looks for the passage's own
+  text. The drafted-page figure fell from 59% to 29% for the same reason.
+  ST-02's PDF report uses the same loose check (a follow-up; PDF pages come
+  from the file itself, so its results are less exposed).
+
 ## For the decision (H3)
 
 The options from the tasks are: tune further, accept, or change the approach.
-This is put to you after F2 and F5, when the pending rows are filled in.
+Your answer is recorded here.

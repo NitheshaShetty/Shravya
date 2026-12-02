@@ -74,19 +74,47 @@ class _Run {
 
   String get allText => blocks.map((b) => b.text).join('\n');
 
-  /// The page holding most of [paragraphs], searching the whole document.
+  /// How many of [paragraphs] start on page [n]: each is looked for by its
+  /// first 40 (then 20) characters. Not `completeness`: a short passage's
+  /// letters are found, in order, in almost any full page, so a page check
+  /// by `completeness` passes on wrong pages (found 2026-12-02, F5).
+  int foundOn(List<String> paragraphs, int n) {
+    final t = pageText(n);
+    return paragraphs.where((p) => findParagraph(p, t) >= 0).length;
+  }
+
+  bool onPage(List<String> paragraphs, int n) =>
+      foundOn(paragraphs, n) == paragraphs.length;
+
+  /// Ranks a page: 2 for each paragraph found whole, 1 for each found only by
+  /// its start (so a repeated opening sentence picks the right copy).
+  int _score(List<String> paragraphs, int n) {
+    final t = pageText(n);
+    final whole = normForScore(t);
+    var s = 0;
+    for (final p in paragraphs) {
+      if (whole.contains(normForScore(p))) {
+        s += 2;
+      } else if (findParagraph(p, t) >= 0) {
+        s += 1;
+      }
+    }
+    return s;
+  }
+
+  /// The first page holding most of [paragraphs], searching the whole
+  /// document.
   int? bestPage(List<String> paragraphs) {
-    final want = paragraphs.join(' ');
     int? best;
-    var bestScore = 0.0;
+    var bestCount = 0;
     for (var p = 1; p <= result.manifest.totals.pages; p++) {
-      final c = completeness(want, pageText(p));
-      if (c > bestScore) {
-        bestScore = c;
+      final c = _score(paragraphs, p);
+      if (c > bestCount) {
+        bestCount = c;
         best = p;
       }
     }
-    return bestScore >= 0.5 ? best : null;
+    return best;
   }
 }
 
@@ -170,8 +198,7 @@ Future<String> _runSet({
       filePaged++;
       if (auto.result.usedWordLayout) {
         final checked = p['checkedInWord'] == true;
-        final ok =
-            completeness(paragraphs.join(' '), auto.pageText(page)) >= 0.9;
+        final ok = auto.onPage(paragraphs, page);
         if (checked) {
           wordPassages++;
           if (ok) onWordPage++;

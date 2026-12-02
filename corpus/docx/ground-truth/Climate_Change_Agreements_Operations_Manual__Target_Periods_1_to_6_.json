@@ -4,7 +4,7 @@
   "script": "latin",
   "wordPages": 166,
   "wordLayout": true,
-  "checkedBy": "Text checked against the LibreOffice rendering (docx-render CI) by Claude, 2026-12-01. Pages are drafted from the file (reported only, spec 6) until checked in Word for the web.",
+  "checkedBy": "Text checked against the LibreOffice rendering (docx-render CI) by Claude, 2026-12-01. Pages are drafted from the file (reported only, spec 6) until checked in Word for the web. Pages of the passages marked checkedInWord, and wordWebPages, read in Word for the web (Print Layout, Ctrl+F) by the user, 2026-12-02.",
   "pages": [
     {
       "page": 24,
@@ -32,6 +32,31 @@
         "If you find an error after the reporting deadline, you may only submit a correction after the start of the new certifica"
       ],
       "checkedInWord": false
+    },
+    {
+      "page": 33,
+      "pageFrom": null,
+      "paragraphs": [
+        "both cases, 12 months of base year performance data, representative of the newly commissioned site, cannot be provided."
+      ],
+      "checkedInWord": true
+    },
+    {
+      "page": 82,
+      "pageFrom": null,
+      "paragraphs": [
+        "When an Operator has made a notification that throughput has decreased during a target period by more than 10% from 2 times the throughput in the base year, the Administrator may adjust the previous target using either method 1 or method 2 below."
+      ],
+      "checkedInWord": true
+    },
+    {
+      "page": 132,
+      "pageFrom": null,
+      "paragraphs": [
+        "1,500 MWh of delivered renewable electricity (which will be treated exactly the same as grid electricity)"
+      ],
+      "checkedInWord": true
     }
-  ]
+  ],
+  "wordWebPages": 161
 }

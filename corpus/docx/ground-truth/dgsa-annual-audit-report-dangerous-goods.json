@@ -4,6 +4,32 @@
   "script": "latin",
   "wordPages": 16,
   "wordLayout": true,
-  "checkedBy": "Text checked against the LibreOffice rendering (docx-render CI) by Claude, 2026-12-01. Pages are drafted from the file (reported only, spec 6) until checked in Word for the web.",
-  "pages": []
+  "checkedBy": "Text checked against the LibreOffice rendering (docx-render CI) by Claude, 2026-12-01. Pages are drafted from the file (reported only, spec 6) until checked in Word for the web. Pages of the passages marked checkedInWord, and wordWebPages, read in Word for the web (Print Layout, Ctrl+F) by the user, 2026-12-02.",
+  "pages": [
+    {
+      "page": 3,
+      "pageFrom": null,
+      "paragraphs": [
+        "Please provide a brief summary of the audit review findings in relation to the undertaking’s adherence to the requirements of Dangerous Goods regulations:"
+      ],
+      "checkedInWord": true
+    },
+    {
+      "page": 9,
+      "pageFrom": null,
+      "paragraphs": [
+        "Is there any maintenance performed by the undertaking on vehicles, packaging, conveyances etc?"
+      ],
+      "checkedInWord": true
+    },
+    {
+      "page": 13,
+      "pageFrom": null,
+      "paragraphs": [
+        "Signature of responsible person (CEO equivalent or nominated person):"
+      ],
+      "checkedInWord": true
+    }
+  ],
+  "wordWebPages": 16
 }

@@ -4,7 +4,7 @@
   "script": "latin",
   "wordPages": 14,
   "wordLayout": true,
-  "checkedBy": "Text checked against the LibreOffice rendering (docx-render CI) by Claude, 2026-12-01. Pages are drafted from the file (reported only, spec 6) until checked in Word for the web.",
+  "checkedBy": "Text checked against the LibreOffice rendering (docx-render CI) by Claude, 2026-12-01. Pages are drafted from the file (reported only, spec 6) until checked in Word for the web. Pages of the passages marked checkedInWord, and wordWebPages, read in Word for the web (Print Layout, Ctrl+F) by the user, 2026-12-02.",
   "pages": [
     {
       "page": 2,
@@ -35,6 +35,15 @@
         "Manual of ►Aircraft ◄Post-Crash Management ►(MAPCM)"
       ],
       "checkedInWord": false
+    },
+    {
+      "page": 1,
+      "pageFrom": null,
+      "paragraphs": [
+        "The Aviation Safe Operating Environment Manual (ASOEM) aims to provide Aviation Duty Holders (ADHs), Accountable Managers (Military Flying) (AM(MF)) and Heads of Establishment (HoEs) at relevant tiers of establishment, a tool to utilize in assessing that a Safe Operating Environment (SOE) is being"
+      ],
+      "checkedInWord": true
     }
-  ]
+  ],
+  "wordWebPages": 14
 }

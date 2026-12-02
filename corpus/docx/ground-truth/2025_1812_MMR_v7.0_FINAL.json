@@ -4,7 +4,7 @@
   "script": "latin",
   "wordPages": 20,
   "wordLayout": true,
-  "checkedBy": "Text checked against the LibreOffice rendering (docx-render CI) by Claude, 2026-12-01. Pages are drafted from the file (reported only, spec 6) until checked in Word for the web.",
+  "checkedBy": "Text checked against the LibreOffice rendering (docx-render CI) by Claude, 2026-12-01. Pages are drafted from the file (reported only, spec 6) until checked in Word for the web. Pages of the passages marked checkedInWord, and wordWebPages, read in Word for the web (Print Layout, Ctrl+F) by the user, 2026-12-02.",
   "pages": [
     {
       "page": 1,
@@ -35,6 +35,31 @@
         "Score through unused rows in the list of practitioners to prevent practitioner additions post managerial authorisation."
       ],
       "checkedInWord": false
+    },
+    {
+      "page": 7,
+      "pageFrom": null,
+      "paragraphs": [
+        "Clinical condition or situation to which this PGD applies"
+      ],
+      "checkedInWord": true
+    },
+    {
+      "page": 7,
+      "pageFrom": null,
+      "paragraphs": [
+        "Immunisation Against Infectious Disease: the Green Book. Note: the appendix provides an overview of the scope of this and the MMRV PGD."
+      ],
+      "checkedInWord": true
+    },
+    {
+      "page": 17,
+      "pageFrom": null,
+      "paragraphs": [
+        "Introduction of a routine varicella (MMRV) vaccination programme (NHS system letter), published 31 October 2025"
+      ],
+      "checkedInWord": true
     }
-  ]
+  ],
+  "wordWebPages": 20
 }
