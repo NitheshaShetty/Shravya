@@ -125,7 +125,87 @@ void main() {
         ],
       );
       expect(r.headingLevels, {b[0].id: 0, b[1].id: 1, b[7].id: 2});
-      expect(r.manifest.hasSections, isFalse);
+      // Since ST-05, Heading 1 and 2 are sections; Title is not.
+      expect(r.manifest.hasSections, isTrue);
+      expect(
+        [for (final s in r.manifest.sections) s.title],
+        ['Scope', 'Details'],
+      );
+    });
+
+    group('ST-05: sections from Heading 1 to 3', () {
+      test('Title is not a section; Heading 1 to 3 are; Heading 4 is inside '
+          'its level-3 parent', () async {
+        final (r, sink) = await extractDocx(
+          buildDocx(
+            p('A report', style: 'Title') +
+                p('Intro text.') +
+                p('One', style: 'Heading1') +
+                p('Body one.') +
+                p('One point one', style: 'Heading2') +
+                p('One point one point one', style: 'Heading3') +
+                p('Too deep', style: 'Heading4') +
+                p('Body deep.') +
+                p('Two', style: 'Heading1') +
+                p('Body two.'),
+          ),
+        );
+        final s = r.manifest.sections;
+        expect(
+          [for (final x in s) (x.title, x.level, x.parent)],
+          [
+            ('One', 1, null),
+            ('One point one', 2, 's1'),
+            ('One point one point one', 3, 's2'),
+            ('Two', 1, null),
+          ],
+        );
+        expect(r.manifest.totals.sections, 4);
+        expect(r.sectionSource, SectionSource.styles);
+        final section = {for (final b in blocks(sink)) b.text: b.section};
+        expect(section['A report'], isNull);
+        expect(section['Intro text.'], isNull);
+        expect(section['Body one.'], 's1');
+        expect(section['Too deep'], 's3');
+        expect(section['Body deep.'], 's3');
+        expect(section['Body two.'], 's4');
+        final start = blocks(sink).firstWhere((b) => b.text == 'Two');
+        expect(s.last.startBlock, start.id);
+        expect(start.kind, BlockKind.heading);
+      });
+
+      test('Heading 1 then Heading 3 gives level 2', () async {
+        final (r, _) = await extractDocx(
+          buildDocx(
+            p('Top', style: 'Heading1') + p('Skipped', style: 'Heading3'),
+          ),
+        );
+        expect([for (final s in r.manifest.sections) s.level], [1, 2]);
+      });
+
+      test('no heading styles: no sections', () async {
+        final (r, sink) = await extractDocx(
+          buildDocx(p('Only a title', style: 'Title') + p('Plain text.')),
+        );
+        expect(r.manifest.hasSections, isFalse);
+        expect(r.manifest.sections, isEmpty);
+        expect(r.manifest.totals.sections, 0);
+        expect(r.sectionSource, SectionSource.none);
+        expect(blocks(sink).every((b) => b.section == null), isTrue);
+      });
+
+      test('sections over many pages and chunks', () async {
+        final body = [
+          for (var i = 1; i <= 45; i++)
+            p('Chapter $i', style: 'Heading1', pageBreakBefore: i > 1) +
+                p('Text of chapter $i.'),
+        ].join();
+        final (r, sink) = await extractDocx(buildDocx(body));
+        expect(r.manifest.totals.sections, 45);
+        for (final b in blocks(sink)) {
+          expect(b.section, 's${b.page}');
+        }
+      });
     });
 
     test('AC4: every explicit break starts a new page', () async {

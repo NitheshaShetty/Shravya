@@ -33,8 +33,9 @@ PDF code can't be tested on this PC (no C++ build tools for PDFium). Its tests r
 
 ## B. DOCX (plan 4.5)
 
-- [ ] **B1. Mark Heading 1 to 3.** Build the manifest from the tracker. Version 0.2.0.
+- [x] **B1. Mark Heading 1 to 3.** Build the manifest from the tracker. Version 0.2.0.
   - **Check:** builder fixtures: Title not a section; Heading 1, 2, 3 at levels 1 to 3; Heading 4 inside its level-3 parent; Heading 1 then Heading 3 gives level 2; a document with no headings has `hasSections: false`. Every block's `section` checked. All existing DOCX tests pass.
+  - **Done 2026-12-02:** marks in the DOCX paginator's `_put` (only the first part of a split heading). `DocxExtractionResult.sectionSource`. 4 new tests; ST-03's AC3 test now expects sections. 126 tests. Corpus: all 14 files validate; from 0 sections (Blood) to 247 (SCM). The Google Docs copy of the handbook has 1 section against 88 in Word's: Google turned the custom heading styles into plain formatting, so this is the file, not the extractor.
 
 ## C. TXT (plan 4.6)
 

@@ -227,15 +227,32 @@ class Paginator {
     required double height,
     required bool keepNext,
   }) {
+    // Heading 1 to 3 start a section (ST-05 spec 4.4); only the first part
+    // of a heading split over pages carries the mark.
+    final level = b.headingLevel;
+    final starts =
+        level != null && level >= 1 && level <= 3 && !identical(b, _lastMarked);
+    if (starts) _lastMarked = b;
     _page.add(
       _Placed(
-        PendingBlock(b.kind, text, continues: continues, extra: b.headingLevel),
+        PendingBlock(
+          b.kind,
+          text,
+          continues: continues,
+          extra: b.headingLevel,
+          startsSection: starts
+              ? SectionStart(normalizeBlockText(b.text).text, level)
+              : null,
+        ),
         height,
         keepNext: keepNext,
       ),
     );
     _used += height;
   }
+
+  /// The last heading block given a section mark.
+  DocBlock? _lastMarked;
 
   /// A new page because the current one is full. Headings (keep with next)
   /// at the bottom move along with what follows them.

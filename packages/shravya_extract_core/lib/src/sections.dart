@@ -18,6 +18,24 @@ class SectionStart {
   final int level;
 }
 
+/// How a document's sections were found (ST-05 plan 4.7).
+enum SectionSource {
+  /// The PDF's own outline (bookmarks).
+  outline,
+
+  /// PDF heading detection from font size, weight and numbering.
+  detected,
+
+  /// DOCX Heading 1 to 3 styles.
+  styles,
+
+  /// TXT chapter lines.
+  chapterLines,
+
+  /// No sections found: `hasSections: false`.
+  none,
+}
+
 /// Longest section title kept (ST-05 spec 4.1).
 const maxSectionTitle = 120;
 

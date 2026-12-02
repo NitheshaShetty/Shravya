@@ -17,7 +17,7 @@ import 'styles.dart';
 /// Name and version recorded in every manifest (spec 4.5). Bump the version
 /// whenever extraction output changes, so stored maps can be regenerated.
 const docxExtractorName = 'shravya-docx';
-const docxExtractorVersion = '0.1.1';
+const docxExtractorVersion = '0.2.0';
 
 /// Word's marks are checked against Word's saved page count only up to this
 /// many saved pages: the check lays the file out twice, and longer files
@@ -32,6 +32,7 @@ class DocxExtractionResult extends ExtractionResult {
     required this.headingLevels,
     required this.counts,
     required this.usedWordLayout,
+    required this.sectionSource,
   });
 
   /// Block ID to heading level (0 Title, 1 to 9 Heading 1 to 9), for ST-05.
@@ -42,6 +43,9 @@ class DocxExtractionResult extends ExtractionResult {
 
   /// True when pages follow Word's last layout; false when estimated.
   final bool usedWordLayout;
+
+  /// `styles` when Heading 1 to 3 gave sections, else `none` (ST-05).
+  final SectionSource sectionSource;
 }
 
 /// Extracts a Word document on the device (ST-03).
@@ -193,10 +197,14 @@ class DocxExtractor implements Extractor {
         createdAt: manifestTimestamp((clock ?? DateTime.now)().toUtc()),
         pageKind: PageKind.approximate,
         chunkPages: options.chunkPages,
-        totals: Totals(pages: n, sections: 0, words: run.words),
-        hasSections: false,
+        totals: Totals(
+          pages: n,
+          sections: run.sections.length,
+          words: run.words,
+        ),
+        hasSections: run.sections.isNotEmpty,
         pages: run.pageInfos,
-        sections: const [],
+        sections: run.sections,
       );
 
       if (options.validateOutput) {
@@ -225,6 +233,9 @@ class DocxExtractor implements Extractor {
         headingLevels: levels,
         counts: counts,
         usedWordLayout: useRendered,
+        sectionSource: run.sections.isEmpty
+            ? SectionSource.none
+            : SectionSource.styles,
       );
     } on ExtractionException {
       await sink.abort();
