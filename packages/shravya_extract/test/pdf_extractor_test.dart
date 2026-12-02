@@ -155,6 +155,73 @@ void main() {
     });
   });
 
+  group('ST-05: sections', () {
+    test(
+      'a usable outline gives sections at depth 1 to 3, on their pages',
+      () async {
+        final (r, sink) = await run(await fx.withOutline());
+        expect(r.sectionSource, SectionSource.outline);
+        expect(
+          [
+            for (final s in r.manifest.sections)
+              (s.title, s.level, s.startPage, s.parent),
+          ],
+          [
+            ('1 Introduction', 1, 2, null),
+            ('1.1 Scope', 2, 2, 's1'),
+            ('1.1.1 Detail', 3, 3, 's2'),
+            ('2 Methods', 1, 4, null),
+          ],
+        );
+        final b = blocks(sink);
+        expect(b.first.section, isNull); // the cover, before any section
+        final intro = b.firstWhere((x) => x.text == '1 Introduction');
+        expect(intro.kind, BlockKind.heading);
+        expect(r.manifest.sections.first.startBlock, intro.id);
+        // "Too deep" (depth 4) is no section; its text is inside 1.1.1.
+        expect(b.firstWhere((x) => x.text == 'Too deep').section, 's3');
+        expect(b.last.section, 's4');
+      },
+    );
+
+    test('without an outline, headings are detected; the running header '
+        'and page numbers are not', () async {
+      final (r, sink) = await run(await fx.headingsNoOutline(25));
+      expect(r.sectionSource, SectionSource.detected);
+      expect(
+        [for (final s in r.manifest.sections) (s.title, s.startPage)],
+        [
+          ('Part 1 Findings', 1),
+          ('Part 2 Findings', 6),
+          ('Part 3 Findings', 11),
+          ('Part 4 Findings', 16),
+          ('Part 5 Findings', 21),
+        ],
+      );
+      for (final b in blocks(sink)) {
+        if (b.text == 'A Study of Things') {
+          expect(b.kind, isNot(BlockKind.heading));
+        }
+        // Every block from page 1 on is in the section of its part.
+        expect(b.section, 's${((b.page - 1) ~/ 5) + 1}');
+      }
+    });
+
+    test('a one-entry outline is not used; detection runs', () async {
+      final (r, _) = await run(await fx.oneEntryOutline());
+      expect(r.sectionSource, SectionSource.detected);
+      expect(r.manifest.sections.map((s) => s.title), ['Cover', 'Background']);
+    });
+
+    test('plain body text: no sections', () async {
+      final (r, sink) = await run(await fx.numberedPages(30));
+      expect(r.sectionSource, SectionSource.none);
+      expect(r.manifest.hasSections, isFalse);
+      expect(r.manifest.totals.sections, 0);
+      expect(blocks(sink).every((b) => b.section == null), isTrue);
+    });
+  });
+
   group('AC10: every error code', () {
     Future<void> expectError(
       String path,

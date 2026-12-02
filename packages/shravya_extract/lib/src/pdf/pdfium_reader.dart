@@ -4,6 +4,8 @@ import 'dart:typed_data';
 import 'package:ffi/ffi.dart';
 import 'package:meta/meta.dart';
 import 'package:pdfium_dart/pdfium_dart.dart';
+import 'package:shravya_extract_core/shravya_extract_core.dart'
+    show OutlineEntry;
 
 /// An axis-aligned box in display coordinates: points, origin at the top-left
 /// of the page as a viewer shows it, y growing downwards.
@@ -242,6 +244,39 @@ class PdfiumReader {
     } finally {
       malloc.free(cTag);
     }
+  }
+
+  /// The outline (bookmarks) to depth [maxDepth], in order (ST-05 plan 4.3).
+  /// Each entry's page is its destination's, or its GoTo action's; -1 when
+  /// it has none. At most [maxEntries] entries; a bookmark seen twice (a
+  /// loop in a broken file) ends that branch.
+  List<OutlineEntry> outline({int maxDepth = 3, int maxEntries = 5000}) {
+    _checkOpen();
+    final p = _pdfium;
+    final out = <OutlineEntry>[];
+    final seen = <int>{};
+    void walk(FPDF_BOOKMARK parent, int depth) {
+      var b = p.FPDFBookmark_GetFirstChild(_doc, parent);
+      while (b != nullptr && out.length < maxEntries && seen.add(b.address)) {
+        final title =
+            _readUtf16((buf, len) => p.FPDFBookmark_GetTitle(b, buf, len)) ??
+            '';
+        var dest = p.FPDFBookmark_GetDest(_doc, b);
+        if (dest == nullptr) {
+          final action = p.FPDFBookmark_GetAction(b);
+          if (action != nullptr) dest = p.FPDFAction_GetDest(_doc, action);
+        }
+        final page = dest == nullptr
+            ? -1
+            : p.FPDFDest_GetDestPageIndex(_doc, dest);
+        out.add(OutlineEntry(title.trim(), depth, page));
+        if (depth < maxDepth) walk(b, depth + 1);
+        b = p.FPDFBookmark_GetNextSibling(_doc, b);
+      }
+    }
+
+    walk(nullptr, 1);
+    return out;
   }
 
   /// Reads page [pageIndex] (0-based): characters with attributes, size,

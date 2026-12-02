@@ -52,12 +52,16 @@ PDF code can't be tested on this PC (no C++ build tools for PDFium). Its tests r
 
 - [ ] **D1. Read the outline** (`pdf/lib/src/pdf/outline.dart`): depth 1 to 3, target pages through `GetDest` or the action's destination; drop entries outside the document, out of order, or duplicated; usable at 2 or more.
   - **Check (CI):** a test PDF with a 3-level outline, made in CI with qpdf or the fixture builder; a one-entry outline is not usable.
+  - **Written 2026-12-02:** `PdfiumReader.outline()` (depth 3, loop guard, at most 5,000 entries). The kept-entries rules are in core `OutlineMarker` (tested locally). PDF fixture `withOutline` (made with the `pdf` package's `Outline` widget). Waiting for CI.
 - [ ] **D2. Outline matching.** Mark the block on each entry's page that best matches its title (make it `heading`), else the page's first text block; an entry on a page with no text waits for the next page with text.
   - **Check (CI):** corpus PDFs with outlines: every entry at depth 1 to 3 becomes a section on its target page.
+  - **Written 2026-12-02:** `OutlineMarker.marksFor` in core, 3 local tests; PDF test with the fixture. Waiting for CI.
 - [ ] **D3. Heading detection.** The learning step over the first 20 pages (body style, running text, size ranks), then per-page classification; the rules of plan 4.4.
   - **Check (local):** unit tests on synthetic blocks, written so they need no PDFium (the detector takes plain block facts: text, size, weight, box, kind, page height). **(CI):** corpus papers and slides.
+  - **Written 2026-12-02:** `HeadingDetector` in core (moved from the PDF package so it tests locally: the PDF package's tests need PDFium), 7 local tests. PDF fixtures `headingsNoOutline(25)` and `oneEntryOutline`. Waiting for CI.
 - [ ] **D4. Manifest from the tracker, version 0.9.0, report field.** ST-02's text must not change.
   - **Check (CI):** all PDF tests pass on Linux and macOS; the PDF corpus report's text scores are the same as before; the macOS comparison job is green.
+  - **Written 2026-12-02:** `_SectionMarks` in the PDF extractor; version 0.9.0; `sectionSource`, `sectionsFailed`. The PDF package analyzes cleanly. Waiting for CI.
 
 ## E. Corpus (spec 6, plan 6)
 

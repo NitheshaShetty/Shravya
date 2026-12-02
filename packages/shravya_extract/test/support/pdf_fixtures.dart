@@ -174,6 +174,107 @@ class PdfFixtures {
     return _save('paragraph-across-pages.pdf', await doc.save());
   }
 
+  /// A body paragraph long enough to set the body style.
+  static pw.Widget _bodyText(String s) => pw.Text(
+    '$s ${'This sentence is ordinary body text for the fixture. ' * 6}',
+    style: const pw.TextStyle(fontSize: 11),
+  );
+
+  static pw.Widget _heading(String title, {int? outlineLevel}) {
+    final text = pw.Text(
+      title,
+      style: pw.TextStyle(fontSize: 18, fontWeight: pw.FontWeight.bold),
+    );
+    return outlineLevel == null
+        ? text
+        : pw.Outline(
+            name: title,
+            title: title,
+            level: outlineLevel,
+            child: text,
+          );
+  }
+
+  /// ST-05: five pages with an outline. Page 1 is a cover (not in the
+  /// outline); "1 Introduction" (depth 1) and "1.1 Scope" (depth 2) on page
+  /// 2; "1.1.1 Detail" (depth 3) on page 3, with "Too deep" (depth 4) under
+  /// it; "2 Methods" (depth 1) on page 4.
+  Future<String> withOutline() async {
+    final doc = pw.Document();
+    void add(List<pw.Widget> children) => doc.addPage(
+      pw.Page(
+        build: (_) => pw.Column(
+          crossAxisAlignment: pw.CrossAxisAlignment.start,
+          children: children,
+        ),
+      ),
+    );
+    add([_bodyText('Cover page.')]);
+    add([
+      _heading('1 Introduction', outlineLevel: 0),
+      _bodyText('Intro.'),
+      _heading('1.1 Scope', outlineLevel: 1),
+      _bodyText('Scope.'),
+    ]);
+    add([
+      _heading('1.1.1 Detail', outlineLevel: 2),
+      _bodyText('Detail.'),
+      _heading('Too deep', outlineLevel: 3),
+      _bodyText('Deep.'),
+    ]);
+    add([_heading('2 Methods', outlineLevel: 0), _bodyText('Methods.')]);
+    add([_bodyText('More methods.')]);
+    return _save('with-outline.pdf', await doc.save());
+  }
+
+  /// ST-05: [pages] pages without an outline, each with a running header
+  /// and a page number; a bold 18-point heading "Part n" every 5 pages.
+  Future<String> headingsNoOutline(int pages) async {
+    final doc = pw.Document();
+    for (var i = 1; i <= pages; i++) {
+      doc.addPage(
+        pw.Page(
+          build: (_) => pw.Column(
+            crossAxisAlignment: pw.CrossAxisAlignment.start,
+            children: [
+              pw.Text(
+                'A Study of Things',
+                style: const pw.TextStyle(fontSize: 8),
+              ),
+              pw.SizedBox(height: 40),
+              if (i % 5 == 1) _heading('Part ${(i ~/ 5) + 1} Findings'),
+              _bodyText('Page $i text.'),
+              pw.Spacer(),
+              pw.Center(
+                child: pw.Text('$i', style: const pw.TextStyle(fontSize: 8)),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
+    return _save('headings-$pages.pdf', await doc.save());
+  }
+
+  /// ST-05: an outline with a single entry (not usable), and real headings.
+  Future<String> oneEntryOutline() async {
+    final doc = pw.Document();
+    doc.addPage(
+      pw.Page(
+        build: (_) => pw.Column(
+          crossAxisAlignment: pw.CrossAxisAlignment.start,
+          children: [
+            _heading('Cover', outlineLevel: 0),
+            _bodyText('First.'),
+            _heading('Background'),
+            _bodyText('Second.'),
+          ],
+        ),
+      ),
+    );
+    return _save('one-entry-outline.pdf', await doc.save());
+  }
+
   Future<String> notAPdf() =>
       _save('not-a-pdf.pdf', 'hello, not a pdf'.codeUnits);
 
