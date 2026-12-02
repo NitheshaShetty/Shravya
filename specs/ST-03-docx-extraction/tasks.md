@@ -136,6 +136,7 @@ ST-02 must behave exactly as before. No DOCX code lands until A5 passes.
 ## G. Performance on devices
 
   - **Done 2026-12-01:** `tool/corpus_report.dart` writes `corpus/results/docx-report.md`; `--drafts OUT.md` scores unchecked drafts.
+  - **Fixed 2026-12-02:** the report was not actually run in CI. Added the `docx-corpus` job to `extract.yml` (artifact `docx-corpus-report`); `corpus/docx/**` now triggers the workflow.
 - [x] **G1. Bench app.** Add DOCX files to `tools/extract_bench`: the generated 120-page DOCX plus 3 corpus files, including the longest. Add a format column. The JSON line stays `SHRAVYA_BENCH`.
   - **Done 2026-12-01:** `fixture-120-pages.docx` (committed, made by `tool/make_bench_fixture.dart`; 120 Word pages, 6 chunks) plus `LA_Self_Assessment_Tool` (tables), `Climate_Change_Agreements...` (166 pages) and the work capability handbook (195 pages, the longest). A DOCX isolate runs beside the PDF one; each JSON file entry has `format`. On the PC the fixture extracts in about 0.7 s.
 - [ ] **G2. Run on the OnePlus Nord 5G. (you)** Release build, 3 runs each, record the median. Use the GitHub pre-release route if you have no PC with you.
@@ -155,7 +156,8 @@ ST-02 must behave exactly as before. No DOCX code lands until A5 passes.
 
 ## I. Finish
 
-- [ ] **I1. READMEs.** Write `core/README.md` and `docx/README.md`, and update the `pdf/` README for the split.
+- [x] **I1. READMEs.** Write `core/README.md` and `docx/README.md`, and update the `pdf/` README for the split.
+  - **Done 2026-12-02:** `shravya_extract_core/README.md` and `shravya_extract_docx/README.md` written; the PDF README points to the core and the DOCX bench.
 - [ ] **I2. Full CI run.** Format, analyze and test in all three packages, both corpus reports, and the comparison job.
   - **Check:** all green, including Windows.
 - [ ] **I3. Verify against spec section 8**, criteria 1 to 11, with evidence, in `verification.md`.

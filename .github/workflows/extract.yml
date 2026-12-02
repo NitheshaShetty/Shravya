@@ -8,6 +8,7 @@ on:
       - "packages/shravya_extract_docx/**"
       - "packages/shravya_contracts/**"
       - "corpus/pdf/**"
+      - "corpus/docx/**"
       - "corpus/results/**"
       - ".github/workflows/extract.yml"
   pull_request:
@@ -17,6 +18,7 @@ on:
       - "packages/shravya_extract_docx/**"
       - "packages/shravya_contracts/**"
       - "corpus/pdf/**"
+      - "corpus/docx/**"
       - "corpus/results/**"
       - ".github/workflows/extract.yml"
 
@@ -166,6 +168,26 @@ jobs:
         with:
           name: corpus-extracted-${{ matrix.os }}
           path: ${{ github.workspace }}/corpus/results/extracted/
+
+  docx-corpus:
+    # DOCX quality report over the corpus (ST-03 spec section 6, task F6).
+    # Each file runs in `auto` and `estimateOnly` mode. Reports only: the
+    # thresholds are judged in tasks H2 and H3, not here.
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/shravya_extract_docx
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: "3.14.0"
+      - run: dart pub get
+      - run: dart run tool/corpus_report.dart
+      - uses: actions/upload-artifact@v4
+        with:
+          name: docx-corpus-report
+          path: ${{ github.workspace }}/corpus/results/docx-report.md
 
   macos:
     # Everything that runs on macOS, standing in for iOS until a real iPhone

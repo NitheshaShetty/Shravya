@@ -15,6 +15,12 @@ with blocks in reading order, page labels and headings.
 
 Spec, plan and tasks: `specs/ST-02-pdf-extraction/`.
 
+The `Extractor` interface, `IsolateExtractor`, chunking and the text helpers
+live in `shravya_extract_core` (split out in ST-03) and are shared with the
+DOCX extractor, `shravya_extract_docx`. This package re-exports the core, so
+importing `package:shravya_extract/shravya_extract.dart` still gives you
+everything below.
+
 ## Interface
 
 ```dart
@@ -34,7 +40,8 @@ abstract interface class Extractor {
   is called and an `ExtractionException` is thrown.
 - Error codes are in `ExtractionErrors`: `pdf.encrypted`, `pdf.corrupted`,
   `pdf.unsupported`, `pdf.tooLarge`, `extract.cancelled`, and
-  `extract.internal` for bugs.
+  `extract.internal` for bugs. (The `docx.*` codes there belong to the DOCX
+  extractor.)
 - `ExtractionResult.report` gives the count of unmapped characters, pages
   without text, `likelyScanned` and the elapsed time.
 - Progress is reported once per page. A cancel is seen within 1 second.
@@ -111,7 +118,7 @@ dart run tool/corpus_report.dart
 
 ## Benchmark on a phone
 
-`tools/extract_bench` is a Flutter app that runs this extractor on 6 PDFs in a
-release build. It measures time to the first chunk, total time and peak
+`tools/extract_bench` is a Flutter app that runs this extractor on 6 PDFs (and
+the DOCX extractor on 4 DOCX files) in a release build. It measures time to the first chunk, total time and peak
 memory, as the median of 3 runs. See `tools/extract_bench/README.md`.
 Results go in `corpus/results/performance.md`.
