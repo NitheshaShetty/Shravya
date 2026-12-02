@@ -48,16 +48,18 @@ ST-02 must behave exactly as before. No DOCX code lands until A5 passes.
 
 - [x] **B1. Scaffold `docx/`.** A pure-Dart package depending on `core/`, `shravya_contracts`, `archive` ^4.7.1, `xml` ^7.1.0. CI job `docx` on Linux, macOS and Windows: format, analyze, test.
   - **Done 2026-12-01:** CI job `docx` on Linux, macOS and Windows.
-- [ ] **B2. Test DOCX builder.** (Builder written and used by every test; your one-time LibreOffice check is pending.) Write `docx/test/support/docx_builder.dart`. It writes minimal valid DOCX files from a small Dart description: paragraphs with styles, runs (bold, hidden), lists, tables (gridSpan, vMerge, nesting), page and section breaks, rendered breaks, text boxes (`mc:AlternateContent` with Choice and Fallback), tracked changes, fields, footnote references, images, core and app properties.
+- [x] **B2. Test DOCX builder.** (Builder written and used by every test; your one-time LibreOffice check is pending.) Write `docx/test/support/docx_builder.dart`. It writes minimal valid DOCX files from a small Dart description: paragraphs with styles, runs (bold, hidden), lists, tables (gridSpan, vMerge, nesting), page and section breaks, rendered breaks, text boxes (`mc:AlternateContent` with Choice and Fallback), tracked changes, fields, footnote references, images, core and app properties.
   - **Check:** a built file opens in LibreOffice (you check once), and `archive` and `xml` read it back.
+  - **Done 2026-12-02 (in CI, not by hand):** `tool/make_builder_sample.dart` writes a file with every builder feature, and the `docx-fixtures` workflow opens it in LibreOffice. LibreOffice first refused it: a footnote reference without a footnotes part. Word and our extractor accept that, LibreOffice does not. The builder now writes the footnotes, endnotes or comments part when the body refers to one. All text then comes through; LibreOffice recalculates the DATE field and clips the builder's size-less text box (expected, the extractor reads both from the XML).
 - [x] **B3. `package_reader.dart`** (plan 4.1). Size check; first-bytes sniffing (ZIP, OLE with `EncryptedPackage` or `WordDocument`, other); main part found through `[Content_Types].xml`; Strict Open XML detection; zip-bomb limits (256 MB total, 100x ratio); reading one part at a time.
   - **Check:** one test per error:
     - `docx.corrupted`: a truncated ZIP, a ZIP without `document.xml`, and random bytes.
     - `docx.unsupported`: an OLE file with a `WordDocument` stream, and a Strict Open XML file.
     - `docx.tooLarge`: a generated zip bomb, and a file over the byte limit.
   - **Done 2026-12-01:** The main part is read once, in full and within the limits, and kept: stopping a part's decompression part-way (as the Strict check first did) breaks later reads of it. The zip-bomb cap is detected by a flag, because the inflater wraps our exception as "bad data".
-- [ ] **B4. Encrypted fixture.** (Pending, you: no LibreOffice on this PC. A synthetic OLE file with an `EncryptedPackage` stream covers the code path meanwhile.) Make a password-protected DOCX once with LibreOffice (Save As, "Save with password") and commit it under `docx/test/fixtures/`.
+- [x] **B4. Encrypted fixture.** (Pending, you: no LibreOffice on this PC. A synthetic OLE file with an `EncryptedPackage` stream covers the code path meanwhile.) Make a password-protected DOCX once with LibreOffice (Save As, "Save with password") and commit it under `docx/test/fixtures/`.
   - **Check:** it gives `docx.encrypted`.
+  - **Done 2026-12-02 (in CI):** the `docx-fixtures` workflow saves the builder sample with a password through LibreOffice (UNO), checks it reopens only with the password, and checks it is OLE with an `EncryptedPackage` stream. Committed as `test/fixtures/password-protected.docx` (password `shravya`); its test gives `docx.encrypted`. 119 tests.
 
 ## C. Styles, numbering and the body
 

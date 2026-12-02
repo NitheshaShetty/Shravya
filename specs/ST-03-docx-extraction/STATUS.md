@@ -5,7 +5,7 @@ Spec, plan and tasks are approved. Read `tasks.md` for the ticked state and date
 ## Done
 
 - **A:** shared code split into `packages/shravya_extract_core`. ST-02 output is byte-for-byte unchanged. The iOS bench build has not got a CI runner yet, so re-run `bench-ios` by hand.
-- **B to E:** DOCX extractor in `packages/shravya_extract_docx`, with 118 tests passing locally and in CI (Linux, Windows; macOS in the combined job).
+- **B to E:** DOCX extractor in `packages/shravya_extract_docx`, with 119 tests passing locally and in CI (Linux, Windows; macOS in the combined job).
 - **F1:** 10 Word-saved GOV.UK files (Open Government Licence) in `corpus/docx`, recorded in `SOURCES.md`.
 - **F3:** 2 LibreOffice-saved files, made in CI by the `docx-libreoffice` workflow.
 - **F4 and F6:** draft tool and corpus report (`tool/draft_ground_truth.dart`, `tool/corpus_report.dart`). The report is in `corpus/results/docx-report.md`.
@@ -25,4 +25,6 @@ Spec, plan and tasks are approved. Read `tasks.md` for the ticked state and date
 4. **H2 and H3.** Compare against spec 6, then the user decides. Misses to put to them:
    - Word-layout totals: MMR 28 against 20 (its own marks contradict its page count), ASOEM 13 against 14.
    - Estimate: 4 of 9 files within 10%.
-5. **I.** READMEs (core, docx, and the PDF README updated for the split), full CI run, verification against spec 8, close out.
+5. **I.** I1 (READMEs) done 2026-12-02. Left: I2 full CI run, I3 verification against spec 8, I4 close out.
+
+Also done 2026-12-02: B2 and B4 in CI (`docx-fixtures` workflow), and a draft of H2 in `spec6-comparison.md` with the F2 and F5 rows pending.

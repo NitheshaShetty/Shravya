@@ -247,6 +247,16 @@ void main() {
       return expectCode(ole, ExtractionErrors.docxEncrypted);
     });
 
+    // A real password-protected file, saved by LibreOffice in CI
+    // (docx-fixtures workflow, task B4). The password is "shravya".
+    test(
+      'docx.encrypted (real file saved with a password by LibreOffice)',
+      () => expectCode(
+        File('test/fixtures/password-protected.docx').readAsBytesSync(),
+        ExtractionErrors.docxEncrypted,
+      ),
+    );
+
     test('docx.unsupported (Strict Open XML)', () {
       return expectCode(
         buildDocx(p('x'), strict: true),
