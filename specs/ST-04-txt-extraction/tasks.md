@@ -49,12 +49,16 @@ DOCX must behave exactly as before. No TXT code lands until A3 passes.
 
 ## C. Pass 1: check the bytes (plan 4.1)
 
-- [ ] **C1. BOM and UTF-16 without a BOM.** `probe.dart` finds UTF-8, UTF-16 LE and UTF-16 BE BOMs, and the UTF-16 pattern in the first 4 KB (`00` or `09` high bytes in over 90% of pairs).
+- [x] **C1. BOM and UTF-16 without a BOM.** `probe.dart` finds UTF-8, UTF-16 LE and UTF-16 BE BOMs, and the UTF-16 pattern in the first 4 KB (`00` or `09` high bytes in over 90% of pairs).
   - **Check:** tests for each BOM, English and Hindi UTF-16 without a BOM in both byte orders, and plain ASCII (which must stay UTF-8).
-- [ ] **C2. UTF-8 check, binary check, Windows-1252 fallback (Q1).** The UTF-8 state machine over the whole file; zero bytes and the control-character rate; Windows-1252 when UTF-8 fails and none of `81 8D 8F 90 9D` appear; otherwise `txt.encoding`.
+  - **Done 2026-12-02:** `Probe` in `probe.dart`. UTF-16 without a BOM also needs at least one `00` high byte, so ASCII full of tabs is not taken for UTF-16.
+- [x] **C2. UTF-8 check, binary check, Windows-1252 fallback (Q1).** The UTF-8 state machine over the whole file; zero bytes and the control-character rate; Windows-1252 when UTF-8 fails and none of `81 8D 8F 90 9D` appear; otherwise `txt.encoding`.
   - **Check:** tests for valid UTF-8, overlong and surrogate sequences (invalid), a Windows-1252 file with `£`, `é` and curly quotes, a bad byte at 3 MB into a file, a PNG and a ZIP (binary), and invalid UTF-8 with `81` (`txt.encoding`).
-- [ ] **C3. Blank-line mode (Q2).** Count text lines and blank lines in the first 64 KB; blank-line mode at 1 blank per 40 text lines or more.
+  - **Done 2026-12-02:** "Many" control characters means more than 1 per 1,000 units plus 2, so a stray escape character in a short file is allowed.
+- [x] **C3. Blank-line mode (Q2).** Count text lines and blank lines in the first 64 KB; blank-line mode at 1 blank per 40 text lines or more.
   - **Check:** tests for wrapped text with blank lines, no blank lines, 1 blank line in 100 lines (line mode), and blank lines holding spaces or tabs.
+  - **Done 2026-12-02:** counted on bytes for 8-bit encodings and on code units for UTF-16; `
+` counts once. 16 tests for group C.
 
 ## D. Pass 2: lines and paragraphs (plan 4.2, 4.3)
 
