@@ -1,4 +1,4 @@
-# Extraction performance (ST-02 and ST-03, tasks G2 to G5)
+# Extraction performance (ST-02, ST-03 and ST-04)
 
 Measured with `tools/extract_bench`: release build, extractor 0.8.0, 6 PDFs,
 3 runs each, median shown. Budgets from spec 4.6:
@@ -144,3 +144,42 @@ saved pages. Run on 2026-12-02 from the release APK built at commit `5f9279c`
 
 Not run for DOCX (decided 2026-12-02). The Pixel is recorded only, not
 gated, and the Nord met every DOCX budget by a wide margin.
+
+## TXT (ST-04 task H)
+
+Same bench app and method, now also running the TXT extractor
+(`shravya-txt 0.1.0`) in its own background isolate. Release APK built at
+commit `fd8e4ec` (temporary pre-release `bench-st04-h2`), read from the
+screen (`bench-nord-txt.jpg`). The two generated files are written on the
+phone. The 49 MB file runs with the page limit raised to 30,000, to time
+the largest allowed file size; with the normal limit of 2,000 pages it is
+refused with `txt.tooLarge`.
+
+| Measure | Budget (ST-04 spec 4.5) |
+|---|---|
+| First 20 pages ready | ≤ 1 s |
+| 500,000-word TXT, whole document | ≤ 10 s |
+| Peak extra memory, any TXT up to 50 MB | ≤ 150 MB |
+
+### OnePlus Nord 5G (reference phone, Android 12)
+
+Run on 2026-12-02.
+
+| TXT | Pages | First chunk | Total | Peak extra memory |
+|---|---:|---:|---:|---:|
+| generated, 500,000 words | 1,323 | 0.12 s | 2.06 s | 5.3 MB |
+| Moby Dick (`pg2701.txt`, 1.2 MB) | 549 | 0.10 s | 1.08 s | 2.1 MB |
+| generated, 49 MB (page limit raised) | 26,431 | 1.39 s | 41.5 s | 13.9 MB |
+
+| Budget | Worst on the Nord | Verdict |
+|---|---|---|
+| First chunk ≤ 1 s | 0.12 s on files that can be read; 1.39 s on the 49 MB file | PASS, except the 49 MB file (see below) |
+| 500,000 words ≤ 10 s | 2.06 s | PASS |
+| Peak extra memory ≤ 150 MB | 13.9 MB (49 MB file) | PASS |
+
+- **The 49 MB file:** pass 1 reads all 49 MB before the first chunk, and so
+  does the SHA-256 fingerprint. Together they take about 1.3 s on the Nord.
+  The largest file that fits the 2,000-page limit is about 5 MB, where this
+  costs about 0.1 s.
+- Memory stays small because only the current page is held. The PDF and
+  DOCX cards in the same run are within the earlier ranges.
