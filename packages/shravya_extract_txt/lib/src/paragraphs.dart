@@ -2,6 +2,7 @@
 // it into lines, and turn lines into paragraph events for the paginator.
 // Paragraphs are never held whole: text goes out line by line, so one huge
 // paragraph still uses little memory.
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -32,15 +33,16 @@ class PageBreak extends TextEvent {
 }
 
 /// Reads the file at [path] with pass 1's [probe] decision and calls
-/// [onLine] for each line, without its line break. Calls [onBytes] with the
-/// bytes read so far after each piece, for progress. [piece] is the size of
+/// [onLine] for each line, without its line break. Calls and waits for
+/// [onBytes] with the bytes read so far after each piece, so the caller can
+/// send finished chunks and report progress. [piece] is the size of
 /// each read; tests use small pieces.
 Future<void> readLines(
   String path,
   ProbeResult probe,
   void Function(String line) onLine, {
   CancelToken? cancel,
-  void Function(int bytesRead)? onBytes,
+  FutureOr<void> Function(int bytesRead)? onBytes,
   int piece = pieceBytes,
 }) async {
   final decoder = ChunkDecoder(probe.encoding);
@@ -65,7 +67,7 @@ Future<void> readLines(
       read += bytes.length;
       splitter.add(decoder.add(bytes));
       deliver();
-      onBytes?.call(read);
+      await onBytes?.call(read);
       await cancel?.checkpoint();
     }
     splitter.add(decoder.close());

@@ -83,14 +83,18 @@ DOCX must behave exactly as before. No TXT code lands until A3 passes.
 
 ## F. The extractor (plan 4.6, 4.7)
 
-- [ ] **F1. Orchestration and manifest.** Size check, pass 1, pass 2, `ChunkAssembler`, `pageKind: virtual`, labels null, title from the file name, language, totals, extractor `shravya-txt` 0.1.0. `TxtExtractionResult` with the encoding, the paragraph mode and dropped control characters.
+- [x] **F1. Orchestration and manifest.** Size check, pass 1, pass 2, `ChunkAssembler`, `pageKind: virtual`, labels null, title from the file name, language, totals, extractor `shravya-txt` 0.1.0. `TxtExtractionResult` with the encoding, the paragraph mode and dropped control characters.
   - **Check:** AC2 test: every fixture passes ST-01 validation with `pageKind: virtual`.
-- [ ] **F2. Errors and limits.** `txt.tooLarge` over `maxBytes` and at page `maxPages + 1`; `txt.unsupported`; `txt.encoding`; `extract.cancelled`.
+  - **Done 2026-12-02:** `TxtExtractor({clock, pages})` and `TxtExtractionResult` (encoding, `hadBom`, mode, dropped control characters). Tests for AC1 to AC5 and the empty file.
+- [x] **F2. Errors and limits.** `txt.tooLarge` over `maxBytes` and at page `maxPages + 1`; `txt.unsupported`; `txt.encoding`; `extract.cancelled`.
   - **Check:** AC11: one test per error code.
-- [ ] **F3. Isolate, cancel, progress.** Runs in `IsolateExtractor`; progress with the byte-scaled estimate (plan 4.7).
+  - **Done 2026-12-02:** 5 tests, each also checks the sink got `abort`.
+- [x] **F3. Isolate, cancel, progress.** Runs in `IsolateExtractor`; progress with the byte-scaled estimate (plan 4.7).
   - **Check:** AC1 and AC10 tests: a generated 500,000-word file streams in 20-page chunks in order, progress reaches the end, and cancel stops within 1 s.
-- [ ] **F4. Same output every time.**
+  - **Done 2026-12-02:** on a generated 500,000-word file: about 1,390 pages (its 60-word paragraphs close pages at 360 words, the 350-word rule), chunks in order, the progress estimate never below the pages done, cancel within 1 s in the isolate. `readLines` now waits for its callback after each piece, so chunks go out while the file is read.
+- [x] **F4. Same output every time.**
   - **Check:** AC7 test: each fixture extracted twice gives byte-identical JSON.
+  - **Done 2026-12-02:** manifest and chunks compared as JSON. 67 TXT tests in all.
 
 ## G. Corpus (spec 6)
 

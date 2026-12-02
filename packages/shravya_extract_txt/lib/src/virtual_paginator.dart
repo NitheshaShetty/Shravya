@@ -58,6 +58,9 @@ class VirtualPaginator {
   /// Pages sent so far.
   int pages = 0;
 
+  /// Characters dropped by normalisation as unmapped (U+FFFD and the like).
+  int unmapped = 0;
+
   final List<_Item> _page = [];
   int _words = 0;
 
@@ -74,7 +77,9 @@ class VirtualPaginator {
   void add(TextEvent e) {
     switch (e) {
       case LineText(:final text):
-        final words = normalizeBlockText(text).text;
+        final norm = normalizeBlockText(text);
+        unmapped += norm.unmapped;
+        final words = norm.text;
         if (words.isEmpty) return;
         var first = true;
         for (final w in words.split(' ')) {
