@@ -61,3 +61,20 @@ Changes:
    Statement, Broader Impact, Appendix, Conclusion…).
 4. Named headings are level 1.
 5. Scoring: where pages are known, order within one page is not scored.
+
+## 2026-12-03: round 3
+
+Seen (CI run 47017955359): precision 54.3% to 82.1%, but recall 89.5% to
+85.2%. Outlines 99.4% (IRS 334 now 95.8%). The "next block starts in lower
+case" rule also removed real numbered headings ("4.3 Results", "6 Ablation
+Study": in reading order the other column came next), and appendix numbers
+"A.2", "B.1" were not seen as numbering.
+
+Changes:
+1. Appendix numbering "A.2", "B.1.3" counts as numbering (a lone "A Title"
+   does not: "A" is also a word).
+2. Numbered and named headings are exempt from the paragraph-first-line rule.
+3. An unnumbered block is not a heading when it starts in lower case, ends
+   with a joining word ("and", "of", "the"…), has 2 or more commas, or comes
+   straight after a numbered heading of the same size and weight (that
+   heading's wrapped second line, "Similarity").

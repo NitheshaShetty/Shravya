@@ -283,7 +283,25 @@ class HeadingDetector {
   /// The first line of a paragraph, not a heading: the next block on the
   /// page carries on the sentence in lower case ("Soft-removal function.
   /// During training, if to" / "consider…").
+  ///
+  /// Only for unnumbered, unnamed blocks: a numbered heading is a heading
+  /// whatever follows it in reading order (another column may come next).
+  /// Unnumbered blocks are also not headings when they start in lower case,
+  /// end with a joining word ("Convergences of MUSTuniform and"), list
+  /// things with 2 or more commas, or continue a numbered heading of the
+  /// same size just before them (its wrapped second line).
   static bool _paragraphStart(List<StyledBlock> page, int i) {
+    final t = page[i].text.trim();
+    if (sectionNumbering(t) != null || _named.hasMatch(t)) return false;
+    if (_lowerStart.hasMatch(t)) return true;
+    if (_joiningEnd.hasMatch(t)) return true;
+    if (','.allMatches(t).length >= 2) return true;
+    if (i > 0 &&
+        sectionNumbering(page[i - 1].text.trim()) != null &&
+        _round(page[i - 1].fontSize) == _round(page[i].fontSize) &&
+        page[i - 1].fontWeight == page[i].fontWeight) {
+      return true;
+    }
     if (i + 1 >= page.length) return false;
     final next = page[i + 1].text.trimLeft();
     return next.isNotEmpty && _lowerStart.hasMatch(next);
@@ -380,6 +398,10 @@ String _marginKey(String text) =>
 
 final _letter = RegExp(r'\p{L}', unicode: true);
 final _lowerStart = RegExp(r'^\p{Ll}', unicode: true);
+final _joiningEnd = RegExp(
+  r'\s(and|or|of|the|to|a|an|in|for|with|on|by|as|from|at|vs\.?)$',
+  caseSensitive: false,
+);
 final _sentenceInside = RegExp(r'\p{Ll}{2}[.!?]\s+\p{Lu}', unicode: true);
 
 /// The usual unnumbered top-level headings.

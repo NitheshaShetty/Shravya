@@ -120,6 +120,9 @@ void main() {
       'Introduction': null,
       '': null,
       'Partly cloudy': null,
+      'A.2 Pre-training Procedure': 2,
+      'B.1.3 Detail': 3,
+      'A Study of Things': null,
     };
     for (final MapEntry(key: title, value: want) in cases.entries) {
       test('"$title" is ${want ?? 'not numbered'}', () {

@@ -11,6 +11,11 @@ final _numbered = RegExp(
   '^($_digits(?:\\.$_digits)*)[.)]?\\s+[A-Z\\u0900-\\u097F]',
 );
 
+/// "A.2 Title", "B.1.3 Title": a capital letter, then one or more ".n".
+final _appendixNumbered = RegExp(
+  '^([A-H](?:\\.$_digits)+)\\.?\\s+[A-Z\\u0900-\\u097F]',
+);
+
 /// "IV. Results" or "IV Results".
 final _romanNumbered = RegExp('^[IVXLC]{1,6}\\.?\\s+[A-Z]');
 
@@ -36,6 +41,13 @@ final _chapterLine = RegExp(
 int? sectionNumbering(String title) {
   final t = title.trim();
   if (_named.hasMatch(t) || _romanNumbered.hasMatch(t)) return 1;
+  // Appendix numbering "A.2", "B.1.3". A lone "A Title" is not numbering:
+  // "A" is also a word.
+  final a = _appendixNumbered.firstMatch(t);
+  if (a != null) {
+    final depth = '.'.allMatches(a.group(1)!).length + 1;
+    return depth > 3 ? 3 : depth;
+  }
   final m = _numbered.firstMatch(t);
   if (m == null) return null;
   final depth = '.'.allMatches(m.group(1)!).length + 1;

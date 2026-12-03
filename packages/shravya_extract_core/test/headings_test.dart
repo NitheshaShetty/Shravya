@@ -160,6 +160,34 @@ void main() {
         expect(titles(marks), ['1 Introduction', null, null]);
       });
 
+      test('round 3: numbered headings stand whatever follows; unnumbered '
+          'fragments do not', () {
+        final d = paper();
+        final marks = d.marksFor([
+          blk('4.3 Results', size: 11, weight: 700),
+          blk('the other column starts here in lower case'),
+          blk('4 Evaluation - Semantic Textual', size: 12, weight: 700),
+          blk('Similarity', size: 12, weight: 700), // its second line
+          blk('strategy', size: 12, weight: 700),
+          blk('Convergences of Uniform and', size: 12, weight: 700),
+          blk('Alpha, Beta, Gamma', size: 12, weight: 700),
+          blk('A.2 Pre-training Procedure', size: 11, weight: 700),
+          body,
+        ]);
+        expect(titles(marks), [
+          '4.3 Results',
+          null,
+          '4 Evaluation - Semantic Textual',
+          null,
+          null,
+          null,
+          null,
+          'A.2 Pre-training Procedure',
+          null,
+        ]);
+        expect(marks[7]?.level, 2);
+      });
+
       test('a run-in lead with its sentence is not a heading', () {
         final d = paper();
         final marks = d.marksFor([
