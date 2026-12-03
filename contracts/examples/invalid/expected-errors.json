@@ -8,6 +8,9 @@
   "page-count-mismatch": {
     "code": "page.countMismatch"
   },
+  "page-content-mismatch": {
+    "code": "page.contentMismatch"
+  },
   "block-unknown-page": {
     "code": "block.unknownPage",
     "alsoAllowed": [

@@ -69,7 +69,8 @@ The map must record:
 - Pages are numbered **1 to N**, with no gaps. This number is what the user types into "Go to page".
 - Each page records:
   - **Label:** the printed page label where one is known (for example `iv` or `4`), else none. This supports "PDF page 12 (printed page 4)".
-  - **Has text:** false for image-only pages, so playback can skip them (PRD 8.7.1 edge case).
+  - **Has text:** false for pages with no blocks at all.
+  - **Content** (since 1.1, optional): `text` (has readable text: blocks with role body or reference), `pictureOnly` (no readable text, but a picture) or `blank`. Playback uses it to skip pages with nothing to read (PRD 8.7.1 edge case). A page with only a page number has text but `content` other than `text`.
   - **Its blocks:** which blocks it holds, as a contiguous range in reading order.
 - A page with no text still exists in the list, so that page numbers stay aligned with the PDF viewer.
 
@@ -164,6 +165,13 @@ Whenever the result is not step 1, flag that the position **moved**, so the UI c
 - Maps, positions and scopes each carry a schema version (`major.minor`).
 - **Minor** changes only add optional fields. Old readers ignore fields they don't know.
 - **Major** changes need a migration, or a re-extraction from the source file. A reader must refuse a major version it does not know, with a clear error. It must not guess.
+
+**Changes**
+
+| Version | Date | Change |
+|---|---|---|
+| 1.0 | 2026-11-29 | First version. |
+| 1.1 | 2026-12-03 | Optional page `content` (`text`, `pictureOnly`, `blank`), added by ST-07. New rule `page.contentMismatch`: `content: text` needs a block on the page. |
 
 ## 8. Acceptance criteria
 

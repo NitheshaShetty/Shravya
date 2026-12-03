@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.0",
+  "schemaVersion": "1.1",
   "documentId": "0b6f3c2e-5a1d-4c8e-9f27-6d4b1a3e8c50",
   "fingerprint": "sha256:9b2e4f1a6c8d0e3b5a7f9c1d2e4b6a8f0c3e5d7b9a1f2c4e6d8b0a3c5e7f9d1b",
   "source": { "fileName": "q3-product-spec.pdf", "format": "pdf", "sizeBytes": 482113 },
@@ -12,14 +12,14 @@
   "totals": { "pages": 8, "sections": 4, "words": 236 },
   "hasSections": true,
   "pages": [
-    { "n": 1, "label": null, "hasText": true, "blockCount": 2 },
-    { "n": 2, "label": "i", "hasText": true, "blockCount": 2 },
-    { "n": 3, "label": "ii", "hasText": true, "blockCount": 2 },
-    { "n": 4, "label": "1", "hasText": false, "blockCount": 0 },
-    { "n": 5, "label": "2", "hasText": true, "blockCount": 4 },
-    { "n": 6, "label": "3", "hasText": true, "blockCount": 6 },
-    { "n": 7, "label": "4", "hasText": true, "blockCount": 4 },
-    { "n": 8, "label": "5", "hasText": true, "blockCount": 4 }
+    { "n": 1, "label": null, "hasText": true, "blockCount": 2, "content": "text" },
+    { "n": 2, "label": "i", "hasText": true, "blockCount": 2, "content": "text" },
+    { "n": 3, "label": "ii", "hasText": true, "blockCount": 2, "content": "text" },
+    { "n": 4, "label": "1", "hasText": false, "blockCount": 0, "content": "pictureOnly" },
+    { "n": 5, "label": "2", "hasText": true, "blockCount": 4, "content": "text" },
+    { "n": 6, "label": "3", "hasText": true, "blockCount": 6, "content": "text" },
+    { "n": 7, "label": "4", "hasText": true, "blockCount": 4, "content": "text" },
+    { "n": 8, "label": "5", "hasText": true, "blockCount": 4, "content": "text" }
   ],
   "sections": [
     { "id": "s1", "title": "Preface", "level": 1, "parent": null, "startBlock": "p2-b1", "startPage": 2 },

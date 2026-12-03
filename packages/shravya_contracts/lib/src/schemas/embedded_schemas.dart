@@ -132,7 +132,11 @@ const embeddedSchemas = <String, String>{
             "oneOf": [{ "type": "string", "minLength": 1 }, { "type": "null" }]
           },
           "hasText": { "type": "boolean" },
-          "blockCount": { "type": "integer", "minimum": 0 }
+          "blockCount": { "type": "integer", "minimum": 0 },
+          "content": {
+            "description": "Since 1.1, optional. text: has readable text (blocks with role body or reference). pictureOnly: no readable text, but a picture. blank: neither.",
+            "enum": ["text", "pictureOnly", "blank"]
+          }
         }
       }
     },

@@ -9,6 +9,9 @@ enum SourceFormat { pdf, docx, txt, pasted }
 /// How page numbers were obtained (spec 4.1, PRD 8.7.1 Page definition).
 enum PageKind { pdf, approximate, virtual }
 
+/// What a page holds for the listener (since 1.1, ST-07 spec 4.2).
+enum PageContent { text, pictureOnly, blank }
+
 /// Document info, pages and sections. Holds no block text (spec 4.1).
 @immutable
 @JsonSerializable(explicitToJson: true)
@@ -131,6 +134,7 @@ class PageInfo {
     required this.label,
     required this.hasText,
     required this.blockCount,
+    this.content,
   });
 
   factory PageInfo.fromJson(Map<String, dynamic> json) =>
@@ -142,9 +146,14 @@ class PageInfo {
   /// Printed page label, where known.
   final String? label;
 
-  /// False for image-only pages.
+  /// True when the page has any block at all, even only a page number.
   final bool hasText;
   final int blockCount;
+
+  /// Text, picture only or blank (since 1.1). Null in 1.0 maps. Players
+  /// should use this, when present, to skip pages with nothing to read.
+  @JsonKey(includeIfNull: false)
+  final PageContent? content;
 
   Map<String, dynamic> toJson() => _$PageInfoToJson(this);
 }

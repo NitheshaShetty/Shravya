@@ -1,0 +1,1 @@
+{ "description": "Page 4 says it has text to read but holds no blocks.", "sample": "pdf-sample", "target": "manifest", "patch": [ { "op": "replace", "path": "/pages/3/content", "value": "text" } ] }

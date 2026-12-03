@@ -96,6 +96,7 @@ PageInfo _$PageInfoFromJson(Map<String, dynamic> json) => PageInfo(
   label: json['label'] as String?,
   hasText: json['hasText'] as bool,
   blockCount: (json['blockCount'] as num).toInt(),
+  content: $enumDecodeNullable(_$PageContentEnumMap, json['content']),
 );
 
 Map<String, dynamic> _$PageInfoToJson(PageInfo instance) => <String, dynamic>{
@@ -103,6 +104,13 @@ Map<String, dynamic> _$PageInfoToJson(PageInfo instance) => <String, dynamic>{
   'label': instance.label,
   'hasText': instance.hasText,
   'blockCount': instance.blockCount,
+  'content': ?_$PageContentEnumMap[instance.content],
+};
+
+const _$PageContentEnumMap = {
+  PageContent.text: 'text',
+  PageContent.pictureOnly: 'pictureOnly',
+  PageContent.blank: 'blank',
 };
 
 Section _$SectionFromJson(Map<String, dynamic> json) => Section(

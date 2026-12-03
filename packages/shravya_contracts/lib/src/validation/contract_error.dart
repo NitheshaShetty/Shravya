@@ -40,6 +40,7 @@ abstract final class ErrorCodes {
   // Pages.
   static const pageGap = 'page.gap';
   static const pageCountMismatch = 'page.countMismatch';
+  static const pageContentMismatch = 'page.contentMismatch';
 
   // Blocks.
   static const blockUnknownPage = 'block.unknownPage';
@@ -75,6 +76,7 @@ abstract final class ErrorCodes {
   static const semantic = [
     pageGap,
     pageCountMismatch,
+    pageContentMismatch,
     blockUnknownPage,
     blockIdPageMismatch,
     blockUnknownSection,

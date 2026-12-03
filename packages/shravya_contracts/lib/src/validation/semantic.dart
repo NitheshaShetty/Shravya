@@ -161,6 +161,13 @@ List<ContractError> validateDocument(Manifest m, List<TextChunk> chunks) {
         'Page ${p.n} declares ${p.blockCount} blocks (hasText: ${p.hasText}) but the chunks hold ${perPage[p.n]}.',
       );
     }
+    if (p.content == PageContent.text && p.blockCount == 0) {
+      err(
+        ErrorCodes.pageContentMismatch,
+        'pages[${p.n - 1}].content',
+        'Page ${p.n} says it has text to read but holds no blocks.',
+      );
+    }
   }
 
   // Each block belongs to the deepest section that contains it (spec 4.3):

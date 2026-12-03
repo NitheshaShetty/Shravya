@@ -25,10 +25,12 @@ run only in CI (no C++ tools on this PC).
 
 ## A. Contract 1.1 (plan 4.1)
 
-- [ ] **A1. Page `content` field** (`text`, `pictureOnly`, `blank`; optional) in the schema, `PageInfo` and the generated code; `schemaVersion` 1.1 accepted (any 1.x); new semantic rule (`content: text` needs a block on the page). Contracts 0.2.0.
+- [x] **A1. Page `content` field** (`text`, `pictureOnly`, `blank`; optional) in the schema, `PageInfo` and the generated code; `schemaVersion` 1.1 accepted (any 1.x); new semantic rule (`content: text` needs a block on the page). Contracts 0.2.0.
   - **Check:** contracts tests pass; every 1.0 example still valid; a new invalid example (`text` with no blocks) fails with a clear message; a 1.1 example with all three values passes.
-- [ ] **A2. ST-01 docs:** the field and a changelog line in the ST-01 spec and `contracts/README.md`.
+  - **Done 2026-12-03:** `PageContent` enum and `PageInfo.content` (left out of the JSON when null); schema enum; `page.contentMismatch`; PDF sample moved to 1.1 with `content` (page 4 `pictureOnly`), DOCX and TXT samples left at 1.0; invalid example `page-content-mismatch`; `page_content_test.dart`. Contracts 117 tests pass; core, DOCX and TXT unchanged.
+- [x] **A2. ST-01 docs:** the field and a changelog line in the ST-01 spec and `contracts/README.md`.
   - **Check:** read through; examples updated.
+  - **Done 2026-12-03:** ST-01 spec 4.2 and a changes table in section 7; contracts README coverage row.
 
 ## B. Core: page content, report, verdict (plan 4.2, 4.4)
 

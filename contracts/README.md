@@ -52,7 +52,8 @@ cd packages/shravya_contracts; dart run tool/embed_schemas.dart
 |---|---|
 | Numbered 1 to N, no gaps | S: `n` ≥ 1. `page.gap` |
 | Printed label or none | S: string or null |
-| Has text: false for image-only pages | `block.countMismatch` (a page without text must hold 0 blocks) |
+| Has text: false for pages with no blocks | `block.countMismatch` (a page without text must hold 0 blocks) |
+| Content (1.1, optional): `text`, `pictureOnly` or `blank` | S: enum. `page.contentMismatch` (`text` needs a block on the page). `page_content_test.dart` |
 | Each page's blocks, contiguous and in reading order | `block.countMismatch`, `block.order` |
 
 ### Blocks (spec 4.3)
