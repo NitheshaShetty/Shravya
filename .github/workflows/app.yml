@@ -13,10 +13,22 @@ on:
   push:
     paths:
       - "app/**"
+      # The app reads documents with these (ST-09).
+      - "packages/shravya_contracts/**"
+      - "packages/shravya_extract/**"
+      - "packages/shravya_extract_core/**"
+      - "packages/shravya_extract_docx/**"
+      - "packages/shravya_extract_txt/**"
       - ".github/workflows/app.yml"
   pull_request:
     paths:
       - "app/**"
+      # The app reads documents with these (ST-09).
+      - "packages/shravya_contracts/**"
+      - "packages/shravya_extract/**"
+      - "packages/shravya_extract_core/**"
+      - "packages/shravya_extract_docx/**"
+      - "packages/shravya_extract_txt/**"
       - ".github/workflows/app.yml"
   workflow_dispatch:
     inputs:

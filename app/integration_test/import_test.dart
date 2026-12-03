@@ -1,7 +1,6 @@
 // ST-09 G3 on a phone: real picker result, real store, real reading.
 // Run with tool/nord_import_test.sh, which first copies the test files to
 // the app's own folder on the phone (Android/data/app.shravya/files/st09).
-import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -147,12 +146,11 @@ void main() {
   test('quick checks on a 50 MB file take under 1 s', () async {
     final dir = await getTemporaryDirectory();
     final f = File('${dir.path}/fifty.pdf');
-    final raf = f.openSync(mode: FileMode.write)
+    f.openSync(mode: FileMode.write)
       ..writeFromSync('%PDF-1.7\n'.codeUnits)
       ..setPositionSync(50 * 1024 * 1024 - 1)
       ..writeByteSync(0)
       ..closeSync();
-    expect(raf, isNotNull);
     final watch = Stopwatch()..start();
     final r = quickCheck(f.path);
     watch.stop();

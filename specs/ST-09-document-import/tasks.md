@@ -114,12 +114,14 @@ but the last). Document-only pushes use no CI minutes.
   PDF to "Protected file"; Cancel on the largest corpus PDF; quick checks on a
   50 MB file.
   - **Check:** passes on the Nord; cancel < 1 s; quick checks < 1 s.
+  - **2026-12-03:** written (`integration_test/import_test.dart`; run with `tool/nord_import_test.sh <device>`, which copies a corpus PDF, the locked PDF and the largest corpus PDF to the app's folder on the phone). Not run yet: the Nord was not connected.
 
 ## H. CI and phone
 
 - [ ] **H1. `app.yml`** also runs on the extraction packages' paths. (you)
   First push, asked first; new goldens made and committed (as in ST-08).
   - **Check:** the `app` run is green.
+  - **2026-12-03:** `app.yml` now also runs on the 5 extraction package paths. Ready to push (asked first).
 - [ ] **H2. (you) On the Nord by hand:** pick from Downloads, Files and Google
   Drive; a PDF, a DOCX, a TXT; a scanned PDF; Remove; Paste text; dark theme,
   largest text, TalkBack on the import screen.
