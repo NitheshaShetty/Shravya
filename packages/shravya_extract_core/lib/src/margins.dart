@@ -28,14 +28,28 @@ class MarginClassifier {
       }
     }
     return [
-      for (final p in pages) [for (final b in p.blocks) _role(b, p.index)],
+      for (final p in pages)
+        [for (final b in p.blocks) _role(b, p.index, p.blocks)],
     ];
   }
 
-  BlockRole _role(StyledBlock b, int page) {
+  BlockRole _role(StyledBlock b, int page, List<StyledBlock> onPage) {
     final top = _top(b);
     if (top == null) return BlockRole.body;
-    if (isPageNumber(b.text)) return BlockRole.pageNumber;
+    if (isPageNumber(b.text)) {
+      // The only lone number in its band; several are footnote markers
+      // (seen on USGS: "5", "6", "7" at the foot of a page).
+      final lone = onPage
+          .where((o) => _top(o) == top && isPageNumber(o.text))
+          .length;
+      return lone == 1 ? BlockRole.pageNumber : BlockRole.body;
+    }
+    // A page number joined to a title ("Saving spreadsheets | 103",
+    // "103 | Getting Started 7.4", "www.nasa.gov | 3"): a header or footer
+    // wherever it is, even when each version covers only a few pages.
+    if (_numberedRunning.hasMatch(b.text.trim())) {
+      return top ? BlockRole.header : BlockRole.footer;
+    }
     final pages = _seen[(top, marginKey(b.text))] ?? const <int>{};
     if (_repeats(pages) ||
         _repeats({
@@ -63,6 +77,10 @@ class MarginClassifier {
 
   static bool? _top(StyledBlock b) => marginTop(b);
 }
+
+final _numberedRunning = RegExp(
+  r'^(?:[0-9]{1,4}\s*[|·•–—]\s*\S.{0,80}|\S.{0,80}\s*[|·•–—]\s*[0-9]{1,4})$',
+);
 
 /// The header and footer bands: the top and bottom 12% of the page. Wider
 /// than ST-05's 8%, because footers such as "Page 19" sit at about 89% of

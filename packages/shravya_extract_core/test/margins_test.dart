@@ -136,6 +136,35 @@ void main() {
       expect(r[10].first, b);
     });
 
+    test('a page number joined to a title is a footer, even alone', () {
+      final r = run(
+        2,
+        (i) => [
+          blk(body, 'body'),
+          blk(
+            i == 0 ? 'Saving spreadsheets | 103' : '104 | Getting Started 7.4',
+            'bottom',
+          ),
+        ],
+      );
+      expect(r[0], [b, f]);
+      expect(r[1], [b, f]);
+    });
+
+    test('several lone numbers at the foot are footnote markers, not page '
+        'numbers', () {
+      final r = run(
+        1,
+        (i) => [
+          blk(body, 'body'),
+          blk('5', 'bottom'),
+          blk('6', 'bottom'),
+          blk('7', 'bottom'),
+        ],
+      );
+      expect(r.single, [b, b, b, b]);
+    });
+
     test('chunk by chunk: earlier pages count', () {
       final c = MarginClassifier();
       c.classify([
