@@ -28,7 +28,7 @@ job `corpus (ubuntu-latest)`). How cleanup was tuned:
 | Line-end hyphens joined as expected | ≥ 95% | 97.2% (206 of 212) | PASS |
 | Text completeness, flagged blocks included | Unchanged from ST-02 (≥ 98%) | 99.7% mean, as before; correct page 100%; reading order 100% | PASS |
 | Every chunk passes ST-01 validation | 100% | All 20 files extract with validation on (the report's gated count is the 18 Latin-script files; the 2 Hindi files are reported apart, as in ST-02) | PASS |
-| Performance | Earlier budgets met; whole-document time up by at most 5% | DOCX and TXT within ±3.5%; PDF +3.5% in total, but USGS +7.7% | **Open: USGS over 5%** |
+| Performance | Earlier budgets met; whole-document time up by at most 5% | DOCX and TXT within ±3.5%; PDF +3.5% in total; USGS +2.5% to +7.7% over three jobs | **Accepted** (your decision, 2026-12-03) |
 
 ## Performance
 
@@ -40,6 +40,14 @@ version before ST-06 (`6b666be`), each figure the median of 7 runs.
 | DOCX (4 bench files) | PC, compiled | −3.5% to +2.7% |
 | TXT (500,000 words, Moby Dick) | PC, compiled | −1.6%, −1.0% |
 | PDF (6 bench files) | CI Linux runner, one job, 3 rounds in turns | +3.5% in total (run 47056583133): BERT +2.8%, fixture +4.5%, IRS p17 +1.7%, LibreOffice +3.7%, NASA +1.5%, **USGS +7.7%** |
+
+USGS was timed in three separate jobs: +7.1%, +7.7% and +2.5%. A check of
+each ST-06 step in one job (run 47058351791) found no single cause: −2.0%
+after A (roles), −1.3% after C (margins), −0.3% after D2 (PDF wiring), +2.5%
+now. The gap is mostly noise between runners, plus a small real cost. You
+accepted this without more runs, since the GitHub Actions minutes for the
+month were 90% used. The earlier budgets (first chunk, whole document) are
+far from their limits, so they are still met.
 
 PDF cannot run on this PC (no C++ toolchain), so it was timed in CI. Times
 from separate CI jobs vary from −14% to +33% for the same code, so only a

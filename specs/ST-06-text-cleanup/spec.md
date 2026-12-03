@@ -5,7 +5,7 @@
 | **Story** | [ST-06](../../docs/story.md#st-06--text-cleanup) |
 | **PRD** | 8.3 ("Remove unnecessary repeated headers and footers", "Skip page numbers, headers, footers, or references where practical") |
 | **Depends on** | [ST-01](../ST-01-document-map-contract/spec.md): block roles. [ST-02](../ST-02-pdf-extraction/spec.md), [ST-03](../ST-03-docx-extraction/spec.md), [ST-04](../ST-04-txt-extraction/spec.md), [ST-05](../ST-05-section-detection/spec.md), all Done. |
-| **Status** | Spec: approved 2026-12-03 |
+| **Status** | Done, 2026-12-03. See [verification](verification.md) |
 | **Next** | [plan.md](plan.md) |
 
 ## 1. Why

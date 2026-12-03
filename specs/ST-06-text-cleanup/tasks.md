@@ -4,7 +4,7 @@
 |---|---|
 | **Spec** | [spec.md](spec.md) (approved 2026-12-03) |
 | **Plan** | [plan.md](plan.md) (approved 2026-12-03) |
-| **Status** | Tasks: approved 2026-12-03, in progress |
+| **Status** | Done, 2026-12-03. See [verification](verification.md) |
 
 Work top to bottom. Each task ends with a **Check** that must pass before ticking it. Commit after each group with the message prefix `ST-06:`. **Ask before pushing.**
 
@@ -62,17 +62,23 @@ Package shorthand: `core/`, `pdf/` (`packages/shravya_extract`), `docx/`, `txt/`
 
 - [x] **F1. Tune on the whole corpus** until the thresholds are met or the misses are understood; log in `corpus/results/cleanup-tuning.md`.
   - 2026-12-03: all four passed on the first run. One fix: a detected heading that is a repeating footer becomes a footer (GRC slide footers). Recall 91.1% → 94.6%, precision 100%, body words wrongly flagged 0%, hyphens 97.2%. ST-05 scores unchanged. 3 margin texts and 6 hyphens left, each understood.
-- [ ] **F2. Performance.** PC timing (compiled, median of 7) of the bench files against ST-05's version. **(you)** A Nord run if the PC shows more than 5%.
+- [x] **F2. Performance.** PC timing (compiled, median of 7) of the bench files against ST-05's version. **(you)** A Nord run if the PC shows more than 5%.
+  - 2026-12-03: DOCX and TXT on the PC (compiled, median of 7, against `6b666be`): −3.5% to +2.7%. PDF cannot run on the PC, and separate CI jobs vary by −14% to +33%, so PDF was timed in one CI job, versions in turns (`pdf-timing.yml`): +3.5% in total; USGS +7.1%, +7.7%, +2.5% over three jobs, with no single step to blame. `joinLines` made linear on the way (it re-read the whole text for each line). You accepted it with no Nord run (Actions minutes 90% used). Details in `spec6-comparison.md`.
 
 ## G. Compare and decide
 
-- [ ] **G1. Compare against spec 6** in `spec6-comparison.md`.
-- [ ] **G2. Decision. (you)** If everything is met, ST-06 is done. If not: tune, accept, or change the approach.
+- [x] **G1. Compare against spec 6** in `spec6-comparison.md`.
+  - 2026-12-03: every threshold met; speed accepted (F2).
+- [x] **G2. Decision. (you)** If everything is met, ST-06 is done. If not: tune, accept, or change the approach.
+  - 2026-12-03: all thresholds met; you accepted the speed result (F2). ST-06 is done.
 
 ## H. Close out
 
 - [x] **H1. READMEs:** roles in the core, PDF, DOCX and TXT READMEs.
   - 2026-12-03: a "Cleanup (ST-06)" part in each.
-- [ ] **H2. Full CI run.** All green, including Windows and macOS.
-- [ ] **H3. Verify against spec section 8**, criteria 1 to 9, in `verification.md`.
-- [ ] **H4. Close out.** ST-06 **Done** in `docs/story.md`, the spec, plan and tasks headers, and `CLAUDE.md`. Issue #8: close it if nothing else is tracked there (PDF, DOCX and TXT extraction, sections and cleanup all done), else comment. Push (after asking).
+- [x] **H2. Full CI run.** All green, including Windows and macOS.
+  - 2026-12-03: run 47057793837 (`ec61cfa`), every job green; no code changed since. No new run (Actions minutes).
+- [x] **H3. Verify against spec section 8**, criteria 1 to 9, in `verification.md`.
+  - 2026-12-03: 8 pass; criterion 8 (Nord) accepted without a phone run.
+- [x] **H4. Close out.** ST-06 **Done** in `docs/story.md`, the spec, plan and tasks headers, and `CLAUDE.md`. Issue #8: close it if nothing else is tracked there (PDF, DOCX and TXT extraction, sections and cleanup all done), else comment. Push (after asking).
+  - 2026-12-03: marked Done everywhere and pushed (ST-06 may be pushed freely). Issue #8: waiting for your answer.
