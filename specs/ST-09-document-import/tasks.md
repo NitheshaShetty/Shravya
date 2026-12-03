@@ -18,12 +18,14 @@ but the last). Document-only pushes use no CI minutes.
 
 ## A. PC setup (plan 2)
 
-- [ ] **A1. (you) C++ tools:** install Visual Studio Build Tools with
+- [x] **A1. (you) C++ tools:** install Visual Studio Build Tools with
   "Desktop development with C++". I give you the exact steps.
   - **Check:** `flutter test` runs in `tools/extract_bench`, and `dart test`
     runs in `packages/shravya_extract` (PDF tests) on the PC.
-- [ ] **A2. `CLAUDE.md`:** "Machine limits" updated (PDF tests run locally now).
+  - **Done 2026-12-03:** you added "Desktop development with C++" to Visual Studio Community 2026. The bench app's test passes. PDF package: 99 pass, 2 skipped, after one fix: on Windows a non-PDF file gave `pdf.unsupported`, because PDFium reported error 0 (Windows' "last error" value is reset before it is read). Error 0 now means damaged (`pdf.corrupted`), with a unit check. This touches `packages/`: its push must not start the full `extract` run by accident (ask; `[skip ci]`).
+- [x] **A2. `CLAUDE.md`:** "Machine limits" updated (PDF tests run locally now).
   - **Check:** read through.
+  - **Done 2026-12-03:** "Machine limits" updated.
 
 ## B. Packages and limits (plan 3, 4.2)
 

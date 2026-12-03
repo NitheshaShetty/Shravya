@@ -17,6 +17,11 @@ ExtractionException openErrorToException(int pdfiumError) =>
         ExtractionErrors.unsupported,
         'The PDF uses an unsupported security handler.',
       ),
+      // SUCCESS here means the open failed but no reason was kept. On
+      // Windows, PDFium reads the error from the OS "last error" value, which
+      // the Dart runtime can reset before we ask (seen 2026-12-03, ST-09 A1).
+      // The file could not be read, so it counts as damaged.
+      FPDF_ERR_SUCCESS ||
       FPDF_ERR_FILE ||
       FPDF_ERR_FORMAT ||
       FPDF_ERR_UNKNOWN => ExtractionException(

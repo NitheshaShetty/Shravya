@@ -176,6 +176,8 @@ void main() {
       expect(openErrorToException(3).code, ExtractionErrors.corrupted);
       expect(openErrorToException(2).code, ExtractionErrors.corrupted);
       expect(openErrorToException(6).code, ExtractionErrors.unsupported);
+      // No reason kept (Windows "last error" reset): damaged.
+      expect(openErrorToException(0).code, ExtractionErrors.corrupted);
     });
 
     test('a valid PDF opens', () async {

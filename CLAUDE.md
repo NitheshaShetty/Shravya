@@ -30,7 +30,7 @@ Shravya turns documents (PDF, DOCX, TXT) into audio. The PRD is `docs/PRD_v1.2.m
 
 ## Machine limits (Windows dev PC)
 
-- No Visual Studio C++ workload, so `dart test` in `packages/shravya_extract` (PDFium) fails locally. Its tests run in CI. `shravya_extract_core` and `shravya_extract_docx` are pure Dart and test locally.
+- Visual Studio Community 2026 with the C++ workload (added 2026-12-03, ST-09 A1). `dart test` in `packages/shravya_extract` (PDFium) and `flutter test` in apps that use it now run locally (Windows PDFium build). CI is still the check for Linux and macOS.
 - No Microsoft Word and no LibreOffice locally. LibreOffice runs in CI (`docx-render`, `docx-libreoffice` workflows).
 - No Mac. iOS is checked by running the same code on macOS in CI.
 - Large pushes: `git -c http.version=HTTP/1.1 push`, in small commits.
