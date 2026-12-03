@@ -24,10 +24,12 @@ code of its own, so Android builds work here, as the bench app's do.
 
 ## A. Project (plan 3, 4.7)
 
-- [ ] **A1. Create the app** in `app/` with `flutter create` (org `app`, name `shravya`, Android and iOS only); remove `app/.gitkeep`; set id `app.shravya`, `minSdk 26`, iOS 15.0, display name "Shravya", portrait only; `analysis_options.yaml` as the bench app; `.gitignore` for build output.
-  - **Check:** `flutter analyze` clean; `flutter build apk --debug` builds; the default counter test passes.
-- [ ] **A2. Packages** from plan 7 added to `pubspec.yaml`; version 0.1.0+1.
+- [x] **A1. Create the app** in `app/` with `flutter create` (org `app`, name `shravya`, Android and iOS only); remove `app/.gitkeep`; set id `app.shravya`, `minSdk 26`, iOS 15.0, display name "Shravya", portrait only; `analysis_options.yaml` as the bench app; `.gitignore` for build output.
+  - **Check:** `flutter analyze` clean; `flutter build apk --debug` builds; a starter test passes.
+  - **Done 2026-12-03:** made with `flutter create --empty` (no counter app); a one-line smoke test instead. Flutter 3.50 already sets `namespace`, `applicationId` and the iOS bundle id from `--org app --project-name shravya`, version 0.1.0+1, and iOS 15.0. Debug APK built (Gradle about 4 minutes on first run).
+- [x] **A2. Packages** from plan 7 added to `pubspec.yaml`; version 0.1.0+1.
   - **Check:** `flutter pub get` works; analyze clean.
+  - **Done 2026-12-03:** flutter_riverpod 3.5, go_router 18.1, shared_preferences 2.5, flutter_svg 2.5, package_info_plus 10.2, intl (version pinned by the SDK), flutter_localizations.
 
 ## B. Tokens, fonts, theme (plan 4.1, 4.2)
 
