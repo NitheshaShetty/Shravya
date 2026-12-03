@@ -1,16 +1,20 @@
-# PDF timing, A/B on one runner (ST-06 task F2). Started by hand. Times the
-# bench PDFs with an older version (base) and this one, in turns, three
-# rounds; each round is the median of 7 runs. CI times from separate jobs
-# vary by -14% to +33%, so only a same-runner comparison is fair.
+# PDF timing on one runner (ST-06 task F2). Started by hand. Times bench
+# PDFs with several versions, in turns, three rounds; each round is the
+# median of 7 runs. CI times from separate jobs vary by -14% to +33%, so only
+# versions timed in the same job compare fairly.
 name: pdf-timing
 
 on:
   workflow_dispatch:
     inputs:
-      base:
-        description: "The older commit to compare with"
-        default: "6b666be"
+      refs:
+        description: "Commits to time, space-separated; the first is the base. 'HEAD' is this run's commit."
+        default: "6b666be HEAD"
         required: true
+      only:
+        description: "Only bench files whose name contains this (empty: all six)"
+        default: ""
+        required: false
 
 jobs:
   ab:
@@ -22,45 +26,56 @@ jobs:
       - uses: dart-lang/setup-dart@v1
         with:
           sdk: "3.14.0"
-      - name: Base version beside this one
+      - name: One worktree per commit
         run: |
-          git worktree add ../base "${{ inputs.base }}"
-          cp packages/shravya_extract/tool/time_ab.dart ../base/packages/shravya_extract/tool/
-      - run: dart pub get
-        working-directory: packages/shravya_extract
-      - run: dart pub get
-        working-directory: ../base/packages/shravya_extract
+          for r in ${{ inputs.refs }}; do
+            git worktree add "../v-$r" "$r"
+            cp packages/shravya_extract/tool/time_ab.dart "../v-$r/packages/shravya_extract/tool/"
+            (cd "../v-$r/packages/shravya_extract" && dart pub get >/dev/null)
+          done
       - name: Time, three rounds in turns
         run: |
           # The bench PDFs (tools/extract_bench/lib/main.dart): the fixture is
           # in the bench assets, the others in corpus/pdf.
           c="$PWD/corpus/pdf"
-          files="$PWD/tools/extract_bench/assets/bench/fixture-120-pages.pdf
-            $c/acl-n19-1423-bert.pdf $c/irs-p17-federal-income-tax.pdf
-            $c/usgs-mineral-commodity-summaries-2024.pdf
-            $c/nasa-systems-engineering-handbook.pdf
-            $c/libreoffice-7.4-getting-started.pdf"
+          files=""
+          for f in "$PWD/tools/extract_bench/assets/bench/fixture-120-pages.pdf" \
+            "$c/acl-n19-1423-bert.pdf" "$c/irs-p17-federal-income-tax.pdf" \
+            "$c/usgs-mineral-commodity-summaries-2024.pdf" \
+            "$c/nasa-systems-engineering-handbook.pdf" \
+            "$c/libreoffice-7.4-getting-started.pdf"; do
+            case "$f" in *"${{ inputs.only }}"*) files="$files $f";; esac
+          done
           for round in 1 2 3; do
-            (cd ../base/packages/shravya_extract && dart run tool/time_ab.dart base $files)
-            (cd packages/shravya_extract && dart run tool/time_ab.dart new $files)
+            for r in ${{ inputs.refs }}; do
+              (cd "../v-$r/packages/shravya_extract" && dart run tool/time_ab.dart "$r" $files)
+            done
           done | tee times.tsv
       - name: Summary
+        env:
+          REFS: ${{ inputs.refs }}
         run: |
           python3 - <<'EOF' | tee -a "$GITHUB_STEP_SUMMARY"
-          import statistics
+          import os, statistics
           from collections import defaultdict
+          refs = os.environ["REFS"].split()
           t = defaultdict(lambda: defaultdict(list))
           for line in open("times.tsv"):
               label, name, ms = line.rstrip("\n").split("\t")
               t[name][label].append(int(ms))
-          print("| File | Base ms | New ms | Change |")
-          print("|---|---:|---:|---:|")
-          tb = tn = 0
+          print("| File | " + " | ".join(refs) + " |")
+          print("|---|" + "---:|" * len(refs))
+          total = defaultdict(float)
           for name in sorted(t):
-              b = statistics.median(t[name]["base"])
-              n = statistics.median(t[name]["new"])
-              tb += b
-              tn += n
-              print(f"| {name} | {b:.0f} | {n:.0f} | {100 * (n - b) / b:+.1f}% |")
-          print(f"| **Total** | {tb:.0f} | {tn:.0f} | **{100 * (tn - tb) / tb:+.1f}%** |")
+              base = statistics.median(t[name][refs[0]])
+              cells = []
+              for r in refs:
+                  m = statistics.median(t[name][r])
+                  total[r] += m
+                  cells.append(f"{m:.0f}" if r == refs[0] else f"{m:.0f} ({100 * (m - base) / base:+.1f}%)")
+              print(f"| {name} | " + " | ".join(cells) + " |")
+          b = total[refs[0]]
+          print("| **Total** | " + " | ".join(
+              f"{total[r]:.0f}" if r == refs[0] else f"{total[r]:.0f} ({100 * (total[r] - b) / b:+.1f}%)"
+              for r in refs) + " |")
           EOF
