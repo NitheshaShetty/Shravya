@@ -98,6 +98,10 @@ Inter 400, 500, 600; Noto Sans Devanagari 400, 600. About 1 MB in all. The
 licence text is added to Flutter's licence list, so it shows in the standard
 "Licences" page. Downloading these files is a task step, asked first.
 
+**Changed 2026-12-03 (B1, approved):** the repository now has only variable
+fonts, one file per family holding every weight (1.7 MB in all). Each text
+style sets the weight on the font's `wght` axis.
+
 ### 4.3 Theme choice (spec 4.4)
 
 - `ThemeChoice` enum: `light`, `dark`, `system`. Saved as the string under the

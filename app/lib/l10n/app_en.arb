@@ -1,0 +1,33 @@
+{
+  "@@locale": "en",
+  "appName": "Shravya",
+  "appNameDevanagari": "श्रव्य",
+  "@appNameDevanagari": {"description": "The app name in Devanagari, shown beside the Latin name on Home."},
+  "tabHome": "Home",
+  "tabLibrary": "Library",
+  "tabVoices": "Voices",
+  "tabSettings": "Settings",
+  "homeCardTitle": "Turn a document into audio",
+  "homeCardLine": "Coming soon",
+  "libraryTitle": "Library",
+  "libraryPlaceholder": "Your converted documents will appear here.",
+  "voicesTitle": "Voices",
+  "voicesPlaceholder": "The voices you can listen with will appear here.",
+  "settingsTitle": "Settings",
+  "appearanceSection": "Appearance",
+  "themeGroupLabel": "Theme",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "themeSystem": "System",
+  "themeHintSystemLight": "Follows your phone setting. Currently light.",
+  "themeHintSystemDark": "Follows your phone setting. Currently dark.",
+  "themeHintLight": "Light theme on.",
+  "themeHintDark": "Dark theme on. Easier on the eyes at night.",
+  "versionLine": "Version {version} ({build})",
+  "@versionLine": {
+    "placeholders": {
+      "version": {"type": "String"},
+      "build": {"type": "String"}
+    }
+  }
+}

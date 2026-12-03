@@ -4,5 +4,7 @@ analyzer:
     - build/**
     - android/**
     - ios/**
+    # Made by `flutter gen-l10n`.
+    - lib/l10n/app_localizations*.dart
 linter:
   rules:

@@ -33,55 +33,72 @@ code of its own, so Android builds work here, as the bench app's do.
 
 ## B. Tokens, fonts, theme (plan 4.1, 4.2)
 
-- [ ] **B1. (you) Fonts:** download the static font files (Manrope 600/700/800, Inter 400/500/600, Noto Sans Devanagari 400/600) and their OFL licences from the official Google Fonts GitHub repository into `app/assets/fonts/`. I ask before downloading, with file names and sizes.
+- [x] **B1. (you) Fonts:** download the static font files (Manrope 600/700/800, Inter 400/500/600, Noto Sans Devanagari 400/600) and their OFL licences from the official Google Fonts GitHub repository into `app/assets/fonts/`. I ask before downloading, with file names and sizes.
   - **Check:** files open as fonts (`fc-scan` or a test loading them); total about 1 MB; licences present.
-- [ ] **B2. Tokens:** `tokens.dart` with `ShravyaColors` (Light, Dark), radii, spacing, text sizes; licences registered with `LicenseRegistry`.
+  - **Done 2026-12-03:** Asked 2026-12-03: google/fonts only has variable fonts now, so we use one variable file per family (you approved): Manrope, Inter, Noto Sans Devanagari, 1.68 MB in all, from commit `a3ce071`, with the three OFL files. Source noted in `assets/fonts/README.md`. Every text style sets the weight on the `wght` axis as well as `fontWeight`.
+- [x] **B2. Tokens:** `tokens.dart` with `ShravyaColors` (Light, Dark), radii, spacing, text sizes; licences registered with `LicenseRegistry`.
   - **Check:** unit test: every colour equals the spec 4.3 table.
-- [ ] **B3. `app_theme.dart`:** Light and Dark `ThemeData` from the tokens (colour scheme, text theme with Manrope, Inter and the Devanagari fallback, the extension, bar theme).
+  - **Done 2026-12-03:** `tokens.dart` (colours as a `ThemeExtension`, radii, spacing, text sizes); also on-accent colours and the picture-bar colour from the mockups. Licences registered in `theme/fonts.dart`.
+- [x] **B3. `app_theme.dart`:** Light and Dark `ThemeData` from the tokens (colour scheme, text theme with Manrope, Inter and the Devanagari fallback, the extension, bar theme).
   - **Check:** unit tests: each theme has the right brightness, background, card and text colours; headline font is Manrope, body Inter.
-- [ ] **B4. Contrast test:** WCAG ratio for every pair in plan 4.6, both themes.
+  - **Done 2026-12-03:** `app_theme.dart`; `shravyaStyle()` and `withWeight()` set weight and axis together. Tests in `theme_test.dart`.
+- [x] **B4. Contrast test:** WCAG ratio for every pair in plan 4.6, both themes.
   - **Check:** all pairs meet AA. **(you)** If one fails, I propose the smallest colour change and you decide before I change it.
-- [ ] **B5. Test fonts:** `flutter_test_config.dart` loads the real fonts, so goldens and size checks use them.
+  - **Done 2026-12-03:** All 22 pairs pass AA in both themes; no colour changed.
+- [x] **B5. Test fonts:** `flutter_test_config.dart` loads the real fonts, so goldens and size checks use them.
   - **Check:** a widget test renders "Shravya श्रव्य" without falling back to the test font.
+  - **Done 2026-12-03:** Width test: Manrope 'Shravya' is narrower than the square test font would make it.
 
 ## C. Theme choice (plan 4.3)
 
-- [ ] **C1. `theme_choice.dart`:** enum, Riverpod controller, read and save with `shared_preferences` (key `theme_choice`); unknown or missing → System; save errors ignored.
+- [x] **C1. `theme_choice.dart`:** enum, Riverpod controller, read and save with `shared_preferences` (key `theme_choice`); unknown or missing → System; save errors ignored.
   - **Check:** unit tests with a fake store: default System; set Dark is saved; a stored `light` is read; a stored `banana` gives System; a failing save keeps the new choice.
-- [ ] **C2. `main.dart` and `app.dart`:** read the choice before `runApp`; `MaterialApp.router` with both themes, `themeMode`, translations; status and navigation bar icon style from the brightness.
+  - **Done 2026-12-03:** `theme_choice.dart`; tests with an in-memory store and with shared_preferences' in-memory platform (`theme_choice_test.dart`).
+- [x] **C2. `main.dart` and `app.dart`:** read the choice before `runApp`; `MaterialApp.router` with both themes, `themeMode`, translations; status and navigation bar icon style from the brightness.
   - **Check:** widget tests: a stored `dark` gives a dark first frame; System with platform brightness dark gives dark, and switching the test's platform brightness to light turns the app light without a rebuild from outside.
+  - **Done 2026-12-03:** `main.dart`, `app.dart`. Theme animation is off when the phone asks for less motion.
 
 ## D. Text (plan 4, spec 4.6)
 
-- [ ] **D1. Translation setup:** `l10n.yaml`, `app_en.arb` with every string in the spec (tab names, titles, placeholder lines, Appearance, the 3 options, the 3 hint lines, version line, screen-reader labels).
+- [x] **D1. Translation setup:** `l10n.yaml`, `app_en.arb` with every string in the spec (tab names, titles, placeholder lines, Appearance, the 3 options, the 3 hint lines, version line, screen-reader labels).
   - **Check:** `flutter gen-l10n` runs; analyze clean.
+  - **Done 2026-12-03:** `l10n.yaml`, `app_en.arb`. The generated file is committed and left out of analysis (Flutter's generator still uses the old `flutter_localizations` names, which give 2 notes).
 
 ## E. Shell and navigation (plan 4.4)
 
-- [ ] **E1. Icons:** the 4 SVGs copied from the mockup's bottom bar into `assets/icons/`.
+- [x] **E1. Icons:** the 4 SVGs copied from the mockup's bottom bar into `assets/icons/`.
   - **Check:** a widget test renders each icon.
-- [ ] **E2. Router and shell:** go_router `StatefulShellRoute` with 4 branches; `NavigationBar` styled from tokens; tap-again scrolls to top; back goes Home, then leaves.
+  - **Done 2026-12-03:** Icons cut from the Settings mockup's bottom bar by a script.
+- [x] **E2. Router and shell:** go_router `StatefulShellRoute` with 4 branches; `NavigationBar` styled from tokens; tap-again scrolls to top; back goes Home, then leaves.
   - **Check:** widget tests: 4 tabs in order with labels; starts on Home; tapping shows each screen; scroll place kept after switching; tap-again goes to the top; back from Library goes Home; back on Home lets the app close.
+  - **Done 2026-12-03:** Material 3 `NavigationBar` (no pill behind the selected icon, as in the design). Bar labels stop growing at 1.5x so 4 tabs fit at 200%. Tests in `app_test.dart`.
 
 ## F. Screens (plan 4.5)
 
-- [ ] **F1. Placeholder card** and **Home** (title with "श्रव्य", the "Turn a document into audio / Coming soon" card).
+- [x] **F1. Placeholder card** and **Home** (title with "श्रव्य", the "Turn a document into audio / Coming soon" card).
   - **Check:** widget test: texts present, nothing tappable except the bar.
-- [ ] **F2. Library and Voices** placeholders.
+  - **Done 2026-12-03:** The accent card with the two soft circles from the mockup, no buttons.
+- [x] **F2. Library and Voices** placeholders.
   - **Check:** widget tests: title and line present.
-- [ ] **F3. Settings:** Appearance label, theme picker with the 3 small pictures, hint line, version line.
+  - **Done 2026-12-03:** Placeholder lines in the string file.
+- [x] **F3. Settings:** Appearance label, theme picker with the 3 small pictures, hint line, version line.
   - **Check:** widget tests: tapping Dark makes the app dark and saves; each hint line in its case (System hint follows a platform brightness change); semantics: a group "Theme" with 3 choices, one checked; version shows `0.1.0 (1)`.
+  - **Done 2026-12-03:** The small pictures' bar corners follow the mockup (3, 4, 2). The version line is weight 500: at 400 its thin digits measured 3.0:1 in Flutter's pixel-based contrast check (the colour itself is 6:1).
 
 ## G. Accessibility and quality checks (plan 4.6, 5)
 
-- [ ] **G1. Guideline tests** on every screen, both themes: Android and iOS tap target, labelled tap target, text contrast.
+- [x] **G1. Guideline tests** on every screen, both themes: Android and iOS tap target, labelled tap target, text contrast.
   - **Check:** all pass.
-- [ ] **G2. Large text and small phone:** every screen at text scale 2.0 on 360 × 640, both themes.
+  - **Done 2026-12-03:** `accessibility_test.dart`: 4 guidelines × 4 screens × 2 themes pass.
+- [x] **G2. Large text and small phone:** every screen at text scale 2.0 on 360 × 640, both themes.
   - **Check:** no overflow errors; all text found.
-- [ ] **G3. No literals:** a test that scans `lib/src/` (outside `theme/`) for colour values, font names and quoted English sentences.
+  - **Done 2026-12-03:** All screens at 200% on 360 × 640, both themes, no overflow; Settings scrolls to the version.
+- [x] **G3. No literals:** a test that scans `lib/src/` (outside `theme/`) for colour values, font names and quoted English sentences.
   - **Check:** passes; fails when a literal is added on purpose (then removed).
-- [ ] **G4. Golden tests** (tag `golden`, skipped locally): Home and Settings, Light and Dark.
+  - **Done 2026-12-03:** `no_literals_test.dart`, with a self-check that it catches each kind of literal.
+- [x] **G4. Golden tests** (tag `golden`, skipped locally): Home and Settings, Light and Dark.
   - **Check:** written; skipped locally; made in CI in H2.
+  - **Done 2026-12-03:** `golden_test.dart`, tag `golden`, skipped off Linux. Rendered once locally to check the look against the mockups (not committed).
 
 ## H. CI and phone (plan 6, 5)
 

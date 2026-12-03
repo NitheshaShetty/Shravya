@@ -1,16 +1,39 @@
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 
-void main() {
-  runApp(const MainApp());
+import 'src/app.dart';
+import 'src/app_info.dart';
+import 'src/theme/fonts.dart';
+import 'src/theme/theme_choice.dart';
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
+  SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
+  registerFontLicences();
+
+  // Read the saved theme before the first frame, so it never flashes.
+  final store = await PrefsThemeChoiceStore.open();
+  final version = await _version();
+
+  runApp(
+    ProviderScope(
+      overrides: [
+        themeChoiceStoreProvider.overrideWithValue(store),
+        if (version != null) appVersionProvider.overrideWithValue(version),
+      ],
+      child: const ShravyaApp(),
+    ),
+  );
 }
 
-class MainApp extends StatelessWidget {
-  const MainApp({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return const MaterialApp(
-      home: Scaffold(body: Center(child: Text('Hello World!'))),
-    );
+Future<AppVersion?> _version() async {
+  try {
+    final info = await PackageInfo.fromPlatform();
+    return AppVersion(info.version, info.buildNumber);
+  } catch (_) {
+    return null;
   }
 }

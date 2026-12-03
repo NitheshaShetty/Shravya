@@ -1,0 +1,4 @@
+tags:
+  # Screenshot tests. They run on Linux only (CI), because the images differ
+  # slightly between systems.
+  golden:
