@@ -1,7 +1,7 @@
 {
   "file": "nasa-systems-engineering-handbook.pdf",
   "source": "outline",
-  "checkedBy": "Drafted in CI from qpdf's reading of the outline (independent of PDFium), with the spec 4.2 rules (depth 1 to 3, out-of-order and duplicate entries dropped), by Claude, 2026-12-02.",
+  "checkedBy": "Drafted in CI from qpdf's reading of the outline (independent of PDFium), with the spec 4.2 rules (depth 1 to 3, out-of-order and duplicate entries dropped), by Claude, 2026-12-02. Appendix O and Q target pages 251 and 253, which have no text: their start page is the next page with text (252, 254), as ST-05 spec section 5 says.",
   "sections": [
     {
       "title": "Title Page",
@@ -526,7 +526,7 @@
     {
       "title": "Appendix O: Reserved",
       "level": 1,
-      "page": 251
+      "page": 252
     },
     {
       "title": "Appendix P: SOW Review Checklist",
@@ -536,7 +536,7 @@
     {
       "title": "Appendix Q: Reserved",
       "level": 1,
-      "page": 253
+      "page": 254
     },
     {
       "title": "Appendix R: HSI Plan Content Outline",

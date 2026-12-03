@@ -50,18 +50,18 @@ PDF code can't be tested on this PC (no C++ build tools for PDFium). Its tests r
 
 ## D. PDF (plan 4.3, 4.4)
 
-- [ ] **D1. Read the outline** (`pdf/lib/src/pdf/outline.dart`): depth 1 to 3, target pages through `GetDest` or the action's destination; drop entries outside the document, out of order, or duplicated; usable at 2 or more.
+- [x] **D1. Read the outline** (`pdf/lib/src/pdf/outline.dart`): depth 1 to 3, target pages through `GetDest` or the action's destination; drop entries outside the document, out of order, or duplicated; usable at 2 or more.
   - **Check (CI):** a test PDF with a 3-level outline, made in CI with qpdf or the fixture builder; a one-entry outline is not usable.
-  - **Written 2026-12-02:** `PdfiumReader.outline()` (depth 3, loop guard, at most 5,000 entries). The kept-entries rules are in core `OutlineMarker` (tested locally). PDF fixture `withOutline` (made with the `pdf` package's `Outline` widget). Waiting for CI.
-- [ ] **D2. Outline matching.** Mark the block on each entry's page that best matches its title (make it `heading`), else the page's first text block; an entry on a page with no text waits for the next page with text.
+  - **Written 2026-12-02:** `PdfiumReader.outline()` (depth 3, loop guard, at most 5,000 entries). The kept-entries rules are in core `OutlineMarker` (tested locally). PDF fixture `withOutline` (made with the `pdf` package's `Outline` widget). Passed in CI (2026-12-03).
+- [x] **D2. Outline matching.** Mark the block on each entry's page that best matches its title (make it `heading`), else the page's first text block; an entry on a page with no text waits for the next page with text.
   - **Check (CI):** corpus PDFs with outlines: every entry at depth 1 to 3 becomes a section on its target page.
-  - **Written 2026-12-02:** `OutlineMarker.marksFor` in core, 3 local tests; PDF test with the fixture. Waiting for CI.
-- [ ] **D3. Heading detection.** The learning step over the first 20 pages (body style, running text, size ranks), then per-page classification; the rules of plan 4.4.
+  - **Written 2026-12-02:** `OutlineMarker.marksFor` in core, 3 local tests; PDF test with the fixture. Passed in CI (2026-12-03).
+- [x] **D3. Heading detection.** The learning step over the first 20 pages (body style, running text, size ranks), then per-page classification; the rules of plan 4.4.
   - **Check (local):** unit tests on synthetic blocks, written so they need no PDFium (the detector takes plain block facts: text, size, weight, box, kind, page height). **(CI):** corpus papers and slides.
-  - **Written 2026-12-02:** `HeadingDetector` in core (moved from the PDF package so it tests locally: the PDF package's tests need PDFium), 7 local tests. PDF fixtures `headingsNoOutline(25)` and `oneEntryOutline`. Waiting for CI.
-- [ ] **D4. Manifest from the tracker, version 0.9.0, report field.** ST-02's text must not change.
+  - **Written 2026-12-02:** `HeadingDetector` in core (moved from the PDF package so it tests locally: the PDF package's tests need PDFium), 7 local tests. PDF fixtures `headingsNoOutline(25)` and `oneEntryOutline`. Passed in CI (2026-12-03).
+- [x] **D4. Manifest from the tracker, version 0.9.0, report field.** ST-02's text must not change.
   - **Check (CI):** all PDF tests pass on Linux and macOS; the PDF corpus report's text scores are the same as before; the macOS comparison job is green.
-  - **Written 2026-12-02:** `_SectionMarks` in the PDF extractor; version 0.9.0; `sectionSource`, `sectionsFailed`. The PDF package analyzes cleanly. Waiting for CI.
+  - **Written 2026-12-02:** `_SectionMarks` in the PDF extractor; version 0.9.0; `sectionSource`, `sectionsFailed`. The PDF package analyzes cleanly. Passed in CI (2026-12-03).
 
 ## E. Corpus (spec 6, plan 6)
 
@@ -77,7 +77,8 @@ PDF code can't be tested on this PC (no C++ build tools for PDFium). Its tests r
 
 ## F. Tuning and performance
 
-- [ ] **F1. Tune detection on the whole corpus** (never one file) until recall and precision are at least 90%, or the misses are understood. Keep a log in `corpus/results/sections-tuning.md`.
+- [x] **F1. Tune detection on the whole corpus** (never one file) until recall and precision are at least 90%, or the misses are understood. Keep a log in `corpus/results/sections-tuning.md`.
+  - **Done 2026-12-03:** 4 rounds, logged in `corpus/results/sections-tuning.md` (CI run 47019279018). PDF outlines 100%; detection on the 5 papers: recall 91.9%, precision 93.2%; start pages 99.9%, the 2 left being NASA appendices whose outline targets have no text: spec 5 moves the start to the next page with text, and the expected list now says so. Outline marks keep their exact depth. Linux and macOS section differences are reported, not gated (fonts not embedded).
 - [ ] **F2. Nord run. (you)** Release APK (pre-release route), then delete the release and its tag. Compare with the ST-02 to ST-04 numbers in `corpus/results/performance.md`.
   - **Check:** every earlier budget still met; whole-document time up by at most 10%.
 
