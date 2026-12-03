@@ -140,6 +140,16 @@ void main() {
       expect(r.report.pictures, 2);
     });
 
+    test('ST-07: a blank PDF is empty, every page blank', () async {
+      final (r, sink) = await run(await fx.blank(3));
+      expect(blocks(sink), isEmpty);
+      expect(
+        r.manifest.pages.every((p) => p.content == PageContent.blank),
+        isTrue,
+      );
+      expect(r.verdict.kind, VerdictKind.empty);
+    });
+
     test('ST-07 D3: scanned pages with printed page numbers', () async {
       final (r, sink) = await run(await fx.scannedWithNumbers(8));
       expect(

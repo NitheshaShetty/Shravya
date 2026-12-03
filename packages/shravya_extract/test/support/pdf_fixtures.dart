@@ -190,6 +190,15 @@ class PdfFixtures {
     return _save('picture-kinds.pdf', await doc.save());
   }
 
+  /// [pages] empty pages: nothing drawn at all (ST-07 spec 6).
+  Future<String> blank(int pages) async {
+    final doc = PdfDocument();
+    for (var i = 0; i < pages; i++) {
+      PdfPage(doc, pageFormat: PdfPageFormat.a4);
+    }
+    return _save('blank-$pages.pdf', await doc.save());
+  }
+
   /// [pages] scanned pages, each with a printed page number at the bottom.
   Future<String> scannedWithNumbers(int pages) async {
     final doc = pw.Document();
