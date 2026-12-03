@@ -1,0 +1,66 @@
+# ST-06 · Text cleanup: Tasks
+
+| | |
+|---|---|
+| **Spec** | [spec.md](spec.md) (approved 2026-12-03) |
+| **Plan** | [plan.md](plan.md) (approved 2026-12-03) |
+| **Status** | Tasks: approved 2026-12-03, in progress |
+
+Work top to bottom. Each task ends with a **Check** that must pass before ticking it. Commit after each group with the message prefix `ST-06:`. **Ask before pushing.**
+
+Package shorthand: `core/`, `pdf/` (`packages/shravya_extract`), `docx/`, `txt/`.
+
+**(you)** marks steps that need you: a phone, or a judgement call. PDF tests run only in CI (no C++ tools on this PC), so PDF checks need a push; I ask first.
+
+---
+
+## A. Shared: roles and references (plan 4.1)
+
+- [ ] **A1. `PendingBlock.role`** (settable, default `body`), written into the block by `ChunkAssembler`. A block whose role is not `body` starts no section, even if marked.
+  - **Check:** core tests: a flagged block keeps its text and role in the chunk; a flagged block with a section mark opens no section. Existing core, DOCX and TXT tests pass.
+- [ ] **A2. References.** `SectionTracker` says when a references section (References, Bibliography, Works Cited, Literature Cited; any case; numbering ignored) is open; `ChunkAssembler` gives the body blocks after its heading `role: reference`, up to the next section at the same or a higher level.
+  - **Check:** core tests: a references section between two others; "7 References"; a sub-section inside references; the heading stays `body`. DOCX builder fixture with a References heading. DOCX version 0.3.0.
+
+## B. Shared: text helpers (plan 4.2, 4.3)
+
+- [ ] **B1. `isPageNumber`** in `core/lib/src/text/hyphens.dart`: `12`, `Page 12`, `page 12 of 120`, `12 / 120`, `- 12 -`, `[12]`, roman numerals, Devanagari digits.
+  - **Check:** a table test of at least 20 cases, including "2024 Annual Report", "Page 12 shows" and "Chapter 12" (not page numbers).
+- [ ] **B2. `joinLines` and `joinAcrossPages`.** The rules of plan 4.3.
+  - **Check:** table tests: "docu-"/"ment", "non-"/"English", "COVID-"/"19", "e-"/"mail", a soft hyphen, a line ending "-" after a space (not joined), and across pages (fragment moved; next block emptied and dropped; next block starting with a capital: not moved).
+
+## C. Margin classifier (plan 4.2)
+
+- [ ] **C1. `MarginClassifier`** in `core/lib/src/margins.dart`: keys per margin, page numbers, the 3-pages-and-half-the-stretch rule, odd and even pages.
+  - **Check:** unit tests on synthetic pages: header on every page; on all but the first; chapter-changing headers; alternating left and right; a one-off margin note (body); a 2-page document (page numbers only); a footer of date and page number (footer, not page number).
+
+## D. Extractors
+
+- [ ] **D1. TXT page numbers.** Page-number paragraphs get `role: pageNumber`. Version 0.3.0.
+  - **Check:** TXT fixtures: "Page 12" and "- 12 -" lines between paragraphs (flagged); a paragraph "Chapter 12" (chapter, not page number); text completeness unchanged on the corpus (the books have no page-number lines).
+- [ ] **D2. PDF.** `LayoutBlock.text` uses `joinLines`; `joinAcrossPages` before `continues`; margin facts per block; `MarginClassifier` on each chunk's pages before it is sent (and at the end); no flag on a block ST-05 marked as a heading. Version 0.10.0.
+  - **Check (CI):** PDF fixtures: a running header and footer with page numbers over 25 pages (flagged, body untouched); a split word inside a block and across a page; existing PDF tests pass; corpus text completeness at least as before; Linux and macOS text identical.
+
+## E. Corpus and report (spec 6, plan 6)
+
+- [ ] **E1. Drafts in CI.** For each checked page: its blocks with position (top margin, bottom margin, body), draft role, and each line-end hyphen with the joined result; plus the page as an image. Artifact `corpus-report`.
+- [ ] **E2. Expected roles by hand** in `corpus/cleanup/pdf/<file>.json`, each checked against the page image.
+  - **Check:** all 32 checked pages covered.
+- [ ] **E3. Cleanup scoring** in `core/lib/corpus.dart` and a "Cleanup" part in the PDF corpus report: recall, precision, body words wrongly flagged, hyphens joined as expected.
+  - **Check:** unit tests for the scoring; the report runs in CI.
+
+## F. Tuning and performance
+
+- [ ] **F1. Tune on the whole corpus** until the thresholds are met or the misses are understood; log in `corpus/results/cleanup-tuning.md`.
+- [ ] **F2. Performance.** PC timing (compiled, median of 7) of the bench files against ST-05's version. **(you)** A Nord run if the PC shows more than 5%.
+
+## G. Compare and decide
+
+- [ ] **G1. Compare against spec 6** in `spec6-comparison.md`.
+- [ ] **G2. Decision. (you)** If everything is met, ST-06 is done. If not: tune, accept, or change the approach.
+
+## H. Close out
+
+- [ ] **H1. READMEs:** roles in the core, PDF, DOCX and TXT READMEs.
+- [ ] **H2. Full CI run.** All green, including Windows and macOS.
+- [ ] **H3. Verify against spec section 8**, criteria 1 to 9, in `verification.md`.
+- [ ] **H4. Close out.** ST-06 **Done** in `docs/story.md`, the spec, plan and tasks headers, and `CLAUDE.md`. Issue #8: close it if nothing else is tracked there (PDF, DOCX and TXT extraction, sections and cleanup all done), else comment. Push (after asking).
