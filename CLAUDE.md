@@ -15,7 +15,7 @@ Shravya turns documents (PDF, DOCX, TXT) into audio. The PRD is `docs/PRD_v1.2.m
 
 - ST-01 (document map contract), ST-02 (PDF), ST-03 (DOCX), ST-04 (TXT extraction), ST-05 (section detection), ST-06 (text cleanup) and ST-07 (empty, image-only and corrupted files) are **Done**. ADR 0001 (extraction on the device) is confirmed.
 - ST-08 (app shell, navigation and theme): done on Android 2026-12-03. Only the iOS build is left: start `app.yml` by hand with `ios: true` after 2027-01-01 (asked first), then mark ST-08 Done. Pushing to `main` for ST-08 needs asking first.
-- ST-09 (document import and validation): spec, plan and tasks approved 2026-12-03; in progress. Pushing to `main` needs asking first.
+- ST-09 (document import and validation): done on Android 2026-12-04. Only the iOS build is left, in the same hand-started `app.yml` run as ST-08 (`ios: true`, after 2027-01-01, asked first); then mark both Done. Pushing to `main` for ST-09 needs asking first.
 - `pdf-linux.yml` (started by hand) runs the PDF tests, corpus report and fuzz on Linux only: far cheaper than the full `extract` run. Pushing with `[skip ci]` and then starting it saves Actions minutes.
 
 ## Packages
@@ -26,11 +26,14 @@ Shravya turns documents (PDF, DOCX, TXT) into audio. The PRD is `docs/PRD_v1.2.m
 - `packages/shravya_extract_docx`: DOCX extractor. Pure Dart (`archive`, `xml`).
 - `packages/shravya_extract_txt`: TXT extractor, virtual pages. Pure Dart, no outside packages.
 - `tools/extract_bench`: Flutter app that benchmarks extraction on phones.
-- `app/`: the Shravya Flutter app (ST-08): 4 tabs, design tokens in `lib/src/theme/`, theme choice, English strings in `lib/l10n/`. Riverpod, go_router. Tests run locally; goldens on Linux CI only (`app.yml`, Linux on push, iOS by hand).
+- `app/`: the Shravya Flutter app (ST-08): 4 tabs, design tokens in `lib/src/theme/`, theme choice, English strings in `lib/l10n/`; document import in `lib/src/import/` (ST-09). Riverpod, go_router. Tests run locally; goldens on Linux CI only (`app.yml`, Linux on push to `app/` or the extraction packages, iOS by hand). Phone test: `app/tool/nord_import_test.sh`.
 
 ## Machine limits (Windows dev PC)
 
 - Visual Studio Community 2026 with the C++ workload (added 2026-12-03, ST-09 A1). `dart test` in `packages/shravya_extract` (PDFium) and `flutter test` in apps that use it now run locally (Windows PDFium build). CI is still the check for Linux and macOS.
+- On Windows, PDFium reports a locked PDF as damaged (open error 0: Windows' "last error" value is reset before Dart reads it). Phones and Linux report it right.
+- Git Bash turns phone paths like `/sdcard/...` into Windows paths: set `MSYS_NO_PATHCONV=1` for adb commands.
+- No qpdf or Python PDF library on the PC. The locked test PDF is made by `app/test/import/fixtures/make_locked_pdf.py` (standard library only).
 - No Microsoft Word and no LibreOffice locally. LibreOffice runs in CI (`docx-render`, `docx-libreoffice` workflows).
 - No Mac. iOS is checked by running the same code on macOS in CI.
 - Large pushes: `git -c http.version=HTTP/1.1 push`, in small commits.

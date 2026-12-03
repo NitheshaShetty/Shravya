@@ -2,9 +2,12 @@
 
 The Flutter app for Android and iOS. ST-08 built the frame: 4 tabs (Home,
 Library, Voices, Settings), the design tokens, and the Light / Dark / System
-theme choice. Later stories fill in the tabs.
+theme choice. ST-09 added document import: pick a PDF, Word or text file (or
+paste text), check it, and read it into a document map. Later stories fill in
+the other tabs.
 
-Spec, plan and tasks: [specs/ST-08-app-shell](../specs/ST-08-app-shell/spec.md).
+Spec, plan and tasks: [ST-08](../specs/ST-08-app-shell/spec.md),
+[ST-09](../specs/ST-09-document-import/spec.md).
 
 ## Run and test
 
@@ -19,6 +22,36 @@ The golden screenshots (`test/goldens/`) are made on Linux only. To make new
 ones, start the `app` workflow by hand with **update-goldens**, download the
 `goldens` artifact, check the images, and commit them.
 
+The import test on a phone (ST-09 G3) copies three test files to the phone and
+runs `integration_test/import_test.dart`. `flutter test` removes the app from
+the phone when it ends.
+
+```
+tool/nord_import_test.sh <device>     # from app/, in Git Bash; adb devices gives the name
+```
+
+## Import (ST-09)
+
+1. **Choose a file** opens the phone's picker (PDF, DOCX, TXT). The app asks
+   for no storage permission.
+2. **Quick checks** (`quickCheck`): size (50 MB, `ImportLimits`) and what the
+   first bytes say. A refused file is not copied.
+3. **Copy:** the file goes into the app's private folder,
+   `<app support>/imports/<documentId>/source.<ext>`. Android's picker already
+   copies it into the app's cache, so it is moved, not copied twice.
+4. **Continue** reads it in a background isolate (one per format, kept while
+   the app runs). The map and text chunks are written next to the copy:
+   `manifest.json`, `chunks/0001.json` and on.
+5. The screen shows **Ready** with pages and sections, or the ST-07 message.
+
+The import folder is deleted on Remove, Back, Done and Choose another file.
+Cancel deletes only what reading wrote. Leftover folders are deleted when the
+app starts. Until the library (ST-18), nothing is kept after Done.
+
+Messages come from `messageText()` (`lib/src/import/message_text.dart`). The
+ST-07 messages are copied into the string file, and a test fails if they no
+longer match the core package.
+
 ## Where things are
 
 | Path | What |
@@ -29,7 +62,9 @@ ones, start the `app` workflow by hand with **update-goldens**, download the
 | `lib/src/router.dart`, `lib/src/shell/` | Tabs (go_router), bottom bar, back button. |
 | `lib/l10n/app_en.arb` | All text the user sees. Run `flutter gen-l10n` after changing it. |
 | `assets/fonts/` | Manrope, Inter, Noto Sans Devanagari (variable fonts, OFL). |
-| `assets/icons/` | Bottom bar icons, from the mockups. |
+| `assets/icons/` | Bottom bar and Home card icons, from the mockups. |
+| `lib/src/import/` | Import: picker, quick checks, store, reader, controller, screens. |
+| `test/import/fixtures/` | A 1 KB locked PDF (password "secret") and the script that makes it. |
 
 ## Rules
 
@@ -44,3 +79,7 @@ ones, start the `app` workflow by hand with **update-goldens**, download the
 - Android: `kotlin.incremental=false` in `android/gradle.properties`, because on
   the dev PC the project and the pub cache are on different drives.
 - iOS is built only in CI (`app` workflow, **ios** input, by hand).
+- On Windows, PDFium says a locked PDF is damaged: it keeps its error in the
+  Windows "last error" value, which Dart resets. Phones and Linux show
+  "Protected file". The PC test expects this.
+- `app.yml` also runs when the extraction packages change.

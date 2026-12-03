@@ -4,7 +4,7 @@
 |---|---|
 | **Spec** | [spec.md](spec.md) (approved 2026-12-03) |
 | **Plan** | [plan.md](plan.md) (approved 2026-12-03) |
-| **Status** | Tasks approved, 2026-12-03. In progress. |
+| **Status** | Android done 2026-12-04; the iOS build waits for 2027-01-01 (with ST-08 H4). See [verification.md](verification.md). |
 
 Work top to bottom. Each task ends with a **Check** that must pass before
 ticking it. Commit after each group with the message prefix `ST-09:`.
@@ -122,16 +122,19 @@ but the last). Document-only pushes use no CI minutes.
   First push, asked first; new goldens made and committed (as in ST-08).
   - **Check:** the `app` run is green.
   - **2026-12-03:** `app.yml` now also runs on the 5 extraction package paths. Pushed 2026-12-03 (asked); goldens by hand-started runs 47167923668 and 47171089510; the check run 47173284955 is green. The `extract` run was not started: its two small package changes (PDF error 0, DOCX xml 7.0.1) were tested on the PC only.
-- [ ] **H2. (you) On the Nord by hand:** pick from Downloads, Files and Google
+- [x] **H2. (you) On the Nord by hand:** pick from Downloads, Files and Google
   Drive; a PDF, a DOCX, a TXT; a scanned PDF; Remove; Paste text; dark theme,
   largest text, TalkBack on the import screen.
   - **Check:** as the spec says. Screenshots sent to you.
+  - **Done 2026-12-04:** you checked it all on the Nord: "all fine". The 4 test files in Downloads were deleted afterwards.
 
 ## I. Close
 
-- [ ] **I1. README** for `app/` (import flow, where files live); `CLAUDE.md`
+- [x] **I1. README** for `app/` (import flow, where files live); `CLAUDE.md`
   status.
   - **Check:** read through.
-- [ ] **I2. Verification** against spec section 8 in `verification.md`; story
+  - **Done 2026-12-04:** README section "Import (ST-09)"; `CLAUDE.md` status and machine notes.
+- [x] **I2. Verification** against spec section 8 in `verification.md`; story
   table updated.
   - **Check:** every criterion met, or (iOS) waiting with the date.
+  - **Done 2026-12-04:** criteria 1-7 PASS; 8 PASS on Android, iOS waiting (2027-01-01).
