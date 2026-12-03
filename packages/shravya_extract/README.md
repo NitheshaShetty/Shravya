@@ -32,6 +32,28 @@ text, and the title and author lines are left out. `PdfExtractionResult`
 says how (`sectionSource`) and whether marking stopped on an error
 (`sectionsFailed`). Tuning notes: `corpus/results/sections-tuning.md`.
 
+## Cleanup (ST-06)
+
+Blocks that should not be read aloud get a role; nothing is deleted, and the
+player decides what to skip (ST-01 4.3).
+
+- **Headers and footers:** text in the top or bottom 12% of the page that
+  repeats on at least 3 pages and on at least half of its stretch (odd and
+  even pages are also counted apart), or a page number joined to a title
+  ("Saving files | 103"). Judged a whole chunk at a time, before it is sent.
+- **Page numbers:** a lone page number in the margin, when it is the only
+  lone number there (so footnote markers stay body).
+- **Headings:** a section heading stays body. A detected heading that turns
+  out to be a repeating footer becomes a footer (slide footers).
+- **Hyphens:** "docu-" + "ment" gives "document"; a capital or digit after
+  the hyphen, or a single letter before it, keeps it ("non-English",
+  "COVID-19", "e-mail"). Also across a page break: the rest of the word moves
+  back to the first page.
+- **References:** the blocks of a References or Bibliography section get
+  `role: reference`.
+
+Tuning notes: `corpus/results/cleanup-tuning.md`.
+
 ## Interface
 
 ```dart

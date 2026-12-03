@@ -71,7 +71,8 @@ Package shorthand: `core/`, `pdf/` (`packages/shravya_extract`), `docx/`, `txt/`
 
 ## H. Close out
 
-- [ ] **H1. READMEs:** roles in the core, PDF, DOCX and TXT READMEs.
+- [x] **H1. READMEs:** roles in the core, PDF, DOCX and TXT READMEs.
+  - 2026-12-03: a "Cleanup (ST-06)" part in each.
 - [ ] **H2. Full CI run.** All green, including Windows and macOS.
 - [ ] **H3. Verify against spec section 8**, criteria 1 to 9, in `verification.md`.
 - [ ] **H4. Close out.** ST-06 **Done** in `docs/story.md`, the spec, plan and tasks headers, and `CLAUDE.md`. Issue #8: close it if nothing else is tracked there (PDF, DOCX and TXT extraction, sections and cleanup all done), else comment. Push (after asking).

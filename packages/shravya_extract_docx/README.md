@@ -56,6 +56,13 @@ at levels 1 to 3. Title and Heading 4 to 9 are not; a skipped level (Heading 1
 then Heading 3) gives level 2. Headings inside tables and text boxes are not
 sections. `DocxExtractionResult.sectionSource` is `styles` or `none`.
 
+## Cleanup (ST-06)
+
+Word headers, footers and page numbers are not read (see above), so they need
+no role. The blocks of a section titled References, Bibliography, Works Cited
+or Literature Cited get `role: reference`; the heading stays body, so the
+listener hears that the references start.
+
 ## Errors
 
 | Code | When |

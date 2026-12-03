@@ -64,6 +64,13 @@ more such lines in a row is a contents list, not chapters. Nothing else in a
 text file is a section. `TxtExtractionResult.sectionSource` is
 `chapterLines` or `none`.
 
+## Cleanup (ST-06)
+
+A paragraph that is only a page number ("12", "Page 12", "- 12 -", at most 6
+words) gets `role: pageNumber`, so it is not read aloud. Line-end hyphens are
+not joined in text files: split words there are rare. Sections come
+only from chapter lines, so nothing is marked as reference.
+
 ## Errors
 
 | Code | When |
