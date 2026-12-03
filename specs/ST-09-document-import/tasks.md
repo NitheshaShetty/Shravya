@@ -1,0 +1,119 @@
+# ST-09 · Document import and validation: Tasks
+
+| | |
+|---|---|
+| **Spec** | [spec.md](spec.md) (approved 2026-12-03) |
+| **Plan** | [plan.md](plan.md) (approved 2026-12-03) |
+| **Status** | Tasks approved, 2026-12-03. In progress. |
+
+Work top to bottom. Each task ends with a **Check** that must pass before
+ticking it. Commit after each group with the message prefix `ST-09:`.
+
+**Pushing:** ST-09 pushes are asked first and batched (`[skip ci]` on all
+but the last). Document-only pushes use no CI minutes.
+
+**(you)** marks steps that need you: an install, a phone, or a judgement call.
+
+---
+
+## A. PC setup (plan 2)
+
+- [ ] **A1. (you) C++ tools:** install Visual Studio Build Tools with
+  "Desktop development with C++". I give you the exact steps.
+  - **Check:** `flutter test` runs in `tools/extract_bench`, and `dart test`
+    runs in `packages/shravya_extract` (PDF tests) on the PC.
+- [ ] **A2. `CLAUDE.md`:** "Machine limits" updated (PDF tests run locally now).
+  - **Check:** read through.
+
+## B. Packages and limits (plan 3, 4.2)
+
+- [ ] **B1. Dependencies** from plan 7 in `app/pubspec.yaml`.
+  - **Check:** `flutter analyze` clean; ST-08 tests pass; debug APK builds and
+    opens on the Nord (PDFium loads).
+- [ ] **B2. `ImportLimits.maxBytes`** (50 MB) shared with the extractor
+  options.
+  - **Check:** unit test: the same value is passed to every extractor.
+
+## C. Store and quick checks (plan 4.1, 4.2)
+
+- [ ] **C1. `ImportStore`:** create, copy in (or move), write chunks and
+  map, delete, clean up leftovers at start; "no space" mapped.
+  - **Check:** tests in a temp folder: copy, move, delete, leftovers removed,
+    the current Ready one kept, a simulated "no space" error.
+- [ ] **C2. `quickCheck`:** the table in plan 4.2.
+  - **Check:** tests on real files: corpus PDF, DOCX, TXT; ST-07's renamed and
+    broken files; 0 bytes; exactly 50 MB and 50 MB + 1 (sparse files); PNG,
+    JPEG; a ZIP of other files; `.doc` and a locked `.docx`; a file that
+    can't be opened.
+
+## D. Messages (plan 4.4)
+
+- [ ] **D1. ST-07 messages in the ARB**, one entry per key, plus the 4
+  `import.*` messages; one lookup function by key.
+  - **Check:** test: every ST-07 key has ARB text equal to the core text; every
+    error code and verdict can be looked up; the `import.*` texts match spec 7.
+- [ ] **D2. Other new strings** (card, import screen, paste screen, Ready
+  line, buttons, screen-reader labels).
+  - **Check:** `flutter gen-l10n`; no-literals test passes.
+
+## E. Reading and the controller (plan 4.3, 4.6)
+
+- [ ] **E1. `DocumentPicker`** (file_picker, extensions pdf, docx, txt) and a
+  fake.
+  - **Check:** unit test of the options passed; fake used in widget tests.
+- [ ] **E2. `DocumentReader`** (one `IsolateExtractor` per format, sink
+  writing into the store, cancel) and a fake.
+  - **Check:** real reading on the PC: a corpus DOCX, TXT and PDF to a map and
+    chunks on disk that pass ST-01 validation; a locked PDF and a damaged
+    DOCX give their codes; cancel deletes the chunks.
+- [ ] **E3. `ImportController`:** the states of plan 4.3, Remove, Continue,
+  Cancel, Choose another file, "Listen to the N pages with text".
+  - **Check:** tests with the fake picker and reader: every state and move;
+    the folder is gone after Remove, Cancel and Choose another file; picker
+    closed without a file changes nothing.
+
+## F. Screens (plan 4.5)
+
+- [ ] **F1. Home card** as in the mockup, with both buttons.
+  - **Check:** widget tests: both buttons labelled and ≥ 48 × 48; "Choose a
+    file" calls the picker; "Paste text" opens the paste screen.
+- [ ] **F2. Import screen** in every state, with Back behaviour.
+  - **Check:** widget tests for each state's texts and buttons; name with a
+    middle ellipsis keeps the extension; size format ("512 KB", "2.4 MB",
+    "50 MB").
+- [ ] **F3. Paste screen.**
+  - **Check:** widget tests: Continue hidden for blank text; Paste fills from
+    the clipboard; title from the first line (60 characters, "Pasted text"
+    when empty); Continue reaches Reading.
+
+## G. Quality checks (spec 6)
+
+- [ ] **G1. Accessibility and large text** on the new screens, both themes
+  (the ST-08 test set).
+  - **Check:** all pass.
+- [ ] **G2. Goldens:** Home updated; import screen (Checked, Ready, Problem)
+  added, both themes.
+  - **Check:** made by CI in H1, checked by eye.
+- [ ] **G3. `integration_test` on the Nord:** a corpus PDF to Ready; a locked
+  PDF to "Protected file"; Cancel on the largest corpus PDF; quick checks on a
+  50 MB file.
+  - **Check:** passes on the Nord; cancel < 1 s; quick checks < 1 s.
+
+## H. CI and phone
+
+- [ ] **H1. `app.yml`** also runs on the extraction packages' paths. (you)
+  First push, asked first; new goldens made and committed (as in ST-08).
+  - **Check:** the `app` run is green.
+- [ ] **H2. (you) On the Nord by hand:** pick from Downloads, Files and Google
+  Drive; a PDF, a DOCX, a TXT; a scanned PDF; Remove; Paste text; dark theme,
+  largest text, TalkBack on the import screen.
+  - **Check:** as the spec says. Screenshots sent to you.
+
+## I. Close
+
+- [ ] **I1. README** for `app/` (import flow, where files live); `CLAUDE.md`
+  status.
+  - **Check:** read through.
+- [ ] **I2. Verification** against spec section 8 in `verification.md`; story
+  table updated.
+  - **Check:** every criterion met, or (iOS) waiting with the date.
