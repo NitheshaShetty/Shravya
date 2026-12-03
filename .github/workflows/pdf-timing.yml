@@ -32,7 +32,14 @@ jobs:
         working-directory: ../base/packages/shravya_extract
       - name: Time, three rounds in turns
         run: |
-          files=$(ls "$PWD"/tools/extract_bench/assets/bench/*.pdf)
+          # The bench PDFs (tools/extract_bench/lib/main.dart): the fixture is
+          # in the bench assets, the others in corpus/pdf.
+          c="$PWD/corpus/pdf"
+          files="$PWD/tools/extract_bench/assets/bench/fixture-120-pages.pdf
+            $c/acl-n19-1423-bert.pdf $c/irs-p17-federal-income-tax.pdf
+            $c/usgs-mineral-commodity-summaries-2024.pdf
+            $c/nasa-systems-engineering-handbook.pdf
+            $c/libreoffice-7.4-getting-started.pdf"
           for round in 1 2 3; do
             (cd ../base/packages/shravya_extract && dart run tool/time_ab.dart base $files)
             (cd packages/shravya_extract && dart run tool/time_ab.dart new $files)
