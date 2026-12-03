@@ -12,7 +12,7 @@ included, comes at H2.
 |---|---|---|
 | Broken files, one set per format, all the cases in spec 4.4 | `brokenCopies` and `brokenDocxCopies` (core `testing/`): zero bytes, random bytes, cut at 10/50/90%, bytes changed in the middle, another format's bytes; for Word, also a ZIP that isn't Word, no main part, broken XML, tables nested 5,000 deep. PDF open password and owner password made with qpdf; the encrypted Word fixture; the existing zip-bomb test | PASS |
 | The existing corpus as verdict files (the scanned NASA index `scanned`, the rest `readable`) | 20 PDFs, 14 DOCX, 10 TXT, each with a gated Verdict row in its report | PASS |
-| Generated verdict files: blank PDF, picture-only PDF, text PDF with picture pages, picture-only Word, empty Word, empty and blank-only text | All present. The whole-blank PDF test was added at G1 and runs in CI at H2; blank pages inside a mixed PDF already passed in CI | PASS, one test still to run |
+| Generated verdict files: blank PDF, picture-only PDF, text PDF with picture pages, picture-only Word, empty Word, empty and blank-only text | All present and passing. The whole-blank PDF test was added at G1 and passed in CI run 47077555389 | PASS |
 | Fuzz: at least 200 damaged copies per format, from 3 corpus files each, fixed seed | 200 per format (seeds 701 DOCX, 702 TXT, 703 PDF), 3 files each; each failure prints seed and copy number | PASS |
 
 ## Thresholds
@@ -26,7 +26,7 @@ included, comes at H2.
 | Corpus files wrongly called `empty`, `scanned` or `unreadableText` | 0 | 0 | PASS |
 | Page marks as expected on the generated files | 100% | PDF: text, blank, drawing, 2 rules (blank), image inside a form, scanned pages with printed page numbers (picture-only). DOCX: a picture-only page among text pages. TXT: blank pages of empty files | PASS |
 | Every error code and verdict has a message with key, title and text | 100% | All 14 codes (`extract.cancelled` has none, on purpose: the user stopped it) and all 4 verdicts; checked by `messages_test.dart` | PASS |
-| Performance | Earlier budgets met; whole-document time up by at most 5% | DOCX −2.9% to +1.9%; TXT +3.4% and +3.9% (PC, compiled, median of 7, three rounds in turns, against `9fc5a81`). PDF not timed yet | **DOCX and TXT PASS; PDF open** |
+| Performance | Earlier budgets met; whole-document time up by at most 5% | DOCX −2.9% to +1.9%; TXT +3.4% and +3.9% (PC, compiled, median of 7, three rounds in turns, against `9fc5a81`). PDF +0.1% in total, each file −3.0% to +3.3% (CI, one job, versions in turns) | PASS |
 
 ## Notes
 
@@ -60,12 +60,32 @@ included, comes at H2.
    hand with your go-ahead, after pushes with `[skip ci]`. No macOS minutes
    were used.
 
+## PDF timing
+
+CI run [47077562270](https://github.com/NitheshaShetty/Shravya/actions/runs/47077562270)
+(`pdf-timing.yml`, refs `9fc5a81 HEAD`, one Linux job, three rounds in
+turns, each the median of 7 runs), in milliseconds:
+
+| File | Before ST-07 | Now |
+|---|---:|---:|
+| acl-n19-1423-bert | 175 | 179 (+2.3%) |
+| fixture-120-pages | 349 | 349 (0.0%) |
+| irs-p17-federal-income-tax | 2,984 | 2,894 (−3.0%) |
+| libreoffice-7.4-getting-started | 2,356 | 2,330 (−1.1%) |
+| nasa-systems-engineering-handbook | 1,994 | 2,046 (+2.6%) |
+| usgs-mineral-commodity-summaries-2024 | 2,189 | 2,262 (+3.3%) |
+| **Total** | 10,047 | 10,060 (+0.1%) |
+
+The picture check (note 4) costs nothing measurable.
+
+The same day, run
+[47077555389](https://github.com/NitheshaShetty/Shravya/actions/runs/47077555389)
+passed every PDF test (the blank-PDF test included), the corpus report and
+the fuzz (200 of 200).
+
 ## What is left
 
-- **PDF performance:** one `pdf-timing.yml` run (refs `9fc5a81 HEAD`),
-  Linux only. It can go with the full CI run at H2.
-- **The whole-blank-PDF test:** runs in the full CI run at H2.
-- **Your decision (G2)** on notes 1 and 3.
+Nothing for spec section 6: every measure passes.
 
 ## Decisions (G2, 2026-12-03)
 
@@ -73,4 +93,5 @@ included, comes at H2.
   so.
 - **Note 3, bad bytes in text files:** keep the ST-04 rule (`txt.encoding`).
   It can come back later as its own small story.
-- **PDF performance:** timed now, in one Linux job (`pdf-timing.yml`).
+- **PDF performance:** timed in one Linux job: +0.1% in total. PASS.
+- Everything in spec section 6 is met.

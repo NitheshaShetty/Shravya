@@ -95,16 +95,18 @@ run only in CI (no C++ tools on this PC).
 - [x] **F1. Verdict column** in the PDF, DOCX and TXT corpus reports, gated: every file `readable`, except the scanned NASA index (`scanned`).
   - **Check:** DOCX and TXT reports on the PC; PDF in CI.
   - **DOCX and TXT done 2026-12-03:** a Verdict column and a gated row in both reports. DOCX 14 of 14 `readable`, TXT 10 of 10, both PASS; nothing else in the reports changed. PDF: the report already had the column; it now has a gated row (`scanned` for the file whose name says so, `readable` for the rest). Runs in `pdf-linux.yml`.
-- [ ] **F2. Performance.** DOCX and TXT on the PC (compiled, median of 7) against ST-06's version; PDF with `pdf-timing.yml`. **(you)** A Nord run if anything is over 5%.
+- [x] **F2. Performance.** DOCX and TXT on the PC (compiled, median of 7) against ST-06's version; PDF with `pdf-timing.yml`. **(you)** A Nord run if anything is over 5%.
   - **Check:** numbers in `spec6-comparison.md`.
   - **DOCX and TXT done 2026-12-03:** PC, compiled, median of 7, three rounds in turns, against `9fc5a81` (before ST-07 code). DOCX: fixture −2.9%, LA tool +1.9%, Climate manual −0.6%, handbook −1.7%. TXT: 500,000 words +3.9%, Moby Dick +3.4% (steady in all three rounds). All under 5%, so no Nord run is needed for these. PDF: not timed yet (`pdf-timing.yml` in CI, after asking).
+  - **PDF done 2026-12-03:** run 47077562270, one Linux job against `9fc5a81`: +0.1% in total, each file −3.0% to +3.3%. No Nord run needed.
 
 ## G. Comparison and decision
 
 - [x] **G1. Compare against spec 6** in `spec6-comparison.md`.
   - **Done 2026-12-03:** every measure PASS except PDF performance (not timed yet). One test added: a whole blank PDF (`empty`), to run in CI at H2. Two points for G2: deep nesting is read, not refused (note 1); text files with a few bad bytes give `txt.encoding` (note 3).
-- [ ] **G2. Decision. (you)** If everything is met, ST-07 is done. If not: fix, accept, or change the approach.
+- [x] **G2. Decision. (you)** If everything is met, ST-07 is done. If not: fix, accept, or change the approach.
   - **2026-12-03, in part:** deep nesting read (accepted; spec 4.4 updated); bad bytes in text files keep the ST-04 rule. PDF timing started now; G2 closes once it is in.
+  - PDF timing +0.1%: every measure in spec section 6 is met. Run 47077555389 also passed the blank-PDF test.
 
 ## H. Close-out
 
