@@ -89,7 +89,17 @@ class OutlineMarker {
 
   /// The marks for page [pageIndex]'s blocks (null where a block starts no
   /// section). Matched blocks should become headings: see [headings].
-  List<SectionStart?> marksFor(int pageIndex, List<String> blockTexts) {
+  ///
+  /// [margin] says which blocks are in the page's header or footer band
+  /// (ST-06): an entry never falls back to one, and matches one only when no
+  /// other block on the page matches, so a running header is never taken
+  /// for a section start.
+  List<SectionStart?> marksFor(
+    int pageIndex,
+    List<String> blockTexts, {
+    List<bool>? margin,
+  }) {
+    bool body(int i) => !(margin != null && i < margin.length && margin[i]);
     while (_next < entries.length && entries[_next].pageIndex <= pageIndex) {
       _waiting.add(entries[_next++]);
     }
@@ -103,19 +113,31 @@ class OutlineMarker {
     // Each entry takes the first free block on the page that matches its
     // title, wherever it is: on two-column pages the reading order need not
     // follow the outline's order.
+    final free = [
+      for (var i = 0; i < blockTexts.length; i++)
+        if (body(i)) i,
+    ];
+    if (free.isEmpty) {
+      _carried.addAll(_waiting); // only margin text: wait for the next page
+      _waiting.clear();
+      return marks;
+    }
     var first = 0;
     for (final e in _carried) {
-      marks[first] = SectionStart(e.title, e.depth, exactLevel: true);
-      if (++first >= blockTexts.length) break;
+      marks[free[first]] = SectionStart(e.title, e.depth, exactLevel: true);
+      if (++first >= free.length) break;
     }
     _carried.clear();
     final unmatched = <OutlineEntry>[];
     for (final e in _waiting) {
       var at = -1;
-      for (var i = 0; i < blockTexts.length; i++) {
-        if (marks[i] == null && _matches(e.title, blockTexts[i])) {
-          at = i;
-          break;
+      for (final pass in [true, false]) {
+        for (var i = 0; i < blockTexts.length && at < 0; i++) {
+          if (body(i) == pass &&
+              marks[i] == null &&
+              _matches(e.title, blockTexts[i])) {
+            at = i;
+          }
         }
       }
       if (at < 0) {
@@ -129,7 +151,7 @@ class OutlineMarker {
     // none left on the page, it waits for the next page with text.
     final carried = <OutlineEntry>[];
     for (final e in unmatched) {
-      final at = marks.indexOf(null);
+      final at = free.firstWhere((i) => marks[i] == null, orElse: () => -1);
       if (at < 0) {
         carried.add(e);
         continue;

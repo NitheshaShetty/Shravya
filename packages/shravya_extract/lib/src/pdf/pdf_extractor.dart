@@ -140,11 +140,11 @@ class PdfExtractor implements Extractor {
                 b.fontSize,
                 b.fontWeight,
                 headingLike: b.headingLike,
-                margin: b.box.bottom <= 0.08 * page.height
-                    ? 'top'
-                    : b.box.top >= 0.92 * page.height
-                    ? 'bottom'
-                    : null,
+                margin: switch (marginTop(facts.last)) {
+                  true => 'top',
+                  false => 'bottom',
+                  null => null,
+                },
               ),
             ),
           );
@@ -287,7 +287,11 @@ class _SectionMarks {
     try {
       final d = detector;
       if (d == null) {
-        final m = outline.marksFor(index, [for (final f in facts) f.text]);
+        final m = outline.marksFor(
+          index,
+          [for (final f in facts) f.text],
+          margin: [for (final f in facts) marginTop(f) != null],
+        );
         _apply(blocks, m, outline.headings);
       } else if (!d.learned) {
         _heldBlocks.add(blocks);
@@ -381,7 +385,7 @@ class _Roles {
 /// The last block of a page that is not in a margin, or null.
 int? _lastBodyIndex(List<StyledBlock> facts) {
   for (var i = facts.length - 1; i >= 0; i--) {
-    if (!facts[i].inMargin) return i;
+    if (marginTop(facts[i]) == null) return i;
   }
   return null;
 }
@@ -389,7 +393,7 @@ int? _lastBodyIndex(List<StyledBlock> facts) {
 /// The first block of a page that is not in a margin, or null.
 int? _firstBodyIndex(List<StyledBlock> facts) {
   for (var i = 0; i < facts.length; i++) {
-    if (!facts[i].inMargin) return i;
+    if (marginTop(facts[i]) == null) return i;
   }
   return null;
 }

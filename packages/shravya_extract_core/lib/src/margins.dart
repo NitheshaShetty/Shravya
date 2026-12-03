@@ -61,13 +61,22 @@ class MarginClassifier {
     return pages.length * 2 >= stretch;
   }
 
-  /// True for the top margin, false for the bottom, null outside both.
-  static bool? _top(StyledBlock b) {
-    if (b.pageHeight <= 0) return null;
-    if (b.bottom <= 0.08 * b.pageHeight) return true;
-    if (b.top >= 0.92 * b.pageHeight) return false;
-    return null;
-  }
+  static bool? _top(StyledBlock b) => marginTop(b);
+}
+
+/// The header and footer bands: the top and bottom 12% of the page. Wider
+/// than ST-05's 8%, because footers such as "Page 19" sit at about 89% of
+/// the page (seen on NIST AI 100-1). Anything flagged must still repeat, or
+/// be only a page number.
+const marginBand = 0.12;
+
+/// True when [b] is in the top band, false in the bottom band, null in
+/// neither (ST-06 plan 4.2).
+bool? marginTop(StyledBlock b) {
+  if (b.pageHeight <= 0) return null;
+  if (b.bottom <= marginBand * b.pageHeight) return true;
+  if (b.top >= (1 - marginBand) * b.pageHeight) return false;
+  return null;
 }
 
 /// Text with case, spaces and punctuation ignored and digits replaced by
