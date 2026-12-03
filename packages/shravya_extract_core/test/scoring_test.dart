@@ -104,4 +104,36 @@ void main() {
     expect(s.pageOk, isFalse);
     expect((s.paragraphsFound, s.paragraphs), (0, 1));
   });
+
+  test('startsOnPage: words on the page; spacing, punctuation and order '
+      'ignored', () {
+    expect(
+      startsOnPage(
+        'World resources:7 Dimension stone',
+        'NA World resources: 7 Dimension stone',
+      ),
+      isTrue,
+    );
+    expect(
+      startsOnPage(
+        r'$10,860 or less, two-thirds of your',
+        r'... $10,860 or less two-thirds of your',
+      ),
+      isTrue,
+    );
+    expect(
+      startsOnPage(
+        'मुख्य द्वार (दरवाज़ा) भी',
+        'हैं। मुख्य द्वा र (दरवा ज़ा ) भी',
+      ),
+      isTrue,
+    );
+    expect(
+      startsOnPage(
+        'NASA Centers and Installations',
+        'for NASA Centers and Plum Installations Brook',
+      ),
+      isTrue, // interleaved: an order question, scored by readingOrderOk
+    );
+  });
 }

@@ -36,3 +36,16 @@ check. H3 accepted this as a small change from the spec wording.
 ## Decision
 
 H3, 2026-12-01: ADR 0001 confirmed, and the iOS check above accepted.
+
+## Follow-up, 2026-12-03: a stricter page check
+
+The corpus report's "correct page" check counted a page as right when 90% of
+its expected letters appeared in order anywhere on it. A long page of other
+text can pass that (found in ST-03). The check now also needs 90% of each
+expected paragraph's words on that page (`startsOnPage` in
+`shravya_extract_core`, matched as letters and digits, so spacing and
+punctuation don't count; order is scored separately).
+
+Checked against the corpus: all 32 hand-checked pages pass, and each page's
+paragraphs checked against another page's text fail on all 32. So ST-02's
+"correct page: 100%" stands, now on a check that tells right from wrong.

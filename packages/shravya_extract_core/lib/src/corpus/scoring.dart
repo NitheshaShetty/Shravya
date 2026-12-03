@@ -68,6 +68,26 @@ bool readingOrderOk(List<String> paragraphs, String extracted) {
   return true;
 }
 
+String _letters(String s) =>
+    s.toLowerCase().replaceAll(RegExp(r'[^\p{L}\p{N}]+', unicode: true), '');
+
+/// True when at least 90% of [paragraph]'s words (of 3 or more letters and
+/// digits) are on [pageText]. Each word is looked for as its letters and
+/// digits, with spaces and punctuation ignored on the page, so a space
+/// inside a Hindi word or a comma between table cells does not count. Order
+/// is not checked here (`readingOrderOk` does that); text from another page
+/// fails, because its words are not there.
+bool startsOnPage(String paragraph, String pageText) {
+  final words = [
+    for (final w in paragraph.split(RegExp(r'\s+')))
+      if (_letters(w).length >= 3) _letters(w),
+  ];
+  if (words.isEmpty) return true;
+  final page = _letters(pageText);
+  final found = words.where(page.contains).length;
+  return found >= 0.9 * words.length;
+}
+
 /// One scored ground-truth page.
 class PageScore {
   PageScore({
@@ -90,8 +110,8 @@ class PageScore {
   final String? expectedLabel;
   final String? actualLabel;
 
-  /// Expected paragraphs whose start (first 40, then 20 characters) is found
-  /// on this page, out of [paragraphs].
+  /// Expected paragraphs whose start is found on this page ([startsOnPage]),
+  /// out of [paragraphs].
   final int paragraphsFound;
   final int paragraphs;
 
@@ -122,7 +142,7 @@ PageScore scorePage({
   expectedLabel: expectedLabel,
   actualLabel: extractedLabel,
   paragraphsFound: paragraphs
-      .where((p) => findParagraph(p, extractedText) >= 0)
+      .where((p) => startsOnPage(p, extractedText))
       .length,
   paragraphs: paragraphs.length,
 );
