@@ -21,6 +21,17 @@ DOCX extractor, `shravya_extract_docx`. This package re-exports the core, so
 importing `package:shravya_extract/shravya_extract.dart` still gives you
 everything below.
 
+## Sections (ST-05)
+
+A PDF with a usable outline (2 or more bookmarks pointing into it) gets one
+section per outline entry at depths 1 to 3, on the entry's page. Otherwise
+headings are detected from font size, weight and numbering, learned on the
+first 20 pages (still pending at that point, so nothing sent changes).
+Running headers, contents lines, captions, page numbers, table and figure
+text, and the title and author lines are left out. `PdfExtractionResult`
+says how (`sectionSource`) and whether marking stopped on an error
+(`sectionsFailed`). Tuning notes: `corpus/results/sections-tuning.md`.
+
 ## Interface
 
 ```dart

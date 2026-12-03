@@ -55,6 +55,15 @@ and how many control characters were dropped.
   position stays on its page.
 - A file with no text has one page with `hasText: false`.
 
+## Sections (ST-05)
+
+A paragraph of at most 20 words that starts with "Chapter", "Part", "Book"
+(title case or capitals) or "अध्याय", then a number or a Roman numeral, is a
+level-1 section ("CHAPTER XXXVIII.", "Chapter 12 The End"). A run of 2 or
+more such lines in a row is a contents list, not chapters. Nothing else in a
+text file is a section. `TxtExtractionResult.sectionSource` is
+`chapterLines` or `none`.
+
 ## Errors
 
 | Code | When |

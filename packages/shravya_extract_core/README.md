@@ -12,8 +12,8 @@ it keeps working.
 
 | Library | Contents |
 |---|---|
-| `shravya_extract_core.dart` | The `Extractor` interface, `ExtractionInput`, `ExtractionOptions`, `ExtractionResult`, `ExtractionSink`, `ExtractionException` and the error codes in `ExtractionErrors`. `IsolateExtractor`, which runs any extractor in one background isolate. `CancelToken`. Chunking into 20-page chunks (`ChunkAssembler`). The file fingerprint (SHA-256). Text helpers: normalisation, language detection, and the sentence-end rule (`sentenceEnds`, shared by DOCX and TXT since ST-04). |
-| `corpus.dart` | Scoring for the corpus reports: text completeness and reading order against hand-checked passages (spec section 6 of ST-02, ST-03 and ST-04). |
+| `shravya_extract_core.dart` | The `Extractor` interface, `ExtractionInput`, `ExtractionOptions`, `ExtractionResult`, `ExtractionSink`, `ExtractionException` and the error codes in `ExtractionErrors`. `IsolateExtractor`, which runs any extractor in one background isolate. `CancelToken`. Chunking into 20-page chunks (`ChunkAssembler`). The file fingerprint (SHA-256). Text helpers: normalisation, language detection, and the sentence-end rule (`sentenceEnds`, shared by DOCX and TXT since ST-04). **Sections (ST-05):** extractors mark the block that starts a section (`SectionStart` on a `PendingBlock`), and `ChunkAssembler`'s `SectionTracker` turns the marks into ST-01 sections as chunks are sent, giving every block its section; nothing sent ever changes. `sectionNumbering` and `isChapterLine` read numbering; `OutlineMarker` matches a PDF outline to blocks; `HeadingDetector` finds PDF headings from font size, weight and numbering (pure Dart, so it tests without PDFium). |
+| `corpus.dart` | Scoring for the corpus reports: text completeness and reading order against hand-checked passages (spec section 6 of ST-02, ST-03 and ST-04), and section lists against `corpus/sections/` (`scoreSections`, `SectionReport`, ST-05). |
 | `testing.dart` | Test helpers: a fake extractor and a sink that records what it gets. |
 
 ## Interface

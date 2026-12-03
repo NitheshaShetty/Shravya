@@ -49,6 +49,13 @@ order:
 `PaginationMode.estimateOnly` ignores Word's layout. The corpus report uses it
 to measure the estimate against Word's own pages.
 
+## Sections (ST-05)
+
+Paragraphs styled Heading 1 to 3 (or with outline levels 0 to 2) are sections
+at levels 1 to 3. Title and Heading 4 to 9 are not; a skipped level (Heading 1
+then Heading 3) gives level 2. Headings inside tables and text boxes are not
+sections. `DocxExtractionResult.sectionSource` is `styles` or `none`.
+
 ## Errors
 
 | Code | When |

@@ -92,7 +92,9 @@ PDF code can't be tested on this PC (no C++ build tools for PDFium). Its tests r
 
 ## H. Close out
 
-- [ ] **H1. READMEs:** sections in the core, PDF, DOCX and TXT READMEs.
+- [x] **H1. READMEs:** sections in the core, PDF, DOCX and TXT READMEs.
+  - **Done 2026-12-03:** a "Sections (ST-05)" part in the PDF, DOCX and TXT READMEs; the core README lists the section code.
 - [ ] **H2. Full CI run.** All green, including Windows and macOS.
-- [ ] **H3. Verify against spec section 8**, criteria 1 to 10, in `verification.md`.
+- [x] **H3. Verify against spec section 8**, criteria 1 to 10, in `verification.md`.
+  - **Done 2026-12-03 (draft until H2):** `verification.md`, criteria 1 to 10 met.
 - [ ] **H4. Close out.** ST-05 **Done** in `docs/story.md` and the spec, plan and tasks headers. Close issue #8 if nothing else remains in it (PDF, DOCX and TXT extraction and section detection are then all done), or comment. Push (after asking).
