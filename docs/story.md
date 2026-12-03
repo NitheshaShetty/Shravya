@@ -26,7 +26,7 @@ A story does not start until the one before it is Done, unless it is marked as a
 | ST-02 | PDF extraction with page map | 1 | Must | ST-01 | #8 (PDF part done) | Done ([spec](../specs/ST-02-pdf-extraction/spec.md), [plan](../specs/ST-02-pdf-extraction/plan.md), [tasks](../specs/ST-02-pdf-extraction/tasks.md)) |
 | ST-03 | DOCX extraction with approximate pages | 1 | Must | ST-01 | #8 (DOCX part done) | Done ([spec](../specs/ST-03-docx-extraction/spec.md), [plan](../specs/ST-03-docx-extraction/plan.md), [tasks](../specs/ST-03-docx-extraction/tasks.md)) |
 | ST-04 | TXT extraction with virtual pages | 1 | Must | ST-01 | #8 (TXT part done) | Done ([spec](../specs/ST-04-txt-extraction/spec.md), [plan](../specs/ST-04-txt-extraction/plan.md), [tasks](../specs/ST-04-txt-extraction/tasks.md)) |
-| ST-05 | Section detection and fallback | 1 | Should | ST-02, ST-03 | #8 | In progress ([spec](../specs/ST-05-section-detection/spec.md), [plan](../specs/ST-05-section-detection/plan.md), [tasks](../specs/ST-05-section-detection/tasks.md)) |
+| ST-05 | Section detection and fallback | 1 | Should | ST-02, ST-03 | #8 (sections done) | Done ([spec](../specs/ST-05-section-detection/spec.md), [plan](../specs/ST-05-section-detection/plan.md), [tasks](../specs/ST-05-section-detection/tasks.md)) |
 | ST-06 | Text cleanup (headers, footers, page numbers) | 1 | Must | ST-02 | #8 | Not started |
 | ST-07 | Empty, image-only and corrupted file detection | 1 | Must | ST-02–04 | #7 | Not started |
 | ST-08 | App shell, navigation and Light / Dark / System theme | 1 | Must | – | – | Not started |

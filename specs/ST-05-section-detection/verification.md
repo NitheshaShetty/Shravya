@@ -1,7 +1,8 @@
 # ST-05 verification against spec section 8 (task H3)
 
-**Draft, 2026-12-03.** Criteria 1 to 10 are met. Waiting for the final CI run
-(H2).
+**Done, 2026-12-03.** Criteria 1 to 10 are met. Final CI run (H2): `extract`
+run 47026764714 on commit `2eb3286`, every job green, including Windows and
+macOS.
 
 Extractors: `shravya-pdf 0.9.0`, `shravya-docx 0.2.0`, `shravya-txt 0.2.0`.
 Tests: core 109, DOCX 126, TXT 71 (local and CI), PDF in CI (Linux and macOS).

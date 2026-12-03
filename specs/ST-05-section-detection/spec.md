@@ -5,7 +5,7 @@
 | **Story** | [ST-05](../../docs/story.md#st-05--section-detection-and-fallback) |
 | **PRD** | 8.3, 8.7.1 (Section detection and fallback) |
 | **Depends on** | [ST-01](../ST-01-document-map-contract/spec.md): the section shape. [ST-02](../ST-02-pdf-extraction/spec.md), [ST-03](../ST-03-docx-extraction/spec.md), [ST-04](../ST-04-txt-extraction/spec.md), all Done: the three extractors this story adds sections to. |
-| **Status** | Spec: approved 2026-12-02 |
+| **Status** | Done, 2026-12-03. See [verification](verification.md) |
 | **Next** | [plan.md](plan.md) |
 
 ## 1. Why
