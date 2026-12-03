@@ -14,15 +14,24 @@ import 'pdfium_reader.dart';
 /// Name and version recorded in every manifest (spec 4.5). Bump the version
 /// whenever extraction output changes, so stored maps can be regenerated.
 const pdfExtractorName = 'shravya-pdf';
-const pdfExtractorVersion = '0.9.0';
+const pdfExtractorVersion = '0.10.0';
 
 /// Font facts for one block, kept outside the ST-01 map for ST-05 (D7).
 @immutable
 class BlockStyle {
-  const BlockStyle(this.fontSize, this.fontWeight, {required this.headingLike});
+  const BlockStyle(
+    this.fontSize,
+    this.fontWeight, {
+    required this.headingLike,
+    this.margin,
+  });
   final double fontSize;
   final int fontWeight;
   final bool headingLike;
+
+  /// `top` or `bottom` when the block is in the page's top or bottom 8%
+  /// (where headers and footers sit, ST-06), else null.
+  final String? margin;
 }
 
 /// A finished PDF extraction: the result plus the per-block style record.
@@ -98,6 +107,8 @@ class PdfExtractor implements Extractor {
         OutlineMarker(reader.outline(), n),
         options.chunkPages,
       );
+      final roles = _Roles(options.chunkPages);
+      List<StyledBlock>? prevFacts;
       for (var i = 0; i < n; i++) {
         await cancel?.checkpoint();
         final page = reader.page(i);
@@ -129,12 +140,36 @@ class PdfExtractor implements Extractor {
                 b.fontSize,
                 b.fontWeight,
                 headingLike: b.headingLike,
+                margin: b.box.bottom <= 0.08 * page.height
+                    ? 'top'
+                    : b.box.top >= 0.92 * page.height
+                    ? 'bottom'
+                    : null,
               ),
             ),
           );
         }
-        // Now that this page is known, decide `continues` for the one before.
         final prev = run.lastPending;
+        // A word split over the page break moves back to the page where it
+        // starts (ST-06 spec 4.4), before `continues` is decided. Margin
+        // blocks (headers, footers, page numbers) are passed over.
+        if (prev != null && prevFacts != null) {
+          final a = _lastBodyIndex(prevFacts);
+          final c = _firstBodyIndex(facts);
+          if (a != null && c != null) {
+            final joined = joinAcrossPages(prev.blocks[a].text, blocks[c].text);
+            if (joined != null) {
+              prev.blocks[a].text = joined.$1;
+              if (joined.$2.isEmpty) {
+                blocks.removeAt(c);
+                facts.removeAt(c);
+              } else {
+                blocks[c].text = joined.$2;
+              }
+            }
+          }
+        }
+        // Now that this page is known, decide `continues` for the one before.
         if (prev != null) {
           final at = continuationMarks([
             [for (final b in prev.blocks) b.text],
@@ -143,11 +178,17 @@ class PdfExtractor implements Extractor {
           if (at != null) prev.blocks[at].continues = true;
         }
         marks.page(i, blocks, facts);
+        // Roles for the chunk about to be sent (ST-06 plan 4.2): judged
+        // together, just before its last page's successor is added.
+        roles.beforePage(i);
+        roles.add(i, blocks, facts);
+        prevFacts = facts;
         run.addPage(label: reader.pageLabel(i), blocks: blocks);
         await run.flush();
         onProgress?.call(ExtractionProgress(i + 1, n));
       }
       marks.finish();
+      roles.finish();
       await run.flush(end: true);
 
       final manifest = Manifest(
@@ -294,4 +335,61 @@ class _SectionMarks {
       if (headings == null || headings[j]) blocks[j].kind = BlockKind.heading;
     }
   }
+}
+
+/// Headers, footers and page numbers (ST-06 plan 4.2). Holds the pages of
+/// the chunk being built; when the first page of the next chunk comes (or
+/// at the end), classifies them together, while they are still pending.
+/// A block ST-05 marked as a section heading always stays body.
+class _Roles {
+  _Roles(this.chunkPages);
+
+  final int chunkPages;
+  final MarginClassifier _classifier = MarginClassifier();
+  final List<(int, List<PendingBlock<BlockStyle>>, List<StyledBlock>)> _held =
+      [];
+
+  /// Called before page [index] (0-based) is added.
+  void beforePage(int index) {
+    if (index > 0 && index % chunkPages == 0) _apply();
+  }
+
+  void add(
+    int index,
+    List<PendingBlock<BlockStyle>> blocks,
+    List<StyledBlock> facts,
+  ) => _held.add((index, blocks, facts));
+
+  void finish() => _apply();
+
+  void _apply() {
+    if (_held.isEmpty) return;
+    final roles = _classifier.classify([
+      for (final (index, _, facts) in _held) (index: index, blocks: facts),
+    ]);
+    for (var p = 0; p < _held.length; p++) {
+      final blocks = _held[p].$2;
+      for (var j = 0; j < blocks.length && j < roles[p].length; j++) {
+        if (blocks[j].startsSection != null) continue;
+        blocks[j].role = roles[p][j];
+      }
+    }
+    _held.clear();
+  }
+}
+
+/// The last block of a page that is not in a margin, or null.
+int? _lastBodyIndex(List<StyledBlock> facts) {
+  for (var i = facts.length - 1; i >= 0; i--) {
+    if (!facts[i].inMargin) return i;
+  }
+  return null;
+}
+
+/// The first block of a page that is not in a margin, or null.
+int? _firstBodyIndex(List<StyledBlock> facts) {
+  for (var i = 0; i < facts.length; i++) {
+    if (!facts[i].inMargin) return i;
+  }
+  return null;
 }

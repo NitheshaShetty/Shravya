@@ -157,6 +157,21 @@ Future<_DocResult> _runOne(File f, String truthDir) async {
           dump
             ..createSync(recursive: true)
             ..writeAsStringSync(text);
+          // Each block's role and margin, for writing and checking the
+          // expected roles (ST-06, CI artifact; not part of the Linux and
+          // macOS text comparison).
+          File(
+              '${truthDir.replaceAll('/ground-truth', '')}/../results/'
+              'cleanup-drafts/${name.replaceAll('.pdf', '')}-p$n.txt',
+            )
+            ..createSync(recursive: true)
+            ..writeAsStringSync(
+              [
+                for (final b in blocks.where((b) => b.page == n))
+                  '${b.role.name}\t${result.blockStyles[b.id]?.margin ?? 'body'}'
+                      '\t${b.text}',
+              ].join('\n'),
+            );
         }
         r.scores.add(
           scorePage(

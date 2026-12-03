@@ -275,6 +275,45 @@ class PdfFixtures {
     return _save('one-entry-outline.pdf', await doc.save());
   }
 
+  /// ST-06: [pages] pages, each with the running header "Shravya Test
+  /// Report" at the top and "Page n of [pages]" at the bottom, and body text.
+  /// Page 1's body has a word split inside it ("docu-" / "ment"); the body
+  /// of page 2 ends with "the agree-" and page 3's starts with "ment was
+  /// signed.", a word split over a page break.
+  Future<String> runningHeaderFooter(int pages) async {
+    final doc = pw.Document();
+    for (var i = 1; i <= pages; i++) {
+      doc.addPage(
+        pw.Page(
+          margin: const pw.EdgeInsets.all(24),
+          build: (_) => pw.Column(
+            crossAxisAlignment: pw.CrossAxisAlignment.start,
+            children: [
+              pw.Text(
+                'Shravya Test Report',
+                style: const pw.TextStyle(fontSize: 8),
+              ),
+              pw.SizedBox(height: 60),
+              if (i == 1)
+                pw.Text('This is a long docu-\nment about many things.'),
+              if (i == 3) pw.Text('ment was signed by everyone.'),
+              _bodyText('Page $i text.'),
+              if (i == 2) pw.Text('In the end we wrote the agree-'),
+              pw.Spacer(),
+              pw.Center(
+                child: pw.Text(
+                  'Page $i of $pages',
+                  style: const pw.TextStyle(fontSize: 8),
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
+    return _save('running-$pages.pdf', await doc.save());
+  }
+
   Future<String> notAPdf() =>
       _save('not-a-pdf.pdf', 'hello, not a pdf'.codeUnits);
 

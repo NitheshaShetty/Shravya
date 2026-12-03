@@ -230,6 +230,49 @@ void main() {
     });
   });
 
+  group('ST-06: cleanup', () {
+    test(
+      'running header and footer flagged, body untouched, text kept',
+      () async {
+        final (r, sink) = await run(await fx.runningHeaderFooter(25));
+        final b = blocks(sink);
+        for (final x in b.where((x) => x.text == 'Shravya Test Report')) {
+          expect(x.role, BlockRole.header, reason: 'page ${x.page}');
+        }
+        for (final x in b.where(
+          (x) => x.text.startsWith('Page ') && x.text.contains(' of 25'),
+        )) {
+          expect(x.role, BlockRole.pageNumber, reason: 'page ${x.page}');
+        }
+        for (final x in b.where((x) => x.text.contains('ordinary body text'))) {
+          expect(x.role, BlockRole.body);
+        }
+        expect(b.where((x) => x.text == 'Shravya Test Report'), hasLength(25));
+        expect(r.manifest.hasSections, isFalse); // headers start no section
+      },
+    );
+
+    test('a word split by a line-end hyphen is joined', () async {
+      final (_, sink) = await run(await fx.runningHeaderFooter(5));
+      final b = blocks(sink);
+      expect(b.any((x) => x.text.contains('long document about')), isTrue);
+      expect(b.any((x) => x.text.contains('docu- ment')), isFalse);
+    });
+
+    test('a word split over a page break moves back to its page', () async {
+      final (_, sink) = await run(await fx.runningHeaderFooter(5));
+      final b = blocks(sink);
+      final last2 = b
+          .where((x) => x.page == 2 && x.role == BlockRole.body)
+          .last;
+      expect(last2.text, endsWith('the agreement'));
+      final first3 = b
+          .where((x) => x.page == 3 && x.role == BlockRole.body)
+          .first;
+      expect(first3.text, startsWith('was signed by everyone.'));
+    });
+  });
+
   group('AC10: every error code', () {
     Future<void> expectError(
       String path,

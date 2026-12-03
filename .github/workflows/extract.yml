@@ -171,6 +171,20 @@ jobs:
       - run: dart run tool/corpus_report.dart
       - run: dart run tool/draft_ground_truth.dart
         if: matrix.os == 'ubuntu-latest'
+      - name: Render each checked page as an image, and its poppler text (ST-06)
+        if: matrix.os == 'ubuntu-latest'
+        working-directory: corpus/pdf
+        run: |
+          out="$GITHUB_WORKSPACE/corpus/results/cleanup-drafts"
+          mkdir -p "$out"
+          for f in ground-truth/*.json; do
+            b=$(basename "$f" .json)
+            [ -f "$b.pdf" ] || continue
+            for p in $(jq -r '.pages[].page' "$f"); do
+              pdftoppm -f "$p" -l "$p" -r 80 -png "$b.pdf" "$out/$b-p$p"
+              pdftotext -f "$p" -l "$p" -layout "$b.pdf" "$out/$b-p$p-poppler.txt"
+            done
+          done
       - name: Draft expected section lists from each PDF's outline (ST-05)
         if: matrix.os == 'ubuntu-latest'
         run: |
@@ -214,6 +228,7 @@ jobs:
             ${{ github.workspace }}/corpus/results/extracted/
             ${{ github.workspace }}/corpus/pdf/ground-truth/drafts/
             ${{ github.workspace }}/corpus/results/section-drafts/
+            ${{ github.workspace }}/corpus/results/cleanup-drafts/
           if-no-files-found: ignore
       - name: Keep the extracted text for the Linux and macOS comparison
         uses: actions/upload-artifact@v4

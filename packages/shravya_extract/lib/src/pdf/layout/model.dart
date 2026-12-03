@@ -1,5 +1,6 @@
 import 'package:meta/meta.dart';
 import 'package:shravya_contracts/shravya_contracts.dart';
+import 'package:shravya_extract_core/shravya_extract_core.dart' show joinLines;
 
 import '../pdfium_reader.dart';
 
@@ -131,8 +132,9 @@ class LayoutBlock {
 
   bool get isTableRow => lines.length == 1 && lines.first.isTableRow;
 
-  /// Raw text: lines joined by spaces, before normalisation.
-  String get text => lines.map((l) => l.text).join(' ');
+  /// Raw text, before normalisation: lines joined by spaces, except at a
+  /// line-end hyphen ("docu-" + "ment" gives "document", ST-06 spec 4.4).
+  String get text => joinLines([for (final l in lines) l.text]);
 
   @override
   String toString() => '[${kind.name}${headingLike ? ' H' : ''}] $text';
