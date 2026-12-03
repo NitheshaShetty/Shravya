@@ -94,9 +94,14 @@ void main() {
     final all = fuzzCopies(txt, seed: 11, count: 30).toList();
     expect(all, hasLength(30));
     expect(fuzzCopy(txt, seed: 11, copy: 17), all[17]);
-    expect(all[0].length, txt.length); // bytes changed
-    expect(all[1].length, lessThan(txt.length)); // a piece cut out
-    expect(all[2].length, lessThan(txt.length)); // cut off
+    // Bytes changed keep the length; cut-outs and cut-offs shorten it.
+    expect(all.where((c) => c.length == txt.length), isNotEmpty);
+    expect(all.where((c) => c.length < txt.length), isNotEmpty);
+    // Every third copy (one source file, when 3 are shared out) still gets
+    // both: the kind does not follow the copy number.
+    final third = [for (var k = 0; k < 30; k += 3) all[k]];
+    expect(third.where((c) => c.length == txt.length), isNotEmpty);
+    expect(third.where((c) => c.length < txt.length), isNotEmpty);
     expect(fuzzCopy(txt, seed: 12, copy: 0), isNot(all[0]));
   });
 }

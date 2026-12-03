@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:shravya_extract_core/shravya_extract_core.dart';
 import 'package:shravya_extract_core/testing.dart';
+import 'package:shravya_extract_docx/src/package_reader.dart';
 import 'package:test/test.dart';
 
 import 'docx_extractor_test.dart' show extractDocx;
@@ -39,6 +40,26 @@ void main() {
     // tried). Better than spec 4.4's "damaged or too large".
     BrokenKind.deepNesting: {'ok:readable'},
   };
+
+  test('a damaged file is closed when it fails (fuzz seed 701 copy 12)', () {
+    // Found by the ST-07 E3 fuzz check: the file stayed open, so Windows
+    // could not delete it.
+    final dir = Directory.systemTemp.createTempSync('shravya_leak_');
+    addTearDown(() => dir.deleteSync(recursive: true));
+    final f = File('${dir.path}/leak.docx')
+      ..writeAsBytesSync(fuzzCopy(docx, seed: 701, copy: 12));
+    expect(
+      () => DocxPackage.open(f.path, maxBytes: 1 << 30),
+      throwsA(
+        isA<ExtractionException>().having(
+          (e) => e.code,
+          'code',
+          ExtractionErrors.docxCorrupted,
+        ),
+      ),
+    );
+    f.deleteSync(); // fails on Windows if the file is still open
+  });
 
   for (final f in [
     ...brokenCopies(docx, other: pdf),

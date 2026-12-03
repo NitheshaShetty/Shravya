@@ -145,7 +145,9 @@ Uint8List fuzzCopy(List<int> source, {required int seed, required int copy}) {
   final rnd = Random(seed * 100003 + copy);
   final n = source.length;
   if (n == 0) return Uint8List(0);
-  switch (copy % 3) {
+  // Chosen at random, not from [copy], so that every source file gets
+  // every kind when copies are shared out in turn.
+  switch (rnd.nextInt(3)) {
     case 0: // 1 to 32 random bytes changed anywhere.
       final out = Uint8List.fromList(source);
       for (var i = rnd.nextInt(32); i >= 0; i--) {

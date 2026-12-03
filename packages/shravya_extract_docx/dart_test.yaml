@@ -1,0 +1,8 @@
+# The fuzz check (ST-07 E3) is long: left out of a normal run.
+# Run it with: dart test -P fuzz
+tags:
+  fuzz:
+presets:
+  fuzz:
+    include_tags: fuzz
+exclude_tags: fuzz

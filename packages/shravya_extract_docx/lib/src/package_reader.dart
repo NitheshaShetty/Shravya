@@ -89,29 +89,30 @@ class DocxPackage {
         'Not a readable ZIP: $e',
       );
     }
-    final compressed = {
-      for (final h in decoder.directory.fileHeaders)
-        h.filename: h.compressedSize,
-    };
-    final pkg = DocxPackage._(input, zip, compressed, '', limits);
-    final main = pkg._findMainPart();
-    final opened = DocxPackage._(input, zip, compressed, main, limits);
+    // From here on, any failure must close the file (ST-07 E3: the fuzz
+    // check found damaged files left open when the main part was missing).
     try {
+      final compressed = {
+        for (final h in decoder.directory.fileHeaders)
+          h.filename: h.compressedSize,
+      };
+      final pkg = DocxPackage._(input, zip, compressed, '', limits);
+      final main = pkg._findMainPart();
+      final opened = DocxPackage._(input, zip, compressed, main, limits);
       // Read once, in full and within the limits. Stopping a part's
       // decompression part-way breaks later reads of it, so it is kept.
       opened._main = opened._decompress(main);
+      if (_isStrict(opened._main!)) {
+        throw const ExtractionException(
+          ExtractionErrors.docxUnsupported,
+          'Strict Open XML documents are not supported.',
+        );
+      }
+      return opened;
     } catch (_) {
-      opened.close();
+      input.closeSync();
       rethrow;
     }
-    if (_isStrict(opened._main!)) {
-      opened.close();
-      throw const ExtractionException(
-        ExtractionErrors.docxUnsupported,
-        'Strict Open XML documents are not supported.',
-      );
-    }
-    return opened;
   }
 
   /// Whether [name] exists in the package.
@@ -172,7 +173,6 @@ class DocxPackage {
   String _findMainPart() {
     final types = readText('[Content_Types].xml');
     if (types == null) {
-      close();
       throw const ExtractionException(
         ExtractionErrors.docxCorrupted,
         '[Content_Types].xml is missing.',
@@ -192,7 +192,6 @@ class DocxPackage {
     }
     // Some producers leave out the override; fall back to the usual name.
     if (has('word/document.xml')) return 'word/document.xml';
-    close();
     throw const ExtractionException(
       ExtractionErrors.docxCorrupted,
       'No main document part (word/document.xml) in the package.',

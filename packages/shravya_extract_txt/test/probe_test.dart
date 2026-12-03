@@ -56,6 +56,17 @@ void main() {
   });
 
   group('C2: UTF-8 check, binary check, Windows-1252 (Q1)', () {
+    test('ST-07 E3: UTF-8 cut off inside its last character is UTF-8', () {
+      final hindi = utf8.encode('यह एक छोटा वाक्य है।');
+      expect(
+        probe(hindi.sublist(0, hindi.length - 1)).encoding,
+        TxtEncoding.utf8,
+      );
+      // Without whole multi-byte characters before it, the end could be a
+      // Windows-1252 accent: "café" in Windows-1252 ends in E9.
+      expect(probe([...'café'.codeUnits]).encoding, TxtEncoding.windows1252);
+    });
+
     test('overlong and surrogate sequences are not UTF-8', () {
       // C0 AF: overlong "/". ED A0 80: a surrogate. F4 A0 80 80: past U+10FFFF.
       for (final bad in [

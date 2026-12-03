@@ -67,6 +67,9 @@ class Probe {
   // UTF-8 check (plan 4.1, step 3).
   bool _utf8Valid = true;
   int _need = 0;
+
+  /// Complete multi-byte UTF-8 characters seen so far.
+  int _utf8Multi = 0;
   int _lo = 0x80, _hi = 0xBF;
 
   // Paragraph mode, over the first [_modeUnits] units.
@@ -87,7 +90,12 @@ class Probe {
   ProbeResult finish() {
     if (!_started) _start();
     if (_utf16 && _oddByte != null) _units++; // a stray last byte
-    if (_need > 0) _utf8Valid = false; // file ends inside a character
+    // The file ends inside a character. A file cut off (a broken download)
+    // is still UTF-8 when it already held whole multi-byte characters; the
+    // last, partial one is dropped as unmapped (ST-07 E3). Without them, it
+    // may be Windows-1252 ending in an accented letter, so it is checked as
+    // before.
+    if (_need > 0 && _utf8Multi == 0) _utf8Valid = false;
     // The last line, when it has no line break after it.
     if (_units <= _modeUnits && _lineHasText) _textLines++;
 
@@ -255,7 +263,7 @@ class Probe {
       }
       _lo = 0x80;
       _hi = 0xBF;
-      _need--;
+      if (--_need == 0) _utf8Multi++;
       return;
     }
     if (b < 0x80) return;

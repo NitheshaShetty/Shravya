@@ -76,8 +76,13 @@ run only in CI (no C++ tools on this PC).
 - [ ] **E2. Broken-file tests** in DOCX, TXT and PDF, with the spec 4.4 table as the expected outcomes.
   - **Check:** DOCX and TXT on the PC; PDF in CI. 100% as expected, each within 10 s.
   - **DOCX and TXT done 2026-12-03, PDF waiting for CI:** `test/broken_files_test.dart` in each package. DOCX: 11 of 11 as expected (140 DOCX tests pass). TXT: 7 of 7 (zero bytes is `empty`; random bytes and a Word file are "not a text file"; cut copies stay readable). Each takes well under 10 s. **For G1:** tables nested 5,000 deep (and 200,000, tried once) are read normally, not "damaged or too large" as spec 4.4 says: the reader does not recurse, so nothing runs out. PDF: cut and changed copies may also end `empty` when PDFium recovers only pages without text.
-- [ ] **E3. Fuzz runner** (`fuzz` tag): 200 damaged copies per format from 3 files each, through `IsolateExtractor` with a 10-second limit; failures print seed and copy number.
+- [x] **E3. Fuzz runner** (`fuzz` tag): 200 damaged copies per format from 3 files each, through `IsolateExtractor` with a 10-second limit; failures print seed and copy number.
   - **Check:** DOCX and TXT fuzz pass on the PC. Any `extract.internal`, hang or crash found is fixed, or written down for G2.
+  - **Done 2026-12-03:** `testing/fuzz.dart` `runFuzz` (a new isolate after a hang; a copy whose file is still open afterwards also fails). `fuzz_test.dart` in DOCX (seed 701) and TXT (seed 702), tag `fuzz`, left out of a normal run by `dart_test.yaml`; run with `dart test -P fuzz` (about 6 s each). No crash, hang or `extract.internal`. Final outcomes: DOCX 198 damaged, 2 read; TXT 135 read, 64 `txt.encoding`, 1 `txt.unsupported`.
+    - **Fixed (DOCX):** when `[Content_Types].xml` was damaged, the file was left open (4 of 200 copies). `DocxPackage.open` now closes it on any failure. Regression test with seed 701 copy 12.
+    - **Fixed (TXT):** a UTF-8 file cut off inside its last character gave `txt.encoding` (41 of 66 cut-off Hindi copies). It is now UTF-8 when it already held whole multi-byte characters; the partial one is dropped. A Windows-1252 file ending in `é` still reads as Windows-1252.
+    - **Fixed (generator):** the damage kind followed the copy number, so each source file got only one kind. It is now chosen at random.
+    - **For G2:** a UTF-8 file with a few bad bytes in the middle gives `txt.encoding` (ST-04 Q1: not valid UTF-8 and not plain Windows-1252). Reading it with the bad bytes dropped would be kinder, but it changes an ST-04 decision.
 - [ ] **E4. PDF fuzz in CI:** a manual-start workflow (or a step in `extract.yml` behind the `fuzz` tag), run once.
   - **Check:** after asking (CI minutes): 100% end in success or a known code.
 

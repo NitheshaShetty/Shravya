@@ -185,6 +185,13 @@ void main() {
       }
     });
 
+    test('a Hindi file cut off mid-character still reads (ST-07 E3)', () async {
+      final bytes = utf8.encode('यह एक छोटा वाक्य है। ' * 50);
+      final (r, sink) = await extractTxt(bytes.sublist(0, bytes.length - 2));
+      expect(r.verdict.kind, VerdictKind.readable);
+      expect(blocks(sink).single.text, endsWith('यह एक छोटा वाक्य है'));
+    });
+
     test('a text file: every page is text, readable (ST-07 D2)', () async {
       final (r, _) = await extractTxt(utf8.encode(prose(3000)));
       expect(r.manifest.totals.pages, greaterThan(1));
