@@ -1,0 +1,162 @@
+{
+  "file": "acl-n19-1423-bert.pdf",
+  "source": "hand",
+  "checkedBy": "Written by hand by Claude, 2026-12-03, from poppler's text of the PDF (pdftotext, independent of PDFium); every gap in the numbering looked up in the text. The paper's title is not a section.",
+  "sections": [
+    {
+      "title": "Abstract",
+      "level": 1,
+      "page": 1
+    },
+    {
+      "title": "1 Introduction",
+      "level": 1,
+      "page": 1
+    },
+    {
+      "title": "2 Related Work",
+      "level": 1,
+      "page": 2
+    },
+    {
+      "title": "2.1 Unsupervised Feature-based Approaches",
+      "level": 2,
+      "page": 2
+    },
+    {
+      "title": "2.2 Unsupervised Fine-tuning Approaches",
+      "level": 2,
+      "page": 2
+    },
+    {
+      "title": "2.3 Transfer Learning from Supervised Data",
+      "level": 2,
+      "page": 3
+    },
+    {
+      "title": "3 BERT",
+      "level": 1,
+      "page": 3
+    },
+    {
+      "title": "3.1 Pre-training BERT",
+      "level": 2,
+      "page": 4
+    },
+    {
+      "title": "3.2 Fine-tuning BERT",
+      "level": 2,
+      "page": 5
+    },
+    {
+      "title": "4 Experiments",
+      "level": 1,
+      "page": 5
+    },
+    {
+      "title": "4.1 GLUE",
+      "level": 2,
+      "page": 5
+    },
+    {
+      "title": "4.2 SQuAD v1.1",
+      "level": 2,
+      "page": 6
+    },
+    {
+      "title": "4.3 SQuAD v2.0",
+      "level": 2,
+      "page": 7
+    },
+    {
+      "title": "4.4 SWAG",
+      "level": 2,
+      "page": 7
+    },
+    {
+      "title": "5 Ablation Studies",
+      "level": 1,
+      "page": 7
+    },
+    {
+      "title": "5.1 Effect of Pre-training Tasks",
+      "level": 2,
+      "page": 8
+    },
+    {
+      "title": "5.2 Effect of Model Size",
+      "level": 2,
+      "page": 8
+    },
+    {
+      "title": "5.3 Feature-based Approach with BERT",
+      "level": 2,
+      "page": 9
+    },
+    {
+      "title": "6 Conclusion",
+      "level": 1,
+      "page": 9
+    },
+    {
+      "title": "References",
+      "level": 1,
+      "page": 10
+    },
+    {
+      "title": "A Additional Details for BERT",
+      "level": 1,
+      "page": 12
+    },
+    {
+      "title": "A.1 Illustration of the Pre-training Tasks",
+      "level": 2,
+      "page": 12
+    },
+    {
+      "title": "A.2 Pre-training Procedure",
+      "level": 2,
+      "page": 13
+    },
+    {
+      "title": "A.3 Fine-tuning Procedure",
+      "level": 2,
+      "page": 13
+    },
+    {
+      "title": "A.4 Comparison of BERT, ELMo ,and OpenAI GPT",
+      "level": 2,
+      "page": 14
+    },
+    {
+      "title": "A.5 Illustrations of Fine-tuning on Different Tasks",
+      "level": 2,
+      "page": 14
+    },
+    {
+      "title": "B Detailed Experimental Setup",
+      "level": 1,
+      "page": 14
+    },
+    {
+      "title": "B.1 Detailed Descriptions for the GLUE Benchmark Experiments",
+      "level": 2,
+      "page": 14
+    },
+    {
+      "title": "C Additional Ablation Studies",
+      "level": 1,
+      "page": 16
+    },
+    {
+      "title": "C.1 Effect of Number of Training Steps",
+      "level": 2,
+      "page": 16
+    },
+    {
+      "title": "C.2 Ablation for Different Masking Procedures",
+      "level": 2,
+      "page": 16
+    }
+  ]
+}

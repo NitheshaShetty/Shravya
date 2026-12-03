@@ -65,10 +65,12 @@ PDF code can't be tested on this PC (no C++ build tools for PDFium). Its tests r
 
 ## E. Corpus (spec 6, plan 6)
 
-- [ ] **E1. `corpus/sections/make_expected.py`:** drafts expected lists for DOCX (headings from the XML) and TXT (chapter lines) locally, and for PDF outlines in CI (`qpdf --json`).
+- [x] **E1. `corpus/sections/make_expected.py`:** drafts expected lists for DOCX (headings from the XML) and TXT (chapter lines) locally, and for PDF outlines in CI (`qpdf --json`).
   - **2026-12-02:** DOCX and TXT drafted locally. Fixes found while checking: "TOC Heading" is not a section; headings inside tables and text boxes are not sections; a heading's title leaves out text-box text. TXT drafts use the books' real chapter headings (any length, wrapped titles joined, contents lists left out), so the long Moby Dick titles count as expected. PDF outlines are drafted in CI with qpdf (scratch folder, artifact `corpus-report`).
-- [ ] **E2. Hand-written lists** for PDFs without an outline: the papers, the slides and the Hindi PDFs (level-1 headings at least), and `sections: []` for files with no sections.
+  - **Done 2026-12-03:** PDF outline lists from CI (qpdf), with the spec 4.2 rules (out-of-order and duplicate entries dropped) and control characters removed (some outlines hold a BEL). 9 PDFs with a usable outline.
+- [x] **E2. Hand-written lists** for PDFs without an outline: the papers, the slides and the Hindi PDFs (level-1 headings at least), and `sections: []` for files with no sections.
   - **Check:** the spec 6 table is covered: 6 PDFs with an outline, 5 without but with headings, 1 with none, 4 DOCX with headings, 1 DOCX without, 2 TXT with chapters, 1 without, 1 Hindi.
+  - **Done 2026-12-03:** the 5 ACL papers by hand (133 sections) from poppler's text (CI artifact), every numbering gap looked up. The scanned PDF: none. The Hindi PDFs and the slide decks are reported only (found counts). Every row of the spec 6 table is covered.
 - [x] **E3. Section scoring** in `core/lib/corpus.dart` (found by level, page and title at 80%; recall, precision, start pages), and a "Sections" part in the PDF, DOCX and TXT corpus reports.
   - **Check:** unit tests for the scoring; the DOCX and TXT reports run locally, the PDF one in CI.
   - **Done 2026-12-02:** `section_scoring.dart` (`scoreSections`, `titlesMatch`, `SectionReport`) in core, 3 tests; a "Sections" part in all three reports, plus each PDF's found sections in the CI artifact. Title matching ignores leading numbering, accepts titles cut with "…", and needs short titles to be equal ("CHAPTER LX." never matches "CHAPTER LXI."). Now: DOCX 100%; TXT 96.9% (the 5 long Moby Dick titles).

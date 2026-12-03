@@ -1,0 +1,87 @@
+{
+  "file": "acl-d19-1410-sentence-bert.pdf",
+  "source": "hand",
+  "checkedBy": "Written by hand by Claude, 2026-12-03, from poppler's text of the PDF (pdftotext, independent of PDFium); every gap in the numbering looked up in the text. The paper's title is not a section.",
+  "sections": [
+    {
+      "title": "Abstract",
+      "level": 1,
+      "page": 1
+    },
+    {
+      "title": "1 Introduction",
+      "level": 1,
+      "page": 1
+    },
+    {
+      "title": "2 Related Work",
+      "level": 1,
+      "page": 2
+    },
+    {
+      "title": "3 Model",
+      "level": 1,
+      "page": 3
+    },
+    {
+      "title": "3.1 Training Details",
+      "level": 2,
+      "page": 3
+    },
+    {
+      "title": "4 Evaluation - Semantic Textual Similarity",
+      "level": 1,
+      "page": 4
+    },
+    {
+      "title": "4.1 Unsupervised STS",
+      "level": 2,
+      "page": 4
+    },
+    {
+      "title": "4.2 Supervised STS",
+      "level": 2,
+      "page": 4
+    },
+    {
+      "title": "4.3 Argument Facet Similarity",
+      "level": 2,
+      "page": 5
+    },
+    {
+      "title": "4.4 Wikipedia Sections Distinction",
+      "level": 2,
+      "page": 5
+    },
+    {
+      "title": "5 Evaluation - SentEval",
+      "level": 1,
+      "page": 6
+    },
+    {
+      "title": "6 Ablation Study",
+      "level": 1,
+      "page": 7
+    },
+    {
+      "title": "7 Computational Efficiency",
+      "level": 1,
+      "page": 8
+    },
+    {
+      "title": "8 Conclusion",
+      "level": 1,
+      "page": 8
+    },
+    {
+      "title": "Acknowledgments",
+      "level": 1,
+      "page": 9
+    },
+    {
+      "title": "References",
+      "level": 1,
+      "page": 9
+    }
+  ]
+}

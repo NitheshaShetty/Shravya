@@ -1,0 +1,122 @@
+{
+  "file": "acl-2020-main-703-bart.pdf",
+  "source": "hand",
+  "checkedBy": "Written by hand by Claude, 2026-12-03, from poppler's text of the PDF (pdftotext, independent of PDFium); every gap in the numbering looked up in the text. The paper's title is not a section.",
+  "sections": [
+    {
+      "title": "Abstract",
+      "level": 1,
+      "page": 1
+    },
+    {
+      "title": "1 Introduction",
+      "level": 1,
+      "page": 1
+    },
+    {
+      "title": "2 Model",
+      "level": 1,
+      "page": 2
+    },
+    {
+      "title": "2.1 Architecture",
+      "level": 2,
+      "page": 2
+    },
+    {
+      "title": "2.2 Pre-training BART",
+      "level": 2,
+      "page": 2
+    },
+    {
+      "title": "3 Fine-tuning BART",
+      "level": 1,
+      "page": 3
+    },
+    {
+      "title": "3.1 Sequence Classification Tasks",
+      "level": 2,
+      "page": 3
+    },
+    {
+      "title": "3.2 Token Classification Tasks",
+      "level": 2,
+      "page": 3
+    },
+    {
+      "title": "3.3 Sequence Generation Tasks",
+      "level": 2,
+      "page": 3
+    },
+    {
+      "title": "3.4 Machine Translation",
+      "level": 2,
+      "page": 3
+    },
+    {
+      "title": "4 Comparing Pre-training Objectives",
+      "level": 1,
+      "page": 3
+    },
+    {
+      "title": "4.1 Comparison Objectives",
+      "level": 2,
+      "page": 3
+    },
+    {
+      "title": "4.2 Tasks",
+      "level": 2,
+      "page": 4
+    },
+    {
+      "title": "4.3 Results",
+      "level": 2,
+      "page": 5
+    },
+    {
+      "title": "5 Large-scale Pre-training Experiments",
+      "level": 1,
+      "page": 5
+    },
+    {
+      "title": "5.1 Experimental Setup",
+      "level": 2,
+      "page": 5
+    },
+    {
+      "title": "5.2 Discriminative Tasks",
+      "level": 2,
+      "page": 6
+    },
+    {
+      "title": "5.3 Generation Tasks",
+      "level": 2,
+      "page": 6
+    },
+    {
+      "title": "5.4 Translation",
+      "level": 2,
+      "page": 6
+    },
+    {
+      "title": "6 Qualitative Analysis",
+      "level": 1,
+      "page": 7
+    },
+    {
+      "title": "7 Related Work",
+      "level": 1,
+      "page": 8
+    },
+    {
+      "title": "8 Conclusions",
+      "level": 1,
+      "page": 9
+    },
+    {
+      "title": "References",
+      "level": 1,
+      "page": 9
+    }
+  ]
+}
