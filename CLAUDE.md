@@ -8,6 +8,8 @@ Shravya turns documents (PDF, DOCX, TXT) into audio. The PRD is `docs/PRD_v1.2.m
 - Commit after each task group, with the message prefix `ST-XX:`.
 - **Pushing:** for ST-02, ST-03 and ST-06 the user allows pushing to `main` freely (CI does the testing); say so in the reply each time. For other stories, ask first. Releases and issue changes are always asked.
 - Writing style for docs: plain, short sentences, no jargon.
+- **Commit email:** commits use the GitHub noreply address (set in this repo's git config). Never commit with the personal email. History was rewritten on 2026-12-03 to remove it; commit IDs from before that date changed (notes were updated).
+- **Going public:** the user decided to make the repo public once GitHub Support has purged the old commits (request sent by the user). Until then it stays private.
 
 ## Status
 
