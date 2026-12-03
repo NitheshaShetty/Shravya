@@ -3,7 +3,7 @@
 // "Chapter 4", "Part II", "Appendix A" and "अध्याय ४" are level 1.
 
 const _digits = r'(?:[0-9]{1,2}|[०-९]{1,2})';
-const _roman = r'(?:[IVXLC]{1,6}|[ivxlc]{1,6})';
+const _roman = r'(?:[IVXLC]{1,8}|[ivxlc]{1,8})';
 
 /// "2", "2.1", "2.1.3" (also "2." and "2)"), followed by a space and a word
 /// that starts with a capital or a Devanagari letter.

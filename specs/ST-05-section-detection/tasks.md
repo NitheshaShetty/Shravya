@@ -79,8 +79,9 @@ PDF code can't be tested on this PC (no C++ build tools for PDFium). Its tests r
 
 - [x] **F1. Tune detection on the whole corpus** (never one file) until recall and precision are at least 90%, or the misses are understood. Keep a log in `corpus/results/sections-tuning.md`.
   - **Done 2026-12-03:** 4 rounds, logged in `corpus/results/sections-tuning.md` (CI run 47019279018). PDF outlines 100%; detection on the 5 papers: recall 91.9%, precision 93.2%; start pages 99.9%, the 2 left being NASA appendices whose outline targets have no text: spec 5 moves the start to the next page with text, and the expected list now says so. Outline marks keep their exact depth. Linux and macOS section differences are reported, not gated (fonts not embedded).
-- [ ] **F2. Nord run. (you)** Release APK (pre-release route), then delete the release and its tag. Compare with the ST-02 to ST-04 numbers in `corpus/results/performance.md`.
+- [x] **F2. Nord run. (you)** Release APK (pre-release route), then delete the release and its tag. Compare with the ST-02 to ST-04 numbers in `corpus/results/performance.md`.
   - **Check:** every earlier budget still met; whole-document time up by at most 10%.
+  - **Done 2026-12-03:** pre-release `bench-st05-f2` (deleted). All earlier budgets met; PDF +2% to +7%, DOCX unchanged. TXT was +16% to +24%: the chapter check rebuilt each paragraph's text; fixed, and checked on the PC (+26% to +0.4%, same cause as on the phone). You decided the PC check is enough (no second phone run). `corpus/results/performance.md`.
 
 ## G. Compare and decide
 

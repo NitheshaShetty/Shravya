@@ -148,6 +148,8 @@ void main() {
       'CHAPTER I.': true,
       'Chapter 12 The End': true,
       'Chapter XLII': true,
+      'CHAPTER XXXVIII.': true,
+      'CHAPTER LXXXVIII': true,
       'PART 2': true,
       'अध्याय ४': true,
       'PART TWO': false,
