@@ -64,7 +64,7 @@ run only in CI (no C++ tools on this PC).
 - [x] **D2. TXT:** verdict and page content through the shared code; empty and blank-only files. TXT 0.4.0.
   - **Check:** TXT tests on the PC: empty file and spaces-only file give `empty`, with all pages `blank`.
   - **Done 2026-12-03:** no TXT code change was needed beyond the version (0.4.0): B2 already sent the report through the shared code. Tests added: the empty and spaces-only files give `empty`, a `blank` page and 0 readable words; a long text file has only `text` pages and is `readable`. 74 TXT tests pass on the PC.
-- [ ] **D3. PDF:** picture check on pages without body blocks (image objects, also one level inside forms; more than 20 paths). Text characters counted. Fixtures: blank page, picture-only page, text PDF with picture pages, picture pages with page numbers, an owner-password PDF and an open-password PDF (qpdf). PDF 0.11.0.
+- [x] **D3. PDF:** picture check on pages without body blocks (image objects, also one level inside forms; more than 20 paths). Text characters counted. Fixtures: blank page, picture-only page, text PDF with picture pages, picture pages with page numbers, an owner-password PDF and an open-password PDF (qpdf). PDF 0.11.0.
   - **Check:** in CI (push, after asking): the fixture tests; the owner-password PDF reads; the open-password PDF gives `pdf.encrypted`.
   - **Code done 2026-12-03, waiting for CI:** `PdfPageText.pictures` is counted in the object loop the reader already runs for backgrounds, so top-level objects cost nothing extra. Form objects are opened (one level) only while no picture has been found yet. This differs a little from plan 4.3 (which checks only pages without body blocks); F2 will show whether it costs time. Fixtures: `pictureKinds` (text, blank, 30-line drawing, 2 rules, image inside a form, text) and `scannedWithNumbers(8)`; owner-password test with qpdf (skipped without qpdf). Fixtures checked on the PC with PyMuPDF. `package:pdf` 3.13.1 writes a form's page resource key without its slash; the fixture fixes the key. PDF 0.11.0.
 
@@ -73,7 +73,7 @@ run only in CI (no C++ tools on this PC).
 - [x] **E1. Shared generator** in `core/lib/src/testing/`: zero bytes, random bytes, cut at 10/50/90%, bytes changed in the middle, wrong-type swaps; DOCX-only cases (a ZIP that isn't Word, no main part, broken XML).
   - **Check:** core tests of the generator itself (sizes, seeds give the same files).
   - **Done 2026-12-03:** `testing/broken_files.dart`: `brokenCopies` (zero bytes, 4 KB random, cut at 10/50/90%, 64 bytes changed in the middle, another format's bytes), `brokenDocxCopies` (a ZIP of an e-book, no `word/document.xml`, the main part cut in half, tables nested 5,000 deep), `fuzzCopies`/`fuzzCopy` (replayable by seed and copy number), and a small stored-ZIP reader and writer. The zip bomb already has its own DOCX test. 5 generator tests; 206 core tests pass.
-- [ ] **E2. Broken-file tests** in DOCX, TXT and PDF, with the spec 4.4 table as the expected outcomes.
+- [x] **E2. Broken-file tests** in DOCX, TXT and PDF, with the spec 4.4 table as the expected outcomes.
   - **Check:** DOCX and TXT on the PC; PDF in CI. 100% as expected, each within 10 s.
   - **DOCX and TXT done 2026-12-03, PDF waiting for CI:** `test/broken_files_test.dart` in each package. DOCX: 11 of 11 as expected (140 DOCX tests pass). TXT: 7 of 7 (zero bytes is `empty`; random bytes and a Word file are "not a text file"; cut copies stay readable). Each takes well under 10 s. **For G1:** tables nested 5,000 deep (and 200,000, tried once) are read normally, not "damaged or too large" as spec 4.4 says: the reader does not recurse, so nothing runs out. PDF: cut and changed copies may also end `empty` when PDFium recovers only pages without text.
 - [x] **E3. Fuzz runner** (`fuzz` tag): 200 damaged copies per format from 3 files each, through `IsolateExtractor` with a 10-second limit; failures print seed and copy number.
@@ -83,19 +83,21 @@ run only in CI (no C++ tools on this PC).
     - **Fixed (TXT):** a UTF-8 file cut off inside its last character gave `txt.encoding` (41 of 66 cut-off Hindi copies). It is now UTF-8 when it already held whole multi-byte characters; the partial one is dropped. A Windows-1252 file ending in `é` still reads as Windows-1252.
     - **Fixed (generator):** the damage kind followed the copy number, so each source file got only one kind. It is now chosen at random.
     - **For G2:** a UTF-8 file with a few bad bytes in the middle gives `txt.encoding` (ST-04 Q1: not valid UTF-8 and not plain Windows-1252). Reading it with the bad bytes dropped would be kinder, but it changes an ST-04 decision.
-- [ ] **E4. PDF fuzz in CI:** a manual-start workflow (or a step in `extract.yml` behind the `fuzz` tag), run once.
+- [x] **E4. PDF fuzz in CI:** a manual-start workflow (or a step in `extract.yml` behind the `fuzz` tag), run once.
   - **Check:** after asking (CI minutes): 100% end in success or a known code.
   - **First run 2026-12-03** ([run 47074582200](https://github.com/NitheshaShetty/Shravya/actions/runs/47074582200), Linux, 1 min 15 s): pushed with `[skip ci]`, then only this workflow started (user's choice). PDF tests: all pass, so D3 and the PDF part of E2 pass. Fuzz: 199 of 200 (142 read, 57 damaged), **1 `extract.internal`**: seed 703 copy 84, 2 KB cut out of the BART paper. MuPDF shows page 8 broken; our reader threw "PDFium could not load page" for it.
     - **Fixed:** a page PDFium can't load is now an empty page (`PdfPageText.damaged`), so the other pages are read (spec 4.4). Regression test in `broken_files_test.dart`. The fuzz runner now prints the error detail too.
-    - The workflow is now `pdf-linux.yml`: PDF tests, the corpus report (F1) and the fuzz, in one Linux job. Needs a second run.
+    - The workflow is now `pdf-linux.yml`: PDF tests, the corpus report (F1) and the fuzz, in one Linux job.
+  - **Second run 2026-12-03** ([run 47075798715](https://github.com/NitheshaShetty/Shravya/actions/runs/47075798715), Linux, 2 min 5 s; pushed with `[skip ci]`, user's go-ahead): all PDF tests pass (D3 and E2 done, copy 84 now `readable`); corpus report all PASS, verdict 20 of 20 (F1 done); fuzz 200 of 200 (143 read, 57 damaged). E4 done.
 
 ## F. Corpus and performance
 
-- [ ] **F1. Verdict column** in the PDF, DOCX and TXT corpus reports, gated: every file `readable`, except the scanned NASA index (`scanned`).
+- [x] **F1. Verdict column** in the PDF, DOCX and TXT corpus reports, gated: every file `readable`, except the scanned NASA index (`scanned`).
   - **Check:** DOCX and TXT reports on the PC; PDF in CI.
   - **DOCX and TXT done 2026-12-03:** a Verdict column and a gated row in both reports. DOCX 14 of 14 `readable`, TXT 10 of 10, both PASS; nothing else in the reports changed. PDF: the report already had the column; it now has a gated row (`scanned` for the file whose name says so, `readable` for the rest). Runs in `pdf-linux.yml`.
 - [ ] **F2. Performance.** DOCX and TXT on the PC (compiled, median of 7) against ST-06's version; PDF with `pdf-timing.yml`. **(you)** A Nord run if anything is over 5%.
   - **Check:** numbers in `spec6-comparison.md`.
+  - **DOCX and TXT done 2026-12-03:** PC, compiled, median of 7, three rounds in turns, against `9fc5a81` (before ST-07 code). DOCX: fixture −2.9%, LA tool +1.9%, Climate manual −0.6%, handbook −1.7%. TXT: 500,000 words +3.9%, Moby Dick +3.4% (steady in all three rounds). All under 5%, so no Nord run is needed for these. PDF: not timed yet (`pdf-timing.yml` in CI, after asking).
 
 ## G. Comparison and decision
 
