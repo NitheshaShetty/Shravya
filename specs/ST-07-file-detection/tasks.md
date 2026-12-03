@@ -70,8 +70,9 @@ run only in CI (no C++ tools on this PC).
 
 ## E. Broken files and fuzz (plan 4.7)
 
-- [ ] **E1. Shared generator** in `core/lib/src/testing/`: zero bytes, random bytes, cut at 10/50/90%, bytes changed in the middle, wrong-type swaps; DOCX-only cases (a ZIP that isn't Word, no main part, broken XML).
+- [x] **E1. Shared generator** in `core/lib/src/testing/`: zero bytes, random bytes, cut at 10/50/90%, bytes changed in the middle, wrong-type swaps; DOCX-only cases (a ZIP that isn't Word, no main part, broken XML).
   - **Check:** core tests of the generator itself (sizes, seeds give the same files).
+  - **Done 2026-12-03:** `testing/broken_files.dart`: `brokenCopies` (zero bytes, 4 KB random, cut at 10/50/90%, 64 bytes changed in the middle, another format's bytes), `brokenDocxCopies` (a ZIP of an e-book, no `word/document.xml`, the main part cut in half, tables nested 5,000 deep), `fuzzCopies`/`fuzzCopy` (replayable by seed and copy number), and a small stored-ZIP reader and writer. The zip bomb already has its own DOCX test. 5 generator tests; 206 core tests pass.
 - [ ] **E2. Broken-file tests** in DOCX, TXT and PDF, with the spec 4.4 table as the expected outcomes.
   - **Check:** DOCX and TXT on the PC; PDF in CI. 100% as expected, each within 10 s.
 - [ ] **E3. Fuzz runner** (`fuzz` tag): 200 damaged copies per format from 3 files each, through `IsolateExtractor` with a 10-second limit; failures print seed and copy number.
