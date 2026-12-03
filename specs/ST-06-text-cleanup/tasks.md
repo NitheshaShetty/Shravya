@@ -25,10 +25,12 @@ Package shorthand: `core/`, `pdf/` (`packages/shravya_extract`), `docx/`, `txt/`
 
 ## B. Shared: text helpers (plan 4.2, 4.3)
 
-- [ ] **B1. `isPageNumber`** in `core/lib/src/text/hyphens.dart`: `12`, `Page 12`, `page 12 of 120`, `12 / 120`, `- 12 -`, `[12]`, roman numerals, Devanagari digits.
+- [x] **B1. `isPageNumber`** in `core/lib/src/text/hyphens.dart`: `12`, `Page 12`, `page 12 of 120`, `12 / 120`, `- 12 -`, `[12]`, roman numerals, Devanagari digits.
   - **Check:** a table test of at least 20 cases, including "2024 Annual Report", "Page 12 shows" and "Chapter 12" (not page numbers).
-- [ ] **B2. `joinLines` and `joinAcrossPages`.** The rules of plan 4.3.
+  - **Done 2026-12-03:** `isPageNumber` in `core/lib/src/text/hyphens.dart` (also "Pg. 4", "p. 7", "पृष्ठ 5"); 30 cases.
+- [x] **B2. `joinLines` and `joinAcrossPages`.** The rules of plan 4.3.
   - **Check:** table tests: "docu-"/"ment", "non-"/"English", "COVID-"/"19", "e-"/"mail", a soft hyphen, a line ending "-" after a space (not joined), and across pages (fragment moved; next block emptied and dropped; next block starting with a capital: not moved).
+  - **Done 2026-12-03:** `joinLines` (empty lines skipped) and `joinAcrossPages`; 15 cases.
 
 ## C. Margin classifier (plan 4.2)
 

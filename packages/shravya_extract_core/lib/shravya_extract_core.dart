@@ -9,6 +9,7 @@ export 'src/fingerprint.dart';
 export 'src/headings.dart';
 export 'src/isolate_runner.dart';
 export 'src/sections.dart';
+export 'src/text/hyphens.dart';
 export 'src/text/language.dart';
 export 'src/text/normalize.dart';
 export 'src/text/numbering.dart';
