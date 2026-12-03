@@ -13,7 +13,7 @@ dependencies:
     path: ../shravya_contracts
   shravya_extract_core:
     path: ../shravya_extract_core
-  xml: ^7.1.0
+  xml: ^7.0.1 # 7.0.1 is the newest flutter_svg allows (app, ST-09 B1); tested the same as 7.1
 
 dev_dependencies:
   lints: ^6.0.0

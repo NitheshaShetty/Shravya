@@ -18,12 +18,30 @@ dependencies:
   material_ui: ^1.1.0
   package_info_plus: ^10.2.2
   shared_preferences: ^2.5.6
+  pdfium_flutter: ^0.4.4
+  shravya_contracts:
+    path: ../packages/shravya_contracts
+  shravya_extract_core:
+    path: ../packages/shravya_extract_core
+  shravya_extract:
+    path: ../packages/shravya_extract
+  shravya_extract_docx:
+    path: ../packages/shravya_extract_docx
+  shravya_extract_txt:
+    path: ../packages/shravya_extract_txt
+  file_picker: ^13.4.1
+  path_provider: ^2.1.6
+  uuid: ^4.6.0
+  path: ^1.9.1
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
   shared_preferences_platform_interface: ^2.4.2
+  integration_test:
+    sdk: flutter
+  archive: ^4.7.1
 
 flutter:
   uses-material-design: true

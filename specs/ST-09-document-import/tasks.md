@@ -32,21 +32,25 @@ but the last). Document-only pushes use no CI minutes.
 - [ ] **B1. Dependencies** from plan 7 in `app/pubspec.yaml`.
   - **Check:** `flutter analyze` clean; ST-08 tests pass; debug APK builds and
     opens on the Nord (PDFium loads).
-- [ ] **B2. `ImportLimits.maxBytes`** (50 MB) shared with the extractor
+  - **2026-12-03:** added; analyze clean, all app tests pass, the debug APK builds. Still to check: it opens on the Nord (done with G3). One clash: `flutter_svg` allows `xml` up to 7.0.1 and the DOCX package asked for ^7.1.0. The DOCX tests (141) and corpus report were the same on 7.0.1, so the DOCX package now asks for ^7.0.1. This touches `packages/` (push with `[skip ci]`, asked first).
+- [x] **B2. `ImportLimits.maxBytes`** (50 MB) shared with the extractor
   options.
   - **Check:** unit test: the same value is passed to every extractor.
+  - **Done 2026-12-03:** one `ImportLimits.extraction` options value (50 MB, 2,000 pages) for all extractors; `import_limits_test.dart`. E2 uses only this value.
 
 ## C. Store and quick checks (plan 4.1, 4.2)
 
-- [ ] **C1. `ImportStore`:** create, copy in (or move), write chunks and
+- [x] **C1. `ImportStore`:** create, copy in (or move), write chunks and
   map, delete, clean up leftovers at start; "no space" mapped.
   - **Check:** tests in a temp folder: copy, move, delete, leftovers removed,
     the current Ready one kept, a simulated "no space" error.
-- [ ] **C2. `quickCheck`:** the table in plan 4.2.
+  - **Done 2026-12-03:** `import_store_test.dart`, 8 tests. "No space" is OS error 28 on phones (39 and 112 on Windows).
+- [x] **C2. `quickCheck`:** the table in plan 4.2.
   - **Check:** tests on real files: corpus PDF, DOCX, TXT; ST-07's renamed and
     broken files; 0 bytes; exactly 50 MB and 50 MB + 1 (sparse files); PNG,
     JPEG; a ZIP of other files; `.doc` and a locked `.docx`; a file that
     can't be opened.
+  - **Done 2026-12-03:** `quick_check_test.dart`, 9 tests. Over 50 MB the type is still shown, so the screen can say what the file is.
 
 ## D. Messages (plan 4.4)
 
