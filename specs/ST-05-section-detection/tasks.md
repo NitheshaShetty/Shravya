@@ -85,8 +85,10 @@ PDF code can't be tested on this PC (no C++ build tools for PDFium). Its tests r
 
 ## G. Compare and decide
 
-- [ ] **G1. Compare against spec 6** in `spec6-comparison.md`.
-- [ ] **G2. Decision. (you)** If everything is met, ST-05 is done. If not: tune, accept, or change the approach.
+- [x] **G1. Compare against spec 6** in `spec6-comparison.md`.
+  - **Done 2026-12-03:** `spec6-comparison.md`. One miss: TXT chapter lines 97.4% (5 long Moby Dick titles). Also found and fixed on the way: Roman numerals of 7 or 8 letters.
+- [x] **G2. Decision. (you)** If everything is met, ST-05 is done. If not: tune, accept, or change the approach.
+  - **Decided 2026-12-03 (you):** raise the chapter-line limit to 20 words. TXT now 100%; every spec 6 threshold passes.
 
 ## H. Close out
 

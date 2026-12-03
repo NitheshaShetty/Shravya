@@ -1,6 +1,6 @@
 {
   "file": "utf16le-bom-pg1952.txt",
   "source": "chapters",
-  "checkedBy": "Drafted by make_expected.py from the file itself (XML styles for DOCX, chapter headings for TXT), independent of the extractor; differences with the extractor checked one by one against the file by Claude, 2026-12-02.",
+  "checkedBy": "Drafted by make_expected.py from the book's own chapter headings (any length up to 20 words, contents lists left out), independent of the extractor; differences checked against the file by Claude, 2026-12-03.",
   "sections": []
 }

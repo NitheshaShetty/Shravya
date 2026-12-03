@@ -97,7 +97,7 @@ It is **not** a heading when:
 
 ### 4.5 TXT (Q4)
 
-- Lines that are chapter headings by a narrow rule become level-1 sections: a paragraph of one short line (at most 8 words) that starts with "Chapter", "CHAPTER", "Part", "PART", "Book", "BOOK" or "अध्याय", followed by a number or a Roman numeral, optionally followed by a title.
+- Lines that are chapter headings by a narrow rule become level-1 sections: a paragraph of at most 20 words (8 until the G2 decision of 2026-12-03; long titles wrapped over two lines are one paragraph in blank-line mode) that starts with "Chapter", "CHAPTER", "Part", "PART", "Book", "BOOK" or "अध्याय", followed by a number or a Roman numeral, optionally followed by a title.
 - Those paragraphs become `kind: heading`.
 - Nothing else in TXT is a section. A TXT file without such lines keeps `hasSections: false`.
 

@@ -54,10 +54,16 @@ int? sectionNumbering(String title) {
   return depth > 3 ? 3 : depth;
 }
 
-/// True when [paragraph] is a TXT chapter line: at most 8 words, starting
+/// The longest TXT chapter line, in words (ST-05 spec 4.5; 8 until the G2
+/// decision of 2026-12-03, for long titles such as Moby Dick's).
+const maxChapterLineWords = 20;
+
+/// True when [paragraph] is a TXT chapter line: at most 20 words, starting
 /// with a chapter word and a number (ST-05 spec 4.5).
 bool isChapterLine(String paragraph) {
   final t = paragraph.trim();
-  if (t.isEmpty || t.split(RegExp(r'\s+')).length > 8) return false;
+  if (t.isEmpty || t.split(RegExp(r'\s+')).length > maxChapterLineWords) {
+    return false;
+  }
   return _chapterLine.hasMatch(t);
 }

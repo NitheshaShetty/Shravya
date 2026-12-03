@@ -155,7 +155,10 @@ void main() {
       'PART TWO': false,
       'Chapters are long.': false,
       'Part of the plan was simple.': false,
-      'Chapter 1 and then a much longer line of ordinary text here': false,
+      'CHAPTER 56. Of the Less Erroneous Pictures of Whales, and the True Pictures of Whaling Scenes.':
+          true,
+      'Chapter 1 and then a much longer line of ordinary text that goes on and on well past the limit of twenty words':
+          false,
       'chapter 1': false,
     };
     for (final MapEntry(key: line, value: want) in cases.entries) {

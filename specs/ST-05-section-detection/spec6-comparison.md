@@ -29,7 +29,7 @@
 |---|---|---|---|
 | PDF with an outline: entries at levels 1 to 3 found, right level and start page | 100% | 100% (1,579 entries over 10 files) | PASS |
 | DOCX: Heading 1 to 3 found, right level | 100% | 100% (617 headings over 14 files) | PASS |
-| TXT: chapter lines found | 100% | 97.4%: the 5 Moby Dick chapters with long titles (twice: the book and its CRLF copy) | **MISS** |
+| TXT: chapter lines found | 100% | 100% (392 over 10 files), after the G2 decision; 97.4% before (5 long Moby Dick titles) | PASS |
 | PDF without an outline: recall | ≥ 90% | 91.9% | PASS |
 | PDF without an outline: precision | ≥ 90% | 93.2% | PASS |
 | Detected sections on the right start page | 100% | 100% after the expected list follows spec 5 for 2 NASA appendices whose target pages have no text (99.9% before) | PASS |
@@ -39,10 +39,10 @@
 
 ## Misses and limits
 
-1. **TXT: 5 long chapter titles in Moby Dick.** Spec 4.5 limits a chapter
-   line to 8 words. These titles have 9 to 16 words, and 3 of them are
-   wrapped over 2 lines. Every other chapter line is found: Pride and
-   Prejudice 61 of 61, Moby Dick 130 of 135.
+1. **TXT: 5 long chapter titles in Moby Dick (fixed).** Spec 4.5 limited a
+   chapter line to 8 words; these titles have 9 to 16 words. Decided
+   2026-12-03 (G2): the limit is now 20 words. Now 135 of 135. A Roman
+   numeral of 7 letters ("XXXVIII") was also missed, and is fixed.
 2. **PDF: two headings side by side.** In the ACL papers, a heading in each
    column on the same line can come out as one block ("4.1 Unsupervised STS
    4.2 Supervised STS"). This is ST-02's block layout. Recall still passes.
@@ -51,7 +51,9 @@
    blocks differently. Seen on 1 slide deck, 1 heading. Text is still gated
    identical; section differences are reported in the CI `compare` job.
 
-## For the decision (G2)
+## Decision (G2, 2026-12-03)
 
-Only the TXT threshold misses. See the question put to you on 2026-12-03;
-the answer is recorded here.
+**Raise the TXT chapter-line limit from 8 to 20 words** (spec 4.5 updated).
+Every threshold in section 6 now passes. The two limits above (side-by-side
+PDF headings, Linux and macOS sections on PDFs without embedded fonts) are
+recorded, not thresholds.

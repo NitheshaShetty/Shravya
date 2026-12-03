@@ -146,11 +146,13 @@ class VirtualPaginator {
       return;
     }
     if (_page.last is _End) return;
-    // A chapter line has at most 8 words (spec 4.5), so look back no
-    // further than 9 items, and build its text only when the first word is
+    // A chapter line has at most [maxChapterLineWords] words (spec 4.5), so
+    // look back no further than that, and build its text only when the first word is
     // a chapter word. This runs at every paragraph end, so it stays cheap.
     var from = _page.length;
-    while (from > 0 && _page[from - 1] is _Word && _page.length - from <= 8) {
+    while (from > 0 &&
+        _page[from - 1] is _Word &&
+        _page.length - from <= maxChapterLineWords) {
       from--;
     }
     final short = from == 0 || _page[from - 1] is! _Word;
