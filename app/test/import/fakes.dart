@@ -2,7 +2,10 @@
 import 'dart:collection';
 
 import 'package:shravya/src/import/document_picker.dart';
+import 'package:flutter_test/flutter_test.dart';
 import 'package:shravya/src/import/document_reader.dart';
+import 'package:shravya/src/import/import_controller.dart';
+import 'package:shravya/src/import/import_state.dart';
 import 'package:shravya/src/import/quick_check.dart';
 import 'package:shravya_extract/shravya_extract.dart';
 import 'package:shravya_extract_core/testing.dart';
@@ -90,4 +93,45 @@ class _Result extends ExtractionResult {
 
   @override
   ExtractionVerdict get verdict => _verdict;
+}
+
+/// A controller with a set state that records what was asked of it.
+class FixedController extends ImportController {
+  FixedController(this.start, this.calls);
+
+  final ImportState start;
+  final List<String> calls;
+
+  @override
+  ImportState build() => start;
+
+  void set(ImportState s) => state = s;
+
+  @override
+  Future<void> pickFile() async => calls.add('pickFile');
+  @override
+  Future<void> pasteText(String text, {required String fallbackTitle}) async {
+    calls.add('paste:$text|$fallbackTitle');
+    state = ImportReading(
+      ImportInfo(name: 'x', sizeBytes: text.length, type: DocType.txt),
+    );
+  }
+
+  @override
+  Future<void> read() async => calls.add('read');
+  @override
+  Future<void> cancel() async => calls.add('cancel');
+  @override
+  void listenToTextPages() => calls.add('listen');
+  @override
+  Future<void> remove() async {
+    calls.add('remove');
+    state = const ImportIdle();
+  }
+}
+
+/// Lets page moves finish. Not pumpAndSettle: the busy spinner never stops.
+Future<void> settle(WidgetTester tester) async {
+  await tester.pump();
+  await tester.pump(const Duration(seconds: 1));
 }

@@ -102,12 +102,14 @@ but the last). Document-only pushes use no CI minutes.
 
 ## G. Quality checks (spec 6)
 
-- [ ] **G1. Accessibility and large text** on the new screens, both themes
+- [x] **G1. Accessibility and large text** on the new screens, both themes
   (the ST-08 test set).
   - **Check:** all pass.
+  - **Done 2026-12-03:** `import_accessibility_test.dart`: 6 screens × 2 themes, the 4 guidelines, and 200% text on 360 × 640; the Home card at 200%. One fix: the skipped-pages note was 13 px secondary text and measured 3.01:1 with digits (as the ST-08 version line did); it is now 14 px in the main text colour.
 - [ ] **G2. Goldens:** Home updated; import screen (Checked, Ready, Problem)
   added, both themes.
   - **Check:** made by CI in H1, checked by eye.
+  - **2026-12-03:** test cases added (`import_checked/ready/problem`, light and dark). The Home images change too (the new card). Waiting for the CI run in H1.
 - [ ] **G3. `integration_test` on the Nord:** a corpus PDF to Ready; a locked
   PDF to "Protected file"; Cancel on the largest corpus PDF; quick checks on a
   50 MB file.

@@ -286,7 +286,7 @@ class _Message extends StatelessWidget {
             ),
             const SizedBox(height: ShravyaSpace.s),
           ],
-          Text(t.body, style: quiet ? text.bodySmall : text.bodyLarge),
+          Text(t.body, style: quiet ? text.bodyMedium : text.bodyLarge),
         ],
       ),
     );

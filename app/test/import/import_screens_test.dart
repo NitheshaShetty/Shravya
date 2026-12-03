@@ -14,53 +14,12 @@ import 'package:shravya_extract/shravya_extract.dart';
 import '../helpers.dart';
 import 'fakes.dart';
 
-/// A controller with a set state that records what was asked of it.
-class FixedController extends ImportController {
-  FixedController(this.start, this.calls);
-
-  final ImportState start;
-  final List<String> calls;
-
-  @override
-  ImportState build() => start;
-
-  void set(ImportState s) => state = s;
-
-  @override
-  Future<void> pickFile() async => calls.add('pickFile');
-  @override
-  Future<void> pasteText(String text, {required String fallbackTitle}) async {
-    calls.add('paste:$text|$fallbackTitle');
-    state = ImportReading(
-      ImportInfo(name: 'x', sizeBytes: text.length, type: DocType.txt),
-    );
-  }
-
-  @override
-  Future<void> read() async => calls.add('read');
-  @override
-  Future<void> cancel() async => calls.add('cancel');
-  @override
-  void listenToTextPages() => calls.add('listen');
-  @override
-  Future<void> remove() async {
-    calls.add('remove');
-    state = const ImportIdle();
-  }
-}
-
 const info = ImportInfo(
   name: 'Annual report.pdf',
   sizeBytes: 2516582,
   type: DocType.pdf,
   id: 'id',
 );
-
-/// Lets page moves finish. Not pumpAndSettle: the busy spinner never stops.
-Future<void> settle(WidgetTester tester) async {
-  await tester.pump();
-  await tester.pump(const Duration(seconds: 1));
-}
 
 void main() {
   late List<String> calls;
