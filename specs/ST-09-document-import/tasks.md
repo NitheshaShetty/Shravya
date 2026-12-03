@@ -118,10 +118,10 @@ but the last). Document-only pushes use no CI minutes.
 
 ## H. CI and phone
 
-- [ ] **H1. `app.yml`** also runs on the extraction packages' paths. (you)
+- [x] **H1. `app.yml`** also runs on the extraction packages' paths. (you)
   First push, asked first; new goldens made and committed (as in ST-08).
   - **Check:** the `app` run is green.
-  - **2026-12-03:** `app.yml` now also runs on the 5 extraction package paths. Ready to push (asked first).
+  - **2026-12-03:** `app.yml` now also runs on the 5 extraction package paths. Pushed 2026-12-03 (asked); goldens by hand-started runs 47167923668 and 47171089510; the check run 47173284955 is green. The `extract` run was not started: its two small package changes (PDF error 0, DOCX xml 7.0.1) were tested on the PC only.
 - [ ] **H2. (you) On the Nord by hand:** pick from Downloads, Files and Google
   Drive; a PDF, a DOCX, a TXT; a scanned PDF; Remove; Paste text; dark theme,
   largest text, TalkBack on the import screen.
