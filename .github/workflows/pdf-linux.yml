@@ -1,0 +1,51 @@
+# PDF checks on Linux only (ST-07 tasks D3, E2, E4, F1). Started by hand.
+# PDFium can't be built on the dev PC, and this costs far fewer Actions
+# minutes than the full extract run (no macOS). Steps:
+# 1. the normal PDF tests (qpdf makes the password-protected test PDFs);
+# 2. the corpus report, whose rows must all PASS (uploaded as an artifact);
+# 3. the fuzz check: 200 damaged copies of 3 corpus PDFs, each ending in
+#    success or a known error code within 10 s.
+name: pdf-linux
+
+on:
+  workflow_dispatch:
+
+jobs:
+  pdf:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: packages/shravya_extract
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: "3.14.0"
+      - name: Install qpdf
+        run: sudo apt-get install -y qpdf
+      - name: PDF tests
+        run: |
+          dart pub get
+          dart test
+      - name: Corpus report
+        if: always()
+        run: |
+          dart run tool/corpus_report.dart
+          r="$GITHUB_WORKSPACE/corpus/results/report.md"
+          { echo '### Corpus report'; grep -E '^\| (Measure|---|.*\| (PASS|FAIL))' "$r" || true; } >> "$GITHUB_STEP_SUMMARY"
+          ! grep -q '| FAIL' "$r"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pdf-report
+          path: corpus/results/report.md
+      - name: Fuzz
+        if: always()
+        run: |
+          dart test -P fuzz --reporter expanded 2>&1 | tee fuzz.log
+          exit ${PIPESTATUS[0]}
+      - name: Fuzz summary
+        if: always()
+        run: |
+          { echo '### Fuzz'; echo '```'; grep -E "outcomes|seed [0-9]+ copy" fuzz.log || true; echo '```'; } >> "$GITHUB_STEP_SUMMARY"

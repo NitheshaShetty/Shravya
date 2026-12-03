@@ -167,6 +167,7 @@ Future<String> _runSet({
   var estPassages = 0, within1 = 0;
   var wordFiles = 0, countWithin10 = 0;
   final misses = StringBuffer();
+  final notReadable = <String>[]; // ST-07: every corpus file is readable
 
   for (final f in files) {
     final name = f.uri.pathSegments.last;
@@ -181,7 +182,8 @@ Future<String> _runSet({
     final wordPages = truth?['wordPages'] as int?;
     if (script == 'latin') latin++;
     if (auto == null || est == null) {
-      rows.writeln('| $name | ERROR | | | | | | | |');
+      rows.writeln('| $name | ERROR | | | | | | | | |');
+      notReadable.add('$name (error)');
       continue;
     }
     if (script == 'latin') valid++;
@@ -250,12 +252,17 @@ Future<String> _runSet({
       countCell =
           '${(100 * (estPages - wordPages) / wordPages).toStringAsFixed(0)}%';
     }
+    final verdictKind = auto.result.verdict.kind;
+    if (verdictKind != VerdictKind.readable) {
+      notReadable.add('$name (${verdictKind.name})');
+    }
     rows.writeln(
       '| $name | ${wordPages ?? '-'} | ${auto.result.manifest.totals.pages}'
       '${auto.result.usedWordLayout ? '' : ' (est.)'} | $estPages | $countCell | '
       '${filePaged == 0 || !auto.result.usedWordLayout ? '-' : '$fileOnPage/$filePaged'} | '
       '${fileEst == 0 ? '-' : '$fileWithin/$fileEst'} | '
-      '${auto.result.manifest.totals.words} | ${auto.ms + est.ms} | '
+      '${auto.result.manifest.totals.words} | ${verdictKind.name} | '
+      '${auto.ms + est.ms} | '
       'fn ${counts.footnotes}, eq ${counts.equations}, img ${counts.images} |',
     );
     sections.add(
@@ -277,9 +284,10 @@ Future<String> _runSet({
     ..writeln()
     ..writeln(
       '| File | Word pages | Auto pages | Estimated pages | Estimate vs Word | '
-      "Passages on Word's page | Estimate within ±1 | Words | ms | Not read |",
+      "Passages on Word's page | Estimate within ±1 | Words | Verdict | ms | "
+      'Not read |',
     )
-    ..writeln('|---|---:|---:|---:|---:|---:|---:|---:|---:|---|')
+    ..writeln('|---|---:|---:|---:|---:|---:|---:|---:|---|---:|---|')
     ..write(rows)
     ..writeln()
     ..writeln('## Spec section 6')
@@ -321,6 +329,11 @@ Future<String> _runSet({
     ..writeln(
       '| Passes ST-01 validation | $valid/$latin | 100% | '
       '${latin == 0 ? 'no data' : (valid == latin ? 'PASS' : 'FAIL')} |',
+    )
+    ..writeln(
+      '| Verdict `readable` (ST-07) | '
+      '${files.length - notReadable.length}/${files.length} | all | '
+      '${files.isEmpty ? 'no data' : (notReadable.isEmpty ? 'PASS' : 'FAIL: ${notReadable.join(', ')}')} |',
     );
   if (misses.isNotEmpty) {
     b

@@ -125,6 +125,7 @@ Future<String> _runSet({
   var charsOk = 0, charsChecked = 0;
   var breaks = 0, atSentence = 0, sized = 0, inRange = 0;
   var same = 0;
+  final notReadable = <String>[]; // ST-07: every corpus file is readable
 
   for (final f in files) {
     final name = f.uri.pathSegments.last;
@@ -132,7 +133,8 @@ Future<String> _runSet({
     final run = await _extract(f);
     final again = await _extract(f);
     if (run == null || again == null) {
-      rows.writeln('| $name | ERROR | | | | | | | | |');
+      rows.writeln('| $name | ERROR | | | | | | | | | |');
+      notReadable.add('$name (error)');
       continue;
     }
     valid++;
@@ -225,9 +227,13 @@ Future<String> _runSet({
     final sizeCell = sizes.isEmpty
         ? '-'
         : '${sizes.first} to ${sizes.last} (median ${sizes[sizes.length ~/ 2]})';
+    final verdictKind = r.verdict.kind;
+    if (verdictKind != VerdictKind.readable) {
+      notReadable.add('$name (${verdictKind.name})');
+    }
     rows.writeln(
       '| $name | $encCell | ${r.mode.name} | $n | '
-      '${r.manifest.totals.words} | $sizeCell | '
+      '${r.manifest.totals.words} | ${verdictKind.name} | $sizeCell | '
       '${_pct(fileIn, sizes.length)} | $fileForced | $charCell | '
       '${identical ? 'yes' : 'NO'} | ${run.ms} |',
     );
@@ -248,11 +254,12 @@ Future<String> _runSet({
     )
     ..writeln()
     ..writeln(
-      '| File | Encoding found | Paragraphs | Pages | Words | Words a page '
+      '| File | Encoding found | Paragraphs | Pages | Words | Verdict | '
+      'Words a page '
       '(all but the last) | 300 to 500 | Mid-sentence breaks | '
       'Every character | Same output | ms |',
     )
-    ..writeln('|---|---|---|---:|---:|---|---:|---:|---|---|---:|')
+    ..writeln('|---|---|---|---:|---:|---|---|---:|---:|---|---|---:|')
     ..write(rows)
     ..writeln()
     ..writeln('## Spec section 6')
@@ -292,6 +299,11 @@ Future<String> _runSet({
     ..writeln(
       '| Passes ST-01 validation | $valid/${files.length} | 100% | '
       '${_verdict(valid, files.length, 1)} |',
+    )
+    ..writeln(
+      '| Verdict `readable` (ST-07) | '
+      '${files.length - notReadable.length}/${files.length} | all | '
+      '${files.isEmpty ? 'no data' : (notReadable.isEmpty ? 'PASS' : 'FAIL: ${notReadable.join(', ')}')} |',
     );
   if (notes.isNotEmpty) {
     out

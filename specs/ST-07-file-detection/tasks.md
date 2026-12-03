@@ -85,12 +85,15 @@ run only in CI (no C++ tools on this PC).
     - **For G2:** a UTF-8 file with a few bad bytes in the middle gives `txt.encoding` (ST-04 Q1: not valid UTF-8 and not plain Windows-1252). Reading it with the bad bytes dropped would be kinder, but it changes an ST-04 decision.
 - [ ] **E4. PDF fuzz in CI:** a manual-start workflow (or a step in `extract.yml` behind the `fuzz` tag), run once.
   - **Check:** after asking (CI minutes): 100% end in success or a known code.
-  - **Ready 2026-12-03, not run yet:** `packages/shravya_extract/test/fuzz_test.dart` (seed 703; two ACL papers and the Hindi Taj Mahal page) and the manual-start workflow `pdf-fuzz.yml` (Linux only). Waiting for a push and a go-ahead to start it.
+  - **First run 2026-12-03** ([run 47074582200](https://github.com/NitheshaShetty/Shravya/actions/runs/47074582200), Linux, 1 min 15 s): pushed with `[skip ci]`, then only this workflow started (user's choice). PDF tests: all pass, so D3 and the PDF part of E2 pass. Fuzz: 199 of 200 (142 read, 57 damaged), **1 `extract.internal`**: seed 703 copy 84, 2 KB cut out of the BART paper. MuPDF shows page 8 broken; our reader threw "PDFium could not load page" for it.
+    - **Fixed:** a page PDFium can't load is now an empty page (`PdfPageText.damaged`), so the other pages are read (spec 4.4). Regression test in `broken_files_test.dart`. The fuzz runner now prints the error detail too.
+    - The workflow is now `pdf-linux.yml`: PDF tests, the corpus report (F1) and the fuzz, in one Linux job. Needs a second run.
 
 ## F. Corpus and performance
 
 - [ ] **F1. Verdict column** in the PDF, DOCX and TXT corpus reports, gated: every file `readable`, except the scanned NASA index (`scanned`).
   - **Check:** DOCX and TXT reports on the PC; PDF in CI.
+  - **DOCX and TXT done 2026-12-03:** a Verdict column and a gated row in both reports. DOCX 14 of 14 `readable`, TXT 10 of 10, both PASS; nothing else in the reports changed. PDF: the report already had the column; it now has a gated row (`scanned` for the file whose name says so, `readable` for the rest). Runs in `pdf-linux.yml`.
 - [ ] **F2. Performance.** DOCX and TXT on the PC (compiled, median of 7) against ST-06's version; PDF with `pdf-timing.yml`. **(you)** A Nord run if anything is over 5%.
   - **Check:** numbers in `spec6-comparison.md`.
 

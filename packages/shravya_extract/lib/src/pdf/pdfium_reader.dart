@@ -129,6 +129,7 @@ class PdfPageText {
     required this.chars,
     required this.backgrounds,
     this.pictures = false,
+    this.damaged = false,
   });
 
   /// 0-based page index.
@@ -152,6 +153,11 @@ class PdfPageText {
   /// form object, one level deep), or more than [pictureMinPaths] path
   /// objects (a drawing, not just a rule or a border). ST-07 plan 4.3.
   final bool pictures;
+
+  /// True when PDFium could not load the page (a damaged file). The page
+  /// is then empty, so the pages that survived can still be read (ST-07
+  /// spec 4.4; found by the fuzz check, seed 703 copy 84).
+  final bool damaged;
 
   /// Plain text, for quick checks.
   String get text => String.fromCharCodes(chars.map((c) => c.code));
@@ -296,7 +302,15 @@ class PdfiumReader {
     final p = _pdfium;
     final page = p.FPDF_LoadPage(_doc, pageIndex);
     if (page == nullptr) {
-      throw StateError('PDFium could not load page ${pageIndex + 1}');
+      return PdfPageText(
+        index: pageIndex,
+        width: 0,
+        height: 0,
+        rotation: 0,
+        chars: const [],
+        backgrounds: const [],
+        damaged: true,
+      );
     }
     final text = p.FPDFText_LoadPage(page);
     final d = malloc<Double>(4);

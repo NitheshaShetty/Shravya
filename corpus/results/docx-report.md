@@ -1,23 +1,23 @@
 # DOCX corpus report (committed files)
 
-Extractor shravya-docx 0.2.0. 14 files.
+Extractor shravya-docx 0.4.0. 14 files.
 
-| File | Word pages | Auto pages | Estimated pages | Estimate vs Word | Passages on Word's page | Estimate within ±1 | Words | ms | Not read |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| 2025_1812_MMR_v7.0_FINAL.docx | 20 | 23 (est.) | 23 | 15% | - | 2/3 | 7729 | 1252 | fn 2, eq 0, img 3 |
-| ASOEM_Issue_2.docx | 14 | 13 | 12 | -14% | 1/4 | 1/1 | 1800 | 326 | fn 3, eq 0, img 8 |
-| Blood_Compliance_Report_Guidance_Notes_2026.docx | 11 | 11 (est.) | 11 | - | - | - | 3192 | 172 | fn 0, eq 0, img 0 |
-| Climate_Change_Agreements_Operations_Manual__Target_Periods_1_to_6_.docx | 166 | 165 | 162 | -2% | 1/6 | 1/3 | 52103 | 1602 | fn 0, eq 48, img 8 |
-| DAM_Issue_11.docx | 25 | 17 (est.) | 17 | - | - | - | 6370 | 376 | fn 28, eq 0, img 8 |
-| LA_Self_Assessment_Tool.docx | 42 | 42 | 37 | -12% | 0/5 | 0/2 | 7187 | 610 | fn 1, eq 0, img 0 |
-| SCM_Testing_Procedures_V1_May_2021.docx | 8 | 53 (est.) | 53 | - | - | - | 12229 | 394 | fn 0, eq 0, img 8 |
-| dgsa-annual-audit-report-dangerous-goods.docx | 16 | 16 | 18 | 13% | 3/3 | 3/3 | 1609 | 458 | fn 0, eq 0, img 2 |
-| google-docs-master-dfe-research-report-template.docx | - | 10 (est.) | 10 | - | - | - | 1234 | 112 | fn 1, eq 0, img 10 |
-| google-docs-work-capability-assessment-handbook-for-healthcare-professionals.docx | - | 195 (est.) | 195 | - | - | - | 74300 | 1567 | fn 18, eq 0, img 1 |
-| libreoffice-Blood_Compliance_Report_Guidance_Notes_2026.docx | 3 | 11 (est.) | 11 | - | - | - | 3192 | 105 | fn 0, eq 0, img 0 |
-| libreoffice-LA_Self_Assessment_Tool.docx | 3 | 35 (est.) | 35 | - | - | - | 7187 | 316 | fn 1, eq 0, img 0 |
-| master-dfe-research-report-template.docx | 10 | 10 | 10 | 0% | 2/5 | 3/3 | 1234 | 127 | fn 1, eq 0, img 10 |
-| work-capability-assessment-handbook-for-healthcare-professionals.docx | 195 | 191 | 189 | -3% | 0/6 | 0/3 | 74301 | 1660 | fn 18, eq 0, img 1 |
+| File | Word pages | Auto pages | Estimated pages | Estimate vs Word | Passages on Word's page | Estimate within ±1 | Words | Verdict | ms | Not read |
+|---|---:|---:|---:|---:|---:|---:|---:|---|---:|---|
+| 2025_1812_MMR_v7.0_FINAL.docx | 20 | 23 (est.) | 23 | 15% | - | 2/3 | 7729 | readable | 1214 | fn 2, eq 0, img 3 |
+| ASOEM_Issue_2.docx | 14 | 13 | 12 | -14% | 1/4 | 1/1 | 1800 | readable | 317 | fn 3, eq 0, img 8 |
+| Blood_Compliance_Report_Guidance_Notes_2026.docx | 11 | 11 (est.) | 11 | - | - | - | 3192 | readable | 165 | fn 0, eq 0, img 0 |
+| Climate_Change_Agreements_Operations_Manual__Target_Periods_1_to_6_.docx | 166 | 165 | 162 | -2% | 1/6 | 1/3 | 52103 | readable | 1543 | fn 0, eq 48, img 8 |
+| DAM_Issue_11.docx | 25 | 17 (est.) | 17 | - | - | - | 6370 | readable | 372 | fn 28, eq 0, img 8 |
+| LA_Self_Assessment_Tool.docx | 42 | 42 | 37 | -12% | 0/5 | 0/2 | 7187 | readable | 571 | fn 1, eq 0, img 0 |
+| SCM_Testing_Procedures_V1_May_2021.docx | 8 | 53 (est.) | 53 | - | - | - | 12229 | readable | 395 | fn 0, eq 0, img 8 |
+| dgsa-annual-audit-report-dangerous-goods.docx | 16 | 16 | 18 | 13% | 3/3 | 3/3 | 1609 | readable | 443 | fn 0, eq 0, img 2 |
+| google-docs-master-dfe-research-report-template.docx | - | 10 (est.) | 10 | - | - | - | 1234 | readable | 118 | fn 1, eq 0, img 10 |
+| google-docs-work-capability-assessment-handbook-for-healthcare-professionals.docx | - | 195 (est.) | 195 | - | - | - | 74300 | readable | 1535 | fn 18, eq 0, img 1 |
+| libreoffice-Blood_Compliance_Report_Guidance_Notes_2026.docx | 3 | 11 (est.) | 11 | - | - | - | 3192 | readable | 131 | fn 0, eq 0, img 0 |
+| libreoffice-LA_Self_Assessment_Tool.docx | 3 | 35 (est.) | 35 | - | - | - | 7187 | readable | 316 | fn 1, eq 0, img 0 |
+| master-dfe-research-report-template.docx | 10 | 10 | 10 | 0% | 2/5 | 3/3 | 1234 | readable | 143 | fn 1, eq 0, img 10 |
+| work-capability-assessment-handbook-for-healthcare-professionals.docx | 195 | 191 | 189 | -3% | 0/6 | 0/3 | 74301 | readable | 1654 | fn 18, eq 0, img 1 |
 
 ## Spec section 6
 
@@ -31,6 +31,7 @@ Extractor shravya-docx 0.2.0. 14 files.
 | Estimated: passage within ±1 page of the page Word for the web shows (reported only) | 55.6% | - | - |
 | Estimated page count within 10% of Word's | 42.9% of files | ≥ 80% | FAIL |
 | Passes ST-01 validation | 14/14 | 100% | PASS |
+| Verdict `readable` (ST-07) | 14/14 | all | PASS |
 
 ## Passages not on Word's page
 

@@ -260,6 +260,12 @@ String _render(String title, List<_DocResult> docs) {
 
   // Thresholds apply to latin-script documents (spec 6, Q1).
   final latin = docs.where((d) => d.script == 'latin').toList();
+  // ST-07: the one scanned file in the corpus says so in its name.
+  final wrongVerdict = [
+    for (final d in docs)
+      if (d.verdict != (d.file.contains('-scanned') ? 'scanned' : 'readable'))
+        '${d.file} (${d.verdict.isEmpty ? (d.error ?? 'none') : d.verdict})',
+  ];
   final pages = [for (final d in latin) ...d.scores];
   final single = pages.where((p) => p.columns <= 1).toList();
   final multi = pages.where((p) => p.columns > 1).toList();
@@ -309,6 +315,12 @@ String _render(String title, List<_DocResult> docs) {
     ..writeln(
       '| Passes ST-01 validation | $validOk/${latin.length} | 100% | '
       '${latin.isEmpty ? 'no data' : (validOk == latin.length ? 'PASS' : 'FAIL')} |',
+    )
+    ..writeln(
+      '| Verdict as expected (ST-07): `scanned` for the scanned file, '
+      '`readable` for the rest | ${docs.length - wrongVerdict.length}/'
+      '${docs.length} | all | '
+      '${docs.isEmpty ? 'no data' : (wrongVerdict.isEmpty ? 'PASS' : 'FAIL: ${wrongVerdict.join(', ')}')} |',
     );
 
   final failing = [

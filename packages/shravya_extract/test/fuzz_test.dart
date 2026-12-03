@@ -10,7 +10,7 @@ Extractor factory() => const PdfExtractor();
 
 /// ST-07 E3 and E4: 200 damaged copies, each a success or a known code
 /// within 10 s. Not part of a normal run: `dart test -P fuzz` (in CI, the
-/// `pdf-fuzz` workflow, started by hand).
+/// `pdf-linux` workflow, started by hand).
 void main() {
   test('fuzz: 200 damaged copies', () async {
     final report = await runFuzz(

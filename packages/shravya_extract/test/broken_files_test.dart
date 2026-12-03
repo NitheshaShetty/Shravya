@@ -58,4 +58,17 @@ void main() {
       expect(got, isIn(expected[f.kind]!));
     });
   }
+
+  test(
+    'a page PDFium cannot load is skipped (fuzz seed 703 copy 84)',
+    () async {
+      // Found by the ST-07 E4 fuzz check: 2 KB cut out of the BART paper
+      // breaks page 8, and the whole file ended as extract.internal.
+      final bart = repo('corpus/pdf/acl-2020-main-703-bart.pdf');
+      final got = await outcome(
+        BrokenFile(BrokenKind.cut50, fuzzCopy(bart, seed: 703, copy: 84)),
+      );
+      expect(got, 'ok:readable');
+    },
+  );
 }

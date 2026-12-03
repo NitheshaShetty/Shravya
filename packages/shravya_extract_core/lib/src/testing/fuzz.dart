@@ -51,6 +51,7 @@ Future<FuzzReport> runFuzz({
       File(path)
           .writeAsBytesSync(fuzzCopy(sources[which], seed: seed, copy: k));
       String outcome;
+      String? detail;
       try {
         await runner
             .extract(
@@ -70,6 +71,7 @@ Future<FuzzReport> runFuzz({
         runner = IsolateExtractor(factory);
       } on ExtractionException catch (e) {
         outcome = e.code;
+        detail = e.detail.split('\n').first;
       } catch (e) {
         outcome = 'crash: $e';
       }
@@ -78,7 +80,12 @@ Future<FuzzReport> runFuzz({
           outcome == 'ok' ||
           (ExtractionErrors.all.contains(outcome) &&
               outcome != ExtractionErrors.internal);
-      if (!known) failures.add('seed $seed copy $k ($name): $outcome');
+      if (!known) {
+        failures.add(
+          'seed $seed copy $k ($name): $outcome'
+          '${detail == null ? '' : ' ($detail)'}',
+        );
+      }
       try {
         File(path).deleteSync();
       } on FileSystemException {
