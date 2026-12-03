@@ -33,6 +33,8 @@ Shravya turns documents (PDF, DOCX, TXT) into audio. The PRD is `docs/PRD_v1.2.m
 
 ## CI quirks
 
+- **Actions minutes are limited:** 2,000 a month on this private repo, and GitHub counts macOS minutes at 10 times the Linux rate. On 2026-12-03, 90% was used (1,816 minutes); the count resets on 2027-01-01. Until then, start no runs by hand, and batch any push that touches `packages/` or `corpus/` (each one starts the full `extract` run, macOS included). Pushes to `specs/`, `docs/` and `CLAUDE.md` start nothing.
+
 - This account gets **one macOS runner at a time**. A queued macOS job is cancelled after 15 minutes without running. `extract.yml` therefore has one combined `macos` job. Avoid starting two macOS jobs at once, and cancel superseded runs.
 - `bench-ios` (iOS simulator build) has not got a runner since ST-03 started. Re-run it by hand when nothing else is queued.
 - The PDFium build hook downloads binaries from GitHub and sometimes gets HTTP 403 (seen on macOS, 2026-12-02). Re-run the failed job (`gh run rerun <id> --failed`); it is not a code fault.
