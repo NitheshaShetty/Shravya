@@ -61,8 +61,9 @@ run only in CI (no C++ tools on this PC).
 - [x] **D1. DOCX:** pictures per estimated page; `.doc` gives `docx.legacyDoc`. DOCX 0.4.0.
   - **Check:** builder fixtures: a picture-only page among text pages, a picture-only document (`scanned`), an empty document (`empty`); the `.doc` test now expects `docx.legacyDoc`. Run on the PC.
   - **Done 2026-12-03:** the paginator already knew which estimated page had a drawing; it now passes that to `addPage(pictures:)`. An OLE file with a `WordDocument` stream gives `docx.legacyDoc`. Extractor version 0.4.0. 129 DOCX tests pass on the PC. Note: a DOCX test needs 20 or more words to be `readable` when it has a picture (the DOCX scanned rule).
-- [ ] **D2. TXT:** verdict and page content through the shared code; empty and blank-only files. TXT 0.4.0.
+- [x] **D2. TXT:** verdict and page content through the shared code; empty and blank-only files. TXT 0.4.0.
   - **Check:** TXT tests on the PC: empty file and spaces-only file give `empty`, with all pages `blank`.
+  - **Done 2026-12-03:** no TXT code change was needed beyond the version (0.4.0): B2 already sent the report through the shared code. Tests added: the empty and spaces-only files give `empty`, a `blank` page and 0 readable words; a long text file has only `text` pages and is `readable`. 74 TXT tests pass on the PC.
 - [ ] **D3. PDF:** picture check on pages without body blocks (image objects, also one level inside forms; more than 20 paths). Text characters counted. Fixtures: blank page, picture-only page, text PDF with picture pages, picture pages with page numbers, an owner-password PDF and an open-password PDF (qpdf). PDF 0.11.0.
   - **Check:** in CI (push, after asking): the fixture tests; the owner-password PDF reads; the open-password PDF gives `pdf.encrypted`.
 

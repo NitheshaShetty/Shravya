@@ -178,7 +178,19 @@ void main() {
         expect(r.manifest.totals.pages, 1);
         expect(r.manifest.pages.single.hasText, isFalse);
         expect(blocks(sink), isEmpty);
+        // ST-07 D2: nothing to read.
+        expect(r.manifest.pages.single.content, PageContent.blank);
+        expect(r.verdict.kind, VerdictKind.empty, reason: jsonEncode(text));
+        expect(r.report.readableWords, 0);
       }
+    });
+
+    test('a text file: every page is text, readable (ST-07 D2)', () async {
+      final (r, _) = await extractTxt(utf8.encode(prose(3000)));
+      expect(r.manifest.totals.pages, greaterThan(1));
+      expect({for (final p in r.manifest.pages) p.content}, {PageContent.text});
+      expect(r.verdict.kind, VerdictKind.readable);
+      expect(r.report.readableWords, greaterThan(2900));
     });
   });
 
