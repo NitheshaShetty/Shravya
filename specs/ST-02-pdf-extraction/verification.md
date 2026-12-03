@@ -1,7 +1,7 @@
 # ST-02 verification against spec section 8 (task I4)
 
 Extractor 0.8.0. CI evidence is from the `extract` workflow, run 46569667821
-(commit `2944675`): tests on Linux and macOS, the corpus report, and the
+(commit `a52d7a3`): tests on Linux and macOS, the corpus report, and the
 Linux and macOS comparison all passed.
 
 | # | Criterion | Status | Evidence |

@@ -12,7 +12,7 @@ Measured with `tools/extract_bench`: release build, extractor 0.8.0, 6 PDFs,
 ## OnePlus Nord 5G (reference phone, Android 12) — G2
 
 Run on 2026-12-01 from the same release APK (`bench-0.8.0`, commit
-`65b3848`), installed without a PC. Numbers are read from the app's screen
+`b66808c`), installed without a PC. Numbers are read from the app's screen
 (`bench-nord.jpg`). **Every budget is met.**
 
 | PDF | Pages | First chunk | Total | Peak extra memory |
@@ -42,7 +42,7 @@ Run on 2026-12-01 from the same release APK (`bench-0.8.0`, commit
 
 ## Pixel 10a — G3
 
-Run on 2026-12-01 from the release APK (`bench-0.8.0`, commit `65b3848`),
+Run on 2026-12-01 from the release APK (`bench-0.8.0`, commit `b66808c`),
 installed without a PC. Numbers are read from the app's screen
 (`bench-pixel-10a.png`). Recorded only, but every budget is met.
 
@@ -67,7 +67,7 @@ installed without a PC. Numbers are read from the app's screen
   PDFium on macOS. The package tests pass on macOS, and the corpus report runs
   on both macOS and Linux. The `compare` job fails if the extracted text of
   any checked corpus page differs between the two. First run (commit
-  `2944675`, CI run 46569667821): all 32 checked pages identical on macOS and
+  `a52d7a3`, CI run 46569667821): all 32 checked pages identical on macOS and
   Linux, and all package tests pass on both.
 - **Build:** `bench-ios.yml` builds the bench app for the iOS simulator, which
   proves PDFium links into an iOS app.
@@ -88,7 +88,7 @@ files, 3 runs each, median shown. Budgets from ST-03 spec 4.6:
 
 ### OnePlus Nord 5G (reference phone, Android 12) — G2
 
-Run on 2026-12-02 from the release APK built at commit `49b5926`
+Run on 2026-12-02 from the release APK built at commit `bfd7160`
 (temporary pre-release `bench-st03-g2`), installed without a PC. Numbers are
 read from the app's screen (`bench-nord-docx.jpg`). The last card is partly
 hidden behind the Run button, but its numbers can be read. **Every budget is
@@ -119,7 +119,7 @@ met.**
 The H3 fix (ST-03 plan 4.4) lays a file with Word's layout out once from
 Word's marks before sending anything, to check the total against Word's saved
 page count. That adds one pass before the first chunk, for files of up to 300
-saved pages. Run on 2026-12-02 from the release APK built at commit `5f9279c`
+saved pages. Run on 2026-12-02 from the release APK built at commit `eb8f429`
 (temporary pre-release `bench-st03-h3`), read from the screen
 (`bench-nord-docx-h3.jpg`). **Every budget is still met.**
 
@@ -149,7 +149,7 @@ gated, and the Nord met every DOCX budget by a wide margin.
 
 Same bench app and method, now also running the TXT extractor
 (`shravya-txt 0.1.0`) in its own background isolate. Release APK built at
-commit `fd8e4ec` (temporary pre-release `bench-st04-h2`), read from the
+commit `0cb2312` (temporary pre-release `bench-st04-h2`), read from the
 screen (`bench-nord-txt.jpg`). The two generated files are written on the
 phone. The 49 MB file runs with the page limit raised to 30,000, to time
 the largest allowed file size; with the normal limit of 2,000 pages it is
@@ -187,7 +187,7 @@ Run on 2026-12-02.
 ## Sections (ST-05 task F2)
 
 Run on the OnePlus Nord on 2026-12-03 from the release APK built at commit
-`709a7e1` (temporary pre-release `bench-st05-f2`, deleted), with sections
+`4c49751` (temporary pre-release `bench-st05-f2`, deleted), with sections
 switched on in all three extractors (PDF 0.9.0, DOCX 0.2.0, TXT 0.2.0). Read
 from the screen (`bench-nord-sections.jpg`). Budget (ST-05 spec 4.7): every
 earlier budget still met, and whole-document time up by at most 10%.
@@ -215,7 +215,7 @@ earlier budget still met, and whole-document time up by at most 10%.
   in TXT 0.2.0 (same version, the output is unchanged): it looks back at most
   9 words and builds text only when the first word is a chapter word.
 - **Checked on the PC** (compiled builds, median of 7 runs), the same file
-  set before sections (ST-04, `47ac5ce`), as run on the Nord (`709a7e1`), and
+  set before sections (ST-04, `33c727d`), as run on the Nord (`4c49751`), and
   fixed:
 
   | TXT | ST-04 | As on the Nord | Fixed |

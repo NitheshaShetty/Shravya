@@ -1,6 +1,6 @@
 # ST-03 verification against spec section 8 (task I3)
 
-**Done, 2026-12-02.** Criteria 1 to 11 are met. Final CI run (I2): `extract` run 46917097187 on commit `81497fd`, every job green, including Windows and macOS.
+**Done, 2026-12-02.** Criteria 1 to 11 are met. Final CI run (I2): `extract` run 46917097187 on commit `5c4e86c`, every job green, including Windows and macOS.
 The final CI run (I2) is recorded here when it is done.
 
 Extractor `shravya-docx 0.1.1`, 122 tests. Test names are from

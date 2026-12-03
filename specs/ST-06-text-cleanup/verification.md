@@ -1,6 +1,6 @@
 # ST-06: verification against spec section 8 (task H3)
 
-**2026-12-03.** CI run 47057793837 (commit `ec61cfa`) passed every job:
+**2026-12-03.** CI run 47057793837 (commit `7fb6f8a`) passed every job:
 core, DOCX and TXT on Linux and Windows, PDF tests and corpus on Linux, the
 combined macOS job, and `compare`. No code has changed since. Corpus
 numbers: `spec6-comparison.md`.

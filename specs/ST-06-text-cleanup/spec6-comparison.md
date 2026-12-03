@@ -1,6 +1,6 @@
 # ST-06: comparison against spec section 6 (task G1)
 
-**2026-12-03.** PDF numbers are from CI run 47056570974 (commit `458e302`,
+**2026-12-03.** PDF numbers are from CI run 47056570974 (commit `ead9fec`,
 job `corpus (ubuntu-latest)`). How cleanup was tuned:
 `corpus/results/cleanup-tuning.md`.
 
@@ -33,7 +33,7 @@ job `corpus (ubuntu-latest)`). How cleanup was tuned:
 ## Performance
 
 Measured as the same code run back to back on one machine, against the
-version before ST-06 (`6b666be`), each figure the median of 7 runs.
+version before ST-06 (`b9275de`), each figure the median of 7 runs.
 
 | Format | Where | Result |
 |---|---|---|

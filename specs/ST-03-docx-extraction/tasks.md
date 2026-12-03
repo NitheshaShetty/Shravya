@@ -145,7 +145,7 @@ ST-02 must behave exactly as before. No DOCX code lands until A5 passes.
   - **Done 2026-12-01:** `fixture-120-pages.docx` (committed, made by `tool/make_bench_fixture.dart`; 120 Word pages, 6 chunks) plus `LA_Self_Assessment_Tool` (tables), `Climate_Change_Agreements...` (166 pages) and the work capability handbook (195 pages, the longest). A DOCX isolate runs beside the PDF one; each JSON file entry has `format`. On the PC the fixture extracts in about 0.7 s.
 - [x] **G2. Run on the OnePlus Nord 5G. (you)** Release build, 3 runs each, record the median. Use the GitHub pre-release route if you have no PC with you.
   - **Check:** first chunk ≤ 2 s, 120 pages ≤ 10 s, memory ≤ 150 MB (spec 4.6).
-  - **Done 2026-12-02:** pre-release route, APK from `49b5926`. All budgets met: worst first chunk 0.37 s, 120-page fixture 0.30 s in total, worst memory +9.7 MB. The longest file (191 pages) takes 0.81 s. In `corpus/results/performance.md` with the screenshot `bench-nord-docx.jpg`.
+  - **Done 2026-12-02:** pre-release route, APK from `bfd7160`. All budgets met: worst first chunk 0.37 s, 120-page fixture 0.30 s in total, worst memory +9.7 MB. The longest file (191 pages) takes 0.81 s. In `corpus/results/performance.md` with the screenshot `bench-nord-docx.jpg`.
 - [x] **G3. Run on the Pixel 10a. (you)** Record the numbers.
   - **Skipped 2026-12-02 (your decision):** the Pixel is recorded only, not gated, and the Nord met every budget by a wide margin. The temporary pre-release and its tag are deleted.
 - [x] **G4. Results** go into `corpus/results/performance.md`, under a DOCX heading.
@@ -166,7 +166,7 @@ ST-02 must behave exactly as before. No DOCX code lands until A5 passes.
   - **Done 2026-12-02:** `shravya_extract_core/README.md` and `shravya_extract_docx/README.md` written; the PDF README points to the core and the DOCX bench.
 - [x] **I2. Full CI run.** Format, analyze and test in all three packages, both corpus reports, and the comparison job.
   - **Check:** all green, including Windows.
-  - **Done 2026-12-02:** `extract` run 46917097187 on commit `81497fd`: every job green (Linux, Windows, macOS, both corpus reports, compare).
+  - **Done 2026-12-02:** `extract` run 46917097187 on commit `5c4e86c`: every job green (Linux, Windows, macOS, both corpus reports, compare).
 - [x] **I3. Verify against spec section 8**, criteria 1 to 11, with evidence, in `verification.md`.
   - **Done 2026-12-02:** all 11 met; criterion 8 with the misses decided (H3), criterion 9 on the Nord only (Pixel skipped by decision).
 - [x] **I4. Close out.** Done 2026-12-02.

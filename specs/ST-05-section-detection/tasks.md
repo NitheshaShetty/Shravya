@@ -95,7 +95,7 @@ PDF code can't be tested on this PC (no C++ build tools for PDFium). Its tests r
 - [x] **H1. READMEs:** sections in the core, PDF, DOCX and TXT READMEs.
   - **Done 2026-12-03:** a "Sections (ST-05)" part in the PDF, DOCX and TXT READMEs; the core README lists the section code.
 - [x] **H2. Full CI run.** All green, including Windows and macOS.
-  - **Done 2026-12-03:** `extract` run 47026764714 on commit `2eb3286`: every job green (Linux, Windows, macOS, all three corpus reports, compare). PDF sections: outlines 100%, recall 91.9%, precision 93.2%, start pages 100%. Linux and macOS section lists: 19 the same, 1 different (reported).
+  - **Done 2026-12-03:** `extract` run 47026764714 on commit `f57f1e7`: every job green (Linux, Windows, macOS, all three corpus reports, compare). PDF sections: outlines 100%, recall 91.9%, precision 93.2%, start pages 100%. Linux and macOS section lists: 19 the same, 1 different (reported).
 - [x] **H3. Verify against spec section 8**, criteria 1 to 10, in `verification.md`.
   - **Done 2026-12-03 (draft until H2):** `verification.md`, criteria 1 to 10 met.
 - [x] **H4. Close out.** ST-05 **Done** in `docs/story.md` and the spec, plan and tasks headers. Close issue #8 if nothing else remains in it (PDF, DOCX and TXT extraction and section detection are then all done), or comment. Push (after asking).

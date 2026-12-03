@@ -1,7 +1,7 @@
 # ST-04 verification against spec section 8 (task J3)
 
 **Done, 2026-12-02.** Criteria 1 to 11 are met. Final CI run (J2): `extract`
-run 46930564382 on commit `4907f2c`, every job green, including Windows and
+run 46930564382 on commit `442136b`, every job green, including Windows and
 macOS.
 
 Extractor `shravya-txt 0.1.0`, 67 tests. Test names are from

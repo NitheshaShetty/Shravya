@@ -4,7 +4,7 @@ The checked set: 32 PDF pages, with 56 headers, footers and page numbers and
 212 line-end hyphens (`corpus/cleanup/pdf`). The scores come from the PDF
 corpus report, part "Cleanup (ST-06)".
 
-## Round 1 (commit c006871)
+## Round 1 (commit d55ad12)
 
 | Measure | Result | Threshold |
 |---|---|---|
@@ -16,7 +16,7 @@ corpus report, part "Cleanup (ST-06)".
 All four passed on the first run. Five margin texts and six hyphens were
 missed.
 
-## Round 2 (commit 22c4dfd): slide footers
+## Round 2 (commit c47b532): slide footers
 
 The cause: on the GRC slides (no outline), the footers "Glenn Research
 Center" and "Aeronautics Directorate" are bold and large. Heading detection

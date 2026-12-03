@@ -9,7 +9,7 @@ on:
     inputs:
       refs:
         description: "Commits to time, space-separated; the first is the base. 'HEAD' is this run's commit."
-        default: "6b666be HEAD"
+        default: "b9275de HEAD"
         required: true
       only:
         description: "Only bench files whose name contains this (empty: all six)"
