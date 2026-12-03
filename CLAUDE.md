@@ -6,7 +6,7 @@ Shravya turns documents (PDF, DOCX, TXT) into audio. The PRD is `docs/PRD_v1.2.m
 
 - **One story at a time, spec-driven.** For each story: `specs/ST-XX-*/spec.md`, then `plan.md`, then `tasks.md`, each approved by the user before the next is written. Progress is ticked in `tasks.md`, with a short dated note on anything learned.
 - Commit after each task group, with the message prefix `ST-XX:`.
-- **Pushing:** for ST-02 and ST-03 the user allows pushing to `main` freely (CI does the testing); say so in the reply each time. For later stories, ask first.
+- **Pushing:** for ST-02, ST-03 and ST-06 the user allows pushing to `main` freely (CI does the testing); say so in the reply each time. For other stories, ask first. Releases and issue changes are always asked.
 - Writing style for docs: plain, short sentences, no jargon.
 
 ## Status
