@@ -188,6 +188,34 @@ void main() {
         expect(marks[7]?.level, 2);
       });
 
+      test('round 4: unnumbered headings among numbered ones are short and '
+          'plain', () {
+        final d = paper();
+        final marks = d.marksFor([
+          blk('2 Method', size: 12, weight: 700),
+          blk('Strategy', size: 12, weight: 700),
+          blk(
+            'Left-to-right pre-training improves generation Recent work has '
+            'shown that downstream performance can',
+            size: 12,
+            weight: 700,
+          ),
+          blk('SQuAD 1.1 SQuAD 2.0', size: 12, weight: 700),
+          blk('Did you run computational experiments?', size: 12, weight: 700),
+          blk('Responsible NLP Checklist', size: 12, weight: 700),
+          body,
+        ]);
+        expect(titles(marks), [
+          '2 Method',
+          null,
+          null,
+          null,
+          null,
+          'Responsible NLP Checklist',
+          null,
+        ]);
+      });
+
       test('a run-in lead with its sentence is not a heading', () {
         final d = paper();
         final marks = d.marksFor([

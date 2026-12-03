@@ -105,7 +105,7 @@ class OutlineMarker {
     // follow the outline's order.
     var first = 0;
     for (final e in _carried) {
-      marks[first] = SectionStart(e.title, e.depth);
+      marks[first] = SectionStart(e.title, e.depth, exactLevel: true);
       if (++first >= blockTexts.length) break;
     }
     _carried.clear();
@@ -122,7 +122,7 @@ class OutlineMarker {
         unmatched.add(e);
         continue;
       }
-      marks[at] = SectionStart(e.title, e.depth);
+      marks[at] = SectionStart(e.title, e.depth, exactLevel: true);
       headings[at] = true;
     }
     // An entry with no matching block takes the first free block; with
@@ -134,7 +134,7 @@ class OutlineMarker {
         carried.add(e);
         continue;
       }
-      marks[at] = SectionStart(e.title, e.depth);
+      marks[at] = SectionStart(e.title, e.depth, exactLevel: true);
     }
     _waiting.clear();
     _carried.addAll(carried);
@@ -314,7 +314,15 @@ class HeadingDetector {
     if (!_numbersHeadings) return true;
     final t = b.text.trim();
     if (sectionNumbering(t) != null || _named.hasMatch(t)) return true;
-    return _numberedLevel.containsKey(_round(b.fontSize));
+    if (!_numberedLevel.containsKey(_round(b.fontSize))) return false;
+    // An unnumbered heading among numbered ones is short and plain (round 4,
+    // 2026-12-03): 2 to 10 words (not a run-in sentence or a lone table
+    // label), fewer than 2 words with digits (not a table header row), and
+    // not a question (a checklist item).
+    final words = t.split(' ');
+    if (words.length < 2 || words.length > 10) return false;
+    if (words.where((w) => _digit.hasMatch(w)).length >= 2) return false;
+    return !t.endsWith('?');
   }
 
   SectionStart _mark(StyledBlock b) {
@@ -398,6 +406,7 @@ String _marginKey(String text) =>
 
 final _letter = RegExp(r'\p{L}', unicode: true);
 final _lowerStart = RegExp(r'^\p{Ll}', unicode: true);
+final _digit = RegExp(r'\d');
 final _joiningEnd = RegExp(
   r'\s(and|or|of|the|to|a|an|in|for|with|on|by|as|from|at|vs\.?)$',
   caseSensitive: false,

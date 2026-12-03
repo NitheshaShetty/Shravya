@@ -78,3 +78,18 @@ Changes:
    with a joining word ("and", "of", "the"…), has 2 or more commas, or comes
    straight after a numbered heading of the same size and weight (that
    heading's wrapped second line, "Similarity").
+
+## 2026-12-03: round 4
+
+Seen (CI run 47018711126): detection recall 91.9% (PASS), precision 85.5%.
+Outlines 99.4%: in the IRS publications a chapter's "Introduction" can come
+before the chapter heading in reading order, and the "no skipped level" rule
+then changed its level.
+
+Changes:
+1. Outline marks keep their exact level (spec 4.2: an entry's level is its
+   depth). The "no skipped level" rule stays for detected headings only.
+2. In a document that numbers its headings, an unnumbered, unnamed heading
+   must have 2 to 10 words, fewer than 2 words with digits, and must not end
+   with "?" (run-in sentences, table labels, table header rows and checklist
+   questions were the remaining false headings).

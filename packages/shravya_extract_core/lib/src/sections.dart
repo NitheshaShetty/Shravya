@@ -8,14 +8,19 @@ import 'package:shravya_contracts/shravya_contracts.dart';
 /// The mark an extractor puts on a block that starts a section.
 @immutable
 class SectionStart {
-  const SectionStart(this.title, this.level) : assert(level >= 1 && level <= 3);
+  const SectionStart(this.title, this.level, {this.exactLevel = false})
+    : assert(level >= 1 && level <= 3);
 
   /// The heading's text, normalised.
   final String title;
 
   /// 1 to 3 (ST-01 4.4). The tracker may make it shallower when a level
-  /// is skipped (see [SectionTracker]).
+  /// is skipped (see [SectionTracker]), unless [exactLevel] is set.
   final int level;
+
+  /// Keep [level] as it is: a PDF outline entry's level is its depth (ST-05
+  /// spec 4.2), even when reading order puts it before its parent.
+  final bool exactLevel;
 }
 
 /// How a document's sections were found (ST-05 plan 4.7).
@@ -60,7 +65,7 @@ class SectionTracker {
         _open.removeLast();
       }
       final parent = _open.isEmpty ? null : _open.last;
-      final level = mark.level > (parent?.level ?? 0) + 1
+      final level = !mark.exactLevel && mark.level > (parent?.level ?? 0) + 1
           ? (parent?.level ?? 0) + 1
           : mark.level;
       final s = Section(

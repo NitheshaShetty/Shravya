@@ -35,6 +35,18 @@ void main() {
       expect(t.sections.last.parent, 's1');
     });
 
+    test('an outline mark keeps its exact level', () {
+      final t = SectionTracker()
+        ..onBlock('a', 1, const SectionStart('Part Four', 1))
+        ..onBlock(
+          'b',
+          1,
+          const SectionStart('Figuring Your Tax', 3, exactLevel: true),
+        );
+      expect(t.sections.last.level, 3);
+      expect(t.sections.last.parent, 's1');
+    });
+
     test('a first section at level 2 becomes level 1', () {
       final t = SectionTracker()..onBlock('a', 1, const SectionStart('X', 2));
       expect(t.sections.single.level, 1);
