@@ -66,3 +66,11 @@ included, comes at H2.
   Linux only. It can go with the full CI run at H2.
 - **The whole-blank-PDF test:** runs in the full CI run at H2.
 - **Your decision (G2)** on notes 1 and 3.
+
+## Decisions (G2, 2026-12-03)
+
+- **Note 1, deep nesting:** accepted. Such files are read; spec 4.4 now says
+  so.
+- **Note 3, bad bytes in text files:** keep the ST-04 rule (`txt.encoding`).
+  It can come back later as its own small story.
+- **PDF performance:** timed now, in one Linux job (`pdf-timing.yml`).

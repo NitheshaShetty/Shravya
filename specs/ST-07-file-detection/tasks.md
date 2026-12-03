@@ -104,6 +104,7 @@ run only in CI (no C++ tools on this PC).
 - [x] **G1. Compare against spec 6** in `spec6-comparison.md`.
   - **Done 2026-12-03:** every measure PASS except PDF performance (not timed yet). One test added: a whole blank PDF (`empty`), to run in CI at H2. Two points for G2: deep nesting is read, not refused (note 1); text files with a few bad bytes give `txt.encoding` (note 3).
 - [ ] **G2. Decision. (you)** If everything is met, ST-07 is done. If not: fix, accept, or change the approach.
+  - **2026-12-03, in part:** deep nesting read (accepted; spec 4.4 updated); bad bytes in text files keep the ST-04 rule. PDF timing started now; G2 closes once it is in.
 
 ## H. Close-out
 

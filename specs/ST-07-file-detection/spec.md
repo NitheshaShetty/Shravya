@@ -138,7 +138,7 @@ crash, and never as `extract.internal`:
 | PDF with only an owner password (no password to open, copying restricted) | **reads normally**: the user may listen to it |
 | Word file with a password | protected |
 | ZIP that isn't a Word file; Word file missing its main part; broken XML inside | damaged |
-| Very deep nesting or a "zip bomb" (huge when unpacked) | damaged or too large, without running out of memory |
+| Very deep nesting or a "zip bomb" (huge when unpacked) | damaged or too large, without running out of memory. Very deep nesting may also be read normally (decided 2026-12-03, G2: the reader does not recurse, so nothing runs out) |
 
 ### 4.5 Damaged copies of real files (fuzz check)
 
