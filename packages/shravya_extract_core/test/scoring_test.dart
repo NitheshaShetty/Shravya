@@ -83,4 +83,25 @@ void main() {
     );
     expect(s.pageOk, isFalse);
   });
+
+  test('scorePage: letters scattered over a long wrong page fail pageOk', () {
+    // Every letter of the expected sentence appears, in order, somewhere in
+    // this other page's text, so completeness alone would pass it.
+    const other =
+        'The annual report covers spending, income and staff. Grants were '
+        'paid on time and every office met its targets. Our main task is to '
+        'help people find work, and we did that in all regions this year.';
+    const expected = 'The task was done.';
+    expect(completeness(expected, other), greaterThanOrEqualTo(0.9));
+    final s = scorePage(
+      page: 7,
+      columns: 1,
+      paragraphs: [expected],
+      expectedLabel: null,
+      extractedText: other,
+      extractedLabel: null,
+    );
+    expect(s.pageOk, isFalse);
+    expect((s.paragraphsFound, s.paragraphs), (0, 1));
+  });
 }

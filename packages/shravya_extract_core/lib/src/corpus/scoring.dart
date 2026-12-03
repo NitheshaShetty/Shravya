@@ -78,6 +78,8 @@ class PageScore {
     required this.labelOk,
     required this.expectedLabel,
     required this.actualLabel,
+    this.paragraphsFound = 0,
+    this.paragraphs = 0,
   });
 
   final int page;
@@ -88,9 +90,18 @@ class PageScore {
   final String? expectedLabel;
   final String? actualLabel;
 
-  /// Spec 6: every block on the correct page. Measured as the page's own
-  /// text being at least 90% present on that page.
-  bool get pageOk => completeness >= 0.90;
+  /// Expected paragraphs whose start (first 40, then 20 characters) is found
+  /// on this page, out of [paragraphs].
+  final int paragraphsFound;
+  final int paragraphs;
+
+  /// Spec 6: every block on the correct page. The page's own text is at
+  /// least 90% present on it, and every expected paragraph starts on it.
+  ///
+  /// The second part was added on 2026-12-03 (a follow-up from ST-03):
+  /// `completeness` alone counts letters found in order anywhere on the
+  /// page, which a long page can satisfy with the wrong text.
+  bool get pageOk => completeness >= 0.90 && paragraphsFound == paragraphs;
 }
 
 /// Scores one ground-truth page against the extracted blocks' text for that
@@ -110,4 +121,8 @@ PageScore scorePage({
   labelOk: expectedLabel == extractedLabel,
   expectedLabel: expectedLabel,
   actualLabel: extractedLabel,
+  paragraphsFound: paragraphs
+      .where((p) => findParagraph(p, extractedText) >= 0)
+      .length,
+  paragraphs: paragraphs.length,
 );
