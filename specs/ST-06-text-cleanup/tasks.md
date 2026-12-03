@@ -60,7 +60,8 @@ Package shorthand: `core/`, `pdf/` (`packages/shravya_extract`), `docx/`, `txt/`
 
 ## F. Tuning and performance
 
-- [ ] **F1. Tune on the whole corpus** until the thresholds are met or the misses are understood; log in `corpus/results/cleanup-tuning.md`.
+- [x] **F1. Tune on the whole corpus** until the thresholds are met or the misses are understood; log in `corpus/results/cleanup-tuning.md`.
+  - 2026-12-03: all four passed on the first run. One fix: a detected heading that is a repeating footer becomes a footer (GRC slide footers). Recall 91.1% → 94.6%, precision 100%, body words wrongly flagged 0%, hyphens 97.2%. ST-05 scores unchanged. 3 margin texts and 6 hyphens left, each understood.
 - [ ] **F2. Performance.** PC timing (compiled, median of 7) of the bench files against ST-05's version. **(you)** A Nord run if the PC shows more than 5%.
 
 ## G. Compare and decide
