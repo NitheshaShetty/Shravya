@@ -1,4 +1,5 @@
 // Builds the Light and Dark ThemeData from the tokens (plan 4.1).
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'tokens.dart';
@@ -126,4 +127,17 @@ ThemeData buildTheme(Brightness brightness) {
       ),
     ),
   );
+}
+
+/// Status bar and Android navigation bar style for a brightness: icons that
+/// can be read on the app's background, and the bar colour from the tokens.
+SystemUiOverlayStyle systemBarsStyle(Brightness brightness) {
+  final dark = brightness == Brightness.dark;
+  final c = dark ? ShravyaColors.dark : ShravyaColors.light;
+  return (dark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark)
+      .copyWith(
+        statusBarColor: Colors.transparent,
+        systemNavigationBarColor: c.bar,
+        systemNavigationBarDividerColor: c.border,
+      );
 }

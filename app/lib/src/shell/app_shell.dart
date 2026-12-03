@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/app_localizations.dart';
+import '../theme/app_theme.dart';
 import '../theme/tokens.dart';
 import 'tab_scroll.dart';
 
@@ -33,7 +34,6 @@ class AppShell extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final colors = context.colors;
-    final dark = Theme.of(context).brightness == Brightness.dark;
     final onHome = navigationShell.currentIndex == AppTab.home.index;
 
     final labels = [
@@ -58,12 +58,7 @@ class AppShell extends ConsumerWidget {
     );
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: (dark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark)
-          .copyWith(
-            statusBarColor: Colors.transparent,
-            systemNavigationBarColor: colors.bar,
-            systemNavigationBarDividerColor: colors.border,
-          ),
+      value: systemBarsStyle(Theme.of(context).brightness),
       child: PopScope(
         // On Home, back leaves the app. On another tab, it goes to Home.
         canPop: onHome,

@@ -5,6 +5,7 @@ import 'package:package_info_plus/package_info_plus.dart';
 
 import 'src/app.dart';
 import 'src/app_info.dart';
+import 'src/theme/app_theme.dart';
 import 'src/theme/fonts.dart';
 import 'src/theme/theme_choice.dart';
 
@@ -17,6 +18,18 @@ Future<void> main() async {
   // Read the saved theme before the first frame, so it never flashes.
   final store = await PrefsThemeChoiceStore.open();
   final version = await _version();
+
+  // Status bar icons match the saved theme from the first frame, before
+  // the shell sets them (seen on the Nord, H3).
+  final choice = store.initial;
+  final phone = WidgetsBinding.instance.platformDispatcher.platformBrightness;
+  SystemChrome.setSystemUIOverlayStyle(
+    systemBarsStyle(switch (choice) {
+      ThemeChoice.light => Brightness.light,
+      ThemeChoice.dark => Brightness.dark,
+      ThemeChoice.system => phone,
+    }),
+  );
 
   runApp(
     ProviderScope(

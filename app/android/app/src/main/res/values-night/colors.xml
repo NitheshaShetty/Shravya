@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The app background token (dark), shown before Flutter draws. -->
+    <color name="shravya_background">#121120</color>
+</resources>
