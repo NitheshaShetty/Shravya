@@ -146,15 +146,23 @@ class VirtualPaginator {
       return;
     }
     if (_page.last is _End) return;
+    // A chapter line has at most 8 words (spec 4.5), so look back no
+    // further than 9 items, and build its text only when the first word is
+    // a chapter word. This runs at every paragraph end, so it stays cheap.
     var from = _page.length;
-    while (from > 0 && _page[from - 1] is _Word) {
+    while (from > 0 && _page[from - 1] is _Word && _page.length - from <= 8) {
       from--;
     }
-    final whole = from > 0 || !_midParagraph;
+    final short = from == 0 || _page[from - 1] is! _Word;
+    final whole = short && (from > 0 || !_midParagraph);
     _midParagraph = false;
-    final text = [for (final w in _page.skip(from)) (w as _Word).text]
-        .join(' ');
-    final end = _End(chapter: whole && isChapterLine(text));
+    var chapter = false;
+    if (whole && _chapterWords.contains((_page[from] as _Word).text)) {
+      final text = [for (final w in _page.skip(from)) (w as _Word).text]
+          .join(' ');
+      chapter = isChapterLine(text);
+    }
+    final end = _End(chapter: chapter);
     if (end.chapter) {
       _run.add(() {
         end.chapter = false;
@@ -303,6 +311,11 @@ final _endChars = RegExp(r'''[.!?।][")'\]”’]*$''');
 
 bool _endsSentence(String word) =>
     _endChars.hasMatch(word) && sentenceEnds('$word x').isNotEmpty;
+
+/// The words a chapter line can start with (spec 4.5).
+const _chapterWords = {
+  'Chapter', 'CHAPTER', 'Part', 'PART', 'Book', 'BOOK', 'अध्याय', //
+};
 
 /// A chapter line's title, without a closing bracket left over from markup
 /// around it ("Chapter I.]" in "[Illustration: … Chapter I.]").

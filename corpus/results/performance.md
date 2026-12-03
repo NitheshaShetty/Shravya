@@ -1,4 +1,4 @@
-# Extraction performance (ST-02, ST-03 and ST-04)
+# Extraction performance (ST-02 to ST-05)
 
 Measured with `tools/extract_bench`: release build, extractor 0.8.0, 6 PDFs,
 3 runs each, median shown. Budgets from spec 4.6:
@@ -183,3 +183,44 @@ Run on 2026-12-02.
   costs about 0.1 s.
 - Memory stays small because only the current page is held. The PDF and
   DOCX cards in the same run are within the earlier ranges.
+
+## Sections (ST-05 task F2)
+
+Run on the OnePlus Nord on 2026-12-03 from the release APK built at commit
+`709a7e1` (temporary pre-release `bench-st05-f2`, deleted), with sections
+switched on in all three extractors (PDF 0.9.0, DOCX 0.2.0, TXT 0.2.0). Read
+from the screen (`bench-nord-sections.jpg`). Budget (ST-05 spec 4.7): every
+earlier budget still met, and whole-document time up by at most 10%.
+
+| File | Before (ST-02 to ST-04 runs) | With sections | Change |
+|---|---:|---:|---:|
+| PDF fixture-120-pages | 0.96 s | 1.00 s | +4% |
+| PDF acl-n19-1423-bert | 0.44 s | 0.46 s | +6% |
+| PDF irs-p17-federal-income-tax | 7.83 s | 8.41 s | +7% |
+| PDF usgs-mineral-commodity-summaries-2024 | 5.47 s | 5.58 s | +2% |
+| PDF nasa-systems-engineering-handbook | 5.31 s | 5.49 s | +3% |
+| PDF libreoffice-7.4-getting-started | 5.81 s | 6.20 s | +7% |
+| DOCX fixture-120-pages | 0.57 s | 0.57 s | -1% |
+| DOCX LA_Self_Assessment_Tool | 0.45 s | 0.46 s | +2% |
+| DOCX Climate Change manual | 1.20 s | 1.19 s | -2% |
+| DOCX work capability handbook | 1.45 s | 1.42 s | -2% |
+| TXT generated, 500,000 words | 2.06 s | 2.55 s | **+24%** |
+| TXT Moby Dick | 1.08 s | 1.26 s | **+16%** |
+| TXT generated, 49 MB (page limit raised) | 41.5 s | 51.1 s | +23% |
+
+- Every earlier budget is still met: worst first chunk 1.23 s (PDF), 0.14 s
+  (TXT); 500,000 words in 2.55 s (budget 10 s); peak memory at most +107 MB.
+- **TXT was more than 10% slower.** Cause: at every paragraph end, the TXT
+  paginator rebuilt the paragraph's text to test it as a chapter line. Fixed
+  in TXT 0.2.0 (same version, the output is unchanged): it looks back at most
+  9 words and builds text only when the first word is a chapter word.
+- **Checked on the PC** (compiled builds, median of 7 runs), the same file
+  set before sections (ST-04, `47ac5ce`), as run on the Nord (`709a7e1`), and
+  fixed:
+
+  | TXT | ST-04 | As on the Nord | Fixed |
+  |---|---:|---:|---:|
+  | 500,000 words | 1.75 s | 2.20 s (+26%) | 1.75 s (+0.4%) |
+  | Moby Dick | 0.89 s | 1.07 s (+21%) | 0.90 s (+2.1%) |
+
+  The PC showed the same slowdown as the Nord, and the fix removes it.
