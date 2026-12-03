@@ -52,6 +52,10 @@ class ImportStore {
 
   final Directory root;
 
+  /// The folder of import [id] (it may not exist).
+  ImportFolder folder(String id) =>
+      ImportFolder(Directory(p.join(root.path, id)));
+
   /// A new, empty folder for [id].
   Future<ImportFolder> create(String id) async {
     final dir = Directory(p.join(root.path, id));

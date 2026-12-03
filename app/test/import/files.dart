@@ -58,3 +58,7 @@ List<int> otherZip() {
     ..addFile(ArchiveFile.string('[Content_Types].xml', '<Types/>'));
   return ZipEncoder().encode(a);
 }
+
+/// One page locked with the password "secret" (made by
+/// `fixtures/make_locked_pdf.py`).
+const lockedPdf = 'test/import/fixtures/locked.pdf';

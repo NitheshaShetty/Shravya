@@ -66,19 +66,22 @@ but the last). Document-only pushes use no CI minutes.
 
 ## E. Reading and the controller (plan 4.3, 4.6)
 
-- [ ] **E1. `DocumentPicker`** (file_picker, extensions pdf, docx, txt) and a
+- [x] **E1. `DocumentPicker`** (file_picker, extensions pdf, docx, txt) and a
   fake.
   - **Check:** unit test of the options passed; fake used in widget tests.
-- [ ] **E2. `DocumentReader`** (one `IsolateExtractor` per format, sink
+  - **Done 2026-12-03:** `document_picker_test.dart`, 5 tests. Android copies the file into the app's cache and gives that path (moved in, not copied twice); a file with only a `content://` link is streamed to a temp file first.
+- [x] **E2. `DocumentReader`** (one `IsolateExtractor` per format, sink
   writing into the store, cancel) and a fake.
   - **Check:** real reading on the PC: a corpus DOCX, TXT and PDF to a map and
     chunks on disk that pass ST-01 validation; a locked PDF and a damaged
     DOCX give their codes; cancel deletes the chunks.
-- [ ] **E3. `ImportController`:** the states of plan 4.3, Remove, Continue,
+  - **Done 2026-12-03:** `document_reader_test.dart`, 8 tests, real isolates. `StoreSink` never throws: a failed write is kept and stops reading through the cancel token (the isolate runner would wait forever on a sink error). The locked PDF is a 1 KB fixture made by `test/import/fixtures/make_locked_pdf.py` (standard library only; no qpdf on the PC); it opens with the password "secret". **Learned:** on Windows PDFium keeps its open error in the OS "last error" value, which Dart resets, so a locked PDF counts as damaged there (the A1 change). Phones and Linux keep the error, so they say "Protected file". The PC test expects "damaged" on Windows only; G3 checks the phone.
+- [x] **E3. `ImportController`:** the states of plan 4.3, Remove, Continue,
   Cancel, Choose another file, "Listen to the N pages with text".
   - **Check:** tests with the fake picker and reader: every state and move;
     the folder is gone after Remove, Cancel and Choose another file; picker
     closed without a file changes nothing.
+  - **Done 2026-12-03:** `import_controller_test.dart`, 24 tests, plus `pastedTitle`. A refused file is not copied at all. **Spec note:** 4.7 says Cancel deletes the copy, but 4.5 says Cancel returns to the screen as before Continue (which needs the copy). Cancel deletes what reading wrote and keeps the copy; Remove and Back delete it.
 
 ## F. Screens (plan 4.5)
 
