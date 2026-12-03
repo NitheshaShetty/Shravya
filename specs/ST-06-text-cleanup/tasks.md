@@ -43,12 +43,14 @@ Package shorthand: `core/`, `pdf/` (`packages/shravya_extract`), `docx/`, `txt/`
 - [x] **D1. TXT page numbers.** Page-number paragraphs get `role: pageNumber`. Version 0.3.0.
   - **Check:** TXT fixtures: "Page 12" and "- 12 -" lines between paragraphs (flagged); a paragraph "Chapter 12" (chapter, not page number); text completeness unchanged on the corpus (the books have no page-number lines).
   - **Done 2026-12-03:** a paragraph of at most 6 words that is a page number gets `pageNumber`; it does not end a run of chapter lines (contents lists with page numbers stay contents lists). TXT 0.3.0, 73 tests; the TXT corpus is unchanged (no page-number lines in the books).
-- [ ] **D2. PDF.** `LayoutBlock.text` uses `joinLines`; `joinAcrossPages` before `continues`; margin facts per block; `MarginClassifier` on each chunk's pages before it is sent (and at the end); no flag on a block ST-05 marked as a heading. Version 0.10.0.
+- [x] **D2. PDF.** `LayoutBlock.text` uses `joinLines`; `joinAcrossPages` before `continues`; margin facts per block; `MarginClassifier` on each chunk's pages before it is sent (and at the end); no flag on a block ST-05 marked as a heading. Version 0.10.0.
   - **Check (CI):** PDF fixtures: a running header and footer with page numbers over 25 pages (flagged, body untouched); a split word inside a block and across a page; existing PDF tests pass; corpus text completeness at least as before; Linux and macOS text identical.
+  - **Done 2026-12-03:** passes in CI. PDFium marks a line-end hyphen as U+0002 (handled). Outline matching now skips header/footer blocks (they were taken as section starts). Bands widened to 12%. A lone number is a page number only if alone in its band; "Title | 103" is a header/footer.
 
 ## E. Corpus and report (spec 6, plan 6)
 
-- [ ] **E1. Drafts in CI.** For each checked page: its blocks with position (top margin, bottom margin, body), draft role, and each line-end hyphen with the joined result; plus the page as an image. Artifact `corpus-report`.
+- [x] **E1. Drafts in CI.** For each checked page: its blocks with position (top margin, bottom margin, body), draft role, and each line-end hyphen with the joined result; plus the page as an image. Artifact `corpus-report`.
+  - **Done 2026-12-03:** CI artifact `corpus-report` has `cleanup-drafts/` (roles, margin, page image, poppler text per checked page). **Next (E2):** write `corpus/cleanup/pdf/*.json` from the drafts. Known misses to record: GRC slides "Glenn Research Center"/"Aeronautics Directorate"; NASA SE handbook footer "NASA SYSTEMS ENGINEERING HANDBOOK 49" is not in our blocks at all (check why); four-transformations template lines; USGS "STONE (DIMENSION)" (2-page header).
 - [ ] **E2. Expected roles by hand** in `corpus/cleanup/pdf/<file>.json`, each checked against the page image.
   - **Check:** all 32 checked pages covered.
 - [ ] **E3. Cleanup scoring** in `core/lib/corpus.dart` and a "Cleanup" part in the PDF corpus report: recall, precision, body words wrongly flagged, hyphens joined as expected.
