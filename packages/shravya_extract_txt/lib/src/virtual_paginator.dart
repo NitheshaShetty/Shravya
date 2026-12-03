@@ -46,7 +46,10 @@ class _Word extends _Item {
 }
 
 class _End extends _Item {
-  _End({required this.chapter});
+  _End({required this.chapter, this.pageNumber = false});
+
+  /// The paragraph is only a page number (ST-06 spec 4.3, Q4).
+  final bool pageNumber;
 
   /// The paragraph just ended is a chapter line (ST-05 spec 4.5). Cleared
   /// again if it turns out to be part of a contents list.
@@ -138,6 +141,8 @@ class VirtualPaginator {
         if (isChapterLine(d.text)) {
           _markChapter(d);
           _run.add(() => _unmark(d));
+        } else if (isPageNumber(d.text)) {
+          d.role = BlockRole.pageNumber; // ST-06; it does not end a run
         } else {
           _endRun();
         }
@@ -164,8 +169,18 @@ class VirtualPaginator {
           .join(' ');
       chapter = isChapterLine(text);
     }
-    final end = _End(chapter: chapter);
-    if (end.chapter) {
+    // A paragraph that is only a page number (ST-06 spec 4.3): at most 6
+    // words, so this stays cheap too.
+    var pageNumber = false;
+    if (whole && !chapter && _page.length - from <= 6) {
+      pageNumber = isPageNumber(
+        [for (final w in _page.skip(from)) (w as _Word).text].join(' '),
+      );
+    }
+    final end = _End(chapter: chapter, pageNumber: pageNumber);
+    if (pageNumber) {
+      // A page-number line between contents entries does not end their run.
+    } else if (end.chapter) {
       _run.add(() {
         end.chapter = false;
         final b = end.block;
@@ -251,6 +266,7 @@ class VirtualPaginator {
         final b = PendingBlock<void>(BlockKind.paragraph, words.join(' '));
         if (item is _End) {
           if (item.chapter) _markChapter(b);
+          if (item.pageNumber) b.role = BlockRole.pageNumber;
           item.block = b;
         }
         blocks.add(b);

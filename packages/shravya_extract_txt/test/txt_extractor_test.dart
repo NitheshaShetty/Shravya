@@ -242,6 +242,40 @@ void main() {
     });
   });
 
+  group('ST-06 D1: page-number lines', () {
+    test(
+      '"Page 12" and "- 13 -" lines are page numbers, kept in the map',
+      () async {
+        final (r, sink) = await extractTxt(
+          utf8.encode(
+            'First paragraph of text.\n\nPage 12\n\nSecond paragraph.\n\n'
+            '- 13 -\n\nChapter 12\n\nThird paragraph.',
+          ),
+        );
+        final role = {for (final b in blocks(sink)) b.text: b.role};
+        expect(role['Page 12'], BlockRole.pageNumber);
+        expect(role['- 13 -'], BlockRole.pageNumber);
+        expect(role['First paragraph of text.'], BlockRole.body);
+        expect(
+          role['Chapter 12'],
+          BlockRole.body,
+        ); // a chapter line, not a page
+        expect(r.manifest.sections.map((s) => s.title), ['Chapter 12']);
+      },
+    );
+
+    test('page-number lines between contents entries keep them a contents '
+        'list', () async {
+      final (r, _) = await extractTxt(
+        utf8.encode(
+          'CONTENTS\n\nCHAPTER I.\n\n1\n\nCHAPTER II.\n\n9\n\n'
+          'A short preface comes first.\n\nCHAPTER I.\n\nIt was a dark night.',
+        ),
+      );
+      expect(r.manifest.sections.map((s) => s.title), ['CHAPTER I.']);
+    });
+  });
+
   group('AC11: every error code', () {
     test('txt.encoding', () {
       return expectCode([

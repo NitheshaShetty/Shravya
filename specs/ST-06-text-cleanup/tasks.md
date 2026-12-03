@@ -40,8 +40,9 @@ Package shorthand: `core/`, `pdf/` (`packages/shravya_extract`), `docx/`, `txt/`
 
 ## D. Extractors
 
-- [ ] **D1. TXT page numbers.** Page-number paragraphs get `role: pageNumber`. Version 0.3.0.
+- [x] **D1. TXT page numbers.** Page-number paragraphs get `role: pageNumber`. Version 0.3.0.
   - **Check:** TXT fixtures: "Page 12" and "- 12 -" lines between paragraphs (flagged); a paragraph "Chapter 12" (chapter, not page number); text completeness unchanged on the corpus (the books have no page-number lines).
+  - **Done 2026-12-03:** a paragraph of at most 6 words that is a page number gets `pageNumber`; it does not end a run of chapter lines (contents lists with page numbers stay contents lists). TXT 0.3.0, 73 tests; the TXT corpus is unchanged (no page-number lines in the books).
 - [ ] **D2. PDF.** `LayoutBlock.text` uses `joinLines`; `joinAcrossPages` before `continues`; margin facts per block; `MarginClassifier` on each chunk's pages before it is sent (and at the end); no flag on a block ST-05 marked as a heading. Version 0.10.0.
   - **Check (CI):** PDF fixtures: a running header and footer with page numbers over 25 pages (flagged, body untouched); a split word inside a block and across a page; existing PDF tests pass; corpus text completeness at least as before; Linux and macOS text identical.
 

@@ -12,7 +12,7 @@ import 'virtual_paginator.dart';
 /// Name and version recorded in every manifest (spec 4.4). Bump the version
 /// whenever extraction output changes, so stored maps can be regenerated.
 const txtExtractorName = 'shravya-txt';
-const txtExtractorVersion = '0.2.0';
+const txtExtractorVersion = '0.3.0';
 
 /// A finished TXT extraction: the result plus facts kept outside the map.
 class TxtExtractionResult extends ExtractionResult {
