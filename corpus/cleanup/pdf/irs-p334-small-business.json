@@ -1,0 +1,35 @@
+{
+  "file": "irs-p334-small-business.pdf",
+  "checkedBy": "Roles: our CI draft checked against poppler's text and the page images, with the misses added by hand; hyphens from poppler's text. Claude, 2026-12-03.",
+  "pages": [
+    {
+      "page": 46,
+      "flagged": [
+        {
+          "text": "46",
+          "role": "pageNumber"
+        },
+        {
+          "text": "Publication 334 (2025)",
+          "role": "footer"
+        },
+        {
+          "text": "Chapter 10 Self-Employment (SE) Tax",
+          "role": "footer"
+        }
+      ],
+      "hyphens": [
+        "following",
+        "under",
+        "following",
+        "regular",
+        "earlier",
+        "Assume",
+        "Assume",
+        "optional",
+        "either",
+        "nonfarm"
+      ]
+    }
+  ]
+}

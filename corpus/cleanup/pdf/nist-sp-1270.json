@@ -1,0 +1,44 @@
+{
+  "file": "nist-sp-1270.pdf",
+  "checkedBy": "Roles: our CI draft checked against poppler's text and the page images, with the misses added by hand; hyphens from poppler's text. Claude, 2026-12-03.",
+  "pages": [
+    {
+      "page": 17,
+      "flagged": [
+        {
+          "text": "8/77",
+          "role": "pageNumber"
+        }
+      ],
+      "hyphens": []
+    },
+    {
+      "page": 43,
+      "flagged": [
+        {
+          "text": "34/77",
+          "role": "pageNumber"
+        }
+      ],
+      "hyphens": [
+        "societal",
+        "expertise",
+        "developers",
+        "subject",
+        "structures",
+        "fundamental",
+        "example"
+      ]
+    },
+    {
+      "page": 69,
+      "flagged": [
+        {
+          "text": "60/77",
+          "role": "pageNumber"
+        }
+      ],
+      "hyphens": []
+    }
+  ]
+}

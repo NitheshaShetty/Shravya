@@ -51,10 +51,12 @@ Package shorthand: `core/`, `pdf/` (`packages/shravya_extract`), `docx/`, `txt/`
 
 - [x] **E1. Drafts in CI.** For each checked page: its blocks with position (top margin, bottom margin, body), draft role, and each line-end hyphen with the joined result; plus the page as an image. Artifact `corpus-report`.
   - **Done 2026-12-03:** CI artifact `corpus-report` has `cleanup-drafts/` (roles, margin, page image, poppler text per checked page). **Next (E2):** write `corpus/cleanup/pdf/*.json` from the drafts. Known misses to record: GRC slides "Glenn Research Center"/"Aeronautics Directorate"; NASA SE handbook footer "NASA SYSTEMS ENGINEERING HANDBOOK 49" is not in our blocks at all (check why); four-transformations template lines; USGS "STONE (DIMENSION)" (2-page header).
-- [ ] **E2. Expected roles by hand** in `corpus/cleanup/pdf/<file>.json`, each checked against the page image.
+- [x] **E2. Expected roles by hand** in `corpus/cleanup/pdf/<file>.json`, each checked against the page image.
   - **Check:** all 32 checked pages covered.
-- [ ] **E3. Cleanup scoring** in `core/lib/corpus.dart` and a "Cleanup" part in the PDF corpus report: recall, precision, body words wrongly flagged, hyphens joined as expected.
+  - **Done 2026-12-03:** `corpus/cleanup/make_expected.py` writes `corpus/cleanup/pdf/*.json` (32 pages, 56 flagged blocks, 212 hyphen joins). Roles: our draft checked against poppler's text and the page images, plus 5 misses added by hand (GRC slide template lines, NASA slide template, USGS commodity header). Hyphens from poppler's text only. The NASA handbook's footer is not in our blocks at all (never spoken; an ST-02 point).
+- [x] **E3. Cleanup scoring** in `core/lib/corpus.dart` and a "Cleanup" part in the PDF corpus report: recall, precision, body words wrongly flagged, hyphens joined as expected.
   - **Check:** unit tests for the scoring; the report runs in CI.
+  - **Done 2026-12-03:** `CleanupReport` in `core/lib/src/corpus/cleanup_scoring.dart` (1 test); a "Cleanup" part in the PDF corpus report.
 
 ## F. Tuning and performance
 

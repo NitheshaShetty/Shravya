@@ -1,0 +1,71 @@
+{
+  "file": "irs-p15-employers-tax-guide.pdf",
+  "checkedBy": "Roles: our CI draft checked against poppler's text and the page images, with the misses added by hand; hyphens from poppler's text. Claude, 2026-12-03.",
+  "pages": [
+    {
+      "page": 12,
+      "flagged": [
+        {
+          "text": "12",
+          "role": "pageNumber"
+        },
+        {
+          "text": "Publication 15 (2026)",
+          "role": "footer"
+        }
+      ],
+      "hyphens": [
+        "paying",
+        "employees",
+        "returns",
+        "employers",
+        "specialized",
+        "Employer",
+        "February",
+        "various",
+        "quarters",
+        "section",
+        "available",
+        "explained"
+      ]
+    },
+    {
+      "page": 30,
+      "flagged": [
+        {
+          "text": "30",
+          "role": "pageNumber"
+        },
+        {
+          "text": "Publication 15 (2026)",
+          "role": "footer"
+        }
+      ],
+      "hyphens": [
+        "allow",
+        "Additional",
+        "social",
+        "predecessor",
+        "Medicare",
+        "applying",
+        "determine",
+        "Instructions",
+        "available",
+        "wages",
+        "social",
+        "security",
+        "regardless",
+        "picture",
+        "wages",
+        "employee",
+        "increase",
+        "exceptions",
+        "totalization",
+        "exempt",
+        "social",
+        "additional",
+        "security"
+      ]
+    }
+  ]
+}

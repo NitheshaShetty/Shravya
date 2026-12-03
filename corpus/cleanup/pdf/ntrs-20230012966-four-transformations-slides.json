@@ -1,0 +1,20 @@
+{
+  "file": "ntrs-20230012966-four-transformations-slides.pdf",
+  "checkedBy": "Roles: our CI draft checked against poppler's text and the page images, with the misses added by hand; hyphens from poppler's text. Claude, 2026-12-03.",
+  "pages": [
+    {
+      "page": 21,
+      "flagged": [
+        {
+          "text": "National Aeronautics and Space Administration",
+          "role": "header"
+        },
+        {
+          "text": "www.nasa.gov",
+          "role": "footer"
+        }
+      ],
+      "hyphens": []
+    }
+  ]
+}

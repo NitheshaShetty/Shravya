@@ -1,0 +1,56 @@
+{
+  "file": "nasa-systems-engineering-handbook.pdf",
+  "checkedBy": "Roles: our CI draft checked against poppler's text and the page images, with the misses added by hand; hyphens from poppler's text. Claude, 2026-12-03.",
+  "pages": [
+    {
+      "page": 59,
+      "flagged": [
+        {
+          "text": "4.0",
+          "role": "header"
+        }
+      ],
+      "hyphens": [
+        "constitutes",
+        "system",
+        "document",
+        "provided",
+        "quantifiable",
+        "managing",
+        "operations",
+        "requirements",
+        "traceability",
+        "important",
+        "eventual"
+      ]
+    },
+    {
+      "page": 149,
+      "flagged": [
+        {
+          "text": "6.0",
+          "role": "header"
+        }
+      ],
+      "hyphens": [
+        "likelihoods",
+        "measures",
+        "relevant",
+        "exacerbating",
+        "frequencies",
+        "uncertainties",
+        "illustrated"
+      ]
+    },
+    {
+      "page": 238,
+      "flagged": [],
+      "hyphens": [
+        "coordination",
+        "disciplines",
+        "decisions",
+        "disciplines"
+      ]
+    }
+  ]
+}

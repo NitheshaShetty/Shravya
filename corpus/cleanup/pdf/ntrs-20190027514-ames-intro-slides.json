@@ -1,0 +1,25 @@
+{
+  "file": "ntrs-20190027514-ames-intro-slides.pdf",
+  "checkedBy": "Roles: our CI draft checked against poppler's text and the page images, with the misses added by hand; hyphens from poppler's text. Claude, 2026-12-03.",
+  "pages": [
+    {
+      "page": 9,
+      "flagged": [],
+      "hyphens": []
+    },
+    {
+      "page": 34,
+      "flagged": [
+        {
+          "text": "www.nasa.gov | 3",
+          "role": "footer"
+        },
+        {
+          "text": "4",
+          "role": "pageNumber"
+        }
+      ],
+      "hyphens": []
+    }
+  ]
+}

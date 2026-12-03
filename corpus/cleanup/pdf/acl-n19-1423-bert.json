@@ -1,0 +1,62 @@
+{
+  "file": "acl-n19-1423-bert.pdf",
+  "checkedBy": "Roles: our CI draft checked against poppler's text and the page images, with the misses added by hand; hyphens from poppler's text. Claude, 2026-12-03.",
+  "pages": [
+    {
+      "page": 3,
+      "flagged": [
+        {
+          "text": "4173",
+          "role": "pageNumber"
+        }
+      ],
+      "hyphens": [
+        "architectures",
+        "questions",
+        "architecture",
+        "architecture",
+        "encoder",
+        "transfer",
+        "described",
+        "implementation",
+        "demonstrated",
+        "description",
+        "ImageNet",
+        "implementation",
+        "Parameters",
+        "During",
+        "finetuning",
+        "parameters",
+        "Transformer",
+        "separate",
+        "initialized"
+      ]
+    },
+    {
+      "page": 8,
+      "flagged": [
+        {
+          "text": "4178",
+          "role": "pageNumber"
+        }
+      ],
+      "hyphens": [
+        "pretrained",
+        "models",
+        "randomly",
+        "hyperparameters",
+        "accuracy",
+        "training",
+        "surprising",
+        "already",
+        "representation",
+        "contains",
+        "comparing",
+        "rightside",
+        "convincingly",
+        "attempt",
+        "sufficiently"
+      ]
+    }
+  ]
+}

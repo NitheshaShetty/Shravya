@@ -1,0 +1,49 @@
+{
+  "file": "irs-p17-federal-income-tax.pdf",
+  "checkedBy": "Roles: our CI draft checked against poppler's text and the page images, with the misses added by hand; hyphens from poppler's text. Claude, 2026-12-03.",
+  "pages": [
+    {
+      "page": 71,
+      "flagged": [
+        {
+          "text": "Publication 17 (2025)",
+          "role": "footer"
+        },
+        {
+          "text": "Chapter 8 Other Income",
+          "role": "footer"
+        },
+        {
+          "text": "69",
+          "role": "pageNumber"
+        }
+      ],
+      "hyphens": [
+        "Program",
+        "organization",
+        "included",
+        "information",
+        "Student",
+        "applied",
+        "Revenue",
+        "generally",
+        "installments",
+        "provide",
+        "excluded",
+        "professional",
+        "participation",
+        "attached",
+        "surrender",
+        "include",
+        "applies",
+        "accounting",
+        "income",
+        "cases",
+        "recreation",
+        "entertainment",
+        "entertainment",
+        "designated"
+      ]
+    }
+  ]
+}

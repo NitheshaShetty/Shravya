@@ -1,0 +1,36 @@
+{
+  "file": "ntrs-20030068081-grc-aeronautics-slides.pdf",
+  "checkedBy": "Roles: our CI draft checked against poppler's text and the page images, with the misses added by hand; hyphens from poppler's text. Claude, 2026-12-03.",
+  "pages": [
+    {
+      "page": 7,
+      "flagged": [
+        {
+          "text": "4/4/2000",
+          "role": "footer"
+        },
+        {
+          "text": "at Lewis Field",
+          "role": "footer"
+        },
+        {
+          "text": "NASA/TM—2003-211896",
+          "role": "footer"
+        },
+        {
+          "text": "7",
+          "role": "pageNumber"
+        },
+        {
+          "text": "Glenn Research Center",
+          "role": "footer"
+        },
+        {
+          "text": "Aeronautics Directorate",
+          "role": "footer"
+        }
+      ],
+      "hyphens": []
+    }
+  ]
+}

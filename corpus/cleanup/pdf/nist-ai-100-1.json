@@ -1,0 +1,76 @@
+{
+  "file": "nist-ai-100-1.pdf",
+  "checkedBy": "Roles: our CI draft checked against poppler's text and the page images, with the misses added by hand; hyphens from poppler's text. Claude, 2026-12-03.",
+  "pages": [
+    {
+      "page": 10,
+      "flagged": [
+        {
+          "text": "AI RMF 1.0",
+          "role": "header"
+        },
+        {
+          "text": "NIST AI 100-1",
+          "role": "header"
+        },
+        {
+          "text": "Page 5",
+          "role": "pageNumber"
+        }
+      ],
+      "hyphens": [
+        "measure",
+        "thirdparty"
+      ]
+    },
+    {
+      "page": 24,
+      "flagged": [
+        {
+          "text": "AI RMF 1.0",
+          "role": "header"
+        },
+        {
+          "text": "NIST AI 100-1",
+          "role": "header"
+        },
+        {
+          "text": "Page 19",
+          "role": "pageNumber"
+        }
+      ],
+      "hyphens": [
+        "improvements",
+        "limited",
+        "metrics",
+        "characteristics",
+        "decisions",
+        "organizational",
+        "decisionmaking"
+      ]
+    },
+    {
+      "page": 38,
+      "flagged": [
+        {
+          "text": "AI RMF 1.0",
+          "role": "header"
+        },
+        {
+          "text": "NIST AI 100-1",
+          "role": "header"
+        },
+        {
+          "text": "Page 33",
+          "role": "pageNumber"
+        }
+      ],
+      "hyphens": [
+        "evaluating",
+        "engagement",
+        "tracking",
+        "costeffective"
+      ]
+    }
+  ]
+}

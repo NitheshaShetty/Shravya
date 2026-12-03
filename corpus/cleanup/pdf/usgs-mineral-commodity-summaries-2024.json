@@ -1,0 +1,30 @@
+{
+  "file": "usgs-mineral-commodity-summaries-2024.pdf",
+  "checkedBy": "Roles: our CI draft checked against poppler's text and the page images, with the misses added by hand; hyphens from poppler's text. Claude, 2026-12-03.",
+  "pages": [
+    {
+      "page": 173,
+      "flagged": [
+        {
+          "text": "169",
+          "role": "pageNumber"
+        },
+        {
+          "text": "See Appendix C for resource and reserve definitions and information concerning data sources.",
+          "role": "footer"
+        },
+        {
+          "text": "U.S. Geological Survey, Mineral Commodity Summaries, January 2024",
+          "role": "footer"
+        },
+        {
+          "text": "STONE (DIMENSION)",
+          "role": "header"
+        }
+      ],
+      "hyphens": [
+        "resinagglomerated"
+      ]
+    }
+  ]
+}

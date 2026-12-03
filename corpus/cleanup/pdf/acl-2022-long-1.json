@@ -1,0 +1,24 @@
+{
+  "file": "acl-2022-long-1.pdf",
+  "checkedBy": "Roles: our CI draft checked against poppler's text and the page images, with the misses added by hand; hyphens from poppler's text. Claude, 2026-12-03.",
+  "pages": [
+    {
+      "page": 8,
+      "flagged": [
+        {
+          "text": "8",
+          "role": "pageNumber"
+        }
+      ],
+      "hyphens": [
+        "compared",
+        "sentence",
+        "selfattention",
+        "Predictors",
+        "Figure",
+        "popular",
+        "representations"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "file": "libreoffice-7.4-getting-started.pdf",
+  "checkedBy": "Roles: our CI draft checked against poppler's text and the page images, with the misses added by hand; hyphens from poppler's text. Claude, 2026-12-03.",
+  "pages": [
+    {
+      "page": 103,
+      "flagged": [
+        {
+          "text": "Saving spreadsheets | 103",
+          "role": "footer"
+        }
+      ],
+      "hyphens": []
+    },
+    {
+      "page": 258,
+      "flagged": [
+        {
+          "text": "258 | Getting Started 7.4",
+          "role": "footer"
+        }
+      ],
+      "hyphens": []
+    },
+    {
+      "page": 413,
+      "flagged": [
+        {
+          "text": "Removing personal data | 413",
+          "role": "footer"
+        }
+      ],
+      "hyphens": []
+    }
+  ]
+}

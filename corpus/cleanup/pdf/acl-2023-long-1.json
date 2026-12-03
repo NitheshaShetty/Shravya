@@ -1,0 +1,35 @@
+{
+  "file": "acl-2023-long-1.pdf",
+  "checkedBy": "Roles: our CI draft checked against poppler's text and the page images, with the misses added by hand; hyphens from poppler's text. Claude, 2026-12-03.",
+  "pages": [
+    {
+      "page": 4,
+      "flagged": [
+        {
+          "text": "4",
+          "role": "pageNumber"
+        }
+      ],
+      "hyphens": [
+        "reduce",
+        "interactions",
+        "leveraging",
+        "forgetting",
+        "simulator",
+        "interacting",
+        "cumulative",
+        "selection",
+        "simulators",
+        "armpulling",
+        "simulator",
+        "formulate",
+        "problem",
+        "distribution",
+        "simulator",
+        "implementations",
+        "dialogue",
+        "implement"
+      ]
+    }
+  ]
+}

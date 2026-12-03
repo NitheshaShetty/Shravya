@@ -1,0 +1,39 @@
+{
+  "file": "acl-d19-1410-sentence-bert.pdf",
+  "checkedBy": "Roles: our CI draft checked against poppler's text and the page images, with the misses added by hand; hyphens from poppler's text. Claude, 2026-12-03.",
+  "pages": [
+    {
+      "page": 2,
+      "flagged": [
+        {
+          "text": "3983",
+          "role": "pageNumber"
+        }
+      ],
+      "hyphens": [
+        "cosinesimilarity",
+        "creates",
+        "embeddings",
+        "outperform",
+        "derive",
+        "sentences",
+        "Conneau",
+        "popular",
+        "knowledge",
+        "challenging",
+        "sentences",
+        "architecture",
+        "article",
+        "Multi-Genre",
+        "challenging",
+        "section",
+        "stateof",
+        "sentence",
+        "networks",
+        "results",
+        "classification",
+        "output"
+      ]
+    }
+  ]
+}

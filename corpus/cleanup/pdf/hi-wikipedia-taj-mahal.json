@@ -1,0 +1,11 @@
+{
+  "file": "hi-wikipedia-taj-mahal.pdf",
+  "checkedBy": "Roles: our CI draft checked against poppler's text and the page images, with the misses added by hand; hyphens from poppler's text. Claude, 2026-12-03.",
+  "pages": [
+    {
+      "page": 5,
+      "flagged": [],
+      "hyphens": []
+    }
+  ]
+}

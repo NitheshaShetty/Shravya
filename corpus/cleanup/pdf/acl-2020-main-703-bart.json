@@ -1,0 +1,36 @@
+{
+  "file": "acl-2020-main-703-bart.pdf",
+  "checkedBy": "Roles: our CI draft checked against poppler's text and the page images, with the misses added by hand; hyphens from poppler's text. Claude, 2026-12-03.",
+  "pages": [
+    {
+      "page": 2,
+      "flagged": [
+        {
+          "text": "7872",
+          "role": "pageNumber"
+        }
+      ],
+      "hyphens": [
+        "bidirectional",
+        "decoder",
+        "using",
+        "transformer",
+        "proposed",
+        "wordprediction",
+        "carefully",
+        "contains",
+        "equivalently",
+        "selection",
+        "performance",
+        "optimizing",
+        "between",
+        "tailored",
+        "significant",
+        "alternatives",
+        "Transformer",
+        "except",
+        "activation"
+      ]
+    }
+  ]
+}

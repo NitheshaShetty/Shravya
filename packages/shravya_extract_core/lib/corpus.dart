@@ -3,3 +3,4 @@ library;
 
 export 'src/corpus/scoring.dart';
 export 'src/corpus/section_scoring.dart';
+export 'src/corpus/cleanup_scoring.dart';

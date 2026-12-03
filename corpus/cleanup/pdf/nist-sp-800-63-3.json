@@ -1,0 +1,60 @@
+{
+  "file": "nist-sp-800-63-3.pdf",
+  "checkedBy": "Roles: our CI draft checked against poppler's text and the page images, with the misses added by hand; hyphens from poppler's text. Claude, 2026-12-03.",
+  "pages": [
+    {
+      "page": 15,
+      "flagged": [
+        {
+          "text": "DIGITAL IDENTITY GUIDELINES",
+          "role": "header"
+        },
+        {
+          "text": "NIST SP 800-63-3",
+          "role": "header"
+        },
+        {
+          "text": "2",
+          "role": "pageNumber"
+        }
+      ],
+      "hyphens": []
+    },
+    {
+      "page": 38,
+      "flagged": [
+        {
+          "text": "NIST SP 800-63-3",
+          "role": "header"
+        },
+        {
+          "text": "DIGITAL IDENTITY GUIDELINES",
+          "role": "header"
+        },
+        {
+          "text": "25",
+          "role": "pageNumber"
+        }
+      ],
+      "hyphens": []
+    },
+    {
+      "page": 61,
+      "flagged": [
+        {
+          "text": "NIST SP 800-63-3",
+          "role": "header"
+        },
+        {
+          "text": "DIGITAL IDENTITY GUIDELINES",
+          "role": "header"
+        },
+        {
+          "text": "48",
+          "role": "pageNumber"
+        }
+      ],
+      "hyphens": []
+    }
+  ]
+}

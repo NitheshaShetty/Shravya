@@ -55,6 +55,9 @@ class _DocResult {
   int breaksChecked = 0;
   final List<PageScore> scores = [];
   List<Section> sections = const [];
+
+  /// Each checked page's expected cleanup with our blocks on it (ST-06).
+  final List<(ExpectedCleanup, List<Block>)> cleanup = [];
   String sectionSource = '-';
 }
 
@@ -114,6 +117,18 @@ Future<_DocResult> _runOne(File f, String truthDir) async {
       ..likelyScanned = result.report.likelyScanned;
     final blocks = [for (final c in sink.chunks) ...c.blocks];
     r.continuesCount = blocks.where((b) => b.continues).length;
+    final expectedCleanup = readExpectedCleanup(
+      '../../corpus/cleanup/pdf/${name.replaceAll('.pdf', '')}.json',
+    );
+    for (final e in expectedCleanup ?? const <ExpectedCleanup>[]) {
+      r.cleanup.add((
+        e,
+        [
+          for (final b in blocks)
+            if (b.page == e.page) b,
+        ],
+      ));
+    }
     r
       ..sections = result.manifest.sections
       ..sectionSource = result.sectionSource.name;
@@ -318,6 +333,15 @@ String _render(String title, List<_DocResult> docs) {
       );
     }
   }
+  final cleanup = CleanupReport();
+  for (final d in docs) {
+    for (final (e, blocks) in d.cleanup) {
+      cleanup.add(d.file, e, blocks);
+    }
+  }
+  b
+    ..writeln()
+    ..write(cleanup.markdown());
   final sections = SectionReport();
   for (final d in docs) {
     if (d.error != null) continue;
