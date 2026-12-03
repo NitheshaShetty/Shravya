@@ -66,6 +66,7 @@ run only in CI (no C++ tools on this PC).
   - **Done 2026-12-03:** no TXT code change was needed beyond the version (0.4.0): B2 already sent the report through the shared code. Tests added: the empty and spaces-only files give `empty`, a `blank` page and 0 readable words; a long text file has only `text` pages and is `readable`. 74 TXT tests pass on the PC.
 - [ ] **D3. PDF:** picture check on pages without body blocks (image objects, also one level inside forms; more than 20 paths). Text characters counted. Fixtures: blank page, picture-only page, text PDF with picture pages, picture pages with page numbers, an owner-password PDF and an open-password PDF (qpdf). PDF 0.11.0.
   - **Check:** in CI (push, after asking): the fixture tests; the owner-password PDF reads; the open-password PDF gives `pdf.encrypted`.
+  - **Code done 2026-12-03, waiting for CI:** `PdfPageText.pictures` is counted in the object loop the reader already runs for backgrounds, so top-level objects cost nothing extra. Form objects are opened (one level) only while no picture has been found yet. This differs a little from plan 4.3 (which checks only pages without body blocks); F2 will show whether it costs time. Fixtures: `pictureKinds` (text, blank, 30-line drawing, 2 rules, image inside a form, text) and `scannedWithNumbers(8)`; owner-password test with qpdf (skipped without qpdf). Fixtures checked on the PC with PyMuPDF. `package:pdf` 3.13.1 writes a form's page resource key without its slash; the fixture fixes the key. PDF 0.11.0.
 
 ## E. Broken files and fuzz (plan 4.7)
 

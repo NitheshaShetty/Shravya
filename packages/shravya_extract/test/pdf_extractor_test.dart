@@ -121,6 +121,39 @@ void main() {
       expect(sink.events.last, 'complete');
     });
 
+    test('ST-07 D3: blank, drawing, rules, form image', () async {
+      final (r, _) = await run(await fx.pictureKinds());
+      expect(
+        [for (final p in r.manifest.pages) p.content],
+        [
+          PageContent.text,
+          PageContent.blank,
+          PageContent.pictureOnly,
+          PageContent.blank,
+          PageContent.pictureOnly,
+          PageContent.text,
+        ],
+      );
+      expect(r.verdict.kind, VerdictKind.readable);
+      expect(r.verdict.pictureOnlyPages, [3, 5]);
+      expect(r.verdict.blankPages, [2, 4]);
+      expect(r.report.pictures, 2);
+    });
+
+    test('ST-07 D3: scanned pages with printed page numbers', () async {
+      final (r, sink) = await run(await fx.scannedWithNumbers(8));
+      expect(
+        blocks(sink).every((b) => b.role == BlockRole.pageNumber),
+        isTrue,
+        reason: blocks(sink).map((b) => '${b.page}:${b.role.name}').join(' '),
+      );
+      expect(
+        r.manifest.pages.every((p) => p.content == PageContent.pictureOnly),
+        isTrue,
+      );
+      expect(r.verdict.kind, VerdictKind.scanned);
+    });
+
     test('title comes from metadata, else the file name', () async {
       final (withMeta, _) = await run(await fx.headingAndBody());
       expect(withMeta.manifest.title, 'Shravya fixture title');
@@ -352,6 +385,35 @@ void main() {
           return;
         }
         await expectError(locked, ExtractionErrors.encrypted);
+      },
+    );
+
+    test(
+      'ST-07 D3: an owner-password PDF (no open password) reads (qpdf)',
+      () async {
+        final plain = await fx.numberedPages(2);
+        final locked = '${tmp.path}/owner-only.pdf';
+        final made = await Process.run('qpdf', [
+          '--encrypt',
+          '',
+          'owner-pass',
+          '256',
+          '--extract=n',
+          '--modify=none',
+          '--',
+          plain,
+          locked,
+        ]).then((r) => r.exitCode == 0, onError: (_) => false);
+        if (!made) {
+          markTestSkipped(
+            'qpdf is not installed; the Linux CI job installs it',
+          );
+          return;
+        }
+        final (r, sink) = await run(locked);
+        expect(r.manifest.totals.pages, 2);
+        expect(blocks(sink).first.text, 'This is page 1.');
+        expect(r.verdict.kind, VerdictKind.readable);
       },
     );
 

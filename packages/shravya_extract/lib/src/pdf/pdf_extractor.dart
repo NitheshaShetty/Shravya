@@ -14,7 +14,7 @@ import 'pdfium_reader.dart';
 /// Name and version recorded in every manifest (spec 4.5). Bump the version
 /// whenever extraction output changes, so stored maps can be regenerated.
 const pdfExtractorName = 'shravya-pdf';
-const pdfExtractorVersion = '0.10.0';
+const pdfExtractorVersion = '0.11.0';
 
 /// Font facts for one block, kept outside the ST-01 map for ST-05 (D7).
 @immutable
@@ -109,6 +109,7 @@ class PdfExtractor implements Extractor {
       );
       final roles = _Roles(options.chunkPages, marks);
       List<StyledBlock>? prevFacts;
+      var picturePages = 0;
       for (var i = 0; i < n; i++) {
         await cancel?.checkpoint();
         final page = reader.page(i);
@@ -183,7 +184,12 @@ class PdfExtractor implements Extractor {
         roles.beforePage(i);
         roles.add(i, blocks, facts);
         prevFacts = facts;
-        run.addPage(label: reader.pageLabel(i), blocks: blocks);
+        if (page.pictures) picturePages++;
+        run.addPage(
+          label: reader.pageLabel(i),
+          blocks: blocks,
+          pictures: page.pictures,
+        );
         await run.flush();
         onProgress?.call(ExtractionProgress(i + 1, n));
       }
@@ -235,7 +241,11 @@ class PdfExtractor implements Extractor {
       await sink.complete(manifest);
       return PdfExtractionResult(
         manifest,
-        run.report(unmappedChars: unmapped, elapsed: sw.elapsed),
+        run.report(
+          unmappedChars: unmapped,
+          pictures: picturePages,
+          elapsed: sw.elapsed,
+        ),
         styles,
         sectionSource: run.sections.isEmpty ? SectionSource.none : marks.source,
         sectionsFailed: marks.failed,

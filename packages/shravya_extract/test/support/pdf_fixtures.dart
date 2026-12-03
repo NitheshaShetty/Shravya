@@ -2,6 +2,9 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:pdf/pdf.dart';
+// PdfFormXObject is not exported; used only to put an image inside a form.
+// ignore: implementation_imports
+import 'package:pdf/src/pdf/obj/formxobject.dart';
 import 'package:pdf/widgets.dart' as pw;
 
 /// Builds small PDFs for tests, written to [dir].
@@ -141,6 +144,68 @@ class PdfFixtures {
       doc.addPage(pw.Page(build: (_) => pw.Center(child: _picture())));
     }
     return _save('scanned-$pages.pdf', await doc.save());
+  }
+
+  /// ST-07 D3: six pages for the picture check.
+  ///
+  /// 1. text; 2. blank; 3. a drawing of 30 lines (pictures);
+  /// 4. a border and one rule, 2 paths (blank); 5. an image inside a form
+  /// object (pictures); 6. text.
+  Future<String> pictureKinds() async {
+    final doc = PdfDocument();
+    final font = PdfFont.helvetica(doc);
+    PdfGraphics newPage() =>
+        PdfPage(doc, pageFormat: PdfPageFormat.a4).getGraphics();
+    newPage()
+      ..setFillColor(PdfColors.black)
+      ..drawString(font, 14, 'Text on the first page.', 72, 700);
+    PdfPage(doc, pageFormat: PdfPageFormat.a4);
+    final drawing = newPage();
+    for (var i = 0; i < 30; i++) {
+      drawing
+        ..drawLine(72, 100 + i * 20.0, 500, 110 + i * 20.0)
+        ..strokePath();
+    }
+    newPage()
+      ..drawRect(36, 36, 520, 770)
+      ..strokePath()
+      ..drawLine(72, 400, 500, 400)
+      ..strokePath();
+    final img = PdfImage(
+      doc,
+      image: Uint8List.fromList(List.filled(16 * 16 * 4, 128)),
+      width: 16,
+      height: 16,
+    );
+    final form = PdfFormXObject(doc);
+    form.xobjects[img.name] = img;
+    form.buf.putString('q 1000 0 0 1000 0 0 cm ${img.name} Do Q\n');
+    final formPage = PdfPage(doc, pageFormat: PdfPageFormat.a4);
+    formPage.getGraphics().drawXObject(form, 72, 100, w: 400, h: 500);
+    // package:pdf 3.13.1 writes the page's resource key without its slash.
+    formPage.xObjects['/${form.name}'] = formPage.xObjects.remove(form.name)!;
+    newPage()
+      ..setFillColor(PdfColors.black)
+      ..drawString(font, 14, 'Text on the last page.', 72, 700);
+    return _save('picture-kinds.pdf', await doc.save());
+  }
+
+  /// [pages] scanned pages, each with a printed page number at the bottom.
+  Future<String> scannedWithNumbers(int pages) async {
+    final doc = pw.Document();
+    for (var i = 1; i <= pages; i++) {
+      doc.addPage(
+        pw.Page(
+          build: (_) => pw.Column(
+            children: [
+              pw.Expanded(child: pw.Center(child: _picture())),
+              pw.Text('$i', style: const pw.TextStyle(fontSize: 10)),
+            ],
+          ),
+        ),
+      );
+    }
+    return _save('scanned-numbers-$pages.pdf', await doc.save());
   }
 
   /// A paragraph whose first half ends page 1 and second half starts page 2.

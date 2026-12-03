@@ -128,6 +128,7 @@ class PdfPageText {
     required this.rotation,
     required this.chars,
     required this.backgrounds,
+    this.pictures = false,
   });
 
   /// 0-based page index.
@@ -147,9 +148,18 @@ class PdfPageText {
   /// is visible; white text elsewhere is not (plan 4.3).
   final List<Box> backgrounds;
 
+  /// True when the page holds a picture: an image object (also inside a
+  /// form object, one level deep), or more than [pictureMinPaths] path
+  /// objects (a drawing, not just a rule or a border). ST-07 plan 4.3.
+  final bool pictures;
+
   /// Plain text, for quick checks.
   String get text => String.fromCharCodes(chars.map((c) => c.code));
 }
+
+/// More path objects than this on a page count as a picture (ST-07 plan
+/// 4.3; a starting value, checked on the corpus).
+const pictureMinPaths = 20;
 
 /// Devanagari, Bengali, Gurmukhi, Gujarati, Odia, Tamil, Telugu, Kannada,
 /// Malayalam and Sinhala.
@@ -385,10 +395,15 @@ class PdfiumReader {
       }
 
       final backgrounds = <Box>[];
+      var images = 0, paths = 0;
+      final forms = <FPDF_PAGEOBJECT>[];
       final objects = p.FPDFPage_CountObjects(page);
       for (var i = 0; i < objects; i++) {
         final obj = p.FPDFPage_GetObject(page, i);
         final type = p.FPDFPageObj_GetType(obj);
+        if (type == FPDF_PAGEOBJ_IMAGE) images++;
+        if (type == FPDF_PAGEOBJ_PATH) paths++;
+        if (type == FPDF_PAGEOBJ_FORM) forms.add(obj);
         var isBackground = type == FPDF_PAGEOBJ_IMAGE;
         if (type == FPDF_PAGEOBJ_PATH &&
             p.FPDFPath_GetDrawMode(obj, fillMode, stroke) != 0 &&
@@ -411,6 +426,18 @@ class PdfiumReader {
         }
       }
 
+      // Inside form objects, one level deep, only while still undecided.
+      for (final form in forms) {
+        if (images > 0 || paths > pictureMinPaths) break;
+        final inner = p.FPDFFormObj_CountObjects(form);
+        for (var k = 0; k < inner; k++) {
+          final type = p.FPDFPageObj_GetType(p.FPDFFormObj_GetObject(form, k));
+          if (type == FPDF_PAGEOBJ_IMAGE) images++;
+          if (type == FPDF_PAGEOBJ_PATH) paths++;
+          if (images > 0 || paths > pictureMinPaths) break;
+        }
+      }
+
       return PdfPageText(
         index: pageIndex,
         width: width,
@@ -418,6 +445,7 @@ class PdfiumReader {
         rotation: rotation,
         chars: chars,
         backgrounds: backgrounds,
+        pictures: images > 0 || paths > pictureMinPaths,
       );
     } finally {
       malloc
