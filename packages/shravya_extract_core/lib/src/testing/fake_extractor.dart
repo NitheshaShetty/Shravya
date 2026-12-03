@@ -47,7 +47,7 @@ class FakeExtractor implements Extractor {
         if (p % options.chunkPages == 0 || p == pages) {
           await sink.addChunk(
             TextChunk(
-              schemaVersion: '1.0',
+              schemaVersion: mapSchemaVersion,
               documentId: input.documentId,
               chunk: chunk,
               firstPage: (chunk - 1) * options.chunkPages + 1,
@@ -64,7 +64,7 @@ class FakeExtractor implements Extractor {
       rethrow;
     }
     final manifest = Manifest(
-      schemaVersion: '1.0',
+      schemaVersion: mapSchemaVersion,
       documentId: input.documentId,
       fingerprint: 'sha256:${'0' * 64}',
       source: SourceInfo(
@@ -92,7 +92,6 @@ class FakeExtractor implements Extractor {
       ExtractionReport(
         unmappedChars: 0,
         pagesWithoutText: 0,
-        likelyScanned: false,
         elapsed: sw.elapsed,
       ),
     );

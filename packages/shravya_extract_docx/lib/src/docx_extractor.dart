@@ -180,7 +180,7 @@ class DocxExtractor implements Extractor {
           : (firstTitle ?? pickTitle(null, input.fileName));
 
       final manifest = Manifest(
-        schemaVersion: '1.0',
+        schemaVersion: mapSchemaVersion,
         documentId: input.documentId,
         fingerprint: fingerprint,
         source: SourceInfo(
@@ -221,13 +221,11 @@ class DocxExtractor implements Extractor {
       }
 
       await sink.complete(manifest);
-      final withoutText = run.pageInfos.where((p) => !p.hasText).length;
       return DocxExtractionResult(
         manifest,
-        ExtractionReport(
+        run.report(
           unmappedChars: builder.unmapped,
-          pagesWithoutText: withoutText,
-          likelyScanned: counts.images > 0 && run.words < 20,
+          pictures: counts.images,
           elapsed: sw.elapsed,
         ),
         headingLevels: levels,

@@ -34,12 +34,15 @@ run only in CI (no C++ tools on this PC).
 
 ## B. Core: page content, report, verdict (plan 4.2, 4.4)
 
-- [ ] **B1. `PendingPage.pictures`**; `ChunkAssembler` sets each page's `content` when its chunk is sent, and counts readable words (body and reference) and text characters. Maps say `schemaVersion: "1.1"`.
+- [x] **B1. `PendingPage.pictures`**; `ChunkAssembler` sets each page's `content` when its chunk is sent, and counts readable words (body and reference) and text characters. Maps say `schemaVersion: "1.1"`.
   - **Check:** core tests: a page of only a page number with pictures is `pictureOnly`, without pictures `blank`; a references-only page is `text`; content is right across chunk edges. Existing core, DOCX and TXT tests pass.
-- [ ] **B2. `ExtractionReport`:** `readableWords`, `textChars`, `verdict`; `likelyScanned` removed (users updated).
+  - **Done 2026-12-03:** `addPage(pictures:)`; content set per page when its chunk is sent; `readableWords`, `readableChars`; `mapSchemaVersion = '1.1'` used by all three extractors and chunks. Tests in `verdict_test.dart` (B1 group).
+- [x] **B2. `ExtractionReport`:** `readableWords`, `textChars`, `verdict`; `likelyScanned` removed (users updated).
   - **Check:** core, DOCX, TXT tests and the bench compile and pass.
-- [ ] **B3. `assess()`** with the spec's rules and the pages-without-text lists.
+  - **Done 2026-12-03:** report fields `readableWords`, `readableChars`, `pictures`; `ChunkAssembler.report()` builds it; `likelyScanned` removed. The verdict is a getter on `ExtractionResult` (`result.verdict`), computed from the map and the report, rather than a stored field. PDF corpus report column "Scanned" is now "Verdict". Core 189, DOCX 127, TXT 73 pass; PDF tests updated (checked in CI with D3).
+- [x] **B3. `assess()`** with the spec's rules and the pages-without-text lists.
   - **Check:** a table test of every rule and every edge case in spec 5 that the core can express (empty, blank only, 80% picture pages, 79%, DOCX 19 and 20 words, 20% and 21% unmapped, references only).
+  - **Done 2026-12-03:** `verdict.dart`. Three points made more precise than the spec: (1) `unreadableText` is checked **first**, because dropped characters make pages look empty; it needs at least 50 unmapped characters, and the share is of unmapped plus readable characters. (2) No readable words at all gives `scanned` when there are any pictures, else `empty`. (3) The PDF 80% rule also needs picture-only pages to be at least as many as blank pages, so a document of mostly blank pages is not called scanned.
 
 ## C. Core: messages and file type (plan 4.5, 4.6)
 

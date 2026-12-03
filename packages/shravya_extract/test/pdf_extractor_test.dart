@@ -85,7 +85,9 @@ void main() {
       expect(p2.blockCount, 0);
       expect(blocks(sink).where((b) => b.page == 2), isEmpty);
       expect(r.report.pagesWithoutText, 1);
-      expect(r.report.likelyScanned, isFalse);
+      expect(p2.content, PageContent.pictureOnly); // ST-07
+      expect(r.verdict.kind, VerdictKind.readable);
+      expect(r.verdict.pictureOnlyPages, [2]);
     });
 
     test(
@@ -107,11 +109,15 @@ void main() {
       },
     );
 
-    test('a scanned document completes and is flagged likelyScanned', () async {
+    test('a scanned document completes, with the verdict scanned', () async {
       final (r, sink) = await run(await fx.scanned(5));
       expect(r.manifest.pages.every((p) => !p.hasText), isTrue);
       expect(blocks(sink), isEmpty);
-      expect(r.report.likelyScanned, isTrue);
+      expect(r.verdict.kind, VerdictKind.scanned);
+      expect(
+        r.manifest.pages.every((p) => p.content == PageContent.pictureOnly),
+        isTrue,
+      );
       expect(sink.events.last, 'complete');
     });
 

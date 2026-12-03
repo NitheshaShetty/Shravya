@@ -40,11 +40,22 @@ class PendingBlock<T> {
 
 /// A page waiting to be sent in a chunk.
 class PendingPage<T> {
-  PendingPage(this.n, this.label, this.blocks);
+  PendingPage(this.n, this.label, this.blocks, {this.pictures = false});
   final int n;
   final String? label;
   final List<PendingBlock<T>> blocks;
+
+  /// The page holds a picture (ST-07 plan 4.3). Only needs to be right for
+  /// pages without readable text.
+  final bool pictures;
 }
+
+/// The schema version of maps and chunks written by the extractors.
+const mapSchemaVersion = '1.1';
+
+/// Roles whose text is meant to be read (ST-07 spec 3): body and reference.
+bool isReadableRole(BlockRole r) =>
+    r == BlockRole.body || r == BlockRole.reference;
 
 /// Assembles pages into chunks of `chunkPages` pages and sends them to the
 /// sink in order (ST-02 plan 4.6, ST-03 plan 4.6).
@@ -87,6 +98,11 @@ class ChunkAssembler<T> {
   /// The first 5,000 or so characters of text, for language detection.
   final StringBuffer languageSample = StringBuffer();
   int words = 0;
+
+  /// Words and characters in blocks with a readable role, counted as chunks
+  /// are sent (ST-07 plan 4.2). Final after the last flush.
+  int readableWords = 0;
+  int readableChars = 0;
   int _nextChunk = 1;
 
   /// Pages added so far.
@@ -96,7 +112,12 @@ class ChunkAssembler<T> {
   PendingPage<T>? get lastPending => _pending.isEmpty ? null : _pending.last;
 
   /// Adds the next page. [blocks] must be normalised and non-empty.
-  void addPage({String? label, required List<PendingBlock<T>> blocks}) {
+  /// [pictures]: the page holds a picture (ST-07).
+  void addPage({
+    String? label,
+    required List<PendingBlock<T>> blocks,
+    bool pictures = false,
+  }) {
     final n = pageInfos.length + 1;
     for (final b in blocks) {
       words += b.text.split(' ').length;
@@ -110,7 +131,7 @@ class ChunkAssembler<T> {
         blockCount: blocks.length,
       ),
     );
-    _pending.add(PendingPage(n, label, blocks));
+    _pending.add(PendingPage(n, label, blocks, pictures: pictures));
   }
 
   /// Sends every chunk that is complete: all its pages added and a later page
@@ -124,22 +145,62 @@ class ChunkAssembler<T> {
       final last = full < added ? full : added;
       final pages = _pending.where((p) => p.n <= last).toList();
       _pending.removeWhere((p) => p.n <= last);
+      final blocks = <Block>[];
+      for (final p in pages) {
+        final onPage = [for (var i = 0; i < p.blocks.length; i++) _block(p, i)];
+        blocks.addAll(onPage);
+        _setContent(p, onPage);
+      }
       final chunk = TextChunk(
-        schemaVersion: '1.0',
+        schemaVersion: mapSchemaVersion,
         documentId: input.documentId,
         chunk: _nextChunk,
         firstPage: first,
         lastPage: last,
-        blocks: [
-          for (final p in pages)
-            for (var i = 0; i < p.blocks.length; i++) _block(p, i),
-        ],
+        blocks: blocks,
       );
       if (options.validateOutput) sentChunks.add(chunk);
       await sink.addChunk(chunk);
       _nextChunk++;
     }
   }
+
+  /// The page's content, now that its roles are final (ST-07 plan 4.2), and
+  /// the readable words and characters.
+  void _setContent(PendingPage<T> p, List<Block> onPage) {
+    var text = false;
+    for (final b in onPage) {
+      if (!isReadableRole(b.role)) continue;
+      text = true;
+      readableWords += b.text.split(' ').length;
+      readableChars += b.text.length;
+    }
+    final old = pageInfos[p.n - 1];
+    pageInfos[p.n - 1] = PageInfo(
+      n: old.n,
+      label: old.label,
+      hasText: old.hasText,
+      blockCount: old.blockCount,
+      content: text
+          ? PageContent.text
+          : (p.pictures ? PageContent.pictureOnly : PageContent.blank),
+    );
+  }
+
+  /// The report for a finished extraction: [pictures] found (DOCX: all;
+  /// PDF: on pages without readable text; TXT: none).
+  ExtractionReport report({
+    required int unmappedChars,
+    required Duration elapsed,
+    int pictures = 0,
+  }) => ExtractionReport(
+    unmappedChars: unmappedChars,
+    pagesWithoutText: pageInfos.where((p) => !p.hasText).length,
+    readableWords: readableWords,
+    readableChars: readableChars,
+    pictures: pictures,
+    elapsed: elapsed,
+  );
 
   Block _block(PendingPage<T> p, int i) {
     final id = 'p${p.n}-b${i + 1}';

@@ -15,3 +15,4 @@ export 'src/text/language.dart';
 export 'src/text/normalize.dart';
 export 'src/text/numbering.dart';
 export 'src/text/sentences.dart';
+export 'src/verdict.dart';

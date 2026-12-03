@@ -429,12 +429,12 @@ void main() {
       final (r, _) = await extractDocx(buildDocx(''));
       expect(r.manifest.totals.pages, 1);
       expect(r.manifest.pages.single.hasText, isFalse);
-      expect(r.report.likelyScanned, isFalse);
+      expect(r.verdict.kind, VerdictKind.empty);
     });
 
-    test('images only: likelyScanned', () async {
+    test('images only: scanned', () async {
       final (r, _) = await extractDocx(buildDocx(para(image) + para(image)));
-      expect(r.report.likelyScanned, isTrue);
+      expect(r.verdict.kind, VerdictKind.scanned);
       expect(r.counts.images, 2);
     });
 

@@ -49,7 +49,7 @@ class _DocResult {
   int pages = 0;
   int ms = 0;
   int unmapped = 0;
-  bool likelyScanned = false;
+  String verdict = '';
   int continuesCount = 0;
   int falseContinues = 0;
   int breaksChecked = 0;
@@ -114,7 +114,7 @@ Future<_DocResult> _runOne(File f, String truthDir) async {
       ..ms = sw.elapsedMilliseconds
       ..pages = result.manifest.pageCount
       ..unmapped = result.report.unmappedChars
-      ..likelyScanned = result.report.likelyScanned;
+      ..verdict = result.verdict.kind.name;
     final blocks = [for (final c in sink.chunks) ...c.blocks];
     r.continuesCount = blocks.where((b) => b.continues).length;
     final expectedCleanup = readExpectedCleanup(
@@ -236,7 +236,7 @@ String _render(String title, List<_DocResult> docs) {
     ..writeln('## Per document')
     ..writeln()
     ..writeln(
-      '| File | Category | Script | Pages | ms | Unmapped | Scanned | '
+      '| File | Category | Script | Pages | ms | Unmapped | Verdict | '
       'Checked pages | Completeness | Correct page | Order | Labels | '
       'continues (false/checked) | Result |',
     )
@@ -250,7 +250,7 @@ String _render(String title, List<_DocResult> docs) {
         s.isEmpty ? '-' : '${s.where(ok).length}/${s.length}';
     b.writeln(
       '| ${d.file} | ${d.category} | ${d.script} | ${d.pages} | ${d.ms} | '
-      '${d.unmapped} | ${d.likelyScanned ? 'yes' : 'no'} | ${s.length} | '
+      '${d.unmapped} | ${d.verdict} | ${s.length} | '
       '$comp | ${count((x) => x.pageOk)} | ${count((x) => x.orderOk)} | '
       '${count((x) => x.labelOk)} | '
       '${d.continuesCount} (${d.falseContinues}/${d.breaksChecked}) | '

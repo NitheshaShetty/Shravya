@@ -124,7 +124,7 @@ class TxtExtractor implements Extractor {
 
       final n = run.pageCount;
       final manifest = Manifest(
-        schemaVersion: '1.0',
+        schemaVersion: mapSchemaVersion,
         documentId: input.documentId,
         fingerprint: fingerprint,
         source: SourceInfo(
@@ -167,12 +167,7 @@ class TxtExtractor implements Extractor {
       await sink.complete(manifest);
       return TxtExtractionResult(
         manifest,
-        ExtractionReport(
-          unmappedChars: paginator.unmapped,
-          pagesWithoutText: run.pageInfos.where((p) => !p.hasText).length,
-          likelyScanned: false,
-          elapsed: sw.elapsed,
-        ),
+        run.report(unmappedChars: paginator.unmapped, elapsed: sw.elapsed),
         encoding: probe.encoding,
         hadBom: probe.bomLength > 0,
         mode: probe.mode,

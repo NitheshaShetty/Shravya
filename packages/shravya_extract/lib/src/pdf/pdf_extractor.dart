@@ -192,7 +192,7 @@ class PdfExtractor implements Extractor {
       await run.flush(end: true);
 
       final manifest = Manifest(
-        schemaVersion: '1.0',
+        schemaVersion: mapSchemaVersion,
         documentId: input.documentId,
         fingerprint: fingerprint,
         source: SourceInfo(
@@ -233,15 +233,9 @@ class PdfExtractor implements Extractor {
       }
 
       await sink.complete(manifest);
-      final withoutText = run.pageInfos.where((p) => !p.hasText).length;
       return PdfExtractionResult(
         manifest,
-        ExtractionReport(
-          unmappedChars: unmapped,
-          pagesWithoutText: withoutText,
-          likelyScanned: withoutText >= 0.8 * n,
-          elapsed: sw.elapsed,
-        ),
+        run.report(unmappedChars: unmapped, elapsed: sw.elapsed),
         styles,
         sectionSource: run.sections.isEmpty ? SectionSource.none : marks.source,
         sectionsFailed: marks.failed,

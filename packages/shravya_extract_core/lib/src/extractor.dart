@@ -2,6 +2,7 @@ import 'package:meta/meta.dart';
 import 'package:shravya_contracts/shravya_contracts.dart';
 
 import 'cancel.dart';
+import 'verdict.dart';
 
 /// Turns a document file into an ST-01 document map (spec 4.7).
 ///
@@ -97,8 +98,10 @@ class ExtractionReport {
   const ExtractionReport({
     required this.unmappedChars,
     required this.pagesWithoutText,
-    required this.likelyScanned,
     required this.elapsed,
+    this.readableWords = 0,
+    this.readableChars = 0,
+    this.pictures = 0,
   });
 
   /// Characters dropped because they had no Unicode mapping (spec 4.3).
@@ -107,8 +110,14 @@ class ExtractionReport {
   /// Pages with `hasText: false`.
   final int pagesWithoutText;
 
-  /// At least 80% of pages have no text (spec 7). ST-07 tells the user.
-  final bool likelyScanned;
+  /// Words and characters of readable text: blocks with role body or
+  /// reference (ST-07 spec 3).
+  final int readableWords;
+  final int readableChars;
+
+  /// Pictures found (DOCX: all; PDF: on pages without readable text; TXT:
+  /// none). See [assess] for how this and the page content give a verdict.
+  final int pictures;
 
   /// Wall-clock time for the whole extraction.
   final Duration elapsed;
@@ -120,6 +129,9 @@ class ExtractionResult {
   const ExtractionResult(this.manifest, this.report);
   final Manifest manifest;
   final ExtractionReport report;
+
+  /// Readable, empty, scanned or unreadable text (ST-07 spec 4.1).
+  ExtractionVerdict get verdict => assess(manifest, report);
 }
 
 /// Error codes (ST-02, ST-03 and ST-04 spec 7). ST-07 turns them into messages
