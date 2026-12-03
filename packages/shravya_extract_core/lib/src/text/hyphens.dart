@@ -67,26 +67,28 @@ String _pdfiumHyphen(String s) => s.replaceAll('\u0002', '-');
 /// Joins a block's lines (ST-06 plan 4.3): with a space, except at a
 /// line-end hyphen, where "docu-" + "ment" gives "document" and "non-" +
 /// "English" gives "non-English".
+///
+/// Only the last part is looked at for each line, so a long block costs
+/// time in line with its length (F2).
 String joinLines(List<String> raw) {
-  if (raw.isEmpty) return '';
-  final lines = [for (final l in raw) _pdfiumHyphen(l)];
-  final out = StringBuffer(lines.first.trimRight());
-  for (var i = 1; i < lines.length; i++) {
-    if (lines[i].trim().isEmpty) continue;
-    final so = out.toString();
-    final join = _hyphenJoin(so, lines[i]);
+  final parts = <String>[];
+  for (final r in raw) {
+    final line = _pdfiumHyphen(r).trim();
+    if (line.isEmpty) continue;
+    if (parts.isEmpty) {
+      parts.add(line);
+      continue;
+    }
+    final last = parts.last;
+    final join = _hyphenJoin(last, line);
     if (join == null) {
-      out.write(' ');
-      out.write(lines[i].trimLeft());
+      parts.add(line);
     } else {
-      final kept = join.dropHyphen ? so.substring(0, so.length - 1) : so;
-      out
-        ..clear()
-        ..write(kept)
-        ..write(lines[i].trimLeft());
+      final kept = join.dropHyphen ? last.substring(0, last.length - 1) : last;
+      parts.last = '$kept$line';
     }
   }
-  return out.toString();
+  return parts.join(' ');
 }
 
 /// A word split by a hyphen over a page break (ST-06 plan 4.3): the last

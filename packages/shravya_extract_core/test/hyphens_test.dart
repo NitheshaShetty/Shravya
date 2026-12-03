@@ -56,6 +56,8 @@ void main() {
       ['plain line', 'next line']: 'plain line next line',
       ['ends with-', '']: 'ends with-',
       ['one']: 'one',
+      ['A long docu- ', '  ment here. ']: 'A long document here.',
+      ['', 'first line', '  ', 'second']: 'first line second',
     };
     for (final MapEntry(key: lines, value: want) in cases.entries) {
       test('$lines', () => expect(joinLines(lines), want));
@@ -69,6 +71,13 @@ void main() {
         'we wrote the agreement',
         'was signed.',
       ));
+    });
+
+    test('a 5,000-line block takes well under a second', () {
+      final lines = [for (var i = 0; i < 5000; i++) 'line $i with some words'];
+      final sw = Stopwatch()..start();
+      expect(joinLines(lines), startsWith('line 0 with some words line 1'));
+      expect(sw.elapsedMilliseconds, lessThan(1000));
     });
 
     test('Hindi lines join with a space', () {
