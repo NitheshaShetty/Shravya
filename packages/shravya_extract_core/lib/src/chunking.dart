@@ -13,12 +13,21 @@ class PendingBlock<T> {
     this.continues = false,
     this.extra,
     this.startsSection,
+    this.role = BlockRole.body,
   });
 
   /// Settable: a PDF block found to start a section becomes a `heading`
   /// before it is sent (ST-05 plan 4.3, 4.4).
   BlockKind kind;
-  final String text;
+
+  /// Settable: a word split over a page break moves to the page where it
+  /// starts (ST-06 plan 4.3). Only the page not yet added may lose a block.
+  String text;
+
+  /// Header, footer, page number or reference (ST-06). Every role but
+  /// `body` is left out of speech by default; the text stays in the map.
+  /// Can be set up to the moment the block's chunk is sent.
+  BlockRole role;
 
   /// Set when this block starts a section (ST-05 plan 4.1). Can be set up to
   /// the moment the block's chunk is sent.
@@ -136,13 +145,22 @@ class ChunkAssembler<T> {
     final id = 'p${p.n}-b${i + 1}';
     final b = p.blocks[i];
     onBlock?.call(id, b.extra);
+    // A flagged block (header, footer…) never starts a section (ST-06 4.1).
+    final mark = b.role == BlockRole.body ? b.startsSection : null;
+    final section = _sections.onBlock(id, p.n, mark);
+    // Body text inside a references section, after its heading, is
+    // `reference` (ST-06 spec 4.5).
+    final role =
+        b.role == BlockRole.body && mark == null && _sections.inReferences
+        ? BlockRole.reference
+        : b.role;
     return Block(
       id: id,
       kind: b.kind,
       text: b.text,
       page: p.n,
-      section: _sections.onBlock(id, p.n, b.startsSection),
-      role: BlockRole.body,
+      section: section,
+      role: role,
       continues: b.continues,
     );
   }

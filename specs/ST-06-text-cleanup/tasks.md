@@ -16,10 +16,12 @@ Package shorthand: `core/`, `pdf/` (`packages/shravya_extract`), `docx/`, `txt/`
 
 ## A. Shared: roles and references (plan 4.1)
 
-- [ ] **A1. `PendingBlock.role`** (settable, default `body`), written into the block by `ChunkAssembler`. A block whose role is not `body` starts no section, even if marked.
+- [x] **A1. `PendingBlock.role`** (settable, default `body`), written into the block by `ChunkAssembler`. A block whose role is not `body` starts no section, even if marked.
   - **Check:** core tests: a flagged block keeps its text and role in the chunk; a flagged block with a section mark opens no section. Existing core, DOCX and TXT tests pass.
-- [ ] **A2. References.** `SectionTracker` says when a references section (References, Bibliography, Works Cited, Literature Cited; any case; numbering ignored) is open; `ChunkAssembler` gives the body blocks after its heading `role: reference`, up to the next section at the same or a higher level.
+  - **Done 2026-12-03:** `PendingBlock.role` (and `text` made settable, for hyphens across pages); `ChunkAssembler` ignores a section mark on a flagged block.
+- [x] **A2. References.** `SectionTracker` says when a references section (References, Bibliography, Works Cited, Literature Cited; any case; numbering ignored) is open; `ChunkAssembler` gives the body blocks after its heading `role: reference`, up to the next section at the same or a higher level.
   - **Check:** core tests: a references section between two others; "7 References"; a sub-section inside references; the heading stays `body`. DOCX builder fixture with a References heading. DOCX version 0.3.0.
+  - **Done 2026-12-03:** `SectionTracker.inReferences` and `isReferencesTitle`; DOCX test with a References heading; DOCX 0.3.0. Core 114, DOCX 127, TXT 71 tests pass.
 
 ## B. Shared: text helpers (plan 4.2, 4.3)
 

@@ -174,6 +174,24 @@ void main() {
         expect(start.kind, BlockKind.heading);
       });
 
+      test('ST-06: a References section marks its text as reference', () async {
+        final (_, sink) = await extractDocx(
+          buildDocx(
+            p('Results', style: 'Heading1') +
+                p('Our results.') +
+                p('References', style: 'Heading1') +
+                p('Smith, J. 2020. A paper.') +
+                p('Appendix', style: 'Heading1') +
+                p('More text.'),
+          ),
+        );
+        final role = {for (final b in blocks(sink)) b.text: b.role};
+        expect(role['Our results.'], BlockRole.body);
+        expect(role['References'], BlockRole.body);
+        expect(role['Smith, J. 2020. A paper.'], BlockRole.reference);
+        expect(role['More text.'], BlockRole.body);
+      });
+
       test('Heading 1 then Heading 3 gives level 2', () async {
         final (r, _) = await extractDocx(
           buildDocx(

@@ -81,7 +81,23 @@ class SectionTracker {
     }
     return _open.isEmpty ? null : _open.last.id;
   }
+
+  /// A references section is open: the deepest open section or one of its
+  /// parents is titled References, Bibliography, Works Cited or Literature
+  /// Cited (ST-06 spec 4.5).
+  bool get inReferences => _open.any((s) => isReferencesTitle(s.title));
 }
+
+final _referencesTitle = RegExp(
+  r'^(references|bibliography|works cited|literature cited)$',
+  caseSensitive: false,
+);
+
+/// A references heading, with any section numbering ("7 References",
+/// "Appendix: Bibliography" is not one).
+bool isReferencesTitle(String title) => _referencesTitle.hasMatch(
+  title.trim().replaceFirst(RegExp(r'^[\dIVXivx.)\s]+(?=[A-Za-z])'), ''),
+);
 
 /// [title] with whitespace collapsed, cut at [maxSectionTitle] characters on
 /// a word boundary, ending with "…" when cut.

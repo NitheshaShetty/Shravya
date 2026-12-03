@@ -17,7 +17,7 @@ import 'styles.dart';
 /// Name and version recorded in every manifest (spec 4.5). Bump the version
 /// whenever extraction output changes, so stored maps can be regenerated.
 const docxExtractorName = 'shravya-docx';
-const docxExtractorVersion = '0.2.0';
+const docxExtractorVersion = '0.3.0';
 
 /// Word's marks are checked against Word's saved page count only up to this
 /// many saved pages: the check lays the file out twice, and longer files

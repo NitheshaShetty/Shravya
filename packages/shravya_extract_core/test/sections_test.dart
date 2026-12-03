@@ -104,6 +104,120 @@ void main() {
     });
   });
 
+  group('ST-06 A1, A2: roles through ChunkAssembler', () {
+    /// One page per block; [marks] gives each block's section mark.
+    Future<List<Block>> send(
+      List<(String, SectionStart?, BlockRole)> blocks,
+    ) async {
+      final sink = RecordingSink();
+      final run = ChunkAssembler<void>(
+        input: const ExtractionInput(
+          path: 'x',
+          fileName: 'x.pdf',
+          documentId: '3a7b9c1d-2e4f-4a6b-8c0d-1e2f3a4b5c6d',
+        ),
+        options: const ExtractionOptions(),
+        sink: sink,
+      );
+      run.addPage(
+        blocks: [
+          for (final (text, mark, role) in blocks)
+            PendingBlock(
+              mark == null ? BlockKind.paragraph : BlockKind.heading,
+              text,
+              startsSection: mark,
+              role: role,
+            ),
+        ],
+      );
+      await run.flush(end: true);
+      return [for (final c in sink.chunks) ...c.blocks];
+    }
+
+    test('A1: a flagged block keeps its text and role, and starts no '
+        'section even when marked', () async {
+      final b = await send([
+        (
+          'Annual Report 2024',
+          const SectionStart('Annual Report 2024', 1),
+          BlockRole.header,
+        ),
+        ('Body text.', null, BlockRole.body),
+        ('12', null, BlockRole.pageNumber),
+      ]);
+      expect(
+        [for (final x in b) (x.text, x.role, x.section)],
+        [
+          ('Annual Report 2024', BlockRole.header, null),
+          ('Body text.', BlockRole.body, null),
+          ('12', BlockRole.pageNumber, null),
+        ],
+      );
+    });
+
+    test(
+      'A2: a references section marks its body blocks, not its heading',
+      () async {
+        final b = await send([
+          (
+            '6 Conclusion',
+            const SectionStart('6 Conclusion', 1),
+            BlockRole.body,
+          ),
+          ('We conclude.', null, BlockRole.body),
+          (
+            '7 References',
+            const SectionStart('7 References', 1),
+            BlockRole.body,
+          ),
+          ('Smith, J. 2020. A paper.', null, BlockRole.body),
+          (
+            'Sub part',
+            const SectionStart('Further reading', 2),
+            BlockRole.body,
+          ),
+          ('Jones, K. 2021. Another.', null, BlockRole.body),
+          ('A Appendix', const SectionStart('A Appendix', 1), BlockRole.body),
+          ('Appendix text.', null, BlockRole.body),
+        ]);
+        expect(
+          [for (final x in b) x.role],
+          [
+            BlockRole.body,
+            BlockRole.body,
+            BlockRole.body, // the heading itself
+            BlockRole.reference,
+            BlockRole.body, // a sub-section heading stays body
+            BlockRole.reference, // still inside References
+            BlockRole.body,
+            BlockRole.body,
+          ],
+        );
+      },
+    );
+
+    test('A2: references titles', () {
+      for (final t in [
+        'References',
+        'REFERENCES',
+        '7 References',
+        'Bibliography',
+        'Works Cited',
+        'Literature cited',
+        'IV. References',
+      ]) {
+        expect(isReferencesTitle(t), isTrue, reason: t);
+      }
+      for (final t in [
+        'References and notes on method',
+        'Referencing',
+        'Introduction',
+      ]) {
+        expect(isReferencesTitle(t), isFalse, reason: t);
+      }
+    });
+  });
+
   group('A3: sectionNumbering', () {
     const cases = <String, int?>{
       '2 Related Work': 1,
