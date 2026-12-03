@@ -4,7 +4,7 @@
 |---|---|
 | **Spec** | [spec.md](spec.md) (approved 2026-12-03) |
 | **Plan** | [plan.md](plan.md) (approved 2026-12-03) |
-| **Status** | Tasks: approved 2026-12-03, in progress |
+| **Status** | Done, 2026-12-03. See [verification](verification.md) |
 
 Work top to bottom. Each task ends with a **Check** that must pass before
 ticking it. Commit after each group with the message prefix `ST-07:`.
@@ -112,7 +112,10 @@ run only in CI (no C++ tools on this PC).
 
 - [x] **H1. READMEs:** contracts (content field, 1.1), core (verdict, messages, file type, test kit), PDF, DOCX, TXT.
   - **Done 2026-12-03:** `contracts/README.md` already had the 1.1 content row (task A). Core: page content, verdict, messages, `sniffFormat`, `docx.legacyDoc`, the test kit. PDF: picture rule, verdict, damaged pages, owner passwords, `pdf-linux.yml`. DOCX: `docx.legacyDoc`, verdict replaces `likelyScanned`, fuzz. TXT: cut-off UTF-8, empty files, fuzz. Format and `analyze --fatal-infos` pass on every tracked file.
-- [ ] **H2. Full CI run.** All green, including Windows and macOS (after asking, for the minutes).
-- [ ] **H3. Verify against spec section 8**, criteria 1 to 9, in `verification.md`.
+- [x] **H2. Full CI run.** All green, including Windows and macOS (after asking, for the minutes).
+  - **Done 2026-12-03:** run 47080111233, every job green (macOS 1 min 3 s), `compare` passed.
+- [x] **H3. Verify against spec section 8**, criteria 1 to 9, in `verification.md`.
   - **2026-12-03, written:** criteria 1 to 8 PASS. Criterion 9 (Linux and macOS text identical) waits for the full CI run (H2); tick this after it.
-- [ ] **H4. Close out.** ST-07 **Done** in `docs/story.md`, the spec, plan and tasks headers, and `CLAUDE.md`. Issue #7: comment (ST-09 still uses it); issue changes need asking. Push (after asking).
+  - **Done 2026-12-03:** criterion 9 PASS (run 47080111233). All 9 criteria met.
+- [x] **H4. Close out.** ST-07 **Done** in `docs/story.md`, the spec, plan and tasks headers, and `CLAUDE.md`. Issue #7: comment (ST-09 still uses it); issue changes need asking. Push (after asking).
+  - **Done 2026-12-03:** ST-07 marked Done in `docs/story.md`, the spec, plan and tasks headers, and `CLAUDE.md`. Issue #7 comment and push after asking.

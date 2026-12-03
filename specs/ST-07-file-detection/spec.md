@@ -6,7 +6,7 @@
 | **PRD** | 8.2 ("Detect corrupted files", "Provide understandable errors"), 8.3 ("Detect empty documents", "Detect documents containing primarily images", "Detect unsupported formatting"), 8.7.1 (edge case: image-only page) |
 | **Depends on** | [ST-01](../ST-01-document-map-contract/spec.md) (the document map), [ST-02](../ST-02-pdf-extraction/spec.md), [ST-03](../ST-03-docx-extraction/spec.md), [ST-04](../ST-04-txt-extraction/spec.md), [ST-06](../ST-06-text-cleanup/spec.md) (roles). All Done. |
 | **Used by** | ST-09 (import screen shows the messages), ST-10 (preview), ST-11 and ST-13 (skip pages with no readable text) |
-| **Status** | Spec: approved 2026-12-03 |
+| **Status** | Done, 2026-12-03. See [verification](verification.md) |
 | **Next** | plan.md, after approval |
 
 ## 1. Why

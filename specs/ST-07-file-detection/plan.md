@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Spec** | [spec.md](spec.md), approved 2026-12-03 |
-| **Status** | Plan: approved 2026-12-03 |
+| **Status** | Done, 2026-12-03. See [verification](verification.md) |
 | **Next** | tasks.md, after approval |
 
 ## 1. Approach in one paragraph
