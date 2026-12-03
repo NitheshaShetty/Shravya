@@ -1,0 +1,88 @@
+# ST-07 · Empty, image-only and corrupted files: Tasks
+
+| | |
+|---|---|
+| **Spec** | [spec.md](spec.md) (approved 2026-12-03) |
+| **Plan** | [plan.md](plan.md) (approved 2026-12-03) |
+| **Status** | Tasks: draft, for your approval |
+
+Work top to bottom. Each task ends with a **Check** that must pass before
+ticking it. Commit after each group with the message prefix `ST-07:`.
+
+**Pushing:**
+- Document-only pushes are allowed (you approved, 2026-12-03); they use no CI
+  minutes.
+- Pushes that change code start CI, so **I ask first**, and batch them while
+  the Actions minutes are low.
+
+Package shorthand: `contracts/`, `core/`, `pdf/` (`packages/shravya_extract`),
+`docx/`, `txt/`.
+
+**(you)** marks steps that need you: a phone, or a judgement call. PDF tests
+run only in CI (no C++ tools on this PC).
+
+---
+
+## A. Contract 1.1 (plan 4.1)
+
+- [ ] **A1. Page `content` field** (`text`, `pictureOnly`, `blank`; optional) in the schema, `PageInfo` and the generated code; `schemaVersion` 1.1 accepted (any 1.x); new semantic rule (`content: text` needs a block on the page). Contracts 0.2.0.
+  - **Check:** contracts tests pass; every 1.0 example still valid; a new invalid example (`text` with no blocks) fails with a clear message; a 1.1 example with all three values passes.
+- [ ] **A2. ST-01 docs:** the field and a changelog line in the ST-01 spec and `contracts/README.md`.
+  - **Check:** read through; examples updated.
+
+## B. Core: page content, report, verdict (plan 4.2, 4.4)
+
+- [ ] **B1. `PendingPage.pictures`**; `ChunkAssembler` sets each page's `content` when its chunk is sent, and counts readable words (body and reference) and text characters. Maps say `schemaVersion: "1.1"`.
+  - **Check:** core tests: a page of only a page number with pictures is `pictureOnly`, without pictures `blank`; a references-only page is `text`; content is right across chunk edges. Existing core, DOCX and TXT tests pass.
+- [ ] **B2. `ExtractionReport`:** `readableWords`, `textChars`, `verdict`; `likelyScanned` removed (users updated).
+  - **Check:** core, DOCX, TXT tests and the bench compile and pass.
+- [ ] **B3. `assess()`** with the spec's rules and the pages-without-text lists.
+  - **Check:** a table test of every rule and every edge case in spec 5 that the core can express (empty, blank only, 80% picture pages, 79%, DOCX 19 and 20 words, 20% and 21% unmapped, references only).
+
+## C. Core: messages and file type (plan 4.5, 4.6)
+
+- [ ] **C1. `messages.dart`:** `UserMessage` (key, title, what, todo); `messageFor(code)`, `messageForVerdict(...)`; `ExtractionErrors.all`; new code `docx.legacyDoc`.
+  - **Check:** every code in `ExtractionErrors.all` and every verdict has a message; no message uses PDFium, ZIP, XML, encoding, isolate or parse; `extract.cancelled` has none.
+- [ ] **C2. (you) Wording review.** I send you the full message list; you change or approve it.
+  - **Check:** your approval.
+- [ ] **C3. `sniffFormat()`:** pdf, docx, zipOther, ole, image, text; and the mapping from result to format.
+  - **Check:** core tests with real bytes from repo files: a PDF named `.docx`, a DOCX named `.pdf`, a `.doc` header, a PNG and a JPEG, a ZIP of other files, junk before `%PDF-`, an empty file (text).
+
+## D. Formats: pictures and codes (plan 4.3, 4.6, 4.8)
+
+- [ ] **D1. DOCX:** pictures per estimated page; `.doc` gives `docx.legacyDoc`. DOCX 0.4.0.
+  - **Check:** builder fixtures: a picture-only page among text pages, a picture-only document (`scanned`), an empty document (`empty`); the `.doc` test now expects `docx.legacyDoc`. Run on the PC.
+- [ ] **D2. TXT:** verdict and page content through the shared code; empty and blank-only files. TXT 0.4.0.
+  - **Check:** TXT tests on the PC: empty file and spaces-only file give `empty`, with all pages `blank`.
+- [ ] **D3. PDF:** picture check on pages without body blocks (image objects, also one level inside forms; more than 20 paths). Text characters counted. Fixtures: blank page, picture-only page, text PDF with picture pages, picture pages with page numbers, an owner-password PDF and an open-password PDF (qpdf). PDF 0.11.0.
+  - **Check:** in CI (push, after asking): the fixture tests; the owner-password PDF reads; the open-password PDF gives `pdf.encrypted`.
+
+## E. Broken files and fuzz (plan 4.7)
+
+- [ ] **E1. Shared generator** in `core/lib/src/testing/`: zero bytes, random bytes, cut at 10/50/90%, bytes changed in the middle, wrong-type swaps; DOCX-only cases (a ZIP that isn't Word, no main part, broken XML).
+  - **Check:** core tests of the generator itself (sizes, seeds give the same files).
+- [ ] **E2. Broken-file tests** in DOCX, TXT and PDF, with the spec 4.4 table as the expected outcomes.
+  - **Check:** DOCX and TXT on the PC; PDF in CI. 100% as expected, each within 10 s.
+- [ ] **E3. Fuzz runner** (`fuzz` tag): 200 damaged copies per format from 3 files each, through `IsolateExtractor` with a 10-second limit; failures print seed and copy number.
+  - **Check:** DOCX and TXT fuzz pass on the PC. Any `extract.internal`, hang or crash found is fixed, or written down for G2.
+- [ ] **E4. PDF fuzz in CI:** a manual-start workflow (or a step in `extract.yml` behind the `fuzz` tag), run once.
+  - **Check:** after asking (CI minutes): 100% end in success or a known code.
+
+## F. Corpus and performance
+
+- [ ] **F1. Verdict column** in the PDF, DOCX and TXT corpus reports, gated: every file `readable`, except the scanned NASA index (`scanned`).
+  - **Check:** DOCX and TXT reports on the PC; PDF in CI.
+- [ ] **F2. Performance.** DOCX and TXT on the PC (compiled, median of 7) against ST-06's version; PDF with `pdf-timing.yml`. **(you)** A Nord run if anything is over 5%.
+  - **Check:** numbers in `spec6-comparison.md`.
+
+## G. Comparison and decision
+
+- [ ] **G1. Compare against spec 6** in `spec6-comparison.md`.
+- [ ] **G2. Decision. (you)** If everything is met, ST-07 is done. If not: fix, accept, or change the approach.
+
+## H. Close-out
+
+- [ ] **H1. READMEs:** contracts (content field, 1.1), core (verdict, messages, file type, test kit), PDF, DOCX, TXT.
+- [ ] **H2. Full CI run.** All green, including Windows and macOS (after asking, for the minutes).
+- [ ] **H3. Verify against spec section 8**, criteria 1 to 9, in `verification.md`.
+- [ ] **H4. Close out.** ST-07 **Done** in `docs/story.md`, the spec, plan and tasks headers, and `CLAUDE.md`. Issue #7: comment (ST-09 still uses it); issue changes need asking. Push (after asking).
