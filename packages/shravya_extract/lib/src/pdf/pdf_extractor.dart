@@ -107,7 +107,7 @@ class PdfExtractor implements Extractor {
         OutlineMarker(reader.outline(), n),
         options.chunkPages,
       );
-      final roles = _Roles(options.chunkPages);
+      final roles = _Roles(options.chunkPages, marks);
       List<StyledBlock>? prevFacts;
       for (var i = 0; i < n; i++) {
         await cancel?.checkpoint();
@@ -344,11 +344,14 @@ class _SectionMarks {
 /// Headers, footers and page numbers (ST-06 plan 4.2). Holds the pages of
 /// the chunk being built; when the first page of the next chunk comes (or
 /// at the end), classifies them together, while they are still pending.
-/// A block ST-05 marked as a section heading always stays body.
+/// A block ST-05 marked as a section heading stays body, except a detected
+/// heading that is a repeating footer or page number (slide footers, F1):
+/// then the footer wins and the mark is dropped.
 class _Roles {
-  _Roles(this.chunkPages);
+  _Roles(this.chunkPages, this.marks);
 
   final int chunkPages;
+  final _SectionMarks marks;
   final MarginClassifier _classifier = MarginClassifier();
   final List<(int, List<PendingBlock<BlockStyle>>, List<StyledBlock>)> _held =
       [];
@@ -374,8 +377,15 @@ class _Roles {
     for (var p = 0; p < _held.length; p++) {
       final blocks = _held[p].$2;
       for (var j = 0; j < blocks.length && j < roles[p].length; j++) {
-        if (blocks[j].startsSection != null) continue;
-        blocks[j].role = roles[p][j];
+        final role = roles[p][j];
+        final b = blocks[j];
+        if (b.startsSection != null) {
+          final foot = role == BlockRole.footer || role == BlockRole.pageNumber;
+          if (!foot || marks.source != SectionSource.detected) continue;
+          b.startsSection = null;
+          b.kind = BlockKind.paragraph;
+        }
+        b.role = role;
       }
     }
     _held.clear();

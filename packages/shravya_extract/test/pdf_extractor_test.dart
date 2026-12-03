@@ -252,6 +252,20 @@ void main() {
       },
     );
 
+    test('a bold repeating footer is a footer, not a section', () async {
+      final (r, sink) = await run(await fx.boldFooter(12));
+      final b = blocks(sink);
+      final foot = b.where((x) => x.text == 'Glenn Research Center').toList();
+      expect(foot, hasLength(12));
+      for (final x in foot) {
+        expect(x.role, BlockRole.footer, reason: 'page ${x.page}');
+        expect(x.kind, isNot(BlockKind.heading), reason: 'page ${x.page}');
+      }
+      final titles = r.manifest.sections.map((s) => s.title).toList();
+      expect(titles, isNot(contains('Glenn Research Center')));
+      expect(titles, containsAll(['Part 1 Findings', 'Part 2 Findings']));
+    });
+
     test('a word split by a line-end hyphen is joined', () async {
       final (_, sink) = await run(await fx.runningHeaderFooter(5));
       final b = blocks(sink);

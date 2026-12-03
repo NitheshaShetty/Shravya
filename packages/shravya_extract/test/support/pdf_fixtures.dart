@@ -314,6 +314,39 @@ class PdfFixtures {
     return _save('running-$pages.pdf', await doc.save());
   }
 
+  /// ST-06 F1: [pages] slide-like pages without an outline. A bold 16-point
+  /// footer "Glenn Research Center" sits at about 89% of the page height
+  /// (inside the 12% cleanup band, outside detection's 8% band), and a bold
+  /// heading "Part n Findings" starts every 5 pages.
+  Future<String> boldFooter(int pages) async {
+    final doc = pw.Document();
+    for (var i = 1; i <= pages; i++) {
+      doc.addPage(
+        pw.Page(
+          margin: const pw.EdgeInsets.all(24),
+          build: (_) => pw.Column(
+            crossAxisAlignment: pw.CrossAxisAlignment.start,
+            children: [
+              pw.SizedBox(height: 60),
+              if (i % 5 == 1) _heading('Part ${(i ~/ 5) + 1} Findings'),
+              _bodyText('Slide $i text.'),
+              pw.Spacer(),
+              pw.Text(
+                'Glenn Research Center',
+                style: pw.TextStyle(
+                  fontSize: 16,
+                  fontWeight: pw.FontWeight.bold,
+                ),
+              ),
+              pw.SizedBox(height: 50),
+            ],
+          ),
+        ),
+      );
+    }
+    return _save('bold-footer-$pages.pdf', await doc.save());
+  }
+
   Future<String> notAPdf() =>
       _save('not-a-pdf.pdf', 'hello, not a pdf'.codeUnits);
 
