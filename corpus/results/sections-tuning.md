@@ -33,3 +33,31 @@ The DOCX and TXT expected lists also needed fixing while checking them
 (a "TOC Heading" is not a section; headings inside tables and text boxes are
 not sections), and title matching became stricter (short titles must be
 equal). Results after these changes: next CI run.
+
+## 2026-12-03: second and third CI runs
+
+Hand lists for the 5 ACL papers written from poppler's text (133 sections,
+then 135: "Broader Impact" and "Limitation" were missed at first).
+
+Seen (CI run 47014539005):
+- **Outlines:** 97.4% found. NASA was a matching fault (a BEL character in
+  qpdf's titles), now 100%. IRS Publication 334: all 118 titles are found,
+  but on some pages the reading order differs from the outline's order (a
+  chapter's "Introduction" read before its chapter heading).
+- **Detection on the papers:** recall 89.5%, precision 54.3%. False headings:
+  bold run-in leads ("Soft-removal function. During training, if to"), the
+  paper title and author lines, table and figure text ("SST QQP QNLI",
+  "Bidirectional Encoder"), and "Abstract" at level 2 or 3.
+
+Changes:
+1. A block whose next block on the page starts in lower case is a
+   paragraph's first line, not a heading; so is a block with a sentence end
+   inside ("Predictors. The CPs").
+2. Front matter: on the first page with headings, headings before the first
+   numbered or named heading are the title and authors, not sections.
+3. A document with 3 or more numbered headings "numbers its headings": an
+   unnumbered heading then must be the size of a numbered one, or a usual
+   named heading (Abstract, References, Acknowledgements, Limitations, Ethics
+   Statement, Broader Impact, Appendix, Conclusion…).
+4. Named headings are level 1.
+5. Scoring: where pages are known, order within one page is not scored.

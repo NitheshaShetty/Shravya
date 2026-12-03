@@ -218,8 +218,23 @@ class HeadingDetector {
             _round(b.fontSize),
     }.toList()..sort((a, b) => b.compareTo(a));
     _ranks = headingSizes.take(3).toList();
+    // Numbered headings set the size of each level. A document with 3 or
+    // more of them "numbers its headings" (tuning, 2026-12-03).
+    var numberedCount = 0;
+    for (final page in pages) {
+      for (final b in page) {
+        final n = sectionNumbering(b.text);
+        if (n == null || !_isHeading(b)) continue;
+        numberedCount++;
+        _numberedLevel.putIfAbsent(_round(b.fontSize), () => n);
+      }
+    }
+    _numbersHeadings = numberedCount >= 3;
     _learned = true;
   }
+
+  /// The document numbers its headings ("1 Introduction", "2.1 Data").
+  bool _numbersHeadings = false;
 
   /// The marks for one page's blocks. Marked blocks should become headings.
   List<SectionStart?> marksFor(
@@ -235,15 +250,53 @@ class HeadingDetector {
         if (n >= 3) _running.add(k);
       }
     }
-    return [
-      for (final b in page)
-        if (_isHeading(b) &&
-            !_running.contains(_marginKey(b.text)) &&
-            !(b.inMargin && _titles.contains(_key(b.text))))
-          _mark(b)
-        else
-          null,
+    final heading = [
+      for (var i = 0; i < page.length; i++)
+        _isHeading(page[i]) &&
+            !_running.contains(_marginKey(page[i].text)) &&
+            !(page[i].inMargin && _titles.contains(_key(page[i].text))) &&
+            !_paragraphStart(page, i) &&
+            _fitsNumbering(page[i]),
     ];
+    // Front matter: on the first page with headings, a numbered or named
+    // heading ("1 Introduction", "Abstract") with headings before it means
+    // those are the title and author lines, not sections (as DOCX Title).
+    if (_titles.isEmpty) {
+      final first = [
+        for (var i = 0; i < page.length; i++)
+          if (heading[i] &&
+              (sectionNumbering(page[i].text) != null ||
+                  _named.hasMatch(page[i].text.trim())))
+            i,
+      ];
+      if (first.isNotEmpty) {
+        for (var i = 0; i < first.first; i++) {
+          heading[i] = false;
+        }
+      }
+    }
+    return [
+      for (var i = 0; i < page.length; i++) heading[i] ? _mark(page[i]) : null,
+    ];
+  }
+
+  /// The first line of a paragraph, not a heading: the next block on the
+  /// page carries on the sentence in lower case ("Soft-removal function.
+  /// During training, if to" / "consider…").
+  static bool _paragraphStart(List<StyledBlock> page, int i) {
+    if (i + 1 >= page.length) return false;
+    final next = page[i + 1].text.trimLeft();
+    return next.isNotEmpty && _lowerStart.hasMatch(next);
+  }
+
+  /// In a document that numbers its headings, an unnumbered heading must be
+  /// the size of a numbered one, or a usual named heading ("Abstract",
+  /// "References"). Table and figure text is set in other sizes.
+  bool _fitsNumbering(StyledBlock b) {
+    if (!_numbersHeadings) return true;
+    final t = b.text.trim();
+    if (sectionNumbering(t) != null || _named.hasMatch(t)) return true;
+    return _numberedLevel.containsKey(_round(b.fontSize));
   }
 
   SectionStart _mark(StyledBlock b) {
@@ -254,8 +307,10 @@ class HeadingDetector {
       _numberedLevel.putIfAbsent(size, () => numbered);
       return SectionStart(b.text, numbered);
     }
-    // An unnumbered heading ("Abstract", "References") takes the level of
-    // the numbered headings in its font size, when there are any.
+    // The usual named headings are top level.
+    if (_named.hasMatch(b.text.trim())) return SectionStart(b.text, 1);
+    // An unnumbered heading takes the level of the numbered headings in its
+    // font size, when there are any.
     return SectionStart(b.text, _numberedLevel[size] ?? _rankLevel(b));
   }
 
@@ -284,6 +339,9 @@ class HeadingDetector {
     if (_contentsLine.hasMatch(t)) return false;
     if (RegExp(r'[,:;]$').hasMatch(t)) return false;
     if (t.endsWith('.') && !_numberDot.hasMatch(t)) return false;
+    // A sentence ends inside: a bold run-in lead and its text
+    // ("Training the Contribution Predictors. The CPs").
+    if (_sentenceInside.hasMatch(t)) return false;
     if (!_wordy(t)) return false;
     if (_bodySize <= 0) return false;
     // Sizes are compared after rounding to half a point, so the same file
@@ -321,6 +379,17 @@ String _marginKey(String text) =>
     _key(text).replaceAll(RegExp(r'[0-9०-९]+'), '#');
 
 final _letter = RegExp(r'\p{L}', unicode: true);
+final _lowerStart = RegExp(r'^\p{Ll}', unicode: true);
+final _sentenceInside = RegExp(r'\p{Ll}{2}[.!?]\s+\p{Lu}', unicode: true);
+
+/// The usual unnumbered top-level headings.
+final _named = RegExp(
+  r'^(Abstract|References|Bibliography|Acknowledge?ments?|Appendix|Appendices|'
+  r'Limitations?|Ethics Statement|Ethical Considerations|Broader Impacts?|'
+  r'Conclusions?|Introduction|Summary|Executive Summary|Preface|Foreword|'
+  r'Glossary)$',
+  caseSensitive: false,
+);
 final _onlyNumber = RegExp(r'^[\divxlcIVXLC.\-–—\s]+$');
 final _caption = RegExp(
   r'^(Figure|Fig\.|Table|Chart|Exhibit|Box|चित्र|तालिका)\s*[\dIVX]',

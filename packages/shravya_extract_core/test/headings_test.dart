@@ -111,6 +111,85 @@ void main() {
       expect([for (final m in marks) m?.level], [1, 2, 1, 2, null]);
     });
 
+    group('tuning rules (2026-12-03)', () {
+      HeadingDetector paper() => HeadingDetector()
+        ..learn([
+          [
+            blk('A Paper Title Here', size: 15, weight: 700),
+            blk('Author One Author Two', size: 12, weight: 700),
+            blk('Abstract', size: 12, weight: 700),
+            body,
+            blk('1 Introduction', size: 12, weight: 700),
+            body,
+            blk('2 Method', size: 12, weight: 700),
+            body,
+            blk('2.1 Data', size: 11, weight: 700),
+            body,
+          ],
+        ]);
+
+      test('front matter before the first numbered or named heading is not '
+          'a section', () {
+        final d = paper();
+        final marks = d.marksFor([
+          blk('A Paper Title Here', size: 15, weight: 700),
+          blk('Author One Author Two', size: 12, weight: 700),
+          blk('Abstract', size: 12, weight: 700),
+          body,
+          blk('1 Introduction', size: 12, weight: 700),
+          body,
+        ], learning: true);
+        expect(titles(marks), [
+          null,
+          null,
+          'Abstract',
+          null,
+          '1 Introduction',
+          null,
+        ]);
+        expect(marks[2]?.level, 1); // named: top level
+      });
+
+      test('a bold first line whose sentence carries on is not a heading', () {
+        final d = paper();
+        final marks = d.marksFor([
+          blk('1 Introduction', size: 12, weight: 700),
+          blk('Input Representations To make BERT', size: 12, weight: 700),
+          blk('handle a variety of tasks, the input is…'),
+        ]);
+        expect(titles(marks), ['1 Introduction', null, null]);
+      });
+
+      test('a run-in lead with its sentence is not a heading', () {
+        final d = paper();
+        final marks = d.marksFor([
+          blk('Soft-removal function. During training', weight: 700),
+          body,
+        ]);
+        expect(marks.first, isNull);
+      });
+
+      test('in a numbered document, other sizes are table and figure text', () {
+        final d = paper();
+        final marks = d.marksFor([
+          blk('2 Method', size: 12, weight: 700),
+          blk('Bidirectional Encoder', size: 14),
+          blk('Model Accuracy', size: 9, weight: 700),
+          blk('Broader Impact', size: 9, weight: 700), // named: allowed
+          blk('Unnumbered Same Size', size: 12, weight: 700),
+          body,
+        ]);
+        expect(titles(marks), [
+          '2 Method',
+          null,
+          null,
+          'Broader Impact',
+          'Unnumbered Same Size',
+          null,
+        ]);
+      });
+    });
+
     test('a numbered heading keeps its own dot: "2." is allowed', () {
       final marks = d.marksFor([blk('2.', size: 16), body]);
       // "2." alone has no letters: not a heading.

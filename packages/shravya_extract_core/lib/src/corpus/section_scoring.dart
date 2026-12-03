@@ -67,6 +67,22 @@ SectionScore scoreSections(
   List<Section> produced,
 ) {
   final score = SectionScore(expected.length, produced.length);
+  // Where pages are known (PDF), order within one page is not scored: a
+  // page's reading order can differ from its outline's (a chapter title
+  // banner read after the text beside it). Both lists are put in page
+  // order, and by title within a page.
+  if (expected.isNotEmpty && expected.every((e) => e.page != null)) {
+    expected = [...expected]
+      ..sort((a, b) {
+        final p = a.page!.compareTo(b.page!);
+        return p != 0 ? p : _key(a.title).compareTo(_key(b.title));
+      });
+    produced = [...produced]
+      ..sort((a, b) {
+        final p = a.startPage.compareTo(b.startPage);
+        return p != 0 ? p : _key(a.title).compareTo(_key(b.title));
+      });
+  }
   // The longest in-order matching (a longest common subsequence), so one
   // repeated title ("Introduction" in every chapter) can't pull the
   // matching out of step.
