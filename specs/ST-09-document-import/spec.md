@@ -7,7 +7,7 @@
 | **Design** | [design/README.md](../../design/README.md): Home (`Main`, `HomeDark`), "Turn a document into audio" card |
 | **Depends on** | [ST-07](../ST-07-file-detection/spec.md) (file type from content, messages), [ST-08](../ST-08-app-shell/spec.md) (app, Home tab, tokens, string file). ST-02 to ST-04 (extractors). |
 | **Used by** | ST-10 (preview of the extracted text), ST-18 (library), ST-20 (processing statuses) |
-| **Status** | Spec approved, 2026-12-03 |
+| **Status** | Spec and plan approved, 2026-12-03 |
 | **Next** | plan.md, after approval |
 
 ## 1. Why
