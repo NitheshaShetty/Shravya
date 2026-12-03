@@ -1,0 +1,78 @@
+// Headers, footers and page numbers (ST-06 plan 4.2), as pure Dart over the
+// block facts ST-05 already collects, so it tests without PDFium. The PDF
+// extractor calls [MarginClassifier.classify] with a chunk's pages just
+// before the chunk is sent; those pages are still pending then, so nothing
+// sent ever changes.
+import 'package:shravya_contracts/shravya_contracts.dart';
+
+import 'headings.dart';
+import 'text/hyphens.dart';
+
+/// One page for [MarginClassifier.classify]: its 0-based index and blocks.
+typedef MarginPage = ({int index, List<StyledBlock> blocks});
+
+/// Decides which margin blocks are headers, footers and page numbers.
+class MarginClassifier {
+  /// For each margin (true: top) and text key, the pages it was seen on.
+  final Map<(bool, String), Set<int>> _seen = {};
+
+  /// The role of each block of [pages] (spec 4.2, 4.3, Q1): every margin key
+  /// of these pages is recorded first, so a decision sees the rest of the
+  /// chunk ahead and every page before it.
+  List<List<BlockRole>> classify(List<MarginPage> pages) {
+    for (final p in pages) {
+      for (final b in p.blocks) {
+        final top = _top(b);
+        if (top == null) continue;
+        _seen.putIfAbsent((top, marginKey(b.text)), () => {}).add(p.index);
+      }
+    }
+    return [
+      for (final p in pages) [for (final b in p.blocks) _role(b, p.index)],
+    ];
+  }
+
+  BlockRole _role(StyledBlock b, int page) {
+    final top = _top(b);
+    if (top == null) return BlockRole.body;
+    if (isPageNumber(b.text)) return BlockRole.pageNumber;
+    final pages = _seen[(top, marginKey(b.text))] ?? const <int>{};
+    if (_repeats(pages) ||
+        _repeats({
+          for (final p in pages)
+            if (p.isEven == page.isEven) p,
+        }, step: 2)) {
+      return top ? BlockRole.header : BlockRole.footer;
+    }
+    return BlockRole.body;
+  }
+
+  /// On at least 3 pages, and on at least half the pages of its stretch
+  /// (from its first to its last page). [step] 2 counts only every other
+  /// page (alternating left and right pages).
+  static bool _repeats(Set<int> pages, {int step = 1}) {
+    if (pages.length < 3) return false;
+    var first = pages.first, last = pages.first;
+    for (final p in pages) {
+      if (p < first) first = p;
+      if (p > last) last = p;
+    }
+    final stretch = (last - first) ~/ step + 1;
+    return pages.length * 2 >= stretch;
+  }
+
+  /// True for the top margin, false for the bottom, null outside both.
+  static bool? _top(StyledBlock b) {
+    if (b.pageHeight <= 0) return null;
+    if (b.bottom <= 0.08 * b.pageHeight) return true;
+    if (b.top >= 0.92 * b.pageHeight) return false;
+    return null;
+  }
+}
+
+/// Text with case, spaces and punctuation ignored and digits replaced by
+/// `#`, so "Page 3" and "Page 4" are the same running text.
+String marginKey(String text) => text
+    .toLowerCase()
+    .replaceAll(RegExp(r'[^\p{L}\p{N}]+', unicode: true), '')
+    .replaceAll(RegExp(r'[0-9०-९]+'), '#');

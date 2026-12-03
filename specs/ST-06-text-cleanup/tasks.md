@@ -34,8 +34,9 @@ Package shorthand: `core/`, `pdf/` (`packages/shravya_extract`), `docx/`, `txt/`
 
 ## C. Margin classifier (plan 4.2)
 
-- [ ] **C1. `MarginClassifier`** in `core/lib/src/margins.dart`: keys per margin, page numbers, the 3-pages-and-half-the-stretch rule, odd and even pages.
+- [x] **C1. `MarginClassifier`** in `core/lib/src/margins.dart`: keys per margin, page numbers, the 3-pages-and-half-the-stretch rule, odd and even pages.
   - **Check:** unit tests on synthetic pages: header on every page; on all but the first; chapter-changing headers; alternating left and right; a one-off margin note (body); a 2-page document (page numbers only); a footer of date and page number (footer, not page number).
+  - **Done 2026-12-03:** `MarginClassifier` and `marginKey` in `core/lib/src/margins.dart`; 9 tests (also: a banner on 3 pages over a stretch of 21 stays body; chunk by chunk, earlier pages count).
 
 ## D. Extractors
 
