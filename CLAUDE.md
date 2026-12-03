@@ -14,7 +14,8 @@ Shravya turns documents (PDF, DOCX, TXT) into audio. The PRD is `docs/PRD_v1.2.m
 ## Status
 
 - ST-01 (document map contract), ST-02 (PDF), ST-03 (DOCX), ST-04 (TXT extraction), ST-05 (section detection), ST-06 (text cleanup) and ST-07 (empty, image-only and corrupted files) are **Done**. ADR 0001 (extraction on the device) is confirmed.
-- ST-08 (app shell, navigation and theme): spec, plan and tasks approved 2026-12-03; implementation next. Pushing to `main` needs asking first.
+- ST-08 (app shell, navigation and theme): done on Android 2026-12-03. Only the iOS build is left: start `app.yml` by hand with `ios: true` after 2027-01-01 (asked first), then mark ST-08 Done. Pushing to `main` for ST-08 needs asking first.
+- Next: ST-09 (document import and validation).
 - `pdf-linux.yml` (started by hand) runs the PDF tests, corpus report and fuzz on Linux only: far cheaper than the full `extract` run. Pushing with `[skip ci]` and then starting it saves Actions minutes.
 
 ## Packages
@@ -25,6 +26,7 @@ Shravya turns documents (PDF, DOCX, TXT) into audio. The PRD is `docs/PRD_v1.2.m
 - `packages/shravya_extract_docx`: DOCX extractor. Pure Dart (`archive`, `xml`).
 - `packages/shravya_extract_txt`: TXT extractor, virtual pages. Pure Dart, no outside packages.
 - `tools/extract_bench`: Flutter app that benchmarks extraction on phones.
+- `app/`: the Shravya Flutter app (ST-08): 4 tabs, design tokens in `lib/src/theme/`, theme choice, English strings in `lib/l10n/`. Riverpod, go_router. Tests run locally; goldens on Linux CI only (`app.yml`, Linux on push, iOS by hand).
 
 ## Machine limits (Windows dev PC)
 

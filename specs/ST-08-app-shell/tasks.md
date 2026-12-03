@@ -4,7 +4,7 @@
 |---|---|
 | **Spec** | [spec.md](spec.md) (approved 2026-12-03) |
 | **Plan** | [plan.md](plan.md) (approved 2026-12-03) |
-| **Status** | Tasks approved, 2026-12-03. In progress next. |
+| **Status** | All done on Android, 2026-12-03. Waiting for the iOS build (H4, after 2027-01-01). |
 
 Work top to bottom. Each task ends with a **Check** that must pass before
 ticking it. Commit after each group with the message prefix `ST-08:`.
@@ -105,17 +105,21 @@ code of its own, so Android builds work here, as the bench app's do.
 - [x] **H1. `app.yml`:** Linux job on `app/**` (analyze, test, release APK); hand-started `update-goldens` input; hand-started `app-ios` job.
   - **Check:** YAML reviewed; `actionlint` if available.
   - **Done 2026-12-03:** `app.yml`: `android` job on push and pull request (analyze, tests, release APK as a 7-day artifact; goldens and any failure images uploaded); `ios` job only when started by hand with `ios: true`. No actionlint on this PC; YAML parses. Release APK also built locally (49.7 MB, all CPU types). Needed `kotlin.incremental=false` in `android/gradle.properties`: the project (E:) and the pub cache (C:) are on different drives, which breaks Kotlin incremental builds of plugins.
-- [ ] **H2. (you) First push** (asked first): CI runs; golden images come back as an artifact; I check them against the mockups, then commit them (second push, asked first).
+- [x] **H2. (you) First push** (asked first): CI runs; golden images come back as an artifact; I check them against the mockups, then commit them (second push, asked first).
   - **Check:** the `app` run is green with the goldens in place.
-  - **2026-12-03:** pushed with `[skip ci]`; the hand-started goldens run [47137349812](https://github.com/NitheshaShetty/Shravya/actions/runs/47137349812) passed (Linux, 9 minutes) and made the 4 images. They match the mockups and the local renders; committed in `app/test/goldens/`. Waiting for the push run.
-- [ ] **H3. (you) On the Nord:** release APK installed over adb. Check by hand: tabs, back button, theme choice, System follows the quick-settings dark toggle live, choice kept after closing and after a phone restart, no wrong-theme flash, status bar icons readable, TalkBack reads tabs and theme options, text at the largest size. Cold start median of 5 with `adb shell am start -W`.
+  - **Done 2026-12-03:** see above.
+  - **2026-12-03:** pushed with `[skip ci]`; the hand-started goldens run [47137349812](https://github.com/NitheshaShetty/Shravya/actions/runs/47137349812) passed (Linux, 9 minutes) and made the 4 images. They match the mockups and the local renders; committed in `app/test/goldens/`. Push run [47139267527](https://github.com/NitheshaShetty/Shravya/actions/runs/47139267527) green.
+- [x] **H3. (you) On the Nord:** release APK installed over adb. Check by hand: tabs, back button, theme choice, System follows the quick-settings dark toggle live, choice kept after closing and after a phone restart, no wrong-theme flash, status bar icons readable, TalkBack reads tabs and theme options, text at the largest size. Cold start median of 5 with `adb shell am start -W`.
   - **Check:** all as the spec says; cold start ≤ 2 s. Screenshots of Home and Settings in both themes sent to you.
-- [ ] **H4. (you) iOS build** after 2027-01-01: start `app-ios` by hand (asked first).
+  - **Done 2026-12-03:** release APK on the Nord. Tabs, back button, theme choice, System following the dark-mode switch live, Dark kept after closing: all fine. Cold start median 411 ms. Found: status bar icons dark for a moment after a restart (Dark saved, phone light); fixed by setting them in `main()` from the saved choice, checked again on the phone. Launch window now uses the app background colours. adb may not change the font size on this phone, so you checked the largest text, TalkBack and a phone restart by hand: all fine. Screenshots sent.
+- [ ] **H4. (you) iOS build** after 2027-01-01: start the `app` workflow by hand with `ios: true` (asked first).
   - **Check:** green. Until then, criterion 1 is marked "Android done, iOS waiting".
 
 ## I. Close
 
-- [ ] **I1. README** for `app/` (how to run, test, and where the tokens live); `CLAUDE.md` packages and status lines.
+- [x] **I1. README** for `app/` (how to run, test, and where the tokens live); `CLAUDE.md` packages and status lines.
   - **Check:** read through.
-- [ ] **I2. Verification** against spec section 8, in `verification.md`; story table updated.
+  - **Done 2026-12-03:** `app/README.md`; `CLAUDE.md` packages and status lines.
+- [x] **I2. Verification** against spec section 8, in `verification.md`; story table updated.
   - **Check:** every criterion met or, for iOS, marked waiting with the date.
+  - **Done 2026-12-03:** [verification.md](verification.md): all criteria met on Android; criterion 1 waits for the iOS build (H4).

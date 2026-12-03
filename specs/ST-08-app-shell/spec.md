@@ -7,7 +7,7 @@
 | **Design** | [design/README.md](../../design/README.md): Home (`Main`, `HomeDark`), Settings (`Settings`) |
 | **Depends on** | Nothing. The first app-UI story. |
 | **Used by** | Every later app story: ST-09 (import, on Home), ST-12 (Voices tab), ST-14 (player), ST-18 (Library tab), and the Settings rows that come with their stories |
-| **Status** | Spec and plan approved, 2026-12-03 |
+| **Status** | Android done, 2026-12-03; iOS build waits for 2027-01-01. See [verification](verification.md) |
 | **Next** | plan.md, after approval |
 
 ## 1. Why
