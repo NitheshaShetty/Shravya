@@ -60,6 +60,17 @@ void main() {
     for (final MapEntry(key: lines, value: want) in cases.entries) {
       test('$lines', () => expect(joinLines(lines), want));
     }
+    test("PDFium's line-end hyphen (U+0002) counts as a hyphen", () {
+      expect(
+        joinLines(['a long docu\u0002', 'ment here']),
+        'a long document here',
+      );
+      expect(joinAcrossPages('we wrote the agree\u0002', 'ment was signed.'), (
+        'we wrote the agreement',
+        'was signed.',
+      ));
+    });
+
     test('Hindi lines join with a space', () {
       expect(joinLines(['यह एक', 'वाक्य है।']), 'यह एक वाक्य है।');
     });

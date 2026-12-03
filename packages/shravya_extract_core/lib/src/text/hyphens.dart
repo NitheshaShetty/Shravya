@@ -60,11 +60,16 @@ final _singleLetterBeforeHyphen = RegExp(
   return null;
 }
 
+/// PDFium reports a hyphen it found at a line end as U+0002 (seen on the
+/// ST-06 fixtures, Linux and macOS). It is a hyphen.
+String _pdfiumHyphen(String s) => s.replaceAll('\u0002', '-');
+
 /// Joins a block's lines (ST-06 plan 4.3): with a space, except at a
 /// line-end hyphen, where "docu-" + "ment" gives "document" and "non-" +
 /// "English" gives "non-English".
-String joinLines(List<String> lines) {
-  if (lines.isEmpty) return '';
+String joinLines(List<String> raw) {
+  if (raw.isEmpty) return '';
+  final lines = [for (final l in raw) _pdfiumHyphen(l)];
   final out = StringBuffer(lines.first.trimRight());
   for (var i = 1; i < lines.length; i++) {
     if (lines[i].trim().isEmpty) continue;
@@ -90,7 +95,8 @@ String joinLines(List<String> lines) {
 /// rest of the word moved back to the first page), or null when there is
 /// nothing to join. The second text may be empty: the caller then drops
 /// that block.
-(String, String)? joinAcrossPages(String last, String next) {
+(String, String)? joinAcrossPages(String rawLast, String next) {
+  final last = _pdfiumHyphen(rawLast);
   final n = next.trimLeft();
   if (!_lowerStart.hasMatch(n)) return null;
   final join = _hyphenJoin(last, n);
