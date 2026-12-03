@@ -5,6 +5,8 @@ import 'package:package_info_plus/package_info_plus.dart';
 
 import 'src/app.dart';
 import 'src/app_info.dart';
+import 'src/import/import_controller.dart';
+import 'src/import/import_store.dart';
 import 'src/theme/app_theme.dart';
 import 'src/theme/fonts.dart';
 import 'src/theme/theme_choice.dart';
@@ -18,6 +20,10 @@ Future<void> main() async {
   // Read the saved theme before the first frame, so it never flashes.
   final store = await PrefsThemeChoiceStore.open();
   final version = await _version();
+
+  // Imports left over from a closed app are dropped (ST-09 spec 4.7).
+  final imports = await ImportStore.open();
+  await imports.cleanUp();
 
   // Status bar icons match the saved theme from the first frame, before
   // the shell sets them (seen on the Nord, H3).
@@ -35,6 +41,7 @@ Future<void> main() async {
     ProviderScope(
       overrides: [
         themeChoiceStoreProvider.overrideWithValue(store),
+        importStoreProvider.overrideWithValue(imports),
         if (version != null) appVersionProvider.overrideWithValue(version),
       ],
       child: const ShravyaApp(),

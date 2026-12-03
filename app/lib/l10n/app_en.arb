@@ -267,5 +267,10 @@
   "pastedDefaultTitle": "Pasted text",
   "@pastedDefaultTitle": {
     "description": "Name of a pasted text whose first line is empty."
+  },
+  "openingLine": "Opening file...",
+  "doneButton": "Done",
+  "@doneButton": {
+    "description": "Ends the import flow after Ready (the document is not kept until the library, ST-18)."
   }
 }

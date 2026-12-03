@@ -21,6 +21,9 @@ class ShravyaColors extends ThemeExtension<ShravyaColors> {
     required this.onAccent,
     required this.onAccentSecondary,
     required this.previewBar,
+    required this.onAccentChip,
+    required this.onAccentOutline,
+    required this.onAccentButtonText,
   });
 
   final Color background;
@@ -54,6 +57,15 @@ class ShravyaColors extends ThemeExtension<ShravyaColors> {
   /// The grey bars in the small theme pictures in Settings.
   final Color previewBar;
 
+  /// Chip fill on the accent card (white, 16%).
+  final Color onAccentChip;
+
+  /// Outline of the outlined button on the accent card (white, 50%).
+  final Color onAccentOutline;
+
+  /// Text on the white button of the accent card.
+  final Color onAccentButtonText;
+
   static const light = ShravyaColors(
     background: Color(0xFFF7F5F0),
     card: Color(0xFFFFFFFF),
@@ -69,6 +81,9 @@ class ShravyaColors extends ThemeExtension<ShravyaColors> {
     onAccent: Color(0xFFFFFFFF),
     onAccentSecondary: Color(0xFFE4E2FA),
     previewBar: Color(0xFFD9D6CC),
+    onAccentChip: Color(0x29FFFFFF),
+    onAccentOutline: Color(0x80FFFFFF),
+    onAccentButtonText: Color(0xFF1B1A2E),
   );
 
   static const dark = ShravyaColors(
@@ -86,6 +101,9 @@ class ShravyaColors extends ThemeExtension<ShravyaColors> {
     onAccent: Color(0xFFFFFFFF),
     onAccentSecondary: Color(0xFFE4E2FA),
     previewBar: Color(0xFF3A3858),
+    onAccentChip: Color(0x29FFFFFF),
+    onAccentOutline: Color(0x80FFFFFF),
+    onAccentButtonText: Color(0xFF1B1A2E),
   );
 
   @override
@@ -110,6 +128,9 @@ class ShravyaColors extends ThemeExtension<ShravyaColors> {
       onAccent: l(onAccent, other.onAccent),
       onAccentSecondary: l(onAccentSecondary, other.onAccentSecondary),
       previewBar: l(previewBar, other.previewBar),
+      onAccentChip: l(onAccentChip, other.onAccentChip),
+      onAccentOutline: l(onAccentOutline, other.onAccentOutline),
+      onAccentButtonText: l(onAccentButtonText, other.onAccentButtonText),
     );
   }
 }
@@ -155,6 +176,7 @@ abstract final class ShravyaText {
   static const double sectionLabel = 13;
   static const double sectionLabelSpacing = 0.8;
   static const double tabLabel = 11;
+  static const double chip = 12;
   static const double devanagariBeside = 16;
 }
 
@@ -167,6 +189,18 @@ abstract final class ShravyaSize {
 
   /// The bottom bar's labels stop growing at this text scale, so 4 tabs fit.
   static const double tabLabelMaxScale = 1.5;
+
+  /// The Home card (mockup): chips, buttons, button icons, wave bars.
+  static const double chipHeight = 26;
+  static const double heroButtonHeight = 50;
+  static const double heroButtonIcon = 20;
+  static const double outlineWidth = 1.5;
+  static const double waveBarWidth = 4;
+  static const double waveBarGap = 3;
+  static const List<double> waveBars = [14, 28, 42, 22, 50, 34, 18, 38, 12];
+
+  /// The type badge on the import screen's file card.
+  static const double fileBadge = 40;
 }
 
 extension ShravyaThemeContext on BuildContext {

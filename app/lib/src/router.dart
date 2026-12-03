@@ -2,6 +2,8 @@
 import 'package:go_router/go_router.dart';
 
 import 'home/home_screen.dart';
+import 'import/import_screen.dart';
+import 'import/paste_screen.dart';
 import 'library/library_screen.dart';
 import 'settings/settings_screen.dart';
 import 'shell/app_shell.dart';
@@ -12,6 +14,10 @@ abstract final class Routes {
   static const library = '/library';
   static const voices = '/voices';
   static const settings = '/settings';
+
+  /// On the Home tab's stack, so the bottom bar stays (ST-09 plan 4.5).
+  static const import = '/home/import';
+  static const paste = '/home/paste';
 }
 
 GoRouter buildRouter() => GoRouter(
@@ -22,7 +28,17 @@ GoRouter buildRouter() => GoRouter(
       branches: [
         StatefulShellBranch(
           routes: [
-            GoRoute(path: Routes.home, builder: (_, _) => const HomeScreen()),
+            GoRoute(
+              path: Routes.home,
+              builder: (_, _) => const HomeScreen(),
+              routes: [
+                GoRoute(
+                  path: 'import',
+                  builder: (_, _) => const ImportScreen(),
+                ),
+                GoRoute(path: 'paste', builder: (_, _) => const PasteScreen()),
+              ],
+            ),
           ],
         ),
         StatefulShellBranch(

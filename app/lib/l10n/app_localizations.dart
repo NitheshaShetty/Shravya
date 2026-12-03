@@ -777,6 +777,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Pasted text'**
   String get pastedDefaultTitle;
+
+  /// No description provided for @openingLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening file...'**
+  String get openingLine;
+
+  /// Ends the import flow after Ready (the document is not kept until the library, ST-18).
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get doneButton;
 }
 
 class _AppLocalizationsDelegate

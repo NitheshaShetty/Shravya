@@ -434,4 +434,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pastedDefaultTitle => 'Pasted text';
+
+  @override
+  String get openingLine => 'Opening file...';
+
+  @override
+  String get doneButton => 'Done';
 }

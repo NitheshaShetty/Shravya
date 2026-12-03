@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shravya/src/app.dart';
@@ -20,14 +21,20 @@ void setPhone(
   addTearDown(tester.platformDispatcher.clearAllTestValues);
 }
 
-/// Starts the whole app with [store] holding the theme choice.
-Future<void> pumpApp(WidgetTester tester, {ThemeChoiceStore? store}) async {
+/// Starts the whole app with [store] holding the theme choice, and any
+/// other [overrides].
+Future<void> pumpApp(
+  WidgetTester tester, {
+  ThemeChoiceStore? store,
+  List<Override> overrides = const [],
+}) async {
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
         themeChoiceStoreProvider.overrideWithValue(
           store ?? MemoryThemeChoiceStore(),
         ),
+        ...overrides,
       ],
       child: const ShravyaApp(),
     ),

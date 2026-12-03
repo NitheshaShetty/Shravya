@@ -220,7 +220,7 @@ void main() {
   });
 
   group('screens (F)', () {
-    testWidgets('Home: name in both scripts, card not tappable', (
+    testWidgets('Home: name in both scripts, the card has two buttons', (
       tester,
     ) async {
       setPhone(tester);
@@ -228,13 +228,17 @@ void main() {
       expect(find.text('Shravya'), findsOneWidget);
       expect(find.text('श्रव्य'), findsOneWidget);
       expect(find.text('Pick a file, choose a voice, listen.'), findsOneWidget);
+      // ST-09 made the card work: only its two buttons can be tapped.
       final screen = find.byType(CustomScrollView).hitTestable();
-      for (final type in [InkWell, GestureDetector, ButtonStyleButton]) {
-        expect(
-          find.descendant(of: screen, matching: find.byType(type)),
-          findsNothing,
-        );
-      }
+      expect(
+        find.descendant(
+          of: screen,
+          matching: find.bySubtype<ButtonStyleButton>(),
+        ),
+        findsNWidgets(2),
+      );
+      expect(find.text('Choose a file'), findsOneWidget);
+      expect(find.text('Paste text'), findsOneWidget);
     });
 
     testWidgets('Settings shows the version', (tester) async {

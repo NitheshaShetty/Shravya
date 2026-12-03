@@ -85,17 +85,20 @@ but the last). Document-only pushes use no CI minutes.
 
 ## F. Screens (plan 4.5)
 
-- [ ] **F1. Home card** as in the mockup, with both buttons.
+- [x] **F1. Home card** as in the mockup, with both buttons.
   - **Check:** widget tests: both buttons labelled and ≥ 48 × 48; "Choose a
     file" calls the picker; "Paste text" opens the paste screen.
-- [ ] **F2. Import screen** in every state, with Back behaviour.
+  - **Done 2026-12-03:** chips, "up to 50 MB" (from `ImportLimits`), wave bars and both buttons as in the mockup; 3 colours added as tokens. With large text the buttons go one under the other. The ST-08 test "card not tappable" now checks the two buttons.
+- [x] **F2. Import screen** in every state, with Back behaviour.
   - **Check:** widget tests for each state's texts and buttons; name with a
     middle ellipsis keeps the extension; size format ("512 KB", "2.4 MB",
     "50 MB").
-- [ ] **F3. Paste screen.**
+  - **Done 2026-12-03:** `import_screen.dart`; `import_format_test.dart` (sizes, middle ellipsis) and 8 screen tests. Two strings added: "Opening file..." (while copying) and "Done" (after Ready; ends the flow, as spec 4.7 says).
+- [x] **F3. Paste screen.**
   - **Check:** widget tests: Continue hidden for blank text; Paste fills from
     the clipboard; title from the first line (60 characters, "Pasted text"
     when empty); Continue reaches Reading.
+  - **Done 2026-12-03:** 4 screen tests; the title rule is tested in E3 (`pastedTitle`). Paste puts the text at the cursor; an empty clipboard shows "There is no text to paste.".
 
 ## G. Quality checks (spec 6)
 
