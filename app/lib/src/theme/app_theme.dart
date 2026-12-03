@@ -54,6 +54,8 @@ TextTheme _textTheme(ShravyaColors c) {
       ShravyaText.screenTitle,
       ShravyaText.screenTitleWeight,
     ),
+    // Top bar titles (pushed screens).
+    titleLarge: heading(ShravyaText.barTitle, 700),
     // Hero card title.
     headlineSmall: heading(ShravyaText.heroTitle, 800),
     titleMedium: body(ShravyaText.cardTitle, 600),
@@ -115,6 +117,15 @@ ThemeData buildTheme(Brightness brightness) {
     fontFamilyFallback: const [ShravyaFonts.devanagari],
     textTheme: text,
     extensions: [c],
+    appBarTheme: AppBarTheme(
+      backgroundColor: c.background,
+      foregroundColor: c.text,
+      surfaceTintColor: Colors.transparent,
+      elevation: 0,
+      scrolledUnderElevation: 0,
+      centerTitle: false,
+      titleTextStyle: text.titleLarge,
+    ),
     navigationBarTheme: NavigationBarThemeData(
       backgroundColor: c.bar,
       surfaceTintColor: Colors.transparent,

@@ -177,6 +177,7 @@ abstract final class ShravyaText {
   static const double sectionLabelSpacing = 0.8;
   static const double tabLabel = 11;
   static const double chip = 12;
+  static const double barTitle = 18;
   static const double devanagariBeside = 16;
 }
 

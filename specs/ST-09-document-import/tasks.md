@@ -29,7 +29,7 @@ but the last). Document-only pushes use no CI minutes.
 
 ## B. Packages and limits (plan 3, 4.2)
 
-- [ ] **B1. Dependencies** from plan 7 in `app/pubspec.yaml`.
+- [x] **B1. Dependencies** from plan 7 in `app/pubspec.yaml`.
   - **Check:** `flutter analyze` clean; ST-08 tests pass; debug APK builds and
     opens on the Nord (PDFium loads).
   - **2026-12-03:** added; analyze clean, all app tests pass, the debug APK builds. Still to check: it opens on the Nord (done with G3). One clash: `flutter_svg` allows `xml` up to 7.0.1 and the DOCX package asked for ^7.1.0. The DOCX tests (141) and corpus report were the same on 7.0.1, so the DOCX package now asks for ^7.0.1. This touches `packages/` (push with `[skip ci]`, asked first).
@@ -110,11 +110,11 @@ but the last). Document-only pushes use no CI minutes.
   added, both themes.
   - **Check:** made by CI in H1, checked by eye.
   - **2026-12-03:** test cases added (`import_checked/ready/problem`, light and dark). The Home images change too (the new card). Waiting for the CI run in H1.
-- [ ] **G3. `integration_test` on the Nord:** a corpus PDF to Ready; a locked
+- [x] **G3. `integration_test` on the Nord:** a corpus PDF to Ready; a locked
   PDF to "Protected file"; Cancel on the largest corpus PDF; quick checks on a
   50 MB file.
   - **Check:** passes on the Nord; cancel < 1 s; quick checks < 1 s.
-  - **2026-12-03:** written (`integration_test/import_test.dart`; run with `tool/nord_import_test.sh <device>`, which copies a corpus PDF, the locked PDF and the largest corpus PDF to the app's folder on the phone). Not run yet: the Nord was not connected.
+  - **2026-12-03:** written (`integration_test/import_test.dart`; run with `tool/nord_import_test.sh <device>`, which copies a corpus PDF, the locked PDF and the largest corpus PDF to the app's folder on the phone). **Done 2026-12-03 on the Nord:** 4 pass. Corpus PDF to Ready (about 8 s with the first start of PDFium); locked PDF to "Protected file" (so the phone keeps PDFium's error, as expected); Cancel on the 20 MB corpus PDF stopped in 65 ms; quick checks on a 50 MB file took 0 ms. This also shows PDFium loads in the app on the phone (B1). The script now sets `MSYS_NO_PATHCONV=1` (Git Bash turned `/sdcard/...` into a Windows path). `flutter test` removes the app from the phone when it ends.
 
 ## H. CI and phone
 

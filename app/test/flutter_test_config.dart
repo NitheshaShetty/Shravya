@@ -9,6 +9,8 @@ const appFonts = {
   'Manrope': 'assets/fonts/Manrope-Variable.ttf',
   'Inter': 'assets/fonts/Inter-Variable.ttf',
   'NotoSansDevanagari': 'assets/fonts/NotoSansDevanagari-Variable.ttf',
+  // From the Flutter SDK (`uses-material-design`): the back arrow (ST-09).
+  'MaterialIcons': 'fonts/MaterialIcons-Regular.otf',
 };
 
 Future<void> testExecutable(FutureOr<void> Function() testMain) async {

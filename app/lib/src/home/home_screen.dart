@@ -90,6 +90,7 @@ class _HeroCard extends StatelessWidget {
         backgroundColor: colors.onAccent,
         foregroundColor: colors.onAccentButtonText,
         minimumSize: const Size.fromHeight(ShravyaSize.heroButtonHeight),
+        padding: const EdgeInsets.symmetric(horizontal: ShravyaSpace.s),
         textStyle: withWeight(text.bodyLarge!, 600),
       ),
       icon: _Icon('assets/icons/upload.svg', colors.onAccentButtonText),
@@ -104,6 +105,7 @@ class _HeroCard extends StatelessWidget {
           width: ShravyaSize.outlineWidth,
         ),
         minimumSize: const Size.fromHeight(ShravyaSize.heroButtonHeight),
+        padding: const EdgeInsets.symmetric(horizontal: ShravyaSpace.s),
         textStyle: withWeight(text.bodyLarge!, 600),
       ),
       icon: _Icon('assets/icons/paste.svg', colors.onAccent),
@@ -216,9 +218,9 @@ class _Chip extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     return Container(
+      // No alignment here: with one, the chip would fill the whole row.
       constraints: const BoxConstraints(minHeight: ShravyaSize.chipHeight),
-      padding: const EdgeInsets.symmetric(horizontal: 10),
-      alignment: Alignment.center,
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
       decoration: BoxDecoration(
         color: colors.onAccentChip,
         borderRadius: BorderRadius.circular(ShravyaRadii.round),
