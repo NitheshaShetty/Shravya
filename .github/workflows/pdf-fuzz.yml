@@ -1,6 +1,9 @@
-# PDF fuzz check (ST-07 task E4). Started by hand, Linux only: 200 damaged
-# copies of 3 corpus PDFs, each must end in success or a known error code
-# within 10 s. PDFium can't be built on the dev PC, so this runs here.
+# PDF tests and fuzz check on Linux only (ST-07 tasks D3, E2, E4). Started
+# by hand. First the normal PDF tests (qpdf makes the password fixtures),
+# then 200 damaged copies of 3 corpus PDFs, each of which must end in
+# success or a known error code within 10 s. PDFium can't be built on the
+# dev PC, and this costs far fewer Actions minutes than the full extract run
+# (no macOS).
 name: pdf-fuzz
 
 on:
@@ -15,10 +18,17 @@ jobs:
       - uses: dart-lang/setup-dart@v1
         with:
           sdk: "3.14.0"
-      - name: Fuzz
+      - name: Install qpdf (makes the password-protected test PDFs)
+        run: sudo apt-get install -y qpdf
+      - name: PDF tests
         working-directory: packages/shravya_extract
         run: |
           dart pub get
+          dart test
+      - name: Fuzz
+        if: always()
+        working-directory: packages/shravya_extract
+        run: |
           dart test -P fuzz --reporter expanded 2>&1 | tee fuzz.log
           exit ${PIPESTATUS[0]}
       - name: Summary
