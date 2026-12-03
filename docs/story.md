@@ -30,7 +30,7 @@ A story does not start until the one before it is Done, unless it is marked as a
 | ST-06 | Text cleanup (headers, footers, page numbers) | 1 | Must | ST-02 | #8 | Done ([spec](../specs/ST-06-text-cleanup/spec.md), [plan](../specs/ST-06-text-cleanup/plan.md), [tasks](../specs/ST-06-text-cleanup/tasks.md)) |
 | ST-07 | Empty, image-only and corrupted file detection | 1 | Must | ST-02–04 | #7 | Done ([spec](../specs/ST-07-file-detection/spec.md), [plan](../specs/ST-07-file-detection/plan.md), [tasks](../specs/ST-07-file-detection/tasks.md)) |
 | ST-08 | App shell, navigation and Light / Dark / System theme | 1 | Must | – | – | In progress: Android done, iOS build waits for 2027-01-01 ([spec](../specs/ST-08-app-shell/spec.md), [plan](../specs/ST-08-app-shell/plan.md), [tasks](../specs/ST-08-app-shell/tasks.md), [verification](../specs/ST-08-app-shell/verification.md)) |
-| ST-09 | Document import and validation | 1 | Must | ST-07, ST-08 | #7 | Not started |
+| ST-09 | Document import and validation | 1 | Must | ST-07, ST-08 | #7 | Plan ([spec](../specs/ST-09-document-import/spec.md)) |
 | ST-10 | Extracted text preview | 1 | Must | ST-09 | #9 | Not started |
 | ST-11 | Start from section, page or range | 1 | Must | ST-05, ST-10 | #9 | Not started |
 | ST-12 | Voice selection and preview | 1 | Must | ST-08 | #10 | Not started |
