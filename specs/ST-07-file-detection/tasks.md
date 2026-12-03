@@ -52,8 +52,9 @@ run only in CI (no C++ tools on this PC).
 - [x] **C2. (you) Wording review.** I send you the full message list; you change or approve it.
   - **Check:** your approval.
   - **Done 2026-12-03:** approved as written; the list is in [messages.md](messages.md).
-- [ ] **C3. `sniffFormat()`:** pdf, docx, zipOther, ole, image, text; and the mapping from result to format.
+- [x] **C3. `sniffFormat()`:** pdf, docx, zipOther, ole, image, text; and the mapping from result to format.
   - **Check:** core tests with real bytes from repo files: a PDF named `.docx`, a DOCX named `.pdf`, a `.doc` header, a PNG and a JPEG, a ZIP of other files, junk before `%PDF-`, an empty file (text).
+  - **Done 2026-12-03:** `sniff.dart`: `sniffFormat(path)` and `formatFor()` (another ZIP or a picture gives null: not a file the app reads). A ZIP is a Word file when its central directory lists a `word/` part; a cut-off Word file is recognised from its first bytes. `sniff_test.dart` (8 tests, real repo files under wrong names, hand-built ZIPs).
 
 ## D. Formats: pictures and codes (plan 4.3, 4.6, 4.8)
 

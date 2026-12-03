@@ -11,6 +11,7 @@ export 'src/isolate_runner.dart';
 export 'src/margins.dart';
 export 'src/messages.dart';
 export 'src/sections.dart';
+export 'src/sniff.dart';
 export 'src/text/hyphens.dart';
 export 'src/text/language.dart';
 export 'src/text/normalize.dart';
