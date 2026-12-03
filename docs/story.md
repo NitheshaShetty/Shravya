@@ -29,7 +29,7 @@ A story does not start until the one before it is Done, unless it is marked as a
 | ST-05 | Section detection and fallback | 1 | Should | ST-02, ST-03 | #8 (sections done) | Done ([spec](../specs/ST-05-section-detection/spec.md), [plan](../specs/ST-05-section-detection/plan.md), [tasks](../specs/ST-05-section-detection/tasks.md)) |
 | ST-06 | Text cleanup (headers, footers, page numbers) | 1 | Must | ST-02 | #8 | Done ([spec](../specs/ST-06-text-cleanup/spec.md), [plan](../specs/ST-06-text-cleanup/plan.md), [tasks](../specs/ST-06-text-cleanup/tasks.md)) |
 | ST-07 | Empty, image-only and corrupted file detection | 1 | Must | ST-02–04 | #7 | Done ([spec](../specs/ST-07-file-detection/spec.md), [plan](../specs/ST-07-file-detection/plan.md), [tasks](../specs/ST-07-file-detection/tasks.md)) |
-| ST-08 | App shell, navigation and Light / Dark / System theme | 1 | Must | – | – | Plan ([spec](../specs/ST-08-app-shell/spec.md)) |
+| ST-08 | App shell, navigation and Light / Dark / System theme | 1 | Must | – | – | Tasks ([spec](../specs/ST-08-app-shell/spec.md), [plan](../specs/ST-08-app-shell/plan.md)) |
 | ST-09 | Document import and validation | 1 | Must | ST-07, ST-08 | #7 | Not started |
 | ST-10 | Extracted text preview | 1 | Must | ST-09 | #9 | Not started |
 | ST-11 | Start from section, page or range | 1 | Must | ST-05, ST-10 | #9 | Not started |
