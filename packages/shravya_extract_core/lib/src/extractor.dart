@@ -149,6 +149,9 @@ abstract final class ExtractionErrors {
   static const docxUnsupported = 'docx.unsupported';
   static const docxTooLarge = 'docx.tooLarge';
 
+  /// An old Word file (.doc), not .docx (ST-07 spec Q3).
+  static const docxLegacyDoc = 'docx.legacyDoc';
+
   /// TXT errors (ST-04 spec 7).
   static const txtEncoding = 'txt.encoding';
   static const txtUnsupported = 'txt.unsupported';
@@ -157,6 +160,24 @@ abstract final class ExtractionErrors {
   /// A bug or an unexpected failure inside the extractor, not the file's
   /// fault. Not part of spec 7; reported so it is never silent.
   static const internal = 'extract.internal';
+
+  /// Every code, for the message table and the broken-file tests (ST-07).
+  static const all = [
+    encrypted,
+    corrupted,
+    unsupported,
+    tooLarge,
+    cancelled,
+    docxEncrypted,
+    docxCorrupted,
+    docxUnsupported,
+    docxTooLarge,
+    docxLegacyDoc,
+    txtEncoding,
+    txtUnsupported,
+    txtTooLarge,
+    internal,
+  ];
 }
 
 /// Why an extraction failed.

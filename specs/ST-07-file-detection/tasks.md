@@ -46,8 +46,9 @@ run only in CI (no C++ tools on this PC).
 
 ## C. Core: messages and file type (plan 4.5, 4.6)
 
-- [ ] **C1. `messages.dart`:** `UserMessage` (key, title, what, todo); `messageFor(code)`, `messageForVerdict(...)`; `ExtractionErrors.all`; new code `docx.legacyDoc`.
+- [x] **C1. `messages.dart`:** `UserMessage` (key, title, what, todo); `messageFor(code)`, `messageForVerdict(...)`; `ExtractionErrors.all`; new code `docx.legacyDoc`.
   - **Check:** every code in `ExtractionErrors.all` and every verdict has a message; no message uses PDFium, ZIP, XML, encoding, isolate or parse; `extract.cancelled` has none.
+  - **Done 2026-12-03:** `UserMessage`, `messageFor`, `messageForVerdict` (also lists picture-only pages: "Pages 4 and 9 have no text to read."); `ExtractionErrors.all` (14 codes) and `docx.legacyDoc`. An unknown code gets the "Something went wrong" message. `messages_test.dart`.
 - [ ] **C2. (you) Wording review.** I send you the full message list; you change or approve it.
   - **Check:** your approval.
 - [ ] **C3. `sniffFormat()`:** pdf, docx, zipOther, ole, image, text; and the mapping from result to format.
