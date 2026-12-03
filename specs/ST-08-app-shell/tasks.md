@@ -102,8 +102,9 @@ code of its own, so Android builds work here, as the bench app's do.
 
 ## H. CI and phone (plan 6, 5)
 
-- [ ] **H1. `app.yml`:** Linux job on `app/**` (analyze, test, release APK); hand-started `update-goldens` input; hand-started `app-ios` job.
+- [x] **H1. `app.yml`:** Linux job on `app/**` (analyze, test, release APK); hand-started `update-goldens` input; hand-started `app-ios` job.
   - **Check:** YAML reviewed; `actionlint` if available.
+  - **Done 2026-12-03:** `app.yml`: `android` job on push and pull request (analyze, tests, release APK as a 7-day artifact; goldens and any failure images uploaded); `ios` job only when started by hand with `ios: true`. No actionlint on this PC; YAML parses. Release APK also built locally (49.7 MB, all CPU types). Needed `kotlin.incremental=false` in `android/gradle.properties`: the project (E:) and the pub cache (C:) are on different drives, which breaks Kotlin incremental builds of plugins.
 - [ ] **H2. (you) First push** (asked first): CI runs; golden images come back as an artifact; I check them against the mockups, then commit them (second push, asked first).
   - **Check:** the `app` run is green with the goldens in place.
 - [ ] **H3. (you) On the Nord:** release APK installed over adb. Check by hand: tabs, back button, theme choice, System follows the quick-settings dark toggle live, choice kept after closing and after a phone restart, no wrong-theme flash, status bar icons readable, TalkBack reads tabs and theme options, text at the largest size. Cold start median of 5 with `adb shell am start -W`.
