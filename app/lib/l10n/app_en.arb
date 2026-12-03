@@ -2,13 +2,15 @@
   "@@locale": "en",
   "appName": "Shravya",
   "appNameDevanagari": "श्रव्य",
-  "@appNameDevanagari": {"description": "The app name in Devanagari, shown beside the Latin name on Home."},
+  "@appNameDevanagari": {
+    "description": "The app name in Devanagari, shown beside the Latin name on Home."
+  },
   "tabHome": "Home",
   "tabLibrary": "Library",
   "tabVoices": "Voices",
   "tabSettings": "Settings",
   "homeCardTitle": "Turn a document into audio",
-  "homeCardLine": "Coming soon",
+  "homeCardLine": "Pick a file, choose a voice, listen.",
   "libraryTitle": "Library",
   "libraryPlaceholder": "Your converted documents will appear here.",
   "voicesTitle": "Voices",
@@ -26,8 +28,244 @@
   "versionLine": "Version {version} ({build})",
   "@versionLine": {
     "placeholders": {
-      "version": {"type": "String"},
-      "build": {"type": "String"}
+      "version": {
+        "type": "String"
+      },
+      "build": {
+        "type": "String"
+      }
     }
+  },
+  "errorPdfEncryptedTitle": "Protected file",
+  "errorPdfEncryptedWhat": "This file is locked with a password.",
+  "errorPdfEncryptedTodo": "Open it in another app, remove the password, and try again.",
+  "errorDocxEncryptedTitle": "Protected file",
+  "errorDocxEncryptedWhat": "This file is locked with a password.",
+  "errorDocxEncryptedTodo": "Open it in another app, remove the password, and try again.",
+  "errorPdfCorruptedTitle": "Can't open this file",
+  "errorPdfCorruptedWhat": "This file seems damaged or incomplete.",
+  "errorPdfCorruptedTodo": "Try downloading it again, or open it in another app and save a new copy.",
+  "errorDocxCorruptedTitle": "Can't open this file",
+  "errorDocxCorruptedWhat": "This file seems damaged or incomplete.",
+  "errorDocxCorruptedTodo": "Try downloading it again, or open it in another app and save a new copy.",
+  "errorPdfTooLargeTitle": "File too large",
+  "errorPdfTooLargeWhat": "This file is too large. The limit is 50 MB and 2,000 pages.",
+  "errorDocxTooLargeTitle": "File too large",
+  "errorDocxTooLargeWhat": "This file is too large. The limit is 50 MB and 2,000 pages.",
+  "errorTxtTooLargeTitle": "File too large",
+  "errorTxtTooLargeWhat": "This file is too large. The limit is 50 MB and 2,000 pages.",
+  "errorPdfUnsupportedTitle": "Can't read this PDF",
+  "errorPdfUnsupportedWhat": "This kind of PDF isn't supported yet.",
+  "errorPdfUnsupportedTodo": "If you can, save it again as a normal PDF.",
+  "errorDocxUnsupportedTitle": "Can't read this Word file",
+  "errorDocxUnsupportedWhat": "This kind of Word file isn't supported yet.",
+  "errorDocxUnsupportedTodo": "Open it in Word or Google Docs and save it again as .docx.",
+  "errorDocxLegacyDocTitle": "Old Word format",
+  "errorDocxLegacyDocWhat": "This is an older Word file (.doc).",
+  "errorDocxLegacyDocTodo": "Open it in Word or Google Docs and save it as .docx.",
+  "errorTxtUnsupportedTitle": "Not a text file",
+  "errorTxtUnsupportedWhat": "This file doesn't contain plain text.",
+  "errorTxtEncodingTitle": "Can't read the characters",
+  "errorTxtEncodingWhat": "The characters in this file couldn't be read.",
+  "errorTxtEncodingTodo": "Save it again as UTF-8 text.",
+  "errorExtractInternalTitle": "Something went wrong",
+  "errorExtractInternalWhat": "The app couldn't read this file.",
+  "errorExtractInternalTodo": "Please try again. If it keeps happening, report it.",
+  "verdictEmptyTitle": "Nothing to read",
+  "verdictEmptyWhat": "This document has no text.",
+  "verdictUnreadableTextTitle": "Can't read the text",
+  "verdictUnreadableTextWhat": "The text in this PDF is stored in a way that can't be read.",
+  "verdictUnreadableTextTodo": "Try another copy of the document.",
+  "importNotSupportedTitle": "Not a supported file",
+  "importNotSupportedWhat": "This file isn't a PDF, Word or text file.",
+  "importCantOpenTitle": "Can't open this file",
+  "importCantOpenWhat": "The app couldn't open this file.",
+  "importCantOpenTodo": "Try choosing it again.",
+  "importNoSpaceTitle": "Not enough space",
+  "importNoSpaceWhat": "Your phone is out of space.",
+  "importNoSpaceTodo": "Free some up and try again.",
+  "importOldOrLockedWordTitle": "Old or protected Word file",
+  "importOldOrLockedWordWhat": "This file is an older Word file (.doc) or is locked with a password.",
+  "importOldOrLockedWordTodo": "Open it in Word or Google Docs, remove any password, and save it as .docx.",
+  "verdictScannedTitle": "Scanned document",
+  "verdictScannedWhat": "This looks like a scanned document or pictures of pages. Reading text from pictures isn't supported yet.",
+  "verdictScannedTodo": "You can listen to the {count, plural, =1{1 page} other{{count} pages}} that have text.",
+  "@verdictScannedTodo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "verdictReadablePicturePagesTitle": "Some pages are pictures",
+  "verdictReadablePicturePagesWhatOne": "Page {a} has no text to read.",
+  "@verdictReadablePicturePagesWhatOne": {
+    "placeholders": {
+      "a": {
+        "type": "int"
+      }
+    }
+  },
+  "verdictReadablePicturePagesWhatTwo": "Pages {a} and {b} have no text to read.",
+  "@verdictReadablePicturePagesWhatTwo": {
+    "placeholders": {
+      "a": {
+        "type": "int"
+      },
+      "b": {
+        "type": "int"
+      }
+    }
+  },
+  "verdictReadablePicturePagesWhatThree": "Pages {a}, {b} and {c} have no text to read.",
+  "@verdictReadablePicturePagesWhatThree": {
+    "placeholders": {
+      "a": {
+        "type": "int"
+      },
+      "b": {
+        "type": "int"
+      },
+      "c": {
+        "type": "int"
+      }
+    }
+  },
+  "verdictReadablePicturePagesWhatMore": "Pages {a}, {b}, {c} and {more} more have no text to read.",
+  "@verdictReadablePicturePagesWhatMore": {
+    "placeholders": {
+      "a": {
+        "type": "int"
+      },
+      "b": {
+        "type": "int"
+      },
+      "c": {
+        "type": "int"
+      },
+      "more": {
+        "type": "int"
+      }
+    }
+  },
+  "verdictReadablePicturePagesTodo": "{count, plural, =1{It will be skipped.} other{They will be skipped.}}",
+  "@verdictReadablePicturePagesTodo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeChipPdf": "PDF",
+  "homeChipDocx": "DOCX",
+  "homeChipTxt": "TXT",
+  "homeChipLimit": "up to {mb} MB",
+  "@homeChipLimit": {
+    "description": "The largest file the app takes.",
+    "placeholders": {
+      "mb": {
+        "type": "int"
+      }
+    }
+  },
+  "homeFormatsLabel": "PDF, DOCX or TXT, up to {mb} MB",
+  "@homeFormatsLabel": {
+    "description": "Screen-reader text for the chips.",
+    "placeholders": {
+      "mb": {
+        "type": "int"
+      }
+    }
+  },
+  "chooseFileButton": "Choose a file",
+  "chooseFileLabel": "Choose a PDF, Word or text file",
+  "@chooseFileLabel": {
+    "description": "Screen-reader label of the Choose a file button."
+  },
+  "pasteTextButton": "Paste text",
+  "pasteTextLabel": "Paste text to listen to",
+  "@pasteTextLabel": {
+    "description": "Screen-reader label of the Paste text button."
+  },
+  "importTitle": "Your document",
+  "docTypePdf": "PDF",
+  "docTypeDocx": "Word document",
+  "docTypeTxt": "Text file",
+  "sizeKb": "{size} KB",
+  "@sizeKb": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "sizeMb": "{size} MB",
+  "@sizeMb": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "fileDetails": "{size} · {type}",
+  "@fileDetails": {
+    "description": "Size and type under the file name.",
+    "placeholders": {
+      "size": {
+        "type": "String"
+      },
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "fileCardLabel": "{name}, {size}, {type}",
+  "@fileCardLabel": {
+    "description": "Screen-reader text of the file card.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      },
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "checkedLine": "The file looks fine. Tap Continue to read it.",
+  "readingLine": "Reading your document...",
+  "readyLine": "Ready: {pages, plural, =1{1 page} other{{pages} pages}}, {sections, plural, =0{no sections} =1{1 section} other{{sections} sections}}.",
+  "@readyLine": {
+    "placeholders": {
+      "pages": {
+        "type": "int"
+      },
+      "sections": {
+        "type": "int"
+      }
+    }
+  },
+  "removeButton": "Remove",
+  "continueButton": "Continue",
+  "cancelButton": "Cancel",
+  "chooseAnotherButton": "Choose another file",
+  "listenTextPagesButton": "Listen to the {count, plural, =1{1 page} other{{count} pages}} with text",
+  "@listenTextPagesButton": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pasteTitle": "Paste text",
+  "pasteFieldLabel": "Text to listen to",
+  "pasteHint": "Paste or type the text you want to listen to.",
+  "pasteButton": "Paste",
+  "pasteNothing": "There is no text to paste.",
+  "pastedDefaultTitle": "Pasted text",
+  "@pastedDefaultTitle": {
+    "description": "Name of a pasted text whose first line is empty."
   }
 }

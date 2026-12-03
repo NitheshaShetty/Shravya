@@ -139,7 +139,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeCardLine.
   ///
   /// In en, this message translates to:
-  /// **'Coming soon'**
+  /// **'Pick a file, choose a voice, listen.'**
   String get homeCardLine;
 
   /// No description provided for @libraryTitle.
@@ -231,6 +231,552 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Version {version} ({build})'**
   String versionLine(String version, String build);
+
+  /// No description provided for @errorPdfEncryptedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Protected file'**
+  String get errorPdfEncryptedTitle;
+
+  /// No description provided for @errorPdfEncryptedWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'This file is locked with a password.'**
+  String get errorPdfEncryptedWhat;
+
+  /// No description provided for @errorPdfEncryptedTodo.
+  ///
+  /// In en, this message translates to:
+  /// **'Open it in another app, remove the password, and try again.'**
+  String get errorPdfEncryptedTodo;
+
+  /// No description provided for @errorDocxEncryptedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Protected file'**
+  String get errorDocxEncryptedTitle;
+
+  /// No description provided for @errorDocxEncryptedWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'This file is locked with a password.'**
+  String get errorDocxEncryptedWhat;
+
+  /// No description provided for @errorDocxEncryptedTodo.
+  ///
+  /// In en, this message translates to:
+  /// **'Open it in another app, remove the password, and try again.'**
+  String get errorDocxEncryptedTodo;
+
+  /// No description provided for @errorPdfCorruptedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t open this file'**
+  String get errorPdfCorruptedTitle;
+
+  /// No description provided for @errorPdfCorruptedWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'This file seems damaged or incomplete.'**
+  String get errorPdfCorruptedWhat;
+
+  /// No description provided for @errorPdfCorruptedTodo.
+  ///
+  /// In en, this message translates to:
+  /// **'Try downloading it again, or open it in another app and save a new copy.'**
+  String get errorPdfCorruptedTodo;
+
+  /// No description provided for @errorDocxCorruptedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t open this file'**
+  String get errorDocxCorruptedTitle;
+
+  /// No description provided for @errorDocxCorruptedWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'This file seems damaged or incomplete.'**
+  String get errorDocxCorruptedWhat;
+
+  /// No description provided for @errorDocxCorruptedTodo.
+  ///
+  /// In en, this message translates to:
+  /// **'Try downloading it again, or open it in another app and save a new copy.'**
+  String get errorDocxCorruptedTodo;
+
+  /// No description provided for @errorPdfTooLargeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'File too large'**
+  String get errorPdfTooLargeTitle;
+
+  /// No description provided for @errorPdfTooLargeWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'This file is too large. The limit is 50 MB and 2,000 pages.'**
+  String get errorPdfTooLargeWhat;
+
+  /// No description provided for @errorDocxTooLargeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'File too large'**
+  String get errorDocxTooLargeTitle;
+
+  /// No description provided for @errorDocxTooLargeWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'This file is too large. The limit is 50 MB and 2,000 pages.'**
+  String get errorDocxTooLargeWhat;
+
+  /// No description provided for @errorTxtTooLargeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'File too large'**
+  String get errorTxtTooLargeTitle;
+
+  /// No description provided for @errorTxtTooLargeWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'This file is too large. The limit is 50 MB and 2,000 pages.'**
+  String get errorTxtTooLargeWhat;
+
+  /// No description provided for @errorPdfUnsupportedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t read this PDF'**
+  String get errorPdfUnsupportedTitle;
+
+  /// No description provided for @errorPdfUnsupportedWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'This kind of PDF isn\'t supported yet.'**
+  String get errorPdfUnsupportedWhat;
+
+  /// No description provided for @errorPdfUnsupportedTodo.
+  ///
+  /// In en, this message translates to:
+  /// **'If you can, save it again as a normal PDF.'**
+  String get errorPdfUnsupportedTodo;
+
+  /// No description provided for @errorDocxUnsupportedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t read this Word file'**
+  String get errorDocxUnsupportedTitle;
+
+  /// No description provided for @errorDocxUnsupportedWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'This kind of Word file isn\'t supported yet.'**
+  String get errorDocxUnsupportedWhat;
+
+  /// No description provided for @errorDocxUnsupportedTodo.
+  ///
+  /// In en, this message translates to:
+  /// **'Open it in Word or Google Docs and save it again as .docx.'**
+  String get errorDocxUnsupportedTodo;
+
+  /// No description provided for @errorDocxLegacyDocTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Old Word format'**
+  String get errorDocxLegacyDocTitle;
+
+  /// No description provided for @errorDocxLegacyDocWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'This is an older Word file (.doc).'**
+  String get errorDocxLegacyDocWhat;
+
+  /// No description provided for @errorDocxLegacyDocTodo.
+  ///
+  /// In en, this message translates to:
+  /// **'Open it in Word or Google Docs and save it as .docx.'**
+  String get errorDocxLegacyDocTodo;
+
+  /// No description provided for @errorTxtUnsupportedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Not a text file'**
+  String get errorTxtUnsupportedTitle;
+
+  /// No description provided for @errorTxtUnsupportedWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'This file doesn\'t contain plain text.'**
+  String get errorTxtUnsupportedWhat;
+
+  /// No description provided for @errorTxtEncodingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t read the characters'**
+  String get errorTxtEncodingTitle;
+
+  /// No description provided for @errorTxtEncodingWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'The characters in this file couldn\'t be read.'**
+  String get errorTxtEncodingWhat;
+
+  /// No description provided for @errorTxtEncodingTodo.
+  ///
+  /// In en, this message translates to:
+  /// **'Save it again as UTF-8 text.'**
+  String get errorTxtEncodingTodo;
+
+  /// No description provided for @errorExtractInternalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong'**
+  String get errorExtractInternalTitle;
+
+  /// No description provided for @errorExtractInternalWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'The app couldn\'t read this file.'**
+  String get errorExtractInternalWhat;
+
+  /// No description provided for @errorExtractInternalTodo.
+  ///
+  /// In en, this message translates to:
+  /// **'Please try again. If it keeps happening, report it.'**
+  String get errorExtractInternalTodo;
+
+  /// No description provided for @verdictEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to read'**
+  String get verdictEmptyTitle;
+
+  /// No description provided for @verdictEmptyWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'This document has no text.'**
+  String get verdictEmptyWhat;
+
+  /// No description provided for @verdictUnreadableTextTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t read the text'**
+  String get verdictUnreadableTextTitle;
+
+  /// No description provided for @verdictUnreadableTextWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'The text in this PDF is stored in a way that can\'t be read.'**
+  String get verdictUnreadableTextWhat;
+
+  /// No description provided for @verdictUnreadableTextTodo.
+  ///
+  /// In en, this message translates to:
+  /// **'Try another copy of the document.'**
+  String get verdictUnreadableTextTodo;
+
+  /// No description provided for @importNotSupportedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Not a supported file'**
+  String get importNotSupportedTitle;
+
+  /// No description provided for @importNotSupportedWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'This file isn\'t a PDF, Word or text file.'**
+  String get importNotSupportedWhat;
+
+  /// No description provided for @importCantOpenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t open this file'**
+  String get importCantOpenTitle;
+
+  /// No description provided for @importCantOpenWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'The app couldn\'t open this file.'**
+  String get importCantOpenWhat;
+
+  /// No description provided for @importCantOpenTodo.
+  ///
+  /// In en, this message translates to:
+  /// **'Try choosing it again.'**
+  String get importCantOpenTodo;
+
+  /// No description provided for @importNoSpaceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough space'**
+  String get importNoSpaceTitle;
+
+  /// No description provided for @importNoSpaceWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone is out of space.'**
+  String get importNoSpaceWhat;
+
+  /// No description provided for @importNoSpaceTodo.
+  ///
+  /// In en, this message translates to:
+  /// **'Free some up and try again.'**
+  String get importNoSpaceTodo;
+
+  /// No description provided for @importOldOrLockedWordTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Old or protected Word file'**
+  String get importOldOrLockedWordTitle;
+
+  /// No description provided for @importOldOrLockedWordWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'This file is an older Word file (.doc) or is locked with a password.'**
+  String get importOldOrLockedWordWhat;
+
+  /// No description provided for @importOldOrLockedWordTodo.
+  ///
+  /// In en, this message translates to:
+  /// **'Open it in Word or Google Docs, remove any password, and save it as .docx.'**
+  String get importOldOrLockedWordTodo;
+
+  /// No description provided for @verdictScannedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Scanned document'**
+  String get verdictScannedTitle;
+
+  /// No description provided for @verdictScannedWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'This looks like a scanned document or pictures of pages. Reading text from pictures isn\'t supported yet.'**
+  String get verdictScannedWhat;
+
+  /// No description provided for @verdictScannedTodo.
+  ///
+  /// In en, this message translates to:
+  /// **'You can listen to the {count, plural, =1{1 page} other{{count} pages}} that have text.'**
+  String verdictScannedTodo(int count);
+
+  /// No description provided for @verdictReadablePicturePagesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Some pages are pictures'**
+  String get verdictReadablePicturePagesTitle;
+
+  /// No description provided for @verdictReadablePicturePagesWhatOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {a} has no text to read.'**
+  String verdictReadablePicturePagesWhatOne(int a);
+
+  /// No description provided for @verdictReadablePicturePagesWhatTwo.
+  ///
+  /// In en, this message translates to:
+  /// **'Pages {a} and {b} have no text to read.'**
+  String verdictReadablePicturePagesWhatTwo(int a, int b);
+
+  /// No description provided for @verdictReadablePicturePagesWhatThree.
+  ///
+  /// In en, this message translates to:
+  /// **'Pages {a}, {b} and {c} have no text to read.'**
+  String verdictReadablePicturePagesWhatThree(int a, int b, int c);
+
+  /// No description provided for @verdictReadablePicturePagesWhatMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Pages {a}, {b}, {c} and {more} more have no text to read.'**
+  String verdictReadablePicturePagesWhatMore(int a, int b, int c, int more);
+
+  /// No description provided for @verdictReadablePicturePagesTodo.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{It will be skipped.} other{They will be skipped.}}'**
+  String verdictReadablePicturePagesTodo(int count);
+
+  /// No description provided for @homeChipPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'PDF'**
+  String get homeChipPdf;
+
+  /// No description provided for @homeChipDocx.
+  ///
+  /// In en, this message translates to:
+  /// **'DOCX'**
+  String get homeChipDocx;
+
+  /// No description provided for @homeChipTxt.
+  ///
+  /// In en, this message translates to:
+  /// **'TXT'**
+  String get homeChipTxt;
+
+  /// The largest file the app takes.
+  ///
+  /// In en, this message translates to:
+  /// **'up to {mb} MB'**
+  String homeChipLimit(int mb);
+
+  /// Screen-reader text for the chips.
+  ///
+  /// In en, this message translates to:
+  /// **'PDF, DOCX or TXT, up to {mb} MB'**
+  String homeFormatsLabel(int mb);
+
+  /// No description provided for @chooseFileButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a file'**
+  String get chooseFileButton;
+
+  /// Screen-reader label of the Choose a file button.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a PDF, Word or text file'**
+  String get chooseFileLabel;
+
+  /// No description provided for @pasteTextButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste text'**
+  String get pasteTextButton;
+
+  /// Screen-reader label of the Paste text button.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste text to listen to'**
+  String get pasteTextLabel;
+
+  /// No description provided for @importTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your document'**
+  String get importTitle;
+
+  /// No description provided for @docTypePdf.
+  ///
+  /// In en, this message translates to:
+  /// **'PDF'**
+  String get docTypePdf;
+
+  /// No description provided for @docTypeDocx.
+  ///
+  /// In en, this message translates to:
+  /// **'Word document'**
+  String get docTypeDocx;
+
+  /// No description provided for @docTypeTxt.
+  ///
+  /// In en, this message translates to:
+  /// **'Text file'**
+  String get docTypeTxt;
+
+  /// No description provided for @sizeKb.
+  ///
+  /// In en, this message translates to:
+  /// **'{size} KB'**
+  String sizeKb(String size);
+
+  /// No description provided for @sizeMb.
+  ///
+  /// In en, this message translates to:
+  /// **'{size} MB'**
+  String sizeMb(String size);
+
+  /// Size and type under the file name.
+  ///
+  /// In en, this message translates to:
+  /// **'{size} · {type}'**
+  String fileDetails(String size, String type);
+
+  /// Screen-reader text of the file card.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, {size}, {type}'**
+  String fileCardLabel(String name, String size, String type);
+
+  /// No description provided for @checkedLine.
+  ///
+  /// In en, this message translates to:
+  /// **'The file looks fine. Tap Continue to read it.'**
+  String get checkedLine;
+
+  /// No description provided for @readingLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading your document...'**
+  String get readingLine;
+
+  /// No description provided for @readyLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready: {pages, plural, =1{1 page} other{{pages} pages}}, {sections, plural, =0{no sections} =1{1 section} other{{sections} sections}}.'**
+  String readyLine(int pages, int sections);
+
+  /// No description provided for @removeButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get removeButton;
+
+  /// No description provided for @continueButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get continueButton;
+
+  /// No description provided for @cancelButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancelButton;
+
+  /// No description provided for @chooseAnotherButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose another file'**
+  String get chooseAnotherButton;
+
+  /// No description provided for @listenTextPagesButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen to the {count, plural, =1{1 page} other{{count} pages}} with text'**
+  String listenTextPagesButton(int count);
+
+  /// No description provided for @pasteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste text'**
+  String get pasteTitle;
+
+  /// No description provided for @pasteFieldLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Text to listen to'**
+  String get pasteFieldLabel;
+
+  /// No description provided for @pasteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste or type the text you want to listen to.'**
+  String get pasteHint;
+
+  /// No description provided for @pasteButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste'**
+  String get pasteButton;
+
+  /// No description provided for @pasteNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no text to paste.'**
+  String get pasteNothing;
+
+  /// Name of a pasted text whose first line is empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Pasted text'**
+  String get pastedDefaultTitle;
 }
 
 class _AppLocalizationsDelegate

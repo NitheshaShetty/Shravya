@@ -227,7 +227,7 @@ void main() {
       await pumpApp(tester);
       expect(find.text('Shravya'), findsOneWidget);
       expect(find.text('श्रव्य'), findsOneWidget);
-      expect(find.text('Coming soon'), findsOneWidget);
+      expect(find.text('Pick a file, choose a voice, listen.'), findsOneWidget);
       final screen = find.byType(CustomScrollView).hitTestable();
       for (final type in [InkWell, GestureDetector, ButtonStyleButton]) {
         expect(

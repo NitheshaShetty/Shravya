@@ -31,7 +31,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeCardTitle => 'Turn a document into audio';
 
   @override
-  String get homeCardLine => 'Coming soon';
+  String get homeCardLine => 'Pick a file, choose a voice, listen.';
 
   @override
   String get libraryTitle => 'Library';
@@ -82,4 +82,356 @@ class AppLocalizationsEn extends AppLocalizations {
   String versionLine(String version, String build) {
     return 'Version $version ($build)';
   }
+
+  @override
+  String get errorPdfEncryptedTitle => 'Protected file';
+
+  @override
+  String get errorPdfEncryptedWhat => 'This file is locked with a password.';
+
+  @override
+  String get errorPdfEncryptedTodo =>
+      'Open it in another app, remove the password, and try again.';
+
+  @override
+  String get errorDocxEncryptedTitle => 'Protected file';
+
+  @override
+  String get errorDocxEncryptedWhat => 'This file is locked with a password.';
+
+  @override
+  String get errorDocxEncryptedTodo =>
+      'Open it in another app, remove the password, and try again.';
+
+  @override
+  String get errorPdfCorruptedTitle => 'Can\'t open this file';
+
+  @override
+  String get errorPdfCorruptedWhat => 'This file seems damaged or incomplete.';
+
+  @override
+  String get errorPdfCorruptedTodo =>
+      'Try downloading it again, or open it in another app and save a new copy.';
+
+  @override
+  String get errorDocxCorruptedTitle => 'Can\'t open this file';
+
+  @override
+  String get errorDocxCorruptedWhat => 'This file seems damaged or incomplete.';
+
+  @override
+  String get errorDocxCorruptedTodo =>
+      'Try downloading it again, or open it in another app and save a new copy.';
+
+  @override
+  String get errorPdfTooLargeTitle => 'File too large';
+
+  @override
+  String get errorPdfTooLargeWhat =>
+      'This file is too large. The limit is 50 MB and 2,000 pages.';
+
+  @override
+  String get errorDocxTooLargeTitle => 'File too large';
+
+  @override
+  String get errorDocxTooLargeWhat =>
+      'This file is too large. The limit is 50 MB and 2,000 pages.';
+
+  @override
+  String get errorTxtTooLargeTitle => 'File too large';
+
+  @override
+  String get errorTxtTooLargeWhat =>
+      'This file is too large. The limit is 50 MB and 2,000 pages.';
+
+  @override
+  String get errorPdfUnsupportedTitle => 'Can\'t read this PDF';
+
+  @override
+  String get errorPdfUnsupportedWhat =>
+      'This kind of PDF isn\'t supported yet.';
+
+  @override
+  String get errorPdfUnsupportedTodo =>
+      'If you can, save it again as a normal PDF.';
+
+  @override
+  String get errorDocxUnsupportedTitle => 'Can\'t read this Word file';
+
+  @override
+  String get errorDocxUnsupportedWhat =>
+      'This kind of Word file isn\'t supported yet.';
+
+  @override
+  String get errorDocxUnsupportedTodo =>
+      'Open it in Word or Google Docs and save it again as .docx.';
+
+  @override
+  String get errorDocxLegacyDocTitle => 'Old Word format';
+
+  @override
+  String get errorDocxLegacyDocWhat => 'This is an older Word file (.doc).';
+
+  @override
+  String get errorDocxLegacyDocTodo =>
+      'Open it in Word or Google Docs and save it as .docx.';
+
+  @override
+  String get errorTxtUnsupportedTitle => 'Not a text file';
+
+  @override
+  String get errorTxtUnsupportedWhat =>
+      'This file doesn\'t contain plain text.';
+
+  @override
+  String get errorTxtEncodingTitle => 'Can\'t read the characters';
+
+  @override
+  String get errorTxtEncodingWhat =>
+      'The characters in this file couldn\'t be read.';
+
+  @override
+  String get errorTxtEncodingTodo => 'Save it again as UTF-8 text.';
+
+  @override
+  String get errorExtractInternalTitle => 'Something went wrong';
+
+  @override
+  String get errorExtractInternalWhat => 'The app couldn\'t read this file.';
+
+  @override
+  String get errorExtractInternalTodo =>
+      'Please try again. If it keeps happening, report it.';
+
+  @override
+  String get verdictEmptyTitle => 'Nothing to read';
+
+  @override
+  String get verdictEmptyWhat => 'This document has no text.';
+
+  @override
+  String get verdictUnreadableTextTitle => 'Can\'t read the text';
+
+  @override
+  String get verdictUnreadableTextWhat =>
+      'The text in this PDF is stored in a way that can\'t be read.';
+
+  @override
+  String get verdictUnreadableTextTodo => 'Try another copy of the document.';
+
+  @override
+  String get importNotSupportedTitle => 'Not a supported file';
+
+  @override
+  String get importNotSupportedWhat =>
+      'This file isn\'t a PDF, Word or text file.';
+
+  @override
+  String get importCantOpenTitle => 'Can\'t open this file';
+
+  @override
+  String get importCantOpenWhat => 'The app couldn\'t open this file.';
+
+  @override
+  String get importCantOpenTodo => 'Try choosing it again.';
+
+  @override
+  String get importNoSpaceTitle => 'Not enough space';
+
+  @override
+  String get importNoSpaceWhat => 'Your phone is out of space.';
+
+  @override
+  String get importNoSpaceTodo => 'Free some up and try again.';
+
+  @override
+  String get importOldOrLockedWordTitle => 'Old or protected Word file';
+
+  @override
+  String get importOldOrLockedWordWhat =>
+      'This file is an older Word file (.doc) or is locked with a password.';
+
+  @override
+  String get importOldOrLockedWordTodo =>
+      'Open it in Word or Google Docs, remove any password, and save it as .docx.';
+
+  @override
+  String get verdictScannedTitle => 'Scanned document';
+
+  @override
+  String get verdictScannedWhat =>
+      'This looks like a scanned document or pictures of pages. Reading text from pictures isn\'t supported yet.';
+
+  @override
+  String verdictScannedTodo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pages',
+      one: '1 page',
+    );
+    return 'You can listen to the $_temp0 that have text.';
+  }
+
+  @override
+  String get verdictReadablePicturePagesTitle => 'Some pages are pictures';
+
+  @override
+  String verdictReadablePicturePagesWhatOne(int a) {
+    return 'Page $a has no text to read.';
+  }
+
+  @override
+  String verdictReadablePicturePagesWhatTwo(int a, int b) {
+    return 'Pages $a and $b have no text to read.';
+  }
+
+  @override
+  String verdictReadablePicturePagesWhatThree(int a, int b, int c) {
+    return 'Pages $a, $b and $c have no text to read.';
+  }
+
+  @override
+  String verdictReadablePicturePagesWhatMore(int a, int b, int c, int more) {
+    return 'Pages $a, $b, $c and $more more have no text to read.';
+  }
+
+  @override
+  String verdictReadablePicturePagesTodo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'They will be skipped.',
+      one: 'It will be skipped.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeChipPdf => 'PDF';
+
+  @override
+  String get homeChipDocx => 'DOCX';
+
+  @override
+  String get homeChipTxt => 'TXT';
+
+  @override
+  String homeChipLimit(int mb) {
+    return 'up to $mb MB';
+  }
+
+  @override
+  String homeFormatsLabel(int mb) {
+    return 'PDF, DOCX or TXT, up to $mb MB';
+  }
+
+  @override
+  String get chooseFileButton => 'Choose a file';
+
+  @override
+  String get chooseFileLabel => 'Choose a PDF, Word or text file';
+
+  @override
+  String get pasteTextButton => 'Paste text';
+
+  @override
+  String get pasteTextLabel => 'Paste text to listen to';
+
+  @override
+  String get importTitle => 'Your document';
+
+  @override
+  String get docTypePdf => 'PDF';
+
+  @override
+  String get docTypeDocx => 'Word document';
+
+  @override
+  String get docTypeTxt => 'Text file';
+
+  @override
+  String sizeKb(String size) {
+    return '$size KB';
+  }
+
+  @override
+  String sizeMb(String size) {
+    return '$size MB';
+  }
+
+  @override
+  String fileDetails(String size, String type) {
+    return '$size · $type';
+  }
+
+  @override
+  String fileCardLabel(String name, String size, String type) {
+    return '$name, $size, $type';
+  }
+
+  @override
+  String get checkedLine => 'The file looks fine. Tap Continue to read it.';
+
+  @override
+  String get readingLine => 'Reading your document...';
+
+  @override
+  String readyLine(int pages, int sections) {
+    String _temp0 = intl.Intl.pluralLogic(
+      pages,
+      locale: localeName,
+      other: '$pages pages',
+      one: '1 page',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      sections,
+      locale: localeName,
+      other: '$sections sections',
+      one: '1 section',
+      zero: 'no sections',
+    );
+    return 'Ready: $_temp0, $_temp1.';
+  }
+
+  @override
+  String get removeButton => 'Remove';
+
+  @override
+  String get continueButton => 'Continue';
+
+  @override
+  String get cancelButton => 'Cancel';
+
+  @override
+  String get chooseAnotherButton => 'Choose another file';
+
+  @override
+  String listenTextPagesButton(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pages',
+      one: '1 page',
+    );
+    return 'Listen to the $_temp0 with text';
+  }
+
+  @override
+  String get pasteTitle => 'Paste text';
+
+  @override
+  String get pasteFieldLabel => 'Text to listen to';
+
+  @override
+  String get pasteHint => 'Paste or type the text you want to listen to.';
+
+  @override
+  String get pasteButton => 'Paste';
+
+  @override
+  String get pasteNothing => 'There is no text to paste.';
+
+  @override
+  String get pastedDefaultTitle => 'Pasted text';
 }

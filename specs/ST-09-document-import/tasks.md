@@ -54,13 +54,15 @@ but the last). Document-only pushes use no CI minutes.
 
 ## D. Messages (plan 4.4)
 
-- [ ] **D1. ST-07 messages in the ARB**, one entry per key, plus the 4
+- [x] **D1. ST-07 messages in the ARB**, one entry per key, plus the 4
   `import.*` messages; one lookup function by key.
   - **Check:** test: every ST-07 key has ARB text equal to the core text; every
     error code and verdict can be looked up; the `import.*` texts match spec 7.
-- [ ] **D2. Other new strings** (card, import screen, paste screen, Ready
+  - **Done 2026-12-03:** `messageText(l10n, message)` in `lib/src/import/message_text.dart` is the one lookup. The ARB has an entry per ST-07 key (shared texts repeated, so each can be translated on its own). The page list ("Pages 4, 9, 12 and 7 more") is 4 entries. `message_text_test.dart` compares every code and 10 verdict shapes with the core text.
+- [x] **D2. Other new strings** (card, import screen, paste screen, Ready
   line, buttons, screen-reader labels).
   - **Check:** `flutter gen-l10n`; no-literals test passes.
+  - **Done 2026-12-03:** 30 strings. The Home line is now "Pick a file, choose a voice, listen." (the Home golden changes in G2). "50 MB" in the chip comes from `ImportLimits`.
 
 ## E. Reading and the controller (plan 4.3, 4.6)
 
