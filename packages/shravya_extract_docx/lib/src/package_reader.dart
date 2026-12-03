@@ -237,7 +237,7 @@ void _sniff(File file, int size) {
       }
       if (_containsUtf16(all, 'WordDocument')) {
         throw const ExtractionException(
-          ExtractionErrors.docxUnsupported,
+          ExtractionErrors.docxLegacyDoc,
           'This is an old Word file (.doc), not .docx.',
         );
       }

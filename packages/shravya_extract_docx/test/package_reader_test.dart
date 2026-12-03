@@ -80,10 +80,10 @@ void main() {
       );
     });
 
-    test('an old .doc (OLE with WordDocument) is docx.unsupported', () {
+    test('an old .doc (OLE with WordDocument) is docx.legacyDoc', () {
       expect(
         () => openBytes(oleWith('WordDocument')),
-        throwsCode(ExtractionErrors.docxUnsupported),
+        throwsCode(ExtractionErrors.docxLegacyDoc),
       );
     });
 

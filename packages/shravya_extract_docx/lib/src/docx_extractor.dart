@@ -17,7 +17,7 @@ import 'styles.dart';
 /// Name and version recorded in every manifest (spec 4.5). Bump the version
 /// whenever extraction output changes, so stored maps can be regenerated.
 const docxExtractorName = 'shravya-docx';
-const docxExtractorVersion = '0.3.0';
+const docxExtractorVersion = '0.4.0';
 
 /// Word's marks are checked against Word's saved page count only up to this
 /// many saved pages: the check lays the file out twice, and longer files
@@ -126,7 +126,8 @@ class DocxExtractor implements Extractor {
         useRendered: useRendered,
         sections: scanSections(main),
         model: LayoutModel(tuning),
-        onPage: (blocks) => run.addPage(blocks: blocks),
+        onPage: (blocks, pictures) =>
+            run.addPage(blocks: blocks, pictures: pictures),
       );
       final builder = BlockBuilder(styles, numbering);
       final appWords = int.tryParse(app['Words'] ?? '');
@@ -265,7 +266,7 @@ class DocxExtractor implements Extractor {
       useRendered: true,
       sections: scanSections(main),
       model: LayoutModel(tuning),
-      onPage: (_) => pages++,
+      onPage: (_, _) => pages++,
     );
     final builder = BlockBuilder(styles, numbering);
     var items = 0;

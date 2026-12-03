@@ -44,7 +44,7 @@ class Paginator {
 
   /// Section settings in order (from [scanSections]).
   final List<SectionProps> sections;
-  final void Function(List<PendingBlock<int>> blocks) onPage;
+  final void Function(List<PendingBlock<int>> blocks, bool pictures) onPage;
   final LayoutModel model;
 
   final List<_Placed> _page = [];
@@ -279,7 +279,7 @@ class Paginator {
   }
 
   void _closePage() {
-    onPage([for (final p in _page) p.block]);
+    onPage([for (final p in _page) p.block], _picture);
     pages++;
     _page.clear();
     _used = 0;

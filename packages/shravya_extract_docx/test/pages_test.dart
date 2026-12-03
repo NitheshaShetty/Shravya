@@ -28,7 +28,7 @@ List<List<PendingBlock<int>>> paginate(
   final pg = Paginator(
     useRendered: rendered,
     sections: scanSections(xml),
-    onPage: pages.add,
+    onPage: (b, _) => pages.add(b),
   );
   for (final item in readBody(xml, BodyCounts())) {
     builder.events(item).forEach(pg.add);
@@ -461,7 +461,7 @@ void main() {
           ),
           SectionProps(),
         ],
-        onPage: (_) => pages++,
+        onPage: (_, _) => pages++,
       );
       for (var i = 0; i < 9; i++) {
         pg.add(line('Tiny page line $i'));

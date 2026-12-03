@@ -436,6 +436,35 @@ void main() {
       final (r, _) = await extractDocx(buildDocx(para(image) + para(image)));
       expect(r.verdict.kind, VerdictKind.scanned);
       expect(r.counts.images, 2);
+      expect(r.manifest.pages.single.content, PageContent.pictureOnly);
+    });
+
+    test('a picture-only page among text pages (ST-07 D1)', () async {
+      final (r, _) = await extractDocx(
+        buildDocx(
+          p(
+                'Some words on the first page, enough of them to be a real page of text.',
+              ) +
+              para(pageBreak + image) +
+              para(
+                pageBreak +
+                    run(
+                      'More words on the third page, and a few more to pass twenty.',
+                    ),
+              ),
+        ),
+      );
+      expect(
+        [for (final pg in r.manifest.pages) pg.content],
+        [PageContent.text, PageContent.pictureOnly, PageContent.text],
+      );
+      expect(r.verdict.kind, VerdictKind.readable);
+      expect(r.verdict.pictureOnlyPages, [2]);
+    });
+
+    test('an empty document: its page is blank (ST-07 D1)', () async {
+      final (r, _) = await extractDocx(buildDocx(''));
+      expect(r.manifest.pages.single.content, PageContent.blank);
     });
 
     test('tracked changes and hidden text', () async {
