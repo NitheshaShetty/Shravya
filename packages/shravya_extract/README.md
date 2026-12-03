@@ -54,6 +54,20 @@ player decides what to skip (ST-01 4.3).
 
 Tuning notes: `corpus/results/cleanup-tuning.md`.
 
+## File checks (ST-07)
+
+- **Pictures:** a page with an image (also inside a form object, one level
+  deep) or more than 20 path objects (a drawing, not a rule or a border)
+  holds pictures. A page with pictures and no readable text is
+  `pictureOnly`; with neither, `blank`. Page numbers and headers don't count
+  as readable text, so scanned pages with printed numbers are still
+  picture-only.
+- **Verdict:** mostly picture-only pages (80% or more) is `scanned`; letters
+  that can't be mapped to text (over 20%, at least 50) is `unreadableText`.
+- **Damaged files:** a page PDFium can't load is read as empty, so the
+  other pages are still read. A PDF with only an owner password (copying
+  not allowed) reads normally.
+
 ## Interface
 
 ```dart
@@ -75,8 +89,10 @@ abstract interface class Extractor {
   `pdf.unsupported`, `pdf.tooLarge`, `extract.cancelled`, and
   `extract.internal` for bugs. (The `docx.*` codes there belong to the DOCX
   extractor.)
-- `ExtractionResult.report` gives the count of unmapped characters, pages
-  without text, `likelyScanned` and the elapsed time.
+- `ExtractionResult.verdict` says whether there is anything to read
+  (`readable`, `empty`, `scanned`, `unreadableText`), and `report` gives
+  readable words, pages with pictures, unmapped characters, pages without
+  text and the elapsed time.
 - Progress is reported once per page. A cancel is seen within 1 second.
 
 ### Usage
@@ -127,6 +143,11 @@ dart test
 
 CI (`.github/workflows/extract.yml`) runs these on Linux and macOS. The macOS
 run uses the Apple build of PDFium, standing in for iOS.
+
+`.github/workflows/pdf-linux.yml`, started by hand, runs only the Linux
+checks: the tests, the corpus report and the fuzz check (ST-07: 200 damaged
+copies, `dart test -P fuzz`). It costs far fewer Actions minutes than the
+full run.
 
 ## Corpus report
 

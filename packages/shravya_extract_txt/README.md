@@ -23,7 +23,8 @@ The file is read twice, in 64 KB pieces, never whole.
    - **Encoding:** a byte order mark decides it. Otherwise UTF-16 is found
      from its byte pattern, then the file is checked as UTF-8, and a file
      that is not valid UTF-8 is read as Windows-1252, unless it holds a byte
-     Windows-1252 leaves undefined.
+     Windows-1252 leaves undefined. A UTF-8 file cut off inside its last
+     character (a broken download) is still UTF-8 (ST-07).
    - **Not text:** zero bytes or many control characters mean
      `txt.unsupported`.
    - **Paragraph mode:** blank-line mode if the first 64 KB has at least 1
@@ -80,6 +81,9 @@ only from chapter lines, so nothing is marked as reference.
 | `txt.tooLarge` | Over `maxBytes` (50 MB), or more than `maxPages` (2,000) pages |
 | `extract.cancelled` | The caller cancelled |
 
+An empty file, or one with only spaces and blank lines, is not an error: its
+verdict is `empty` (ST-07), and its page is `blank`.
+
 ## Usage
 
 ```dart
@@ -92,7 +96,8 @@ scaled by the share of the file read), and the true total at the end.
 
 ## Checks
 
-- `dart test`: about 70 tests. CI runs them on Linux and Windows (`txt` job),
+- `dart test`: about 80 tests. The fuzz check (ST-07) is left out of a
+  normal run: `dart test -P fuzz`. CI runs them on Linux and Windows (`txt` job),
   and on macOS.
 - **Corpus:** `corpus/txt/` holds 10 files: 4 public-domain books, a Hindi
   story, and 5 encoding and layout variants made by `make_variants.py`.

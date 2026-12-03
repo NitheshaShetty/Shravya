@@ -110,7 +110,8 @@ run only in CI (no C++ tools on this PC).
 
 ## H. Close-out
 
-- [ ] **H1. READMEs:** contracts (content field, 1.1), core (verdict, messages, file type, test kit), PDF, DOCX, TXT.
+- [x] **H1. READMEs:** contracts (content field, 1.1), core (verdict, messages, file type, test kit), PDF, DOCX, TXT.
+  - **Done 2026-12-03:** `contracts/README.md` already had the 1.1 content row (task A). Core: page content, verdict, messages, `sniffFormat`, `docx.legacyDoc`, the test kit. PDF: picture rule, verdict, damaged pages, owner passwords, `pdf-linux.yml`. DOCX: `docx.legacyDoc`, verdict replaces `likelyScanned`, fuzz. TXT: cut-off UTF-8, empty files, fuzz. Format and `analyze --fatal-infos` pass on every tracked file.
 - [ ] **H2. Full CI run.** All green, including Windows and macOS (after asking, for the minutes).
 - [ ] **H3. Verify against spec section 8**, criteria 1 to 9, in `verification.md`.
 - [ ] **H4. Close out.** ST-07 **Done** in `docs/story.md`, the spec, plan and tasks headers, and `CLAUDE.md`. Issue #7: comment (ST-09 still uses it); issue changes need asking. Push (after asking).
