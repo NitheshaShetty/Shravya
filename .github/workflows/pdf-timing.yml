@@ -1,0 +1,59 @@
+# PDF timing, A/B on one runner (ST-06 task F2). Started by hand. Times the
+# bench PDFs with an older version (base) and this one, in turns, three
+# rounds; each round is the median of 7 runs. CI times from separate jobs
+# vary by -14% to +33%, so only a same-runner comparison is fair.
+name: pdf-timing
+
+on:
+  workflow_dispatch:
+    inputs:
+      base:
+        description: "The older commit to compare with"
+        default: "6b666be"
+        required: true
+
+jobs:
+  ab:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: "3.14.0"
+      - name: Base version beside this one
+        run: |
+          git worktree add ../base "${{ inputs.base }}"
+          cp packages/shravya_extract/tool/time_ab.dart ../base/packages/shravya_extract/tool/
+      - run: dart pub get
+        working-directory: packages/shravya_extract
+      - run: dart pub get
+        working-directory: ../base/packages/shravya_extract
+      - name: Time, three rounds in turns
+        run: |
+          files=$(ls "$PWD"/tools/extract_bench/assets/bench/*.pdf)
+          for round in 1 2 3; do
+            (cd ../base/packages/shravya_extract && dart run tool/time_ab.dart base $files)
+            (cd packages/shravya_extract && dart run tool/time_ab.dart new $files)
+          done | tee times.tsv
+      - name: Summary
+        run: |
+          python3 - <<'EOF' | tee -a "$GITHUB_STEP_SUMMARY"
+          import statistics
+          from collections import defaultdict
+          t = defaultdict(lambda: defaultdict(list))
+          for line in open("times.tsv"):
+              label, name, ms = line.rstrip("\n").split("\t")
+              t[name][label].append(int(ms))
+          print("| File | Base ms | New ms | Change |")
+          print("|---|---:|---:|---:|")
+          tb = tn = 0
+          for name in sorted(t):
+              b = statistics.median(t[name]["base"])
+              n = statistics.median(t[name]["new"])
+              tb += b
+              tn += n
+              print(f"| {name} | {b:.0f} | {n:.0f} | {100 * (n - b) / b:+.1f}% |")
+          print(f"| **Total** | {tb:.0f} | {tn:.0f} | **{100 * (tn - tb) / tb:+.1f}%** |")
+          EOF
