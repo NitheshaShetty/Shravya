@@ -85,6 +85,7 @@ run only in CI (no C++ tools on this PC).
     - **For G2:** a UTF-8 file with a few bad bytes in the middle gives `txt.encoding` (ST-04 Q1: not valid UTF-8 and not plain Windows-1252). Reading it with the bad bytes dropped would be kinder, but it changes an ST-04 decision.
 - [ ] **E4. PDF fuzz in CI:** a manual-start workflow (or a step in `extract.yml` behind the `fuzz` tag), run once.
   - **Check:** after asking (CI minutes): 100% end in success or a known code.
+  - **Ready 2026-12-03, not run yet:** `packages/shravya_extract/test/fuzz_test.dart` (seed 703; two ACL papers and the Hindi Taj Mahal page) and the manual-start workflow `pdf-fuzz.yml` (Linux only). Waiting for a push and a go-ahead to start it.
 
 ## F. Corpus and performance
 

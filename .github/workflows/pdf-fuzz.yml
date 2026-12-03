@@ -1,0 +1,28 @@
+# PDF fuzz check (ST-07 task E4). Started by hand, Linux only: 200 damaged
+# copies of 3 corpus PDFs, each must end in success or a known error code
+# within 10 s. PDFium can't be built on the dev PC, so this runs here.
+name: pdf-fuzz
+
+on:
+  workflow_dispatch:
+
+jobs:
+  fuzz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: "3.14.0"
+      - name: Fuzz
+        working-directory: packages/shravya_extract
+        run: |
+          dart pub get
+          dart test -P fuzz --reporter expanded 2>&1 | tee fuzz.log
+          exit ${PIPESTATUS[0]}
+      - name: Summary
+        if: always()
+        working-directory: packages/shravya_extract
+        run: |
+          { echo '```'; grep -E "outcomes|seed [0-9]+ copy" fuzz.log || true; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
