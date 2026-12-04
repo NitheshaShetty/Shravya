@@ -133,9 +133,11 @@ run (free now that the repo is public). Document-only pushes start nothing.
 
 ## F. CI and phone
 
-- [ ] **F1. (you) Push, asked first;** goldens made by a hand-started run,
+- [x] **F1. (you) Push, asked first;** goldens made by a hand-started run,
   checked and committed.
   - **Check:** the `app` run is green.
+  - *2026-12-05:* done. Pushed with the user's OK; the `app` run on
+    `fe65837` (47397677553) is green.
 - [ ] **F2. (you) On the Nord by hand:** the LibreOffice guide's section
   list (opens in < 1 s, scrolls smoothly); a section only; a page range;
   a bad page; a page with no text; a document with no sections; dark
