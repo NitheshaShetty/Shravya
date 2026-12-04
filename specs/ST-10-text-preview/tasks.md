@@ -124,9 +124,11 @@ but the last). Document-only pushes use no CI minutes.
 
 ## F. CI and phone
 
-- [ ] **F1. (you) Push, asked first;** goldens made by a hand-started run,
+- [x] **F1. (you) Push, asked first;** goldens made by a hand-started run,
   checked and committed (as in ST-09).
   - **Check:** the `app` run is green.
+  - *2026-12-04:* pushed (9c1a1a8, b5d2487). Goldens by run 47256841416
+    (it cancelled the push run, which lacked them); run 47258365639 is green.
 - [ ] **F2. (you) On the Nord by hand:** a PDF, a DOCX, a TXT and pasted
   text in the preview; scroll a long one; the switch; choose a start point;
   dark theme, largest text, TalkBack.
