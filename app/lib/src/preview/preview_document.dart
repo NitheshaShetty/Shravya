@@ -1,4 +1,5 @@
 // The text the preview shows, read chunk by chunk (ST-10 plan 3.3).
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -45,6 +46,7 @@ class ChunkCache extends ChangeNotifier {
   /// Loaded chunks, least recently used first. `null` marks a broken chunk.
   final _kept = <int, ChunkPages?>{}; // Keeps insertion order.
   final _loading = <int>{};
+  final _waiting = <int, List<Completer<ChunkPages>>>{};
   bool _disposed = false;
 
   /// The chunks held in memory now (for tests).
@@ -66,6 +68,20 @@ class ChunkCache extends ChangeNotifier {
     return null;
   }
 
+  /// Chunk [n]'s pages once read (at once when in memory). Throws
+  /// [StateError] for a broken chunk. For the ST-01 resolver (ST-11).
+  Future<ChunkPages> load(int n) {
+    try {
+      final pages = get(n);
+      if (pages != null) return Future.value(pages);
+    } on StateError catch (e) {
+      return Future.error(e);
+    }
+    final c = Completer<ChunkPages>();
+    (_waiting[n] ??= []).add(c);
+    return c.future;
+  }
+
   Future<void> _read(int n) async {
     ChunkPages? pages;
     try {
@@ -78,6 +94,13 @@ class ChunkCache extends ChangeNotifier {
     _kept[n] = pages;
     while (_kept.length > keep) {
       _kept.remove(_kept.keys.first);
+    }
+    for (final c in _waiting.remove(n) ?? const <Completer<ChunkPages>>[]) {
+      if (pages == null) {
+        c.completeError(StateError('chunk $n is broken'));
+      } else {
+        c.complete(pages);
+      }
     }
     notifyListeners();
   }
@@ -138,6 +161,31 @@ class PreviewDocument {
   }
 
   void dispose() => cache.dispose();
+}
+
+/// The preview's text as an ST-01 [ChunkSource], so the scope resolver reads
+/// only the chunks it needs, through the same cache (ST-11 plan 3.2).
+class PreviewChunkSource implements ChunkSource {
+  PreviewChunkSource(this.doc);
+
+  final PreviewDocument doc;
+
+  @override
+  Future<List<Block>> blocksForPage(int page) async {
+    if (page < 1 || page > doc.pageCount) return const [];
+    final pages = await doc.cache.load(doc.chunkOf(page));
+    return pages[page] ?? const [];
+  }
+
+  @override
+  Future<Block?> block(String id) async {
+    final page = pageOfBlockId(id);
+    if (page == null) return null;
+    for (final b in await blocksForPage(page)) {
+      if (b.id == id) return b;
+    }
+    return null;
+  }
 }
 
 /// `chunks/0001.json` naming, as ST-09 writes it.

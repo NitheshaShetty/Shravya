@@ -18,23 +18,35 @@ run (free now that the repo is public). Document-only pushes start nothing.
 
 ## A. Logic (plan 3.2 to 3.4)
 
-- [ ] **A1. `ChunkCache.load(n)`** returns a chunk once read (or throws
+- [x] **A1. `ChunkCache.load(n)`** returns a chunk once read (or throws
   for a broken one); **`PreviewChunkSource`** wraps `PreviewDocument` as an
   ST-01 `ChunkSource`.
   - **Check:** unit tests: blocks of a page and a block by id, from memory
     and from files; only the needed chunks are read; at most 4 kept.
-- [ ] **A2. `checkPages`:** the page-input check (plan 3.3).
+  - *2026-12-04:* done. Callers waiting for the same chunk share one read;
+    a broken chunk throws, also when asked again. A test resolves an ST-01
+    scope through the source (a page with no text moves on).
+- [x] **A2. `checkPages`:** the page-input check (plan 3.3).
   - **Check:** unit tests: valid start and range; empty (no message);
     0, below 1, above N; letters, decimals, signs; spaces trimmed; end before
     start; end above N; messages carry the valid range.
-- [ ] **A3. Section facts:** end page of a section; the 5-row short list
+  - *2026-12-04:* done, in `lib/src/start_from/page_input.dart`. The
+    results carry the numbers; the screen turns them into messages (C1).
+    Leading zeros are fine ("042" is 42); other digits ("٤") are not.
+- [x] **A3. Section facts:** end page of a section; the 5-row short list
   (the chosen section and the ones after it).
   - **Check:** unit tests: sections starting at a page top and mid-page,
     nested levels, the last section, a one-page section, no sections.
-- [ ] **A4. Scope file:** `scope.json` read and write in the import folder;
+  - *2026-12-04:* done, in `section_facts.dart`, with `sectionAt` (the
+    section of a page, for the page hint). Near the end, the short list is
+    filled with earlier sections, so it keeps 5 rows.
+- [x] **A4. Scope file:** `scope.json` read and write in the import folder;
   `start.json` removed; "Start from the beginning" deletes the file.
   - **Check:** tests: each scope kind written, passes the ST-01 scope
     schema, read back the same; a missing or broken file reads as `whole`.
+  - *2026-12-04:* done, in `scope_file.dart`. A file that fails the ST-01
+    schema also reads as `whole`. Writing `whole` removes the file.
+    `start.json` goes in B1, with the controller that writes it.
 
 ## B. State (plan 3.5, 3.6)
 
