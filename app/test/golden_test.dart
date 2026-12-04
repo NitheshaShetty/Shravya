@@ -1,5 +1,6 @@
 // Screenshots of Home and Settings in Light and Dark (ST-08 task G4, spec
-// Q7), of the import screen (ST-09 task G2) and the preview (ST-10 E2).
+// Q7), of the import screen (ST-09 task G2), the preview (ST-10 E2) and
+// the "Start from" card (ST-11 E2).
 // Linux only: font drawing differs a little between systems. CI makes and
 // checks them; locally they are skipped.
 @Tags(['golden'])
@@ -18,6 +19,7 @@ import 'package:shravya/src/import/quick_check.dart';
 import 'package:shravya/src/preview/preview_controller.dart';
 import 'package:shravya/src/preview/preview_screen.dart';
 import 'package:shravya/src/preview/start_point.dart';
+import 'package:shravya/src/start_from/start_from_card.dart';
 import 'package:shravya/src/theme/theme_choice.dart';
 import 'package:shravya_extract/shravya_extract.dart';
 
@@ -77,9 +79,10 @@ void main() {
     }
 
     // ST-10 task E2: the top of a PDF with a start point and skipped text,
-    // then the sheet.
+    // then the sheet. Since ST-11 the "Start from" card and the scope line
+    // are in the header: the screen is taller to show the text under them.
     testWidgets('preview_${choice.name}', (tester) async {
-      setPhone(tester, size: const Size(390, 844));
+      setPhone(tester, size: const Size(390, 1400));
       final doc = sampleDoc();
       await pumpApp(
         tester,
@@ -89,6 +92,7 @@ void main() {
             () => FixedController(sampleReady(), []),
           ),
           previewDocumentProvider.overrideWith((ref) => doc),
+          cardPauseProvider.overrideWithValue(Duration.zero),
         ],
       );
       GoRouterHelper(tester.element(find.byType(NavigationBar)))
@@ -109,12 +113,60 @@ void main() {
         find.byType(MaterialApp),
         matchesGoldenFile('goldens/preview_${choice.name}.png'),
       );
-      await tester.tap(find.text('Overview'));
+      await tester.tap(
+        find.text('This spec covers the plan for the third quarter.'),
+      );
       await tester.pumpAndSettle();
       await expectLater(
         find.byType(MaterialApp),
         matchesGoldenFile('goldens/preview_sheet_${choice.name}.png'),
       );
     }, skip: !Platform.isLinux);
+
+    // ST-11 task E2: the card on the Section tab (a section chosen,
+    // "only this section" on) and on the Page tab with a range.
+    for (final tab in ['section', 'page']) {
+      testWidgets('start_from_${tab}_${choice.name}', (tester) async {
+        setPhone(tester, size: const Size(390, 1400));
+        await pumpApp(
+          tester,
+          store: MemoryThemeChoiceStore(choice),
+          overrides: [
+            importControllerProvider.overrideWith(
+              () => FixedController(sampleReady(), []),
+            ),
+            previewDocumentProvider.overrideWith((ref) => sampleDoc()),
+            cardPauseProvider.overrideWithValue(Duration.zero),
+          ],
+        );
+        GoRouterHelper(tester.element(find.byType(NavigationBar)))
+            .go('/home/preview');
+        await tester.pumpAndSettle();
+        if (tab == 'section') {
+          await tester.tap(find.text('3. Pricing'));
+          await tester.pumpAndSettle();
+          await tester.tap(find.text('Play only this section, then stop'));
+        } else {
+          await tester.tap(find.text('Page'));
+          await tester.pumpAndSettle();
+          await tester.enterText(
+            find.ancestor(
+              of: find.text('Start at page'),
+              matching: find.byType(TextField),
+            ),
+            '4',
+          );
+          await tester.pumpAndSettle();
+          await tester.tap(find.text('Stop at page'));
+        }
+        await tester.pumpAndSettle();
+        FocusManager.instance.primaryFocus?.unfocus();
+        await tester.pumpAndSettle();
+        await expectLater(
+          find.byType(MaterialApp),
+          matchesGoldenFile('goldens/start_from_${tab}_${choice.name}.png'),
+        );
+      }, skip: !Platform.isLinux);
+    }
   }
 }

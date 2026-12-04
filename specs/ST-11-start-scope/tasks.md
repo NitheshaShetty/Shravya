@@ -124,6 +124,10 @@ run (free now that the repo is public). Document-only pushes start nothing.
 - [ ] **E2. Goldens:** the card on the Section tab and on the Page tab with
   a range, both themes; the preview golden updated.
   - **Check:** made by CI in F1, checked by eye.
+  - *2026-12-04:* test cases written (`golden_test.dart`); the images come
+    from CI in F1. The preview goldens are now 390 x 1400, so the text
+    under the taller header still shows; the sheet opens from a paragraph.
+    A trial run on Windows (images thrown away) looked right.
 
 ## F. CI and phone
 
