@@ -1,0 +1,103 @@
+# ST-10 · Extracted text preview: Tasks
+
+| | |
+|---|---|
+| **Spec** | [spec.md](spec.md) (approved 2026-12-04) |
+| **Plan** | [plan.md](plan.md) (approved 2026-12-04) |
+| **Status** | Draft, 2026-12-04 |
+
+Work top to bottom. Each task ends with a **Check** that must pass before
+ticking it. Commit after each group with the message prefix `ST-10:`.
+
+**Pushing:** ST-10 pushes are asked first and batched (`[skip ci]` on all
+but the last). Document-only pushes use no CI minutes.
+
+**(you)** marks steps that need you: a phone or a judgement call.
+
+---
+
+## A. Package (plan 2)
+
+- [ ] **A1. `super_sliver_list`** in `app/pubspec.yaml`.
+  - **Check:** `flutter analyze` clean; all app tests pass; the debug APK
+    builds. If it doesn't build, use the fallback (plan 7) and note it here.
+
+## B. Data (plan 3.1 to 3.3)
+
+- [ ] **B1. Spoken words:** `StoreSink` adds up the words of body blocks;
+  `ImportReady` carries the count.
+  - **Check:** tests: the fake reader's count; real reading of the corpus
+    PDF, DOCX and TXT gives the same count as adding up the body blocks in
+    their chunks.
+- [ ] **B2. Header text:** pages by kind (PDF, approx., virtual), sections
+  (left out when 0), listening time at 150 words a minute with spec 4.2's
+  rounding.
+  - **Check:** unit tests for each kind, no sections, 0 words, 59 s, 59 min,
+    1 h, 3 h 10 min, 3 h 12 min (rounds to 3 h 10 min).
+- [ ] **B3. `ChunkCache` and `PreviewDocument`:** page → chunk, reading off
+  the screen thread, at most 4 chunks kept, a broken chunk reported for its
+  pages only.
+  - **Check:** unit tests in a temp folder: right blocks per page across
+    chunk edges; reads only what is asked; keeps 4; broken and missing chunks.
+- [ ] **B4. Start point:** a position from a block, written to `start.json`.
+  - **Check:** the written file passes the ST-01 position schema; block,
+    page, section and fingerprint match the map.
+
+## C. Strings
+
+- [ ] **C1. New strings:** header line parts, page labels, role labels,
+  switch, sheet, "Starts at page N", "Starts at the beginning", the later
+  note, "No text on this page", "This part couldn't be shown".
+  - **Check:** `flutter gen-l10n`; no-literals test passes.
+
+## D. Screen (plan 3.4, 3.5)
+
+- [ ] **D1. Route and flow:** `/home/preview`; Ready opens it in place of
+  the import screen; Back drops the import and goes Home.
+  - **Check:** widget tests; ST-09 tests updated for the new flow.
+- [ ] **D2. Header and text:** header, skipped-pages note, page labels,
+  block styles, placeholders while loading, "No text on this page", long
+  blocks in pieces.
+  - **Check:** widget tests for each block kind and page kind, and a
+  2,000-page made-up document (only nearby pages built).
+- [ ] **D3. Show skipped text:** muted and labelled by default; the switch
+  hides them and keeps the paragraph at the top.
+  - **Check:** widget tests: labels; hidden after the switch; the same
+    block at the top before and after, both ways.
+- [ ] **D4. Start listening from here:** the sheet, the marker, "Starts at
+  page N", skipped blocks can't be chosen.
+  - **Check:** widget tests: tap → sheet → choose → marker, header line and
+    `start.json`; Cancel changes nothing; a skipped block opens no sheet; a
+    second choice replaces the first.
+
+## E. Quality checks (spec 6)
+
+- [ ] **E1. Accessibility and large text** on the preview and the sheet,
+  both themes (the ST-08 set). Each paragraph is one screen-reader item with
+  the hint.
+  - **Check:** all pass.
+- [ ] **E2. Goldens:** the preview (top of a PDF with a start point and
+  skipped text) and the sheet, both themes; ST-09's Ready golden removed.
+  - **Check:** made by CI in F1, checked by eye.
+- [ ] **E3. (you) Speed on the Nord:** an `integration_test` in profile mode
+  opens the largest corpus document in the preview and flings through it.
+  - **Check:** first page < 1 s; 95% of frames < 16 ms; memory < 150 MB more
+    than at start.
+
+## F. CI and phone
+
+- [ ] **F1. (you) Push, asked first;** goldens made by a hand-started run,
+  checked and committed (as in ST-09).
+  - **Check:** the `app` run is green.
+- [ ] **F2. (you) On the Nord by hand:** a PDF, a DOCX, a TXT and pasted
+  text in the preview; scroll a long one; the switch; choose a start point;
+  dark theme, largest text, TalkBack.
+  - **Check:** as the spec says. Screenshots sent to you.
+
+## G. Close
+
+- [ ] **G1. README** for `app/` (the preview); `CLAUDE.md` status.
+  - **Check:** read through.
+- [ ] **G2. Verification** against spec section 8 in `verification.md`;
+  story table updated.
+  - **Check:** every criterion met, or (iOS) waiting with the date.
