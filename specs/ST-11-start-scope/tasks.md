@@ -4,7 +4,7 @@
 |---|---|
 | **Spec** | [spec.md](spec.md) (approved 2026-12-04) |
 | **Plan** | [plan.md](plan.md) (approved 2026-12-04) |
-| **Status** | Tasks approved, 2026-12-04. In progress. |
+| **Status** | Tasks approved, 2026-12-04. Done, 2026-12-05. |
 
 Work top to bottom. Each task ends with a **Check** that must pass before
 ticking it. Commit after each group with the message prefix `ST-11:`.
@@ -146,14 +146,19 @@ run (free now that the repo is public). Document-only pushes start nothing.
   - **Check:** as the spec says. Screenshots sent to you.
   - *2026-12-05:* done. The user checked all of them on the Nord (release
     build of `60f7cc8`), TalkBack included: all passed.
-- [ ] **F3. (you) iOS build:** `app.yml` started by hand with `ios: true`,
+- [x] **F3. (you) iOS build:** `app.yml` started by hand with `ios: true`,
   asked first.
   - **Check:** green.
+  - *2026-12-05:* done. Run 47401246228 (commit `44cbcd0`): Android and
+    iOS green.
 
 ## G. Close
 
-- [ ] **G1. README** for `app/` (the card); `CLAUDE.md` status.
+- [x] **G1. README** for `app/` (the card); `CLAUDE.md` status.
   - **Check:** read through.
-- [ ] **G2. Verification** against spec section 8 in `verification.md`;
+  - *2026-12-05:* done. `app/README.md` has a "Start from (ST-11)" section;
+    the ST-10 part no longer names `start.json`. `CLAUDE.md` status updated.
+- [x] **G2. Verification** against spec section 8 in `verification.md`;
   story table updated.
   - **Check:** every criterion met.
+  - *2026-12-05:* done. Every criterion is met; ST-11 is Done.

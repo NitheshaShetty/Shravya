@@ -58,3 +58,6 @@ in ST-11's phone check.
 - Hindi PDF text has gaps inside words ("ता जमहल" for "ताजमहल"). This is the
   known ST-02 risk (spec Q1): Devanagari from PDFs is measured, not required.
   If Hindi becomes a launch language, it needs its own story.
+
+**2026-12-05:** TalkBack was checked on the Nord in ST-11's phone check,
+on the preview paragraphs too: it passed.
