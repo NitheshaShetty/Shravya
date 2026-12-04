@@ -105,11 +105,13 @@ but the last). Document-only pushes use no CI minutes.
     table rows at 14 px failed the contrast check's sampling (now 15 px, as
     paragraphs); at 200% the sheet was cut off (now it can grow and scroll).
     The "Starts here" block uses the chip colour, not the orange highlight.
-- [ ] **E2. Goldens:** the preview (top of a PDF with a start point and
+- [x] **E2. Goldens:** the preview (top of a PDF with a start point and
   skipped text) and the sheet, both themes; ST-09's Ready golden removed.
   - **Check:** made by CI in F1, checked by eye.
   - *2026-12-04:* test cases added and tried on Windows (look only);
     ST-09's two Ready goldens are deleted. The Linux images come in F1.
+  - *2026-12-04:* images made by run 47256841416 and checked by eye; the
+    other 8 images came out the same.
 - [ ] **E3. (you) Speed on the Nord:** an `integration_test` in profile mode
   opens the largest corpus document in the preview and flings through it.
   - **Check:** first page < 1 s; 95% of frames < 16 ms; memory < 150 MB more
