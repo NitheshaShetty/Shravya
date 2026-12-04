@@ -659,6 +659,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get startFromStopAtPage => 'Stop at page';
 
   @override
+  String get startFromEndPage => 'End page';
+
+  @override
   String startFromButtonSection(String section) {
     return 'Start from $section';
   }

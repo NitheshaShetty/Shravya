@@ -145,10 +145,7 @@ void main() {
 
       await tester.tap(find.text('Stop at page'));
       await settle(tester);
-      expect(
-        tester.widget<TextField>(field('Stop at page').last).controller!.text,
-        '8',
-      );
+      expect(tester.widget<TextField>(field('End page')).controller!.text, '8');
       expect(buttonText(tester), 'Play pages 7 to 8');
     });
 
@@ -165,7 +162,7 @@ void main() {
       await typeStart(tester, '7');
       await tester.tap(find.text('Stop at page'));
       await settle(tester);
-      await tester.enterText(field('Stop at page').last, '3');
+      await tester.enterText(field('End page'), '3');
       await settle(tester);
       expect(find.text('Enter an end page from 7 to 12'), findsOneWidget);
       expect(button(tester).onPressed, isNull);

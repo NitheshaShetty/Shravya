@@ -523,6 +523,7 @@
   },
   "startFromOnlySection": "Play only this section, then stop",
   "startFromStopAtPage": "Stop at page",
+  "startFromEndPage": "End page",
   "startFromButtonSection": "Start from {section}",
   "@startFromButtonSection": {
     "placeholders": {

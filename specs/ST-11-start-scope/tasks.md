@@ -111,9 +111,16 @@ run (free now that the repo is public). Document-only pushes start nothing.
 
 ## E. Quality checks (spec 6)
 
-- [ ] **E1. Accessibility and large text** on the card (both tabs, with a
+- [x] **E1. Accessibility and large text** on the card (both tabs, with a
   message), the full list and the scope line, both themes (the ST-08 set).
   - **Check:** all pass.
+  - *2026-12-04:* done (`start_from_accessibility_test.dart`). Found and
+    fixed: the error colour was too dark in the dark theme; the disabled
+    button now has readable colours; helper, error and message text was
+    too small for the contrast check (now 14 and 15 px); the field outline
+    now meets 3:1; the end field's label was the same as the checkbox's
+    (now "End page"); the floating label is bold. The checks wait 2 s for
+    colours to finish fading, and unfocus fields first.
 - [ ] **E2. Goldens:** the card on the Section tab and on the Page tab with
   a range, both themes; the preview golden updated.
   - **Check:** made by CI in F1, checked by eye.

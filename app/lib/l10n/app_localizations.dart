@@ -1072,6 +1072,12 @@ abstract class AppLocalizations {
   /// **'Stop at page'**
   String get startFromStopAtPage;
 
+  /// No description provided for @startFromEndPage.
+  ///
+  /// In en, this message translates to:
+  /// **'End page'**
+  String get startFromEndPage;
+
   /// No description provided for @startFromButtonSection.
   ///
   /// In en, this message translates to:

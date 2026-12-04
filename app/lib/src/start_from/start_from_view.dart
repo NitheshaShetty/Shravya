@@ -155,6 +155,13 @@ class _StartFromViewState extends ConsumerState<StartFromView> {
             _message(l10n, state),
             const SizedBox(height: ShravyaSpace.m),
             FilledButton(
+              // A disabled button still says why ("Enter a valid page"), so
+              // its text keeps a readable contrast.
+              style: FilledButton.styleFrom(
+                disabledBackgroundColor: colors.chip,
+                disabledForegroundColor: colors.text,
+                minimumSize: const Size.fromHeight(ShravyaSize.minTouch),
+              ),
               onPressed: state.result is CardReady ? card.choose : null,
               child: Text(_buttonLabel(l10n, state, onSection)),
             ),
@@ -247,7 +254,7 @@ class _StartFromViewState extends ConsumerState<StartFromView> {
       if (state.stop)
         _PageField(
           controller: _end,
-          label: l10n.startFromStopAtPage,
+          label: l10n.startFromEndPage,
           error: check is EndInvalid
               ? l10n.startFromEndInvalid(check.start, check.pageCount)
               : null,
@@ -270,7 +277,8 @@ class _StartFromViewState extends ConsumerState<StartFromView> {
       padding: const EdgeInsets.only(top: ShravyaSpace.s),
       child: Semantics(
         liveRegion: true,
-        child: Text(line, style: text.bodyMedium),
+        // 15 px, as paragraphs: 14 px fails the contrast check's sampling.
+        child: Text(line, style: text.bodyLarge),
       ),
     );
   }
@@ -377,15 +385,30 @@ class _PageField extends StatelessWidget {
   Widget build(BuildContext context) => TextField(
     controller: controller,
     keyboardType: TextInputType.number,
+    // A page number is short: bigger and bolder, so it reads at a glance.
+    style: Theme.of(context).textTheme.titleMedium,
     inputFormatters: [LengthLimitingTextInputFormatter(6)],
     textInputAction: TextInputAction.done,
     decoration: InputDecoration(
       labelText: label,
+      // The label shrinks above the number once one is typed: in the main
+      // colour and bold, so it stays readable at the small size.
+      floatingLabelStyle: Theme.of(context).textTheme.labelLarge,
       helperText: helper,
+      // 14 px in the main colour: thin 13 px digits fail the contrast check
+      // (as in ST-09's notes).
+      helperStyle: Theme.of(context).textTheme.bodyMedium,
+      errorStyle: Theme.of(context).textTheme.bodyMedium!
+          .copyWith(color: Theme.of(context).colorScheme.error),
       errorText: error,
       errorMaxLines: 3,
       helperMaxLines: 2,
+      // The outline needs 3:1 against the card (WCAG 1.4.11): the light
+      // border colour is too faint for a field.
       border: const OutlineInputBorder(),
+      enabledBorder: OutlineInputBorder(
+        borderSide: BorderSide(color: context.colors.textSecondary),
+      ),
     ),
     onChanged: onChanged,
   );
