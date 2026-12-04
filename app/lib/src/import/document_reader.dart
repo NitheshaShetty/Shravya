@@ -5,6 +5,8 @@ import 'package:shravya_extract/shravya_extract.dart';
 import 'package:shravya_extract_docx/shravya_extract_docx.dart';
 import 'package:shravya_extract_txt/shravya_extract_txt.dart';
 
+import '../preview/listening_time.dart';
+
 import 'import_limits.dart';
 import 'import_message.dart';
 import 'import_store.dart';
@@ -83,9 +85,15 @@ class StoreSink implements ExtractionSink {
   /// Why writing failed, or null.
   ImportFailure? failure;
 
+  /// Words that will be spoken (body blocks), for the listening time
+  /// (ST-10 plan 3.2). Counted here so the preview never reads every chunk.
+  int spokenWords = 0;
+
   @override
-  Future<void> addChunk(TextChunk chunk) =>
-      _guard(() => folder.writeChunk(chunk));
+  Future<void> addChunk(TextChunk chunk) {
+    spokenWords += spokenWordsIn(chunk.blocks);
+    return _guard(() => folder.writeChunk(chunk));
+  }
 
   @override
   Future<void> complete(Manifest manifest) => _guard(() {

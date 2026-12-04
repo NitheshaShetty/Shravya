@@ -60,11 +60,20 @@ class ImportReading extends ImportState {
 
 /// Read. [note] is ST-07's line about skipped pages, or null.
 class ImportReady extends ImportState {
-  const ImportReady(this.info, this.pages, this.sections, [this.note]);
+  const ImportReady(
+    this.info,
+    this.pages,
+    this.sections, [
+    this.note,
+    this.spokenWords = 0,
+  ]);
   final ImportInfo info;
   final int pages;
   final int sections;
   final ImportMessage? note;
+
+  /// Words that will be spoken, for the listening time (ST-10).
+  final int spokenWords;
 }
 
 /// Can't be used: [message]. For a scanned document with some text,
@@ -75,6 +84,7 @@ class ImportProblem extends ImportState {
     this.message, {
     this.textPages = 0,
     this.sections = 0,
+    this.spokenWords = 0,
   });
   final ImportInfo info;
   final ImportMessage message;
@@ -82,4 +92,7 @@ class ImportProblem extends ImportState {
 
   /// Sections found, for Ready after "Listen to the N pages with text".
   final int sections;
+
+  /// Spoken words, for Ready after "Listen to the N pages with text".
+  final int spokenWords;
 }

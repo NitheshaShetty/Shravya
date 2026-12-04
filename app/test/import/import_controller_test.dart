@@ -117,6 +117,8 @@ void main() {
     expect(ready.info.id, s.info.id);
     expect(ready.pages, 3);
     expect(ready.note, isNull);
+    // ST-10 B1: the fake writes "Page N." on each page: 2 spoken words.
+    expect(ready.spokenWords, 6);
     final reading = seen.whereType<ImportReading>().toList();
     expect(reading.first.page, 0);
     expect(reading.last.page, 3);

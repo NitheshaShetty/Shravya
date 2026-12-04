@@ -132,7 +132,7 @@ class ImportController extends Notifier<ImportState> {
           );
       next = sink.failure != null
           ? ImportProblem(info, sink.failure!.message)
-          : _afterReading(info, result);
+          : _afterReading(info, result, sink.spokenWords);
     } on ExtractionException catch (e) {
       if (run != _run) return; // Cancelled by the user: already handled.
       await folder.clearOutput();
@@ -146,7 +146,11 @@ class ImportController extends Notifier<ImportState> {
     if (run == _run) state = next;
   }
 
-  ImportState _afterReading(ImportInfo info, ExtractionResult result) {
+  ImportState _afterReading(
+    ImportInfo info,
+    ExtractionResult result,
+    int spokenWords,
+  ) {
     final v = result.verdict;
     final m = ImportMessage.verdict(v);
     final totals = result.manifest.totals;
@@ -156,12 +160,14 @@ class ImportController extends Notifier<ImportState> {
         totals.pages,
         totals.sections,
         m,
+        spokenWords,
       ),
       VerdictKind.scanned => ImportProblem(
         info,
         m!,
         textPages: v.textPages,
         sections: totals.sections,
+        spokenWords: spokenWords,
       ),
       VerdictKind.empty ||
       VerdictKind.unreadableText => ImportProblem(info, m!),
@@ -183,7 +189,7 @@ class ImportController extends Notifier<ImportState> {
     final s = state;
     if (s is! ImportProblem || s.textPages == 0) return;
     // The map and chunks are already written; the picture pages have no text.
-    state = ImportReady(s.info, s.textPages, s.sections);
+    state = ImportReady(s.info, s.textPages, s.sections, null, s.spokenWords);
   }
 
   /// Remove, Back, Done: drops the import and its private copy.

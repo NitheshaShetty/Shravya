@@ -9,6 +9,7 @@ import 'package:shravya/src/import/document_reader.dart';
 import 'package:shravya/src/import/import_message.dart';
 import 'package:shravya/src/import/import_store.dart';
 import 'package:shravya/src/import/quick_check.dart';
+import 'package:shravya/src/preview/listening_time.dart';
 import 'package:shravya_contracts/shravya_contracts.dart';
 import 'package:shravya_extract/shravya_extract.dart';
 
@@ -76,6 +77,16 @@ void main() {
       expect(json['documentId'], input.documentId);
       expect(result.manifest.totals.pages, greaterThan(0));
       expect(result.verdict.kind, VerdictKind.readable);
+      // ST-10 B1: the sink counts the spoken words of what it wrote.
+      var onDisk = 0;
+      for (final f in folder.chunks.listSync().whereType<File>()) {
+        final chunk = TextChunk.fromJson(
+          jsonDecode(f.readAsStringSync()) as Map<String, dynamic>,
+        );
+        onDisk += spokenWordsIn(chunk.blocks);
+      }
+      expect(sink.spokenWords, onDisk);
+      expect(sink.spokenWords, greaterThan(100));
     }, timeout: const Timeout(Duration(minutes: 2)));
   }
 

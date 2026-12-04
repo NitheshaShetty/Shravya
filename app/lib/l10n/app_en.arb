@@ -272,5 +272,68 @@
   "doneButton": "Done",
   "@doneButton": {
     "description": "Ends the import flow after Ready (the document is not kept until the library, ST-18)."
+  },
+  "previewPages": "{count, plural, =1{1 page} other{{count} pages}}",
+  "@previewPages": {
+    "description": "PDF page count in the preview header.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "previewPagesApprox": "{count, plural, =1{about 1 page} other{about {count} pages}}",
+  "@previewPagesApprox": {
+    "description": "Word page count: approximate (PRD 8.7.1).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "previewPagesVirtual": "{count, plural, =1{1 virtual page} other{{count} virtual pages}}",
+  "@previewPagesVirtual": {
+    "description": "Text file page count: virtual pages (PRD 8.7.1).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "previewSections": "{count, plural, =1{1 section} other{{count} sections}}",
+  "@previewSections": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "listenLessThanMinute": "less than 1 min",
+  "listenMinutes": "approx. {minutes} min",
+  "@listenMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "listenHours": "approx. {hours} h",
+  "@listenHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "listenHoursMinutes": "approx. {hours} h {minutes} min",
+  "@listenHoursMinutes": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
   }
 }

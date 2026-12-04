@@ -789,6 +789,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Done'**
   String get doneButton;
+
+  /// PDF page count in the preview header.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 page} other{{count} pages}}'**
+  String previewPages(int count);
+
+  /// Word page count: approximate (PRD 8.7.1).
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{about 1 page} other{about {count} pages}}'**
+  String previewPagesApprox(int count);
+
+  /// Text file page count: virtual pages (PRD 8.7.1).
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 virtual page} other{{count} virtual pages}}'**
+  String previewPagesVirtual(int count);
+
+  /// No description provided for @previewSections.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 section} other{{count} sections}}'**
+  String previewSections(int count);
+
+  /// No description provided for @listenLessThanMinute.
+  ///
+  /// In en, this message translates to:
+  /// **'less than 1 min'**
+  String get listenLessThanMinute;
+
+  /// No description provided for @listenMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'approx. {minutes} min'**
+  String listenMinutes(int minutes);
+
+  /// No description provided for @listenHours.
+  ///
+  /// In en, this message translates to:
+  /// **'approx. {hours} h'**
+  String listenHours(int hours);
+
+  /// No description provided for @listenHoursMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'approx. {hours} h {minutes} min'**
+  String listenHoursMinutes(int hours, int minutes);
 }
 
 class _AppLocalizationsDelegate

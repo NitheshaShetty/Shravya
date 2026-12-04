@@ -25,16 +25,21 @@ but the last). Document-only pushes use no CI minutes.
 
 ## B. Data (plan 3.1 to 3.3)
 
-- [ ] **B1. Spoken words:** `StoreSink` adds up the words of body blocks;
+- [x] **B1. Spoken words:** `StoreSink` adds up the words of body blocks;
   `ImportReady` carries the count.
   - **Check:** tests: the fake reader's count; real reading of the corpus
     PDF, DOCX and TXT gives the same count as adding up the body blocks in
     their chunks.
-- [ ] **B2. Header text:** pages by kind (PDF, approx., virtual), sections
+  - *2026-12-04:* done. The sink counts while it writes, so the preview
+    never reads the whole document. The corpus PDF, DOCX and TXT counts
+    match the chunks on disk.
+- [x] **B2. Header text:** pages by kind (PDF, approx., virtual), sections
   (left out when 0), listening time at 150 words a minute with spec 4.2's
   rounding.
   - **Check:** unit tests for each kind, no sections, 0 words, 59 s, 59 min,
     1 h, 3 h 10 min, 3 h 12 min (rounds to 3 h 10 min).
+  - *2026-12-04:* done, in `lib/src/preview/listening_time.dart`. 59.6 min
+    shows "approx. 1 h" (rounded to 5 minutes once it reaches an hour).
 - [ ] **B3. `ChunkCache` and `PreviewDocument`:** page → chunk, reading off
   the screen thread, at most 4 chunks kept, a broken chunk reported for its
   pages only.

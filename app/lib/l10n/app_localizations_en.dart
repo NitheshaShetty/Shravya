@@ -440,4 +440,66 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get doneButton => 'Done';
+
+  @override
+  String previewPages(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pages',
+      one: '1 page',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String previewPagesApprox(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'about $count pages',
+      one: 'about 1 page',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String previewPagesVirtual(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count virtual pages',
+      one: '1 virtual page',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String previewSections(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sections',
+      one: '1 section',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get listenLessThanMinute => 'less than 1 min';
+
+  @override
+  String listenMinutes(int minutes) {
+    return 'approx. $minutes min';
+  }
+
+  @override
+  String listenHours(int hours) {
+    return 'approx. $hours h';
+  }
+
+  @override
+  String listenHoursMinutes(int hours, int minutes) {
+    return 'approx. $hours h $minutes min';
+  }
 }
