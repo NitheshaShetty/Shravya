@@ -4,7 +4,7 @@
 |---|---|
 | **Spec** | [spec.md](spec.md) (approved 2026-12-04) |
 | **Plan** | [plan.md](plan.md) (approved 2026-12-04) |
-| **Status** | Tasks approved, 2026-12-04. In progress. |
+| **Status** | Android done, 2026-12-04. iOS build waits for 2027-01-01. |
 
 Work top to bottom. Each task ends with a **Check** that must pass before
 ticking it. Commit after each group with the message prefix `ST-10:`.
@@ -164,6 +164,9 @@ but the last). Document-only pushes use no CI minutes.
   - **Check:** read through.
   - *2026-12-04:* done. The ST-09 import steps now end in the preview, and
     "Done" is gone from the README.
-- [ ] **G2. Verification** against spec section 8 in `verification.md`;
+- [x] **G2. Verification** against spec section 8 in `verification.md`;
   story table updated.
   - **Check:** every criterion met, or (iOS) waiting with the date.
+  - *2026-12-04:* done. Every criterion is met on Android; iOS waits for
+    the ST-08 run after 2027-01-01. The fixes from F2 still need one Linux
+    CI run after the push.
