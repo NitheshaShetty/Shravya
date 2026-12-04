@@ -1,9 +1,5 @@
-// The start point (ST-10 task B4).
-import 'dart:convert';
-import 'dart:io';
-
+// The start point (ST-10 task B4), kept as a scope since ST-11.
 import 'package:flutter_test/flutter_test.dart';
-import 'package:shravya/src/import/import_store.dart';
 import 'package:shravya/src/preview/start_point.dart';
 import 'package:shravya_contracts/shravya_contracts.dart';
 
@@ -20,23 +16,14 @@ Block block(BlockRole role, {String? section = 's2'}) => Block(
 );
 
 void main() {
-  late Directory tmp;
-  late ImportFolder folder;
-  setUp(() async {
-    tmp = await Directory.systemTemp.createTemp('start_');
-    folder = ImportFolder(tmp);
-  });
-  tearDown(() => tmp.delete(recursive: true));
-
-  test('start.json passes the ST-01 schema and matches the block', () async {
+  test('the position passes the ST-01 schema and matches the block', () {
     final m = map();
     final start = positionAt(
       m,
       block(BlockRole.body),
       now: DateTime.utc(2026, 12, 4, 10, 30, 5, 123),
     );
-    await folder.writeStart(start);
-    final json = jsonDecode(folder.startFile.readAsStringSync());
+    final json = start.toJson();
     expect(validateStructure(ContractKind.position, json), isEmpty);
     expect(json, {
       'schemaVersion': '1.0',
@@ -49,36 +36,28 @@ void main() {
       'timeOffsetMs': null,
       'updatedAt': '2026-12-04T10:30:05Z',
     });
-    expect(await folder.readStart(), start);
   });
 
-  test('a block outside any section', () async {
-    final start = positionAt(map(), block(BlockRole.body, section: null));
-    await folder.writeStart(start);
-    final json = jsonDecode(folder.startFile.readAsStringSync());
+  test('a block outside any section', () {
+    final json = positionAt(
+      map(),
+      block(BlockRole.body, section: null),
+    ).toJson();
     expect(validateStructure(ContractKind.position, json), isEmpty);
     expect(json['section'], isNull);
   });
 
-  test('a second choice replaces the first', () async {
-    await folder.writeStart(positionAt(map(), block(BlockRole.body)));
-    final second = Position(
-      documentId: map().documentId,
-      fingerprint: map().fingerprint,
-      block: 'p7-b1',
-      offset: 0,
-      page: 7,
-      section: null,
-      updatedAt: '2026-12-04T11:00:00Z',
-    );
-    await folder.writeStart(second);
-    expect(await folder.readStart(), second);
-  });
-
-  test('no start yet, or a bad file, reads as none', () async {
-    expect(await folder.readStart(), isNull);
-    folder.startFile.writeAsStringSync('{');
-    expect(await folder.readStart(), isNull);
+  test('the scope starts from the block, resolved without reading', () {
+    final b = block(BlockRole.body);
+    final scope = scopeAt(b).toJson();
+    expect(validateStructure(ContractKind.scope, scope), isEmpty);
+    expect(scope['target'], {'type': 'block', 'block': 'p42-b3'});
+    final r = resolvedAt(map(), b);
+    expect(r.start.block, 'p42-b3');
+    expect(r.start.page, 42);
+    expect(r.endBlock, isNull);
+    expect(r.skippedPages, isEmpty);
+    expect(r.containingSection, 's2');
   });
 
   test('only body blocks can be chosen', () {

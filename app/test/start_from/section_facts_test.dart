@@ -18,25 +18,76 @@ Section sec(String id, int page, {int b = 1, int level = 1, String? parent}) =>
 Manifest withSections(List<Section> list, {int pages = 120}) =>
     map(pages: pages, sections: list.length, sectionList: list);
 
+/// Text where page [page] holds blocks b1.. with the given roles.
+ChunkSource textWith(Manifest m, Map<int, List<BlockRole>> pages) =>
+    InMemoryChunkSource(m, [
+      for (var c = 1; (c - 1) * 20 < m.totals.pages; c++)
+        TextChunk(
+          schemaVersion: '1.1',
+          documentId: m.documentId,
+          chunk: c,
+          firstPage: (c - 1) * 20 + 1,
+          lastPage: (c * 20).clamp(1, m.totals.pages),
+          blocks: [
+            for (final e in pages.entries)
+              if ((e.key - 1) ~/ 20 + 1 == c)
+                for (var i = 0; i < e.value.length; i++)
+                  Block(
+                    id: 'p${e.key}-b${i + 1}',
+                    kind: BlockKind.paragraph,
+                    text: 'x',
+                    page: e.key,
+                    section: null,
+                    role: e.value[i],
+                    continues: false,
+                  ),
+          ],
+        ),
+    ]);
+
+Future<int> endOf(Manifest m, int i, [Map<int, List<BlockRole>>? text]) =>
+    sectionEndPage(m, textWith(m, text ?? const {}), m.sections[i]);
+
+const body = BlockRole.body;
+const header = BlockRole.header;
+
 void main() {
   group('sectionEndPage', () {
-    test('a next section at a page top ends this one on the page before', () {
-      final m = withSections([sec('a', 1), sec('b', 9), sec('c', 42)]);
-      expect(sectionEndPage(m, m.sections[0]), 8);
-      expect(sectionEndPage(m, m.sections[1]), 41);
-    });
+    test(
+      'a next section at a page top ends this one on the page before',
+      () async {
+        final m = withSections([sec('a', 1), sec('b', 9), sec('c', 42)]);
+        expect(await endOf(m, 0), 8);
+        expect(await endOf(m, 1), 41);
+      },
+    );
 
-    test('a next section starting mid-page shares that page', () {
+    test('spoken text before the next section shares that page', () async {
       final m = withSections([sec('a', 1), sec('b', 9, b: 3)]);
-      expect(sectionEndPage(m, m.sections[0]), 9);
+      expect(
+        await endOf(m, 0, {
+          9: [header, body, body],
+        }),
+        9,
+      );
     });
 
-    test('the last section ends with the document', () {
+    test('only a running header before it: the page before', () async {
+      final m = withSections([sec('a', 1), sec('b', 9, b: 2)]);
+      expect(
+        await endOf(m, 0, {
+          9: [header, body],
+        }),
+        8,
+      );
+    });
+
+    test('the last section ends with the document', () async {
       final m = withSections([sec('a', 1), sec('b', 104)]);
-      expect(sectionEndPage(m, m.sections[1]), 120);
+      expect(await endOf(m, 1), 120);
     });
 
-    test('sub-sections are inside their parent', () {
+    test('sub-sections are inside their parent', () async {
       final m = withSections([
         sec('a', 1),
         sec('a1', 3, level: 2, parent: 'a'),
@@ -44,22 +95,27 @@ void main() {
         sec('a2', 7, level: 2, parent: 'a'),
         sec('b', 9),
       ]);
-      expect(sectionEndPage(m, m.sections[0]), 8); // a: to b.
-      expect(sectionEndPage(m, m.sections[1]), 6); // a1: to a2.
-      expect(sectionEndPage(m, m.sections[2]), 6); // a1x: to a2.
-      expect(sectionEndPage(m, m.sections[3]), 8); // a2: to b.
+      expect(await endOf(m, 0), 8); // a: to b.
+      expect(await endOf(m, 1), 6); // a1: to a2.
+      expect(await endOf(m, 2), 6); // a1x: to a2.
+      expect(await endOf(m, 3), 8); // a2: to b.
+      expect(nextSection(m, m.sections[1])!.id, 'a2');
+      expect(nextSection(m, m.sections[4]), isNull);
     });
 
-    test('a one-page section, and two sections on one page', () {
+    test('a one-page section, and two sections on one page', () async {
       final m = withSections([
         sec('a', 4),
         sec('b', 5),
         sec('c', 5, b: 2),
         sec('d', 6),
       ]);
-      expect(sectionEndPage(m, m.sections[0]), 4);
-      expect(sectionEndPage(m, m.sections[1]), 5);
-      expect(sectionEndPage(m, m.sections[2]), 5);
+      final text = {
+        5: [body, body],
+      };
+      expect(await endOf(m, 0, text), 4);
+      expect(await endOf(m, 1, text), 5);
+      expect(await endOf(m, 2, text), 5);
     });
   });
 

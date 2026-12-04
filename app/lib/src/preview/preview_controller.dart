@@ -1,10 +1,12 @@
-// The preview's state (ST-10 plan 3.5): the document, show-skipped and the
-// start point. ST-09's ImportController still owns the import folder.
+// The preview's state (ST-10 plan 3.5, ST-11 plan 3.6): the document,
+// show-skipped and the chosen scope. ST-09's ImportController still owns the
+// import folder.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shravya_contracts/shravya_contracts.dart';
 
 import '../import/import_controller.dart';
 import '../import/import_state.dart';
+import '../start_from/scope_file.dart';
 import 'preview_document.dart';
 import 'start_point.dart';
 
@@ -27,13 +29,26 @@ final previewDocumentProvider = FutureProvider<PreviewDocument?>((ref) async {
 });
 
 class PreviewSettings {
-  const PreviewSettings({this.showSkipped = true, this.start});
+  const PreviewSettings({
+    this.showSkipped = true,
+    this.scope = const WholeScope(),
+    this.resolved,
+  });
 
   /// Show excluded blocks, muted and labelled (spec 4.4, Q3: on by default).
   final bool showSkipped;
 
-  /// The chosen start, or null for the beginning (spec 4.5).
-  final Position? start;
+  /// What to play (ST-11): the whole document until the user chooses.
+  final Scope scope;
+
+  /// Where [scope] starts and stops; null for the whole document.
+  final ResolvedScope? resolved;
+
+  /// The chosen start, or null for the beginning.
+  Position? get start => resolved?.start;
+
+  PreviewSettings withSkipped(bool on) =>
+      PreviewSettings(showSkipped: on, scope: scope, resolved: resolved);
 }
 
 final previewControllerProvider =
@@ -47,18 +62,36 @@ class PreviewController extends Notifier<PreviewSettings> {
     return const PreviewSettings();
   }
 
-  void showSkipped(bool on) =>
-      state = PreviewSettings(showSkipped: on, start: state.start);
+  void showSkipped(bool on) => state = state.withSkipped(on);
 
-  /// Keeps [block] as the start: in memory now, and in `start.json`.
+  /// "Start listening from here" on [block] (ST-10 spec 4.5).
   Future<void> chooseStart(Manifest map, Block block) async {
     if (!canStartAt(block)) return;
-    final start = positionAt(map, block);
-    state = PreviewSettings(showSkipped: state.showSkipped, start: start);
+    await choose(scopeAt(block), resolvedAt(map, block));
+  }
+
+  /// Keeps [scope], already [resolved]: on screen now, then in `scope.json`
+  /// (ST-11 spec 4.4). It replaces any earlier choice.
+  Future<void> choose(Scope scope, ResolvedScope resolved) async {
+    state = PreviewSettings(
+      showSkipped: state.showSkipped,
+      scope: scope,
+      resolved: resolved,
+    );
+    await _keep(scope);
+  }
+
+  /// "Start from the beginning": the whole document again.
+  Future<void> reset() async {
+    state = PreviewSettings(showSkipped: state.showSkipped);
+    await _keep(const WholeScope());
+  }
+
+  Future<void> _keep(Scope scope) async {
     final id = ref.read(readyImportIdProvider);
     if (id == null) return;
     try {
-      await ref.read(importStoreProvider).folder(id).writeStart(start);
+      await ref.read(importStoreProvider).folder(id).writeScope(scope);
     } on Object {
       // Kept for this session only; the next choice tries again.
     }

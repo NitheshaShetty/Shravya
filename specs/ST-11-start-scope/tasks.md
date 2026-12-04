@@ -50,17 +50,27 @@ run (free now that the repo is public). Document-only pushes start nothing.
 
 ## B. State (plan 3.5, 3.6)
 
-- [ ] **B1. `PreviewController`** keeps a `Scope` and its `ResolvedScope`
+- [x] **B1. `PreviewController`** keeps a `Scope` and its `ResolvedScope`
   (in place of ST-10's start position). A tapped paragraph becomes a
   `startFrom` block scope. Choosing writes `scope.json`; a failed write
   keeps it for the session.
   - **Check:** unit tests for each scope kind; ST-10 tests moved to
     `scope.json` and passing.
-- [ ] **B2. Card state:** a notifier for the tab, chosen section, typed
+  - *2026-12-04:* done. `PreviewSettings` holds the scope and its
+    resolved start and end; a tapped paragraph is resolved at once, without
+    reading text. `start.json` and its file code are gone. The sample
+    document used by the preview tests now has 5 real sections (its map
+    said 5 but listed none).
+- [x] **B2. Card state:** a notifier for the tab, chosen section, typed
   pages and stop option; it builds the scope and resolves it after valid
   input and a 300 ms pause (skipped pages, nothing to read).
   - **Check:** unit tests: each tab and stop option gives the right scope;
     the hint facts; "nothing to read"; typing quickly resolves once.
+  - *2026-12-04:* done, in `start_from_card.dart`. Found: running headers
+    sit before most section headings, so a section's end page from the map
+    alone came out one page late. The end page now reads the next
+    section's first page and counts only spoken text before its start
+    (A3's `sectionEndPage` is now async).
 
 ## C. Strings (plan 3.7)
 

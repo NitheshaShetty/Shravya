@@ -38,7 +38,8 @@ void main() {
       tester.element(find.byType(PreviewScreen)),
     );
     container.read(previewControllerProvider.notifier).state = PreviewSettings(
-      start: positionAt(doc.map, block(3, 2, filler(32))),
+      scope: scopeAt(block(3, 2, filler(32))),
+      resolved: resolvedAt(doc.map, block(3, 2, filler(32))),
     );
     await settle(tester);
   }

@@ -97,7 +97,12 @@ void main() {
       ProviderScope.containerOf(tester.element(find.byType(PreviewScreen)))
           .read(previewControllerProvider.notifier)
           .state = PreviewSettings(
-        start: positionAt(doc.map, block(1, 3, 'x'), now: DateTime.utc(2026)),
+        scope: scopeAt(block(1, 3, 'x')),
+        resolved: resolvedAt(
+          doc.map,
+          block(1, 3, 'x'),
+          now: DateTime.utc(2026),
+        ),
       );
       await tester.pumpAndSettle();
       await expectLater(

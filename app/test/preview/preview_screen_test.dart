@@ -38,7 +38,7 @@ void main() {
     try {
       await tmp.delete(recursive: true);
     } on FileSystemException {
-      // Windows: a write started in fake time may still hold start.json.
+      // Windows: a write started in fake time may still hold scope.json.
     }
   });
 
@@ -302,7 +302,7 @@ void main() {
   });
 
   group('D4 start listening from here', () {
-    testWidgets('tap, choose: marker, header line and start.json', (
+    testWidgets('tap, choose: marker, header line and scope.json', (
       tester,
     ) async {
       await pump(tester);
@@ -317,7 +317,7 @@ void main() {
       expect(find.text('Starts here'), findsOneWidget);
       expect(find.text('Starts at page 1'), findsOneWidget);
       // The write runs in the test's fake time: let real time pass too.
-      final f = File('${tmp.path}/sample/start.json');
+      final f = File('${tmp.path}/sample/scope.json');
       for (
         var i = 0;
         i < 50 && (f.existsSync() ? f.lengthSync() : 0) == 0;
@@ -329,10 +329,12 @@ void main() {
         await tester.pump();
       }
       final json = jsonDecode(f.readAsStringSync()) as Map<String, dynamic>;
-      expect(validateStructure(ContractKind.position, json), isEmpty);
-      expect(json['block'], 'p1-b3');
-      expect(json['page'], 1);
-      expect(json['section'], 's1');
+      expect(validateStructure(ContractKind.scope, json), isEmpty);
+      expect(json, {
+        'schemaVersion': '1.0',
+        'kind': 'startFrom',
+        'target': {'type': 'block', 'block': 'p1-b3'},
+      });
     });
 
     testWidgets('Cancel changes nothing', (tester) async {

@@ -2,20 +2,39 @@
 // map alone: no text is read.
 import 'package:shravya_contracts/shravya_contracts.dart';
 
-/// The last page of [section]: the page of the last block before the next
-/// section at the same or a higher level starts, or the last page of the
-/// document when no such section follows.
-int sectionEndPage(Manifest map, Section section) {
+/// The last page of [section]: the page of the last spoken block before the
+/// next section at the same or a higher level starts, or the last page of
+/// the document when no such section follows. Only the next section's first
+/// page is read, to see whether spoken text comes before its start there
+/// (a running header doesn't count).
+Future<int> sectionEndPage(
+  Manifest map,
+  ChunkSource text,
+  Section section,
+) async {
+  final next = nextSection(map, section);
+  if (next == null) return map.totals.pages;
+  final startIndex = indexOfBlockId(next.startBlock) ?? 1;
+  var spokenBefore = false;
+  if (startIndex > 1) {
+    for (final b in await text.blocksForPage(next.startPage)) {
+      if ((indexOfBlockId(b.id) ?? 0) >= startIndex) break;
+      if (b.role == BlockRole.body) spokenBefore = true;
+    }
+  }
+  final end = spokenBefore ? next.startPage : next.startPage - 1;
+  return end < section.startPage ? section.startPage : end;
+}
+
+/// The next section at the same or a higher level than [section] (its
+/// sub-sections are inside it), or null.
+Section? nextSection(Manifest map, Section section) {
   final sections = map.sections;
   final at = sections.indexWhere((s) => s.id == section.id);
   for (var i = at + 1; at >= 0 && i < sections.length; i++) {
-    final next = sections[i];
-    if (next.level > section.level) continue; // A sub-section: inside.
-    final startsPageTop = indexOfBlockId(next.startBlock) == 1;
-    final end = startsPageTop ? next.startPage - 1 : next.startPage;
-    return end < section.startPage ? section.startPage : end;
+    if (sections[i].level <= section.level) return sections[i];
   }
-  return map.totals.pages;
+  return null;
 }
 
 /// The section that holds [page]: the last one starting on or before it.

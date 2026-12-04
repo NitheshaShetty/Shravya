@@ -49,13 +49,30 @@ List<Block> sampleBlocks(int pages) => [
   block(1, 6, 'Figure 1: the import flow', kind: BlockKind.caption),
   block(1, 7, '1', role: BlockRole.pageNumber),
   for (var p = 3; p <= pages; p++) ...[
-    block(p, 1, 'Q3 Product Spec', role: BlockRole.header),
-    for (var n = 2; n <= 4; n++) block(p, n, filler(p * 10 + n)),
-    block(p, 5, '$p', role: BlockRole.footer),
+    block(p, 1, 'Q3 Product Spec', role: BlockRole.header, section: secOf(p)),
+    for (var n = 2; n <= 4; n++)
+      block(p, n, filler(p * 10 + n), section: secOf(p)),
+    block(p, 5, '$p', role: BlockRole.footer, section: secOf(p)),
   ],
 ];
 
-PreviewDocument sampleDoc({int pages = 12, PageKind kind = PageKind.pdf}) {
+/// The sample's sections (ST-11): five, starting at pages 1, 3, 6, 9, 11.
+const sampleSections = [
+  (id: 's1', title: '1. Overview', page: 1, block: 'p1-b2'),
+  (id: 's2', title: '2. Market', page: 3, block: 'p3-b2'),
+  (id: 's3', title: '3. Pricing', page: 6, block: 'p6-b2'),
+  (id: 's4', title: '4. Roadmap', page: 9, block: 'p9-b2'),
+  (id: 's5', title: '5. Appendix', page: 11, block: 'p11-b2'),
+];
+
+/// The section a sample page is in.
+String secOf(int page) => sampleSections.lastWhere((s) => s.page <= page).id;
+
+PreviewDocument sampleDoc({
+  int pages = 12,
+  PageKind kind = PageKind.pdf,
+  bool sections = true,
+}) {
   final blocks = sampleBlocks(pages);
   final perPage = <int, int>{};
   for (final b in blocks) {
@@ -64,6 +81,20 @@ PreviewDocument sampleDoc({int pages = 12, PageKind kind = PageKind.pdf}) {
   final m = map(
     pages: pages,
     kind: kind,
+    sections: sections ? sampleSections.length : 0,
+    sectionList: [
+      if (sections)
+        for (final x in sampleSections)
+          if (x.page <= pages)
+            Section(
+              id: x.id,
+              title: x.title,
+              level: 1,
+              parent: null,
+              startBlock: x.block,
+              startPage: x.page,
+            ),
+    ],
     pageInfos: [
       for (var p = 1; p <= pages; p++)
         PageInfo(
