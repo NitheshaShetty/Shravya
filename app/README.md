@@ -3,11 +3,14 @@
 The Flutter app for Android and iOS. ST-08 built the frame: 4 tabs (Home,
 Library, Voices, Settings), the design tokens, and the Light / Dark / System
 theme choice. ST-09 added document import: pick a PDF, Word or text file (or
-paste text), check it, and read it into a document map. Later stories fill in
-the other tabs.
+paste text), check it, and read it into a document map. ST-10 added the text
+preview, and ST-11 the "Start from" card. Later stories fill in the other
+tabs.
 
 Spec, plan and tasks: [ST-08](../specs/ST-08-app-shell/spec.md),
-[ST-09](../specs/ST-09-document-import/spec.md).
+[ST-09](../specs/ST-09-document-import/spec.md),
+[ST-10](../specs/ST-10-text-preview/spec.md),
+[ST-11](../specs/ST-11-start-scope/spec.md).
 
 ## Run and test
 
@@ -71,12 +74,38 @@ The preview shows the text found, page by page, before listening.
 - **Skipped text** (header, footer, page number, reference) is shown muted
   and labelled. "Show skipped text" hides it; the paragraph at the top stays
   in place.
-- **Start listening from here:** tap a body block, then choose. The start is
-  an ST-01 position in `start.json` in the import folder. Until the player
-  (ST-13), the header only says "Starts at page N".
+- **Start listening from here:** tap a body block, then choose. Since ST-11
+  this is kept as a scope (below).
 - **Back** drops the import and goes Home (until the library, ST-18).
 
 Speed on a phone: `tool/nord_preview_speed.sh <device>` (profile mode).
+
+## Start from (ST-11)
+
+The "Start from" card sits in the preview header. It sets where listening
+starts and, if wanted, where it stops.
+
+- **Section tab:** the chosen section and the next ones (5 rows), and "All
+  sections (N)" for the full list (`/home/preview/sections`). "Play only this
+  section, then stop" plays one section.
+- **Page tab:** "Start at page", with the page range and a hint (its section,
+  and the printed page number when it differs). "Stop at page" adds an end
+  page; until the user types one, it follows the end of the start page's
+  section. A document without sections opens on this tab.
+- **Checking:** the card builds an ST-01 scope and resolves it
+  (`resolveScope`) 300 ms after typing stops. It shows where reading really
+  starts (an empty page is skipped) or why there is nothing to read. The
+  button is off until the scope resolves.
+- **Keeping:** the button keeps the scope in `scope.json` in the import
+  folder (a whole-document scope removes the file), and the text jumps to
+  the start. The header line says what will play, for example "Plays pages
+  4 to 5". "Start from the beginning" clears it. The last block to play has
+  an "Ends here" tag.
+- Tapping a paragraph ("Start listening from here") is a scope too, and
+  replaces the card's choice. Until the player (ST-13), nothing plays.
+
+Code: `lib/src/start_from/` (page input checks, section facts, the scope
+file, the card's state and view, the full list).
 
 ## Where things are
 
@@ -87,6 +116,7 @@ Speed on a phone: `tool/nord_preview_speed.sh <device>` (profile mode).
 | `lib/src/theme/theme_choice.dart` | The theme choice, saved with `shared_preferences`. |
 | `lib/src/router.dart`, `lib/src/shell/` | Tabs (go_router), bottom bar, back button. |
 | `lib/src/preview/` | The preview (ST-10): document and chunk cache, start point, screen. |
+| `lib/src/start_from/` | The "Start from" card (ST-11): state, view, full section list, `scope.json`. |
 | `lib/l10n/app_en.arb` | All text the user sees. Run `flutter gen-l10n` after changing it. |
 | `assets/fonts/` | Manrope, Inter, Noto Sans Devanagari (variable fonts, OFL). |
 | `assets/icons/` | Bottom bar and Home card icons, from the mockups. |
