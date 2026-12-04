@@ -114,6 +114,11 @@ but the last). Document-only pushes use no CI minutes.
   opens the largest corpus document in the preview and flings through it.
   - **Check:** first page < 1 s; 95% of frames < 16 ms; memory < 150 MB more
     than at start.
+  - *2026-12-04:* test ready, not yet run on the phone:
+    `integration_test/preview_speed_test.dart`, run by
+    `tool/nord_preview_speed.sh <device>` (`flutter drive --profile`; needs
+    `flutter_driver`, added as a dev package). It flings down to the last
+    page and prints `ST-10 E3 {...}` with the numbers.
 
 ## F. CI and phone
 
