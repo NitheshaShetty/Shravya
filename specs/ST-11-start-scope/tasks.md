@@ -1,0 +1,106 @@
+# ST-11 · Start from section, page or range: Tasks
+
+| | |
+|---|---|
+| **Spec** | [spec.md](spec.md) (approved 2026-12-04) |
+| **Plan** | [plan.md](plan.md) (approved 2026-12-04) |
+| **Status** | Tasks approved, 2026-12-04. In progress. |
+
+Work top to bottom. Each task ends with a **Check** that must pass before
+ticking it. Commit after each group with the message prefix `ST-11:`.
+
+**Pushing:** ST-11 pushes are asked first. App pushes start the Linux `app`
+run (free now that the repo is public). Document-only pushes start nothing.
+
+**(you)** marks steps that need you: a phone or a judgement call.
+
+---
+
+## A. Logic (plan 3.2 to 3.4)
+
+- [ ] **A1. `ChunkCache.load(n)`** returns a chunk once read (or throws
+  for a broken one); **`PreviewChunkSource`** wraps `PreviewDocument` as an
+  ST-01 `ChunkSource`.
+  - **Check:** unit tests: blocks of a page and a block by id, from memory
+    and from files; only the needed chunks are read; at most 4 kept.
+- [ ] **A2. `checkPages`:** the page-input check (plan 3.3).
+  - **Check:** unit tests: valid start and range; empty (no message);
+    0, below 1, above N; letters, decimals, signs; spaces trimmed; end before
+    start; end above N; messages carry the valid range.
+- [ ] **A3. Section facts:** end page of a section; the 5-row short list
+  (the chosen section and the ones after it).
+  - **Check:** unit tests: sections starting at a page top and mid-page,
+    nested levels, the last section, a one-page section, no sections.
+- [ ] **A4. Scope file:** `scope.json` read and write in the import folder;
+  `start.json` removed; "Start from the beginning" deletes the file.
+  - **Check:** tests: each scope kind written, passes the ST-01 scope
+    schema, read back the same; a missing or broken file reads as `whole`.
+
+## B. State (plan 3.5, 3.6)
+
+- [ ] **B1. `PreviewController`** keeps a `Scope` and its `ResolvedScope`
+  (in place of ST-10's start position). A tapped paragraph becomes a
+  `startFrom` block scope. Choosing writes `scope.json`; a failed write
+  keeps it for the session.
+  - **Check:** unit tests for each scope kind; ST-10 tests moved to
+    `scope.json` and passing.
+- [ ] **B2. Card state:** a notifier for the tab, chosen section, typed
+  pages and stop option; it builds the scope and resolves it after valid
+  input and a 300 ms pause (skipped pages, nothing to read).
+  - **Check:** unit tests: each tab and stop option gives the right scope;
+    the hint facts; "nothing to read"; typing quickly resolves once.
+
+## C. Strings (plan 3.7)
+
+- [ ] **C1. Strings** for the card, the full list, the messages, the scope
+  line, "Ends here" and "Start from the beginning", with page-kind variants.
+  - **Check:** `flutter gen-l10n`; the no-literals test passes.
+
+## D. Screen (spec 4)
+
+- [ ] **D1. The card:** tabs (Section hidden with no sections, and the
+  note), the short section list, the page fields with the range and hint,
+  the stop option, the button and its labels.
+  - **Check:** widget tests for each part, on PDF, DOCX, TXT and pasted
+    maps, and a PDF with printed labels.
+- [ ] **D2. All sections:** the full list at `/home/preview/sections`;
+  tapping a row selects it and goes back.
+  - **Check:** widget tests: 899 made-up sections, indents, the chosen row
+    marked, back keeps the card's state.
+- [ ] **D3. Choosing:** the scope line under the header, "Start from the
+  beginning", the "Starts here" and "Ends here" markers, the jump to the
+  start.
+  - **Check:** widget tests: each scope kind's line and markers; the start
+    block on screen after choosing, deep in a 60-page document; the reset.
+
+## E. Quality checks (spec 6)
+
+- [ ] **E1. Accessibility and large text** on the card (both tabs, with a
+  message), the full list and the scope line, both themes (the ST-08 set).
+  - **Check:** all pass.
+- [ ] **E2. Goldens:** the card on the Section tab and on the Page tab with
+  a range, both themes; the preview golden updated.
+  - **Check:** made by CI in F1, checked by eye.
+
+## F. CI and phone
+
+- [ ] **F1. (you) Push, asked first;** goldens made by a hand-started run,
+  checked and committed.
+  - **Check:** the `app` run is green.
+- [ ] **F2. (you) On the Nord by hand:** the LibreOffice guide's section
+  list (opens in < 1 s, scrolls smoothly); a section only; a page range;
+  a bad page; a page with no text; a document with no sections; dark
+  theme, largest text; TalkBack on the card and on a preview paragraph
+  (left over from ST-10).
+  - **Check:** as the spec says. Screenshots sent to you.
+- [ ] **F3. (you) iOS build:** `app.yml` started by hand with `ios: true`,
+  asked first.
+  - **Check:** green.
+
+## G. Close
+
+- [ ] **G1. README** for `app/` (the card); `CLAUDE.md` status.
+  - **Check:** read through.
+- [ ] **G2. Verification** against spec section 8 in `verification.md`;
+  story table updated.
+  - **Check:** every criterion met.
