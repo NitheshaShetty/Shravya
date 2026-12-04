@@ -40,14 +40,19 @@ but the last). Document-only pushes use no CI minutes.
     1 h, 3 h 10 min, 3 h 12 min (rounds to 3 h 10 min).
   - *2026-12-04:* done, in `lib/src/preview/listening_time.dart`. 59.6 min
     shows "approx. 1 h" (rounded to 5 minutes once it reaches an hour).
-- [ ] **B3. `ChunkCache` and `PreviewDocument`:** page → chunk, reading off
+- [x] **B3. `ChunkCache` and `PreviewDocument`:** page → chunk, reading off
   the screen thread, at most 4 chunks kept, a broken chunk reported for its
   pages only.
   - **Check:** unit tests in a temp folder: right blocks per page across
     chunk edges; reads only what is asked; keeps 4; broken and missing chunks.
-- [ ] **B4. Start point:** a position from a block, written to `start.json`.
+  - *2026-12-04:* done, in `lib/src/preview/preview_document.dart`. The
+    cache tells its listeners when a chunk arrives, so the list can rebuild
+    just those pages. A broken chunk is remembered as broken, not read again.
+- [x] **B4. Start point:** a position from a block, written to `start.json`.
   - **Check:** the written file passes the ST-01 position schema; block,
     page, section and fingerprint match the map.
+  - *2026-12-04:* done, in `lib/src/preview/start_point.dart`. Only body
+    blocks can be chosen. A bad `start.json` reads as "no start yet".
 
 ## C. Strings
 
