@@ -577,4 +577,156 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get previewBack => 'Back to Home';
+
+  @override
+  String get startFromTitle => 'Start from';
+
+  @override
+  String get startFromSectionTab => 'Section';
+
+  @override
+  String get startFromPageTab => 'Page';
+
+  @override
+  String startFromSectionPage(int page) {
+    return 'p. $page';
+  }
+
+  @override
+  String startFromSectionRowLabel(String title, int page) {
+    return '$title, page $page';
+  }
+
+  @override
+  String startFromAllSections(int count) {
+    return 'All sections ($count)';
+  }
+
+  @override
+  String get startFromAllSectionsTitle => 'All sections';
+
+  @override
+  String get startFromNoSections =>
+      'No sections were found in this document. Choose a page instead.';
+
+  @override
+  String get startFromStartAtPage => 'Start at page';
+
+  @override
+  String startFromRangePdf(int count) {
+    return 'Page 1 to $count';
+  }
+
+  @override
+  String startFromRangeApprox(int count) {
+    return 'Page 1 to $count (approx.)';
+  }
+
+  @override
+  String startFromRangeVirtual(int count) {
+    return 'Virtual page 1 to $count';
+  }
+
+  @override
+  String startFromPdfPage(int page) {
+    return 'PDF page $page';
+  }
+
+  @override
+  String startFromPdfPagePrinted(int page, String label) {
+    return 'PDF page $page (printed $label)';
+  }
+
+  @override
+  String startFromHintIn(String section, String page) {
+    return 'In $section · $page';
+  }
+
+  @override
+  String startFromPageInvalid(int count) {
+    return 'Enter a page from 1 to $count';
+  }
+
+  @override
+  String startFromEndInvalid(int start, int count) {
+    return 'Enter an end page from $start to $count';
+  }
+
+  @override
+  String get startFromOnlySection => 'Play only this section, then stop';
+
+  @override
+  String get startFromStopAtPage => 'Stop at page';
+
+  @override
+  String startFromButtonSection(String section) {
+    return 'Start from $section';
+  }
+
+  @override
+  String startFromButtonSectionOnly(String section) {
+    return 'Play $section only';
+  }
+
+  @override
+  String startFromButtonPage(int page) {
+    return 'Start from page $page';
+  }
+
+  @override
+  String startFromButtonRange(int start, int end) {
+    return 'Play pages $start to $end';
+  }
+
+  @override
+  String get startFromButtonInvalid => 'Enter a valid page';
+
+  @override
+  String startFromSkippedPage(int page, int start) {
+    return 'Page $page has no text to read. Starts at page $start.';
+  }
+
+  @override
+  String startFromSkippedPages(int first, int last, int start) {
+    return 'Pages $first to $last have no text to read. Starts at page $start.';
+  }
+
+  @override
+  String startFromNoTextFrom(int page) {
+    return 'No text to read from page $page on.';
+  }
+
+  @override
+  String get startFromNothing => 'Nothing to read in this part.';
+
+  @override
+  String previewStartsAtSection(String section, int page) {
+    return 'Starts at $section (page $page)';
+  }
+
+  @override
+  String previewPlaysSection(String section, int start, int end) {
+    return 'Plays $section only (pages $start to $end)';
+  }
+
+  @override
+  String previewPlaysSectionPage(String section, int page) {
+    return 'Plays $section only (page $page)';
+  }
+
+  @override
+  String previewPlaysPages(int start, int end) {
+    return 'Plays pages $start to $end';
+  }
+
+  @override
+  String previewPlaysPage(int page) {
+    return 'Plays page $page only';
+  }
+
+  @override
+  String get previewEndsHere => 'Ends here';
+
+  @override
+  String get previewStartFromBeginning => 'Start from the beginning';
 }

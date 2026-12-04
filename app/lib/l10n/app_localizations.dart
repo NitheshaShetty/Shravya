@@ -957,6 +957,216 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Back to Home'**
   String get previewBack;
+
+  /// No description provided for @startFromTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Start from'**
+  String get startFromTitle;
+
+  /// No description provided for @startFromSectionTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Section'**
+  String get startFromSectionTab;
+
+  /// No description provided for @startFromPageTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Page'**
+  String get startFromPageTab;
+
+  /// Page of a section in the section list.
+  ///
+  /// In en, this message translates to:
+  /// **'p. {page}'**
+  String startFromSectionPage(int page);
+
+  /// Screen reader text for a section row.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}, page {page}'**
+  String startFromSectionRowLabel(String title, int page);
+
+  /// No description provided for @startFromAllSections.
+  ///
+  /// In en, this message translates to:
+  /// **'All sections ({count})'**
+  String startFromAllSections(int count);
+
+  /// No description provided for @startFromAllSectionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'All sections'**
+  String get startFromAllSectionsTitle;
+
+  /// No description provided for @startFromNoSections.
+  ///
+  /// In en, this message translates to:
+  /// **'No sections were found in this document. Choose a page instead.'**
+  String get startFromNoSections;
+
+  /// No description provided for @startFromStartAtPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Start at page'**
+  String get startFromStartAtPage;
+
+  /// No description provided for @startFromRangePdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Page 1 to {count}'**
+  String startFromRangePdf(int count);
+
+  /// No description provided for @startFromRangeApprox.
+  ///
+  /// In en, this message translates to:
+  /// **'Page 1 to {count} (approx.)'**
+  String startFromRangeApprox(int count);
+
+  /// No description provided for @startFromRangeVirtual.
+  ///
+  /// In en, this message translates to:
+  /// **'Virtual page 1 to {count}'**
+  String startFromRangeVirtual(int count);
+
+  /// No description provided for @startFromPdfPage.
+  ///
+  /// In en, this message translates to:
+  /// **'PDF page {page}'**
+  String startFromPdfPage(int page);
+
+  /// No description provided for @startFromPdfPagePrinted.
+  ///
+  /// In en, this message translates to:
+  /// **'PDF page {page} (printed {label})'**
+  String startFromPdfPagePrinted(int page, String label);
+
+  /// Where a typed page is: the section and the page label.
+  ///
+  /// In en, this message translates to:
+  /// **'In {section} · {page}'**
+  String startFromHintIn(String section, String page);
+
+  /// No description provided for @startFromPageInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a page from 1 to {count}'**
+  String startFromPageInvalid(int count);
+
+  /// No description provided for @startFromEndInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an end page from {start} to {count}'**
+  String startFromEndInvalid(int start, int count);
+
+  /// No description provided for @startFromOnlySection.
+  ///
+  /// In en, this message translates to:
+  /// **'Play only this section, then stop'**
+  String get startFromOnlySection;
+
+  /// No description provided for @startFromStopAtPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop at page'**
+  String get startFromStopAtPage;
+
+  /// No description provided for @startFromButtonSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Start from {section}'**
+  String startFromButtonSection(String section);
+
+  /// No description provided for @startFromButtonSectionOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Play {section} only'**
+  String startFromButtonSectionOnly(String section);
+
+  /// No description provided for @startFromButtonPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Start from page {page}'**
+  String startFromButtonPage(int page);
+
+  /// No description provided for @startFromButtonRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Play pages {start} to {end}'**
+  String startFromButtonRange(int start, int end);
+
+  /// No description provided for @startFromButtonInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid page'**
+  String get startFromButtonInvalid;
+
+  /// No description provided for @startFromSkippedPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {page} has no text to read. Starts at page {start}.'**
+  String startFromSkippedPage(int page, int start);
+
+  /// No description provided for @startFromSkippedPages.
+  ///
+  /// In en, this message translates to:
+  /// **'Pages {first} to {last} have no text to read. Starts at page {start}.'**
+  String startFromSkippedPages(int first, int last, int start);
+
+  /// No description provided for @startFromNoTextFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'No text to read from page {page} on.'**
+  String startFromNoTextFrom(int page);
+
+  /// No description provided for @startFromNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to read in this part.'**
+  String get startFromNothing;
+
+  /// No description provided for @previewStartsAtSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts at {section} (page {page})'**
+  String previewStartsAtSection(String section, int page);
+
+  /// No description provided for @previewPlaysSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Plays {section} only (pages {start} to {end})'**
+  String previewPlaysSection(String section, int start, int end);
+
+  /// No description provided for @previewPlaysSectionPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Plays {section} only (page {page})'**
+  String previewPlaysSectionPage(String section, int page);
+
+  /// No description provided for @previewPlaysPages.
+  ///
+  /// In en, this message translates to:
+  /// **'Plays pages {start} to {end}'**
+  String previewPlaysPages(int start, int end);
+
+  /// No description provided for @previewPlaysPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Plays page {page} only'**
+  String previewPlaysPage(int page);
+
+  /// No description provided for @previewEndsHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Ends here'**
+  String get previewEndsHere;
+
+  /// No description provided for @previewStartFromBeginning.
+  ///
+  /// In en, this message translates to:
+  /// **'Start from the beginning'**
+  String get previewStartFromBeginning;
 }
 
 class _AppLocalizationsDelegate

@@ -411,5 +411,243 @@
   "@previewChooseStartHint": {
     "description": "Screen reader action hint: \"Double-tap to choose where listening starts\"."
   },
-  "previewBack": "Back to Home"
+  "previewBack": "Back to Home",
+  "startFromTitle": "Start from",
+  "startFromSectionTab": "Section",
+  "startFromPageTab": "Page",
+  "startFromSectionPage": "p. {page}",
+  "@startFromSectionPage": {
+    "description": "Page of a section in the section list.",
+    "placeholders": {
+      "page": {
+        "type": "int"
+      }
+    }
+  },
+  "startFromSectionRowLabel": "{title}, page {page}",
+  "@startFromSectionRowLabel": {
+    "description": "Screen reader text for a section row.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "page": {
+        "type": "int"
+      }
+    }
+  },
+  "startFromAllSections": "All sections ({count})",
+  "@startFromAllSections": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "startFromAllSectionsTitle": "All sections",
+  "startFromNoSections": "No sections were found in this document. Choose a page instead.",
+  "startFromStartAtPage": "Start at page",
+  "startFromRangePdf": "Page 1 to {count}",
+  "@startFromRangePdf": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "startFromRangeApprox": "Page 1 to {count} (approx.)",
+  "@startFromRangeApprox": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "startFromRangeVirtual": "Virtual page 1 to {count}",
+  "@startFromRangeVirtual": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "startFromPdfPage": "PDF page {page}",
+  "@startFromPdfPage": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      }
+    }
+  },
+  "startFromPdfPagePrinted": "PDF page {page} (printed {label})",
+  "@startFromPdfPagePrinted": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      },
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "startFromHintIn": "In {section} · {page}",
+  "@startFromHintIn": {
+    "description": "Where a typed page is: the section and the page label.",
+    "placeholders": {
+      "section": {
+        "type": "String"
+      },
+      "page": {
+        "type": "String"
+      }
+    }
+  },
+  "startFromPageInvalid": "Enter a page from 1 to {count}",
+  "@startFromPageInvalid": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "startFromEndInvalid": "Enter an end page from {start} to {count}",
+  "@startFromEndInvalid": {
+    "placeholders": {
+      "start": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "startFromOnlySection": "Play only this section, then stop",
+  "startFromStopAtPage": "Stop at page",
+  "startFromButtonSection": "Start from {section}",
+  "@startFromButtonSection": {
+    "placeholders": {
+      "section": {
+        "type": "String"
+      }
+    }
+  },
+  "startFromButtonSectionOnly": "Play {section} only",
+  "@startFromButtonSectionOnly": {
+    "placeholders": {
+      "section": {
+        "type": "String"
+      }
+    }
+  },
+  "startFromButtonPage": "Start from page {page}",
+  "@startFromButtonPage": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      }
+    }
+  },
+  "startFromButtonRange": "Play pages {start} to {end}",
+  "@startFromButtonRange": {
+    "placeholders": {
+      "start": {
+        "type": "int"
+      },
+      "end": {
+        "type": "int"
+      }
+    }
+  },
+  "startFromButtonInvalid": "Enter a valid page",
+  "startFromSkippedPage": "Page {page} has no text to read. Starts at page {start}.",
+  "@startFromSkippedPage": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      },
+      "start": {
+        "type": "int"
+      }
+    }
+  },
+  "startFromSkippedPages": "Pages {first} to {last} have no text to read. Starts at page {start}.",
+  "@startFromSkippedPages": {
+    "placeholders": {
+      "first": {
+        "type": "int"
+      },
+      "last": {
+        "type": "int"
+      },
+      "start": {
+        "type": "int"
+      }
+    }
+  },
+  "startFromNoTextFrom": "No text to read from page {page} on.",
+  "@startFromNoTextFrom": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      }
+    }
+  },
+  "startFromNothing": "Nothing to read in this part.",
+  "previewStartsAtSection": "Starts at {section} (page {page})",
+  "@previewStartsAtSection": {
+    "placeholders": {
+      "section": {
+        "type": "String"
+      },
+      "page": {
+        "type": "int"
+      }
+    }
+  },
+  "previewPlaysSection": "Plays {section} only (pages {start} to {end})",
+  "@previewPlaysSection": {
+    "placeholders": {
+      "section": {
+        "type": "String"
+      },
+      "start": {
+        "type": "int"
+      },
+      "end": {
+        "type": "int"
+      }
+    }
+  },
+  "previewPlaysSectionPage": "Plays {section} only (page {page})",
+  "@previewPlaysSectionPage": {
+    "placeholders": {
+      "section": {
+        "type": "String"
+      },
+      "page": {
+        "type": "int"
+      }
+    }
+  },
+  "previewPlaysPages": "Plays pages {start} to {end}",
+  "@previewPlaysPages": {
+    "placeholders": {
+      "start": {
+        "type": "int"
+      },
+      "end": {
+        "type": "int"
+      }
+    }
+  },
+  "previewPlaysPage": "Plays page {page} only",
+  "@previewPlaysPage": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      }
+    }
+  },
+  "previewEndsHere": "Ends here",
+  "previewStartFromBeginning": "Start from the beginning"
 }

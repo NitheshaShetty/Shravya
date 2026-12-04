@@ -74,9 +74,11 @@ run (free now that the repo is public). Document-only pushes start nothing.
 
 ## C. Strings (plan 3.7)
 
-- [ ] **C1. Strings** for the card, the full list, the messages, the scope
+- [x] **C1. Strings** for the card, the full list, the messages, the scope
   line, "Ends here" and "Start from the beginning", with page-kind variants.
   - **Check:** `flutter gen-l10n`; the no-literals test passes.
+  - *2026-12-04:* done: 35 entries (`startFrom...`, and `preview...` for
+    the scope line, "Ends here" and "Start from the beginning").
 
 ## D. Screen (spec 4)
 
