@@ -138,12 +138,14 @@ run (free now that the repo is public). Document-only pushes start nothing.
   - **Check:** the `app` run is green.
   - *2026-12-05:* done. Pushed with the user's OK; the `app` run on
     `fe65837` (47397677553) is green.
-- [ ] **F2. (you) On the Nord by hand:** the LibreOffice guide's section
+- [x] **F2. (you) On the Nord by hand:** the LibreOffice guide's section
   list (opens in < 1 s, scrolls smoothly); a section only; a page range;
   a bad page; a page with no text; a document with no sections; dark
   theme, largest text; TalkBack on the card and on a preview paragraph
   (left over from ST-10).
   - **Check:** as the spec says. Screenshots sent to you.
+  - *2026-12-05:* done. The user checked all of them on the Nord (release
+    build of `60f7cc8`), TalkBack included: all passed.
 - [ ] **F3. (you) iOS build:** `app.yml` started by hand with `ios: true`,
   asked first.
   - **Check:** green.
