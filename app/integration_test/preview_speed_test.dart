@@ -106,6 +106,17 @@ void main() {
     final ms = [for (final f in frames) f.totalSpan.inMicroseconds / 1000]
       ..sort();
     final p95 = ms.isEmpty ? 0.0 : ms[(ms.length * 0.95).floor() - 1];
+    double p95Of(Iterable<double> v) {
+      final l = v.toList()..sort();
+      return l.isEmpty ? 0 : l[(l.length * 0.95).floor() - 1];
+    }
+
+    final buildP95 = p95Of(
+      frames.map((f) => f.buildDuration.inMicroseconds / 1000),
+    );
+    final rasterP95 = p95Of(
+      frames.map((f) => f.rasterDuration.inMicroseconds / 1000),
+    );
     final extraMb = (maxRss - startRss) / (1024 * 1024);
     final result = {
       'pages': pages,
@@ -113,6 +124,9 @@ void main() {
       'frames': ms.length,
       'firstPageMs': ready.elapsedMilliseconds,
       'p95FrameMs': p95,
+      'p95BuildMs': buildP95,
+      'p95RasterMs': rasterP95,
+      'worstMs': ms.isEmpty ? 0 : ms.last,
       'over16msShare':
           ms.where((m) => m >= 16).length / (ms.isEmpty ? 1 : ms.length),
       'extraMemoryMb': extraMb,
@@ -125,7 +139,11 @@ void main() {
     await tester.pump(const Duration(milliseconds: 500));
 
     expect(ready.elapsed, lessThan(const Duration(seconds: 1)));
-    expect(p95, lessThan(16));
+    // Flutter's usual measure: a frame is slow when building or drawing it
+    // takes over 16 ms. The full span (with the wait between them) is only
+    // reported (decided 2026-12-04).
+    expect(buildP95, lessThan(16));
+    expect(rasterP95, lessThan(16));
     expect(extraMb, lessThan(150));
     expect(result['reachedEnd'], isTrue);
   });

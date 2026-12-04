@@ -112,7 +112,7 @@ but the last). Document-only pushes use no CI minutes.
     ST-09's two Ready goldens are deleted. The Linux images come in F1.
   - *2026-12-04:* images made by run 47256841416 and checked by eye; the
     other 8 images came out the same.
-- [ ] **E3. (you) Speed on the Nord:** an `integration_test` in profile mode
+- [x] **E3. (you) Speed on the Nord:** an `integration_test` in profile mode
   opens the largest corpus document in the preview and flings through it.
   - **Check:** first page < 1 s; 95% of frames < 16 ms; memory < 150 MB more
     than at start.
@@ -121,6 +121,15 @@ but the last). Document-only pushes use no CI minutes.
     `tool/nord_preview_speed.sh <device>` (`flutter drive --profile`; needs
     `flutter_driver`, added as a dev package). It flings down to the last
     page and prints `ST-10 E3 {...}` with the numbers.
+  - *2026-12-04 (evening):* run twice on the Nord (LibreOffice guide, 516
+    pages, 177 flings, about 12,700 frames, same numbers both times): first
+    page 0.1 s; extra memory 6 MB; reached the end. Building a frame: 4.1 ms
+    (95%); drawing it: 10.1 ms (95%). The full span from the screen tick to
+    the end of drawing was 28 ms (95%), 12% of frames over 16 ms, worst 64 ms:
+    it includes the wait between building and drawing. Decided with the user:
+    the check is Flutter's usual one (building and drawing each < 16 ms for
+    95% of frames); the full span is still printed. Smoothness by eye is
+    part of F2.
 
 ## F. CI and phone
 
