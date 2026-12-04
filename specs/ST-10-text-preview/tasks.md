@@ -18,9 +18,10 @@ but the last). Document-only pushes use no CI minutes.
 
 ## A. Package (plan 2)
 
-- [ ] **A1. `super_sliver_list`** in `app/pubspec.yaml`.
+- [x] **A1. `super_sliver_list`** in `app/pubspec.yaml`.
   - **Check:** `flutter analyze` clean; all app tests pass; the debug APK
     builds. If it doesn't build, use the fallback (plan 7) and note it here.
+  - **Done 2026-12-04:** version 0.4.1. It uses only Flutter's widgets and rendering libraries (no Material, which moved out of the SDK), so it builds with Flutter 3.50.1. Analyze clean, 184 tests pass, debug APK builds.
 
 ## B. Data (plan 3.1 to 3.3)
 
