@@ -4,7 +4,7 @@
 |---|---|
 | **Spec** | [spec.md](spec.md) (approved 2026-12-03) |
 | **Plan** | [plan.md](plan.md) (approved 2026-12-03) |
-| **Status** | All done on Android, 2026-12-03. Waiting for the iOS build (H4, after 2027-01-01). |
+| **Status** | Done, 2026-12-04 (iOS build passed). |
 
 Work top to bottom. Each task ends with a **Check** that must pass before
 ticking it. Commit after each group with the message prefix `ST-08:`.
@@ -112,8 +112,9 @@ code of its own, so Android builds work here, as the bench app's do.
 - [x] **H3. (you) On the Nord:** release APK installed over adb. Check by hand: tabs, back button, theme choice, System follows the quick-settings dark toggle live, choice kept after closing and after a phone restart, no wrong-theme flash, status bar icons readable, TalkBack reads tabs and theme options, text at the largest size. Cold start median of 5 with `adb shell am start -W`.
   - **Check:** all as the spec says; cold start ≤ 2 s. Screenshots of Home and Settings in both themes sent to you.
   - **Done 2026-12-03:** release APK on the Nord. Tabs, back button, theme choice, System following the dark-mode switch live, Dark kept after closing: all fine. Cold start median 411 ms. Found: status bar icons dark for a moment after a restart (Dark saved, phone light); fixed by setting them in `main()` from the saved choice, checked again on the phone. Launch window now uses the app background colours. adb may not change the font size on this phone, so you checked the largest text, TalkBack and a phone restart by hand: all fine. Screenshots sent.
-- [ ] **H4. (you) iOS build** after 2027-01-01: start the `app` workflow by hand with `ios: true` (asked first).
+- [x] **H4. (you) iOS build** after 2027-01-01: start the `app` workflow by hand with `ios: true` (asked first).
   - **Check:** green. Until then, criterion 1 is marked "Android done, iOS waiting".
+  - **Done 2026-12-04:** run early, once the repo went public (free minutes). Run [47379094694](https://github.com/NitheshaShetty/Shravya/actions/runs/47379094694) green: Linux and the iOS simulator build. The first iOS try waited 15 minutes for a macOS runner and was cancelled; the re-run passed.
 
 ## I. Close
 

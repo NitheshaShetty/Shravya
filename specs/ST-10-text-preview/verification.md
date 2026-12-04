@@ -7,8 +7,8 @@ and check run [47258365639](https://github.com/NitheshaShetty/Shravya/actions/ru
 test (`integration_test`, profile build) and hand checks on the OnePlus Nord
 (Android 12), release build.
 
-The two small fixes from the hand check (commit `8e272bd`) pass on the PC.
-They still need one CI run on Linux, after the push.
+The two small fixes from the hand check (commit `8e272bd`) pass on the PC
+and in CI (run [47379094694](https://github.com/NitheshaShetty/Shravya/actions/runs/47379094694): Linux with goldens, and iOS).
 
 | # | Criterion | Evidence | Verdict |
 |---|---|---|---|
@@ -16,10 +16,13 @@ They still need one CI run on Linux, after the push.
 | 2 | Smooth scrolling on long documents, built lazily | `preview_document_test.dart`: only nearby chunks are read, at most 4 kept. `preview_screen_test.dart`: in a 2,000-page document fewer than 12 pages are built, at most 2 chunks in memory. On the Nord (LibreOffice guide, 516 pages, 177 fast flings to the end, run twice): first page **0.1 s** (limit 1 s); extra memory **6 MB** (limit 150 MB); building a frame **4.1 ms** and drawing it **10.1 ms** for 95% of frames (limit 16 ms). By hand: fast scrolling and dragging the scroll bar feel smooth | PASS |
 | 3 | Skipped text marked and can be shown or hidden | Widget tests: role labels ("Header, skipped") and the muted colour; the switch hides them; the same paragraph stays at the top both ways, near the switch and deep in a 60-page document. On the Nord: the paragraph stays in place | PASS |
 | 4 | Tap a paragraph, "Start listening from here", the start is kept | Widget tests: tap, sheet, choose, then "Starts here" and "Starts at page N"; Cancel changes nothing; skipped blocks open no sheet; a second choice replaces the first. `start_point_test.dart`: `start.json` passes the ST-01 position schema and matches the tapped block. On the Nord: "Starts here" and "Starts at page 2"; Cancel keeps the old start | PASS |
-| 5 | Section 6 checks pass on Android; the iOS build compiles | Section 6: all rows above; accessibility guidelines (touch targets, labels, contrast) on the preview and the sheet, both themes, and 200% text on 360 x 640 (`preview_accessibility_test.dart`); ST-08 and ST-09 tests and goldens pass, with the ST-09 tests changed for the new flow; preview and sheet goldens checked by eye. On the Nord: dark and light theme, largest text size. iOS: with the ST-08 iOS run after 2027-01-01 | **Android PASS; iOS waiting** |
+| 5 | Section 6 checks pass on Android; the iOS build compiles | Section 6: all rows above; accessibility guidelines (touch targets, labels, contrast) on the preview and the sheet, both themes, and 200% text on 360 x 640 (`preview_accessibility_test.dart`); ST-08 and ST-09 tests and goldens pass, with the ST-09 tests changed for the new flow; preview and sheet goldens checked by eye. On the Nord: dark and light theme, largest text size. iOS: the simulator build passed in run [47379094694](https://github.com/NitheshaShetty/Shravya/actions/runs/47379094694), 2026-12-04 (commit `f76468e`) | **PASS** |
 
 **Result:** every criterion is met on Android. The story is Done once the
 iOS build passes (with ST-08 and ST-09, after 2027-01-01).
+
+**2026-12-04:** the iOS build passed (run [47379094694](https://github.com/NitheshaShetty/Shravya/actions/runs/47379094694)), after the repo went
+public. Every criterion is met. **ST-10 is Done.**
 
 **Not checked by hand:** TalkBack. The phone couldn't be used for it on the
 evening of the check. Each paragraph's screen-reader text and its hint

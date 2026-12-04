@@ -1,6 +1,6 @@
 # Shravya: working notes
 
-Shravya turns documents (PDF, DOCX, TXT) into audio. The PRD is `docs/PRD_v1.2.md`, and the stories are in `docs/story.md`. The folder is spelled `Shraya`; the GitHub repo is `NitheshaShetty/Shravya` (private).
+Shravya turns documents (PDF, DOCX, TXT) into audio. The PRD is `docs/PRD_v1.2.md`, and the stories are in `docs/story.md`. The folder is spelled `Shraya`; the GitHub repo is `NitheshaShetty/Shravya` (public since 2026-12-04).
 
 ## How work is done
 
@@ -9,14 +9,12 @@ Shravya turns documents (PDF, DOCX, TXT) into audio. The PRD is `docs/PRD_v1.2.m
 - **Pushing:** for ST-02, ST-03 and ST-06 the user allows pushing to `main` freely (CI does the testing); say so in the reply each time. For other stories, ask first. Releases and issue changes are always asked.
 - Writing style for docs: plain, short sentences, no jargon.
 - **Commit email:** commits use the GitHub noreply address (set in this repo's git config). Never commit with the personal email. History was rewritten on 2026-12-03 to remove it; commit IDs from before that date changed (notes were updated).
-- **Going public:** the user decided to make the repo public once GitHub Support has purged the old commits (request sent by the user). Until then it stays private.
+- **Public repo:** made public on 2026-12-04, by the user's choice, before GitHub Support purged the old commits: old commit IDs (for example `e65547c`) still show the personal email until Support does. Never push the backup bundle with the old history. Anything pushed is public: no secrets, no personal data.
 
 ## Status
 
 - ST-01 (document map contract), ST-02 (PDF), ST-03 (DOCX), ST-04 (TXT extraction), ST-05 (section detection), ST-06 (text cleanup) and ST-07 (empty, image-only and corrupted files) are **Done**. ADR 0001 (extraction on the device) is confirmed.
-- ST-08 (app shell, navigation and theme): done on Android 2026-12-03. Only the iOS build is left: start `app.yml` by hand with `ios: true` after 2027-01-01 (asked first), then mark ST-08 Done. Pushing to `main` for ST-08 needs asking first.
-- ST-09 (document import and validation): done on Android 2026-12-04. Only the iOS build is left, in the same hand-started `app.yml` run as ST-08 (`ios: true`, after 2027-01-01, asked first); then mark both Done. Pushing to `main` for ST-09 needs asking first.
-- ST-10 (extracted text preview): done on Android 2026-12-04 (verification in `specs/ST-10-text-preview/verification.md`). Only the iOS build is left, in the same hand-started `app.yml` run as ST-08 and ST-09 (`ios: true`, after 2027-01-01, asked first); then mark all three Done. TalkBack was not checked by hand: try it in ST-11's phone check. Pushing to `main` for ST-10 needs asking first.
+- ST-08 (app shell, navigation and theme), ST-09 (document import and validation) and ST-10 (extracted text preview) are **Done** (iOS build passed 2026-12-04). TalkBack on the preview was not checked by hand: try it in ST-11's phone check.
 - `pdf-linux.yml` (started by hand) runs the PDF tests, corpus report and fuzz on Linux only: far cheaper than the full `extract` run. Pushing with `[skip ci]` and then starting it saves Actions minutes.
 
 ## Packages
@@ -42,7 +40,7 @@ Shravya turns documents (PDF, DOCX, TXT) into audio. The PRD is `docs/PRD_v1.2.m
 
 ## CI quirks
 
-- **Actions minutes are limited:** 2,000 a month on this private repo, and GitHub counts macOS minutes at 10 times the Linux rate. On 2026-12-03, 90% was used (1,816 minutes); the count resets on 2027-01-01. Until then, start no runs by hand, and batch any push that touches `packages/` or `corpus/` (each one starts the full `extract` run, macOS included). Pushes to `specs/`, `docs/` and `CLAUDE.md` start nothing.
+- **Actions minutes:** free on standard runners since the repo went public (2026-12-04), macOS included. Before that, the private repo had 2,000 a month and ran out on 2026-12-04. Still avoid wasted runs: pushes that touch `packages/` or `corpus/` start the full `extract` run (macOS included). Pushes to `specs/`, `docs/` and `CLAUDE.md` start nothing.
 
 - This account gets **one macOS runner at a time**. A queued macOS job is cancelled after 15 minutes without running. `extract.yml` therefore has one combined `macos` job. Avoid starting two macOS jobs at once, and cancel superseded runs.
 - `bench-ios` (iOS simulator build) has not got a runner since ST-03 started. Re-run it by hand when nothing else is queued.

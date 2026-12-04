@@ -16,10 +16,13 @@ test (`integration_test`) and hand checks on the OnePlus Nord (Android 12).
 | 5 | "Paste text" makes a text document read like a TXT file | Tests: Continue hidden for blank text; Paste from the clipboard; name from the first line (60 characters, "Pasted text" if empty); real reading marks the map `pasted`. On the Nord: paste to Ready | PASS |
 | 6 | After Continue: Ready or the ST-07 message; Cancel works | Controller tests for every result (Ready, skipped pages, scanned with and without text pages, empty, unreadable, every error); `message_text_test.dart`: all 13 error codes and 10 verdict shapes match the ST-07 words. Real reading on the PC: corpus PDF, DOCX, TXT pass ST-01 validation on disk. On the Nord: corpus PDF to Ready, locked PDF to "Protected file", Cancel on the 20 MB corpus PDF stopped in **65 ms** | PASS |
 | 7 | The app works on its own copy, deleted when the import is dropped | `import_store_test.dart` (copy, move, delete, leftovers, "no space"); controller tests check the folder after Remove, Cancel, Choose another file, Done and a new import | PASS |
-| 8 | The checks in section 6 pass on Android; the iOS build compiles | Section 6: all widget tests pass; quick checks on a 50 MB file on the Nord **0 ms** (limit 1 s); Cancel 65 ms (limit 1 s); accessibility guidelines on 6 import screens and the Home card, both themes, 200% text; ST-08 tests and goldens pass (Home golden updated). iOS: with the ST-08 iOS run after 2027-01-01 | **Android PASS; iOS waiting** |
+| 8 | The checks in section 6 pass on Android; the iOS build compiles | Section 6: all widget tests pass; quick checks on a 50 MB file on the Nord **0 ms** (limit 1 s); Cancel 65 ms (limit 1 s); accessibility guidelines on 6 import screens and the Home card, both themes, 200% text; ST-08 tests and goldens pass (Home golden updated). iOS: the simulator build passed in run [47379094694](https://github.com/NitheshaShetty/Shravya/actions/runs/47379094694), 2026-12-04 (commit `f76468e`) | **PASS** |
 
 **Result:** every criterion is met on Android. The story is Done once the iOS
 build passes (with ST-08 H4, after 2027-01-01).
+
+**2026-12-04:** the iOS build passed (run [47379094694](https://github.com/NitheshaShetty/Shravya/actions/runs/47379094694)), after the repo went
+public. Every criterion is met. **ST-09 is Done.**
 
 ## Found and fixed during the checks
 

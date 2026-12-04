@@ -4,7 +4,7 @@
 |---|---|
 | **Spec** | [spec.md](spec.md) (approved 2026-12-04) |
 | **Plan** | [plan.md](plan.md) (approved 2026-12-04) |
-| **Status** | Android done, 2026-12-04. iOS build waits for 2027-01-01. |
+| **Status** | Done, 2026-12-04 (iOS build passed with ST-08 H4). See [verification.md](verification.md). |
 
 Work top to bottom. Each task ends with a **Check** that must pass before
 ticking it. Commit after each group with the message prefix `ST-10:`.

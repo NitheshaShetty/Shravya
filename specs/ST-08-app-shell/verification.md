@@ -8,7 +8,7 @@ Hand checks on the OnePlus Nord (Android 12) with the release APK.
 
 | # | Criterion | Evidence | Verdict |
 |---|---|---|---|
-| 1 | A Flutter project in `app/` builds and runs on Android and iOS | Android: release APK builds on the PC and in CI; runs on the Nord. iOS: the `ios` job of `app.yml` is to be started by hand after the Actions minutes reset on 2027-01-01 (Q4) | **Android PASS; iOS waiting** |
+| 1 | A Flutter project in `app/` builds and runs on Android and iOS | Android: release APK builds on the PC and in CI; runs on the Nord. iOS: the simulator build passed in run [47379094694](https://github.com/NitheshaShetty/Shravya/actions/runs/47379094694), 2026-12-04 (commit `f76468e`) | **PASS** |
 | 2 | A bottom bar has 4 tabs, with placeholder screens | `app_test.dart`: 4 labelled tabs in order, starts on Home, each tab shows its screen, scroll place kept, tapping the open tab goes to the top, back goes Home then leaves. On the Nord: tabs and back button as expected | PASS |
 | 3 | Light, Dark or System; System follows the phone live; saved; used from the first frame | Tests: stored Dark gives a dark first frame; System follows a phone change; Light ignores it; choosing in Settings applies and saves; a broken stored value gives System. On the Nord: the app followed the phone's dark-mode switch while open; Dark kept after closing the app and after a phone restart (checked by you); status bar icons right from the first frame (fixed during H3) | PASS |
 | 4 | Tokens match `design/README.md` and the mockups in both themes | `theme_test.dart`: every colour equals the spec table; radii; fonts. Golden images of Home and Settings in both themes checked by eye against the mockups and committed | PASS |
@@ -18,6 +18,9 @@ Hand checks on the OnePlus Nord (Android 12) with the release APK.
 
 **Result:** every criterion is met on Android. The story is Done once the iOS
 build passes (task H4, after 2027-01-01).
+
+**2026-12-04:** the iOS build passed (run [47379094694](https://github.com/NitheshaShetty/Shravya/actions/runs/47379094694)), after the repo went
+public. Every criterion is met. **ST-08 is Done.**
 
 ## Found and fixed during the checks
 
