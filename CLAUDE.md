@@ -16,6 +16,7 @@ Shravya turns documents (PDF, DOCX, TXT) into audio. The PRD is `docs/PRD_v1.2.m
 - ST-01 (document map contract), ST-02 (PDF), ST-03 (DOCX), ST-04 (TXT extraction), ST-05 (section detection), ST-06 (text cleanup) and ST-07 (empty, image-only and corrupted files) are **Done**. ADR 0001 (extraction on the device) is confirmed.
 - ST-08 (app shell, navigation and theme): done on Android 2026-12-03. Only the iOS build is left: start `app.yml` by hand with `ios: true` after 2027-01-01 (asked first), then mark ST-08 Done. Pushing to `main` for ST-08 needs asking first.
 - ST-09 (document import and validation): done on Android 2026-12-04. Only the iOS build is left, in the same hand-started `app.yml` run as ST-08 (`ios: true`, after 2027-01-01, asked first); then mark both Done. Pushing to `main` for ST-09 needs asking first.
+- ST-10 (extracted text preview): spec, plan and tasks approved 2026-12-04; in progress. Pushing to `main` needs asking first.
 - `pdf-linux.yml` (started by hand) runs the PDF tests, corpus report and fuzz on Linux only: far cheaper than the full `extract` run. Pushing with `[skip ci]` and then starting it saves Actions minutes.
 
 ## Packages
