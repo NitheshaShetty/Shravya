@@ -47,7 +47,9 @@ void main() {
     PreviewDocument? doc,
     ImportState? state,
     String at = '/home/preview',
-    Size size = const Size(390, 844),
+    // Tall enough for the header and the "Start from" card (ST-11) plus
+    // the start of the text.
+    Size size = const Size(390, 1400),
   }) async {
     setPhone(tester, size: size);
     ctrl = FixedController(state ?? sampleReady(), calls);

@@ -62,7 +62,8 @@ void main() {
 
     testWidgets('E1 guidelines: sheet, ${choice.name}', (tester) async {
       final semantics = tester.ensureSemantics();
-      setPhone(tester);
+      // Tall enough to show the paragraph under the "Start from" card.
+      setPhone(tester, size: const Size(390, 1400));
       await open(tester, choice);
       await tester.tap(find.text(_para));
       await settle(tester);

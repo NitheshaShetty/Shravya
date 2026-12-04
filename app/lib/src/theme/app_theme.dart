@@ -86,8 +86,13 @@ ThemeData buildTheme(Brightness brightness) {
     onPrimaryContainer: c.text,
     secondary: c.highlight,
     onSecondary: c.text,
-    error: const Color(0xFFB3261E),
-    onError: c.onAccent,
+    // Error text must stay readable on both backgrounds (ST-11 messages).
+    error: brightness == Brightness.dark
+        ? const Color(0xFFF2B8B5)
+        : const Color(0xFFB3261E),
+    onError: brightness == Brightness.dark
+        ? const Color(0xFF601410)
+        : c.onAccent,
     surface: c.card,
     onSurface: c.text,
     onSurfaceVariant: c.textSecondary,

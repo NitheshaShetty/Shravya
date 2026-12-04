@@ -82,15 +82,23 @@ run (free now that the repo is public). Document-only pushes start nothing.
 
 ## D. Screen (spec 4)
 
-- [ ] **D1. The card:** tabs (Section hidden with no sections, and the
+- [x] **D1. The card:** tabs (Section hidden with no sections, and the
   note), the short section list, the page fields with the range and hint,
   the stop option, the button and its labels.
   - **Check:** widget tests for each part, on PDF, DOCX, TXT and pasted
     maps, and a PDF with printed labels.
-- [ ] **D2. All sections:** the full list at `/home/preview/sections`;
+  - *2026-12-04:* done (`start_from_view.dart`, in the preview header
+    above the switch). Found and fixed: the dark theme's error red was too
+    dark to read (now a light red); the selected tab's text failed contrast
+    in dark (now the main text colour on the chip background); list rows
+    need the card to be its own Material. The header is taller now, so the
+    preview tests use a 390 x 1400 screen to reach the text.
+- [x] **D2. All sections:** the full list at `/home/preview/sections`;
   tapping a row selects it and goes back.
   - **Check:** widget tests: 899 made-up sections, indents, the chosen row
     marked, back keeps the card's state.
+  - *2026-12-04:* done (`section_list_screen.dart`). It opens near the
+    chosen section.
 - [ ] **D3. Choosing:** the scope line under the header, "Start from the
   beginning", the "Starts here" and "Ends here" markers, the jump to the
   start.

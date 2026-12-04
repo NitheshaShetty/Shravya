@@ -13,6 +13,7 @@ import '../import/message_text.dart';
 import '../router.dart';
 import '../theme/app_theme.dart';
 import '../theme/tokens.dart';
+import '../start_from/start_from_view.dart';
 import 'listening_time.dart';
 import 'preview_controller.dart';
 import 'preview_document.dart';
@@ -138,7 +139,8 @@ class _PreviewScreenState extends ConsumerState<PreviewScreen> {
     );
   }
 
-  static const _headerEstimate = 240.0;
+  // Title, facts, notes, the "Start from" card (ST-11) and the switch.
+  static const _headerEstimate = 760.0;
 
   static double _pageEstimate(Manifest map, int page) {
     final blocks = page <= map.pages.length
@@ -277,6 +279,8 @@ class _Header extends StatelessWidget {
           const SizedBox(height: ShravyaSpace.m),
           Text(messageText(l10n, note).body, style: text.bodyMedium),
         ],
+        const SizedBox(height: ShravyaSpace.l),
+        StartFromView(map: map),
         const SizedBox(height: ShravyaSpace.s),
         SwitchListTile(
           contentPadding: EdgeInsets.zero,

@@ -6,6 +6,7 @@ import 'import/import_screen.dart';
 import 'import/paste_screen.dart';
 import 'library/library_screen.dart';
 import 'preview/preview_screen.dart';
+import 'start_from/section_list_screen.dart';
 import 'settings/settings_screen.dart';
 import 'shell/app_shell.dart';
 import 'voices/voices_screen.dart';
@@ -22,6 +23,9 @@ abstract final class Routes {
 
   /// The text found, after reading (ST-10).
   static const preview = '/home/preview';
+
+  /// The full section list of the "Start from" card (ST-11).
+  static const previewSections = '/home/preview/sections';
 }
 
 GoRouter buildRouter() => GoRouter(
@@ -44,6 +48,12 @@ GoRouter buildRouter() => GoRouter(
                 GoRoute(
                   path: 'preview',
                   builder: (_, _) => const PreviewScreen(),
+                  routes: [
+                    GoRoute(
+                      path: 'sections',
+                      builder: (_, _) => const SectionListScreen(),
+                    ),
+                  ],
                 ),
               ],
             ),
