@@ -210,6 +210,8 @@ class _PreviewScreenState extends ConsumerState<PreviewScreen> {
     final ok = await showModalBottomSheet<bool>(
       context: context,
       showDragHandle: true,
+      // Large text: the sheet may grow past half the screen, and scrolls.
+      isScrollControlled: true,
       builder: (_) => _StartSheet(map: map, block: block),
     );
     if (ok ?? false) {
@@ -470,7 +472,6 @@ class _BlockTileState extends State<_BlockTile> {
     var style = switch (b.kind) {
       BlockKind.heading => textTheme.titleMedium!,
       BlockKind.caption => textTheme.bodyMedium!,
-      BlockKind.tableRow => textTheme.bodyMedium!,
       _ => textTheme.bodyLarge!,
     };
     if (skipped) style = style.copyWith(color: colors.textSecondary);
@@ -494,13 +495,15 @@ class _BlockTileState extends State<_BlockTile> {
         onTap: widget.onTap,
         borderRadius: BorderRadius.circular(ShravyaRadii.small),
         child: Container(
+          // One-line paragraphs are still a full touch target.
+          constraints: const BoxConstraints(minHeight: ShravyaSize.minTouch),
           padding: const EdgeInsets.symmetric(
             horizontal: ShravyaSpace.s,
             vertical: ShravyaSpace.s,
           ),
           decoration: widget.startsHere
               ? BoxDecoration(
-                  color: colors.highlight,
+                  color: colors.chip,
                   borderRadius: BorderRadius.circular(ShravyaRadii.small),
                 )
               : null,
@@ -580,7 +583,7 @@ class _StartSheet extends StatelessWidget {
         ? '${t.substring(0, excerptLength).trimRight()}…'
         : t;
     return SafeArea(
-      child: Padding(
+      child: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(
           ShravyaSpace.screen,
           0,

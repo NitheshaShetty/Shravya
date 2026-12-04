@@ -96,13 +96,20 @@ but the last). Document-only pushes use no CI minutes.
 
 ## E. Quality checks (spec 6)
 
-- [ ] **E1. Accessibility and large text** on the preview and the sheet,
+- [x] **E1. Accessibility and large text** on the preview and the sheet,
   both themes (the ST-08 set). Each paragraph is one screen-reader item with
   the hint.
   - **Check:** all pass.
+  - *2026-12-04:* done (`test/preview/preview_accessibility_test.dart`).
+    Found and fixed: one-line paragraphs were 40 px tall (now at least 48);
+    table rows at 14 px failed the contrast check's sampling (now 15 px, as
+    paragraphs); at 200% the sheet was cut off (now it can grow and scroll).
+    The "Starts here" block uses the chip colour, not the orange highlight.
 - [ ] **E2. Goldens:** the preview (top of a PDF with a start point and
   skipped text) and the sheet, both themes; ST-09's Ready golden removed.
   - **Check:** made by CI in F1, checked by eye.
+  - *2026-12-04:* test cases added and tried on Windows (look only);
+    ST-09's two Ready goldens are deleted. The Linux images come in F1.
 - [ ] **E3. (you) Speed on the Nord:** an `integration_test` in profile mode
   opens the largest corpus document in the preview and flings through it.
   - **Check:** first page < 1 s; 95% of frames < 16 ms; memory < 150 MB more

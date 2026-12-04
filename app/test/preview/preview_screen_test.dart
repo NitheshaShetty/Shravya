@@ -127,6 +127,10 @@ void main() {
         styleOf('Figure 1: the import flow').fontSize,
         theme.textTheme.bodyMedium!.fontSize,
       );
+      expect(
+        styleOf('Import | 2 s | 1 s').fontSize,
+        theme.textTheme.bodyLarge!.fontSize,
+      );
       expect(find.text('•  '), findsOneWidget);
       expect(find.text('Import | 2 s | 1 s'), findsOneWidget);
       expect(find.text('Page 1'), findsOneWidget);
