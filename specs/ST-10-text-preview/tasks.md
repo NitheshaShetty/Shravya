@@ -132,8 +132,10 @@ but the last). Document-only pushes use no CI minutes.
 
 ## G. Close
 
-- [ ] **G1. README** for `app/` (the preview); `CLAUDE.md` status.
+- [x] **G1. README** for `app/` (the preview); `CLAUDE.md` status.
   - **Check:** read through.
+  - *2026-12-04:* done. The ST-09 import steps now end in the preview, and
+    "Done" is gone from the README.
 - [ ] **G2. Verification** against spec section 8 in `verification.md`;
   story table updated.
   - **Check:** every criterion met, or (iOS) waiting with the date.

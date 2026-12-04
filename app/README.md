@@ -42,15 +42,41 @@ tool/nord_import_test.sh <device>     # from app/, in Git Bash; adb devices give
 4. **Continue** reads it in a background isolate (one per format, kept while
    the app runs). The map and text chunks are written next to the copy:
    `manifest.json`, `chunks/0001.json` and on.
-5. The screen shows **Ready** with pages and sections, or the ST-07 message.
+5. When reading ends, the **preview** opens (ST-10), or the ST-07 message
+   is shown.
 
-The import folder is deleted on Remove, Back, Done and Choose another file.
+The import folder is deleted on Remove, Back (on the import screen or the
+preview) and Choose another file.
 Cancel deletes only what reading wrote. Leftover folders are deleted when the
-app starts. Until the library (ST-18), nothing is kept after Done.
+app starts. Until the library (ST-18), nothing is kept after Back.
 
 Messages come from `messageText()` (`lib/src/import/message_text.dart`). The
 ST-07 messages are copied into the string file, and a test fails if they no
 longer match the core package.
+
+## Preview (ST-10)
+
+The preview shows the text found, page by page, before listening.
+
+- **Header:** title; pages (PDF "120 pages", DOCX "about 34 pages", TXT and
+  pasted text "12 virtual pages"), sections, and the listening time. The time
+  is the spoken words (body blocks only) at 150 words a minute
+  (`lib/src/preview/listening_time.dart`). The words are counted while
+  reading (`StoreSink.spokenWords`), so the preview never reads the whole
+  document.
+- **Text:** one list item per page (`super_sliver_list`, so far pages can be
+  jumped to). `PreviewDocument` reads `chunks/NNNN.json` off the screen
+  thread and keeps the last 4 chunks in memory. Blocks over 2,000 characters
+  are drawn in pieces.
+- **Skipped text** (header, footer, page number, reference) is shown muted
+  and labelled. "Show skipped text" hides it; the paragraph at the top stays
+  in place.
+- **Start listening from here:** tap a body block, then choose. The start is
+  an ST-01 position in `start.json` in the import folder. Until the player
+  (ST-13), the header only says "Starts at page N".
+- **Back** drops the import and goes Home (until the library, ST-18).
+
+Speed on a phone: `tool/nord_preview_speed.sh <device>` (profile mode).
 
 ## Where things are
 
@@ -60,6 +86,7 @@ longer match the core package.
 | `lib/src/theme/app_theme.dart` | Light and Dark `ThemeData` built from the tokens; text style helpers. |
 | `lib/src/theme/theme_choice.dart` | The theme choice, saved with `shared_preferences`. |
 | `lib/src/router.dart`, `lib/src/shell/` | Tabs (go_router), bottom bar, back button. |
+| `lib/src/preview/` | The preview (ST-10): document and chunk cache, start point, screen. |
 | `lib/l10n/app_en.arb` | All text the user sees. Run `flutter gen-l10n` after changing it. |
 | `assets/fonts/` | Manrope, Inter, Noto Sans Devanagari (variable fonts, OFL). |
 | `assets/icons/` | Bottom bar and Home card icons, from the mockups. |
