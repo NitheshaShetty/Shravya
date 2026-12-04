@@ -138,10 +138,25 @@ but the last). Document-only pushes use no CI minutes.
   - **Check:** the `app` run is green.
   - *2026-12-04:* pushed (9c1a1a8, b5d2487). Goldens by run 47256841416
     (it cancelled the push run, which lacked them); run 47258365639 is green.
-- [ ] **F2. (you) On the Nord by hand:** a PDF, a DOCX, a TXT and pasted
+- [x] **F2. (you) On the Nord by hand:** a PDF, a DOCX, a TXT and pasted
   text in the preview; scroll a long one; the switch; choose a start point;
   dark theme, largest text, TalkBack.
   - **Check:** as the spec says. Screenshots sent to you.
+  - *2026-12-04 (evening):* release build. Moby Dick TXT (549 virtual
+    pages, 135 sections, approx. 23 h 40 min), DAM DOCX (about 17 pages),
+    Taj Mahal Hindi PDF (10 pages), LibreOffice guide PDF (516 pages, empty
+    page 1 shown and noted) and pasted text: headers and page labels right.
+    Fast scrolling and dragging the scroll bar feel smooth; the switch keeps
+    the paragraph in place; "Starts here" and "Starts at page 2" right;
+    Cancel keeps the old start point; dark and light theme and the largest
+    text size fine. **TalkBack not checked by hand** (the phone couldn't be
+    used for it): labels and the hint are covered by the E1 tests; try it in
+    ST-11's phone check.
+  - Found and fixed: the pasted title was cut inside a word ("…17 crore o");
+    it now ends after the last whole word with "…". The header line broke
+    inside "23 h 40 min"; each part now keeps its words together.
+  - Seen, not ST-10: Hindi PDF text has gaps inside words ("ता जमहल"). This
+    is the known ST-02 risk (spec Q1), for a Hindi story if Hindi launches.
 
 ## G. Close
 

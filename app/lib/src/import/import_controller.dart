@@ -33,14 +33,20 @@ final importControllerProvider =
     NotifierProvider<ImportController, ImportState>(ImportController.new);
 
 /// The name of a pasted text: its first line, up to 60 characters, or
-/// [fallback] when that line is empty (Q4).
+/// [fallback] when that line is empty (Q4). A longer line is cut after its
+/// last whole word in those 60 characters (inside a word only when there is
+/// no space in them) and ends with "…".
 String pastedTitle(String text, String fallback) {
   final first = text.trimLeft().split(RegExp(r'\r\n|\r|\n')).first.trim();
   if (first.isEmpty) return fallback;
-  final runes = first.runes;
-  if (runes.length <= ImportLimits.pastedTitleLength) return first;
-  return String.fromCharCodes(runes.take(ImportLimits.pastedTitleLength))
-      .trimRight();
+  final runes = first.runes.toList();
+  const max = ImportLimits.pastedTitleLength;
+  if (runes.length <= max) return first;
+  var cut = String.fromCharCodes(runes.take(max));
+  final cutInWord = runes[max] != 0x20 && !cut.endsWith(' ');
+  final space = cut.lastIndexOf(' ');
+  if (cutInWord && space > 0) cut = cut.substring(0, space);
+  return '${cut.trimRight()}…';
 }
 
 class ImportController extends Notifier<ImportState> {

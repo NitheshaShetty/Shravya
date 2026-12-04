@@ -41,15 +41,15 @@ void main() {
   test('the header line', () {
     expect(
       headerLine(l, map(), words(190)),
-      '120 pages · 5 sections · approx. 3 h 10 min',
+      line('120 pages · 5 sections · approx. 3 h 10 min'),
     );
     expect(
       headerLine(l, map(sections: 1, pages: 3), words(4)),
-      '3 pages · 1 section · approx. 4 min',
+      line('3 pages · 1 section · approx. 4 min'),
     );
     expect(
       headerLine(l, map(kind: PageKind.virtual, pages: 2, sections: 0), 10),
-      '2 virtual pages · less than 1 min',
+      line('2 virtual pages · less than 1 min'),
     );
   });
 
@@ -76,3 +76,6 @@ void main() {
     );
   });
 }
+
+/// The header line as shown: each part keeps its words together.
+String line(String plain) => plain.split(' · ').map(keepTogether).join(' · ');

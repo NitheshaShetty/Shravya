@@ -44,8 +44,13 @@ String pageCount(AppLocalizations l, Manifest map) {
 }
 
 /// "120 pages · 5 sections · approx. 3 h 10 min" (no sections: left out).
+/// Each part keeps its words together (no-break spaces), so a long line
+/// wraps between parts, never inside "3 h 10 min".
 String headerLine(AppLocalizations l, Manifest map, int spokenWords) => [
   pageCount(l, map),
   if (map.totals.sections > 0) l.previewSections(map.totals.sections),
   listeningTime(l, spokenWords),
-].join(' · ');
+].map(keepTogether).join(' · ');
+
+/// [text] with its spaces made no-break spaces.
+String keepTogether(String text) => text.replaceAll(' ', ' ');

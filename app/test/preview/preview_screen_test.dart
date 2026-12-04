@@ -21,6 +21,7 @@ import 'package:super_sliver_list/super_sliver_list.dart';
 import '../helpers.dart';
 import '../import/fakes.dart';
 import 'maps.dart';
+import 'listening_time_test.dart' show line;
 import 'sample.dart';
 
 void main() {
@@ -106,7 +107,7 @@ void main() {
       await pump(tester);
       expect(find.text('Q3 Product Spec'), findsWidgets);
       expect(
-        find.text('12 pages · 5 sections · approx. 3 h 10 min'),
+        find.text(line('12 pages · 5 sections · approx. 3 h 10 min')),
         findsOneWidget,
       );
       expect(find.text('Starts at the beginning'), findsOneWidget);

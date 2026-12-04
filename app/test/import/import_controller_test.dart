@@ -268,17 +268,35 @@ void main() {
     test('blank lines at the start are skipped', () {
       expect(pastedTitle('\n\n  \nHello', 'P'), 'Hello');
     });
-    test('60 characters at most', () {
+    test('60 characters at most, cut after a whole word, with …', () {
       final long = '${'a' * 59} ${'b' * 10}';
-      expect(pastedTitle(long, 'P'), 'a' * 59);
-      expect(pastedTitle('x' * 80, 'P'), hasLength(60));
+      expect(pastedTitle(long, 'P'), '${'a' * 59}…');
+      expect(pastedTitle('x' * 80, 'P'), '${'x' * 60}…');
+      expect(
+        pastedTitle(
+          'Habiba Jaffrey, Javed Jaffrey wife, duped of Rs 17 crore on '
+              'promise of flats',
+          'P',
+        ),
+        'Habiba Jaffrey, Javed Jaffrey wife, duped of Rs 17 crore on…',
+      );
+      expect(
+        pastedTitle(
+          'Habiba Jaffrey, Javed Jaffrey wife, duped of Rs 17 '
+              'crore xyzw promise',
+          'P',
+        ),
+        'Habiba Jaffrey, Javed Jaffrey wife, duped of Rs 17 crore…',
+      );
+      expect(pastedTitle('${'a' * 60} b', 'P'), '${'a' * 60}…');
+      expect(pastedTitle('a' * 60, 'P'), 'a' * 60);
     });
     test('the fallback for blank text', () {
       expect(pastedTitle('   \n ', 'Pasted text'), 'Pasted text');
     });
     test('emoji are not cut in half', () {
       final t = pastedTitle('😀' * 70, 'P');
-      expect(t.runes, hasLength(60));
+      expect(t, '${'😀' * 60}…');
     });
   });
 }
