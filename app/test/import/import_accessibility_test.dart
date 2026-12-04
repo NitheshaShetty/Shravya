@@ -30,20 +30,6 @@ final _screens = <String, (String, ImportState)>{
     ),
   ),
   'reading': ('/home/import', const ImportReading(_info)),
-  'ready': (
-    '/home/import',
-    ImportReady(
-      _info,
-      120,
-      8,
-      ImportMessage.verdict(
-        const ExtractionVerdict(
-          VerdictKind.readable,
-          pictureOnlyPages: [4, 9, 12, 20],
-        ),
-      ),
-    ),
-  ),
   'scanned': (
     '/home/import',
     ImportProblem(

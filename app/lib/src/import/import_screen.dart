@@ -23,9 +23,11 @@ class ImportScreen extends ConsumerWidget {
     final state = ref.watch(importControllerProvider);
     final ctrl = ref.read(importControllerProvider.notifier);
 
-    // Dropped (Remove, Done): back to Home.
+    // Dropped (Remove): back to Home. Ready: the preview takes this
+    // screen's place, so Back from it goes Home (ST-10 spec 4.1).
     ref.listen(importControllerProvider, (_, next) {
       if (next is ImportIdle) context.go(Routes.home);
+      if (next is ImportReady) context.go(Routes.preview);
     });
 
     Future<void> remove() => ctrl.remove();
@@ -111,11 +113,9 @@ class ImportScreen extends ConsumerWidget {
         const SizedBox(height: ShravyaSpace.xl),
         OutlinedButton(onPressed: ctrl.cancel, child: Text(l10n.cancelButton)),
       ],
-      ImportReady(:final pages, :final sections, :final note) => [
+      // Seen for one frame: the preview opens straight away (ST-10 Q5).
+      ImportReady(:final pages, :final sections) => [
         _Status(l10n.readyLine(pages, sections)),
-        if (note != null) ...[gap, _Message(note, quiet: true)],
-        const SizedBox(height: ShravyaSpace.xl),
-        FilledButton(onPressed: ctrl.remove, child: Text(l10n.doneButton)),
       ],
       ImportProblem(:final message, :final textPages) => [
         _Message(message),
@@ -263,12 +263,9 @@ class _Status extends StatelessWidget {
 
 /// An ST-07 style message: title, what happened, what to do.
 class _Message extends StatelessWidget {
-  const _Message(this.message, {this.quiet = false});
+  const _Message(this.message);
 
   final ImportMessage message;
-
-  /// A note (skipped pages), not a problem: no title.
-  final bool quiet;
 
   @override
   Widget build(BuildContext context) {
@@ -279,14 +276,12 @@ class _Message extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          if (!quiet) ...[
-            Semantics(
-              header: true,
-              child: Text(t.title, style: text.titleMedium),
-            ),
-            const SizedBox(height: ShravyaSpace.s),
-          ],
-          Text(t.body, style: quiet ? text.bodyMedium : text.bodyLarge),
+          Semantics(
+            header: true,
+            child: Text(t.title, style: text.titleMedium),
+          ),
+          const SizedBox(height: ShravyaSpace.s),
+          Text(t.body, style: text.bodyLarge),
         ],
       ),
     );

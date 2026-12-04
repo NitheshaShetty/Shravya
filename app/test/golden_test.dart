@@ -29,14 +29,6 @@ const _info = ImportInfo(
 
 final _import = <String, ImportState>{
   'checked': const ImportChecked(_info),
-  'ready': ImportReady(
-    _info,
-    120,
-    8,
-    ImportMessage.verdict(
-      const ExtractionVerdict(VerdictKind.readable, pictureOnlyPages: [4, 9]),
-    ),
-  ),
   'problem': ImportProblem(
     _info,
     ImportMessage.error(ExtractionErrors.encrypted),

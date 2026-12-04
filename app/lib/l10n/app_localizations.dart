@@ -837,6 +837,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'approx. {hours} h {minutes} min'**
   String listenHoursMinutes(int hours, int minutes);
+
+  /// No description provided for @previewPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {page}'**
+  String previewPage(int page);
+
+  /// No description provided for @previewPagePrinted.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {page} (printed {label})'**
+  String previewPagePrinted(int page, String label);
+
+  /// No description provided for @previewPageApprox.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {page} (approx.)'**
+  String previewPageApprox(int page);
+
+  /// No description provided for @previewPageVirtual.
+  ///
+  /// In en, this message translates to:
+  /// **'Virtual page {page}'**
+  String previewPageVirtual(int page);
+
+  /// No description provided for @previewRoleHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Header'**
+  String get previewRoleHeader;
+
+  /// No description provided for @previewRoleFooter.
+  ///
+  /// In en, this message translates to:
+  /// **'Footer'**
+  String get previewRoleFooter;
+
+  /// No description provided for @previewRolePageNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Page number'**
+  String get previewRolePageNumber;
+
+  /// No description provided for @previewRoleReference.
+  ///
+  /// In en, this message translates to:
+  /// **'Reference'**
+  String get previewRoleReference;
+
+  /// Screen reader text for a block that is not spoken.
+  ///
+  /// In en, this message translates to:
+  /// **'{role}, skipped'**
+  String previewSkippedLabel(String role);
+
+  /// No description provided for @previewShowSkipped.
+  ///
+  /// In en, this message translates to:
+  /// **'Show skipped text'**
+  String get previewShowSkipped;
+
+  /// No description provided for @previewNoText.
+  ///
+  /// In en, this message translates to:
+  /// **'No text on this page'**
+  String get previewNoText;
+
+  /// No description provided for @previewBroken.
+  ///
+  /// In en, this message translates to:
+  /// **'This part couldn\'t be shown'**
+  String get previewBroken;
+
+  /// No description provided for @previewLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading page {page}'**
+  String previewLoading(int page);
+
+  /// No description provided for @previewStartsAtPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts at page {page}'**
+  String previewStartsAtPage(int page);
+
+  /// No description provided for @previewStartsAtBeginning.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts at the beginning'**
+  String get previewStartsAtBeginning;
+
+  /// No description provided for @previewListeningLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Listening comes in a later version. Your start point is kept.'**
+  String get previewListeningLater;
+
+  /// No description provided for @previewStartsHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts here'**
+  String get previewStartsHere;
+
+  /// No description provided for @previewStartHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Start listening from here'**
+  String get previewStartHere;
+
+  /// Screen reader action hint: "Double-tap to choose where listening starts".
+  ///
+  /// In en, this message translates to:
+  /// **'choose where listening starts'**
+  String get previewChooseStartHint;
+
+  /// No description provided for @previewBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to Home'**
+  String get previewBack;
 }
 
 class _AppLocalizationsDelegate

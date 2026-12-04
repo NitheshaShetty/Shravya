@@ -10,7 +10,7 @@ import 'package:shravya_extract_core/shravya_extract_core.dart';
 import '../import/import_store.dart';
 
 /// The start of [block] in the document [map] describes.
-Position startAt(Manifest map, Block block, {DateTime? now}) => Position(
+Position positionAt(Manifest map, Block block, {DateTime? now}) => Position(
   documentId: map.documentId,
   fingerprint: map.fingerprint,
   block: block.id,

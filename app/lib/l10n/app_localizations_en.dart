@@ -502,4 +502,79 @@ class AppLocalizationsEn extends AppLocalizations {
   String listenHoursMinutes(int hours, int minutes) {
     return 'approx. $hours h $minutes min';
   }
+
+  @override
+  String previewPage(int page) {
+    return 'Page $page';
+  }
+
+  @override
+  String previewPagePrinted(int page, String label) {
+    return 'Page $page (printed $label)';
+  }
+
+  @override
+  String previewPageApprox(int page) {
+    return 'Page $page (approx.)';
+  }
+
+  @override
+  String previewPageVirtual(int page) {
+    return 'Virtual page $page';
+  }
+
+  @override
+  String get previewRoleHeader => 'Header';
+
+  @override
+  String get previewRoleFooter => 'Footer';
+
+  @override
+  String get previewRolePageNumber => 'Page number';
+
+  @override
+  String get previewRoleReference => 'Reference';
+
+  @override
+  String previewSkippedLabel(String role) {
+    return '$role, skipped';
+  }
+
+  @override
+  String get previewShowSkipped => 'Show skipped text';
+
+  @override
+  String get previewNoText => 'No text on this page';
+
+  @override
+  String get previewBroken => 'This part couldn\'t be shown';
+
+  @override
+  String previewLoading(int page) {
+    return 'Loading page $page';
+  }
+
+  @override
+  String previewStartsAtPage(int page) {
+    return 'Starts at page $page';
+  }
+
+  @override
+  String get previewStartsAtBeginning => 'Starts at the beginning';
+
+  @override
+  String get previewListeningLater =>
+      'Listening comes in a later version. Your start point is kept.';
+
+  @override
+  String get previewStartsHere => 'Starts here';
+
+  @override
+  String get previewStartHere => 'Start listening from here';
+
+  @override
+  String get previewChooseStartHint => 'choose where listening starts';
+
+  @override
+  String get previewBack => 'Back to Home';
 }

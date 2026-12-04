@@ -93,7 +93,7 @@ void main() {
     return c;
   }
 
-  testWidgets('a corpus PDF reads to Ready', (tester) async {
+  testWidgets('a corpus PDF reads to the preview (ST-10)', (tester) async {
     final c = await start(tester, 'paper.pdf');
     await tester.tap(find.text('Continue'));
     await _until(
@@ -101,10 +101,11 @@ void main() {
       () => c.read(importControllerProvider) is ImportReady,
       timeout: const Duration(minutes: 1),
     );
-    expect(find.textContaining('Ready:'), findsOneWidget);
     final id = (c.read(importControllerProvider) as ImportReady).info.id!;
     expect(store.folder(id).manifest.existsSync(), isTrue);
-    await tester.tap(find.text('Done'));
+    await _until(tester, () => find.text('Page 1').evaluate().isNotEmpty);
+    expect(find.text('Show skipped text'), findsOneWidget);
+    await tester.tap(find.byType(BackButton));
     await _until(tester, () => !store.folder(id).dir.existsSync());
   });
 

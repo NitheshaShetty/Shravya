@@ -30,7 +30,7 @@ void main() {
 
   test('start.json passes the ST-01 schema and matches the block', () async {
     final m = map();
-    final start = startAt(
+    final start = positionAt(
       m,
       block(BlockRole.body),
       now: DateTime.utc(2026, 12, 4, 10, 30, 5, 123),
@@ -53,7 +53,7 @@ void main() {
   });
 
   test('a block outside any section', () async {
-    final start = startAt(map(), block(BlockRole.body, section: null));
+    final start = positionAt(map(), block(BlockRole.body, section: null));
     await folder.writeStart(start);
     final json = jsonDecode(folder.startFile.readAsStringSync());
     expect(validateStructure(ContractKind.position, json), isEmpty);
@@ -61,7 +61,7 @@ void main() {
   });
 
   test('a second choice replaces the first', () async {
-    await folder.writeStart(startAt(map(), block(BlockRole.body)));
+    await folder.writeStart(positionAt(map(), block(BlockRole.body)));
     final second = Position(
       documentId: map().documentId,
       fingerprint: map().fingerprint,

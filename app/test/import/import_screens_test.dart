@@ -153,34 +153,6 @@ void main() {
       expect(find.byType(ImportScreen), findsNothing);
     });
 
-    testWidgets('ready: pages, sections, the skipped pages, Done', (
-      tester,
-    ) async {
-      await pump(
-        tester,
-        ImportReady(
-          info,
-          120,
-          8,
-          ImportMessage.verdict(
-            const ExtractionVerdict(
-              VerdictKind.readable,
-              pictureOnlyPages: [4, 9],
-            ),
-          ),
-        ),
-        at: '/home/import',
-      );
-      expect(find.text('Ready: 120 pages, 8 sections.'), findsOneWidget);
-      expect(
-        find.text('Pages 4 and 9 have no text to read. They will be skipped.'),
-        findsOneWidget,
-      );
-      await tester.tap(find.text('Done'));
-      await tester.pumpAndSettle();
-      expect(calls, ['remove']);
-    });
-
     testWidgets('problem: the ST-07 message and Choose another file', (
       tester,
     ) async {

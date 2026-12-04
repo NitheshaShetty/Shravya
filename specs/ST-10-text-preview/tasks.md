@@ -56,30 +56,43 @@ but the last). Document-only pushes use no CI minutes.
 
 ## C. Strings
 
-- [ ] **C1. New strings:** header line parts, page labels, role labels,
+- [x] **C1. New strings:** header line parts, page labels, role labels,
   switch, sheet, "Starts at page N", "Starts at the beginning", the later
   note, "No text on this page", "This part couldn't be shown".
   - **Check:** `flutter gen-l10n`; no-literals test passes.
+  - *2026-12-04:* done. Also a screen reader text for skipped blocks
+    ("Header, skipped") and "Loading page N" for the placeholder.
 
 ## D. Screen (plan 3.4, 3.5)
 
-- [ ] **D1. Route and flow:** `/home/preview`; Ready opens it in place of
+- [x] **D1. Route and flow:** `/home/preview`; Ready opens it in place of
   the import screen; Back drops the import and goes Home.
   - **Check:** widget tests; ST-09 tests updated for the new flow.
-- [ ] **D2. Header and text:** header, skipped-pages note, page labels,
+  - *2026-12-04:* done. The import screen's Ready case is now one status
+    line (seen for a frame). The ST-09 Ready test, golden and accessibility
+    case are removed; the phone test now ends on the preview and uses Back.
+- [x] **D2. Header and text:** header, skipped-pages note, page labels,
   block styles, placeholders while loading, "No text on this page", long
   blocks in pieces.
   - **Check:** widget tests for each block kind and page kind, and a
   2,000-page made-up document (only nearby pages built).
-- [ ] **D3. Show skipped text:** muted and labelled by default; the switch
+  - *2026-12-04:* done. In the 2,000-page test fewer than 12 pages are
+    built at a time and at most 2 chunks are in memory.
+- [x] **D3. Show skipped text:** muted and labelled by default; the switch
   hides them and keeps the paragraph at the top.
   - **Check:** widget tests: labels; hidden after the switch; the same
     block at the top before and after, both ways.
-- [ ] **D4. Start listening from here:** the sheet, the marker, "Starts at
+  - *2026-12-04:* done. The screen notes the top paragraph when the
+    setting changes (the old layout is still on screen then), jumps to its
+    page and then fine-tunes the scroll place. Checked near the switch and
+    deep in a 60-page document.
+- [x] **D4. Start listening from here:** the sheet, the marker, "Starts at
   page N", skipped blocks can't be chosen.
   - **Check:** widget tests: tap → sheet → choose → marker, header line and
     `start.json`; Cancel changes nothing; a skipped block opens no sheet; a
     second choice replaces the first.
+  - *2026-12-04:* done. The start is shown at once and written to
+    `start.json` after; a failed write keeps it for the session only.
 
 ## E. Quality checks (spec 6)
 

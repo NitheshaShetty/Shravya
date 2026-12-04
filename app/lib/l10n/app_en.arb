@@ -335,5 +335,81 @@
         "type": "int"
       }
     }
-  }
+  },
+  "previewPage": "Page {page}",
+  "@previewPage": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      }
+    }
+  },
+  "previewPagePrinted": "Page {page} (printed {label})",
+  "@previewPagePrinted": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      },
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "previewPageApprox": "Page {page} (approx.)",
+  "@previewPageApprox": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      }
+    }
+  },
+  "previewPageVirtual": "Virtual page {page}",
+  "@previewPageVirtual": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      }
+    }
+  },
+  "previewRoleHeader": "Header",
+  "previewRoleFooter": "Footer",
+  "previewRolePageNumber": "Page number",
+  "previewRoleReference": "Reference",
+  "previewSkippedLabel": "{role}, skipped",
+  "@previewSkippedLabel": {
+    "description": "Screen reader text for a block that is not spoken.",
+    "placeholders": {
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "previewShowSkipped": "Show skipped text",
+  "previewNoText": "No text on this page",
+  "previewBroken": "This part couldn't be shown",
+  "previewLoading": "Loading page {page}",
+  "@previewLoading": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      }
+    }
+  },
+  "previewStartsAtPage": "Starts at page {page}",
+  "@previewStartsAtPage": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      }
+    }
+  },
+  "previewStartsAtBeginning": "Starts at the beginning",
+  "previewListeningLater": "Listening comes in a later version. Your start point is kept.",
+  "previewStartsHere": "Starts here",
+  "previewStartHere": "Start listening from here",
+  "previewChooseStartHint": "choose where listening starts",
+  "@previewChooseStartHint": {
+    "description": "Screen reader action hint: \"Double-tap to choose where listening starts\"."
+  },
+  "previewBack": "Back to Home"
 }

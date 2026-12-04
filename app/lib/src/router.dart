@@ -5,6 +5,7 @@ import 'home/home_screen.dart';
 import 'import/import_screen.dart';
 import 'import/paste_screen.dart';
 import 'library/library_screen.dart';
+import 'preview/preview_screen.dart';
 import 'settings/settings_screen.dart';
 import 'shell/app_shell.dart';
 import 'voices/voices_screen.dart';
@@ -18,6 +19,9 @@ abstract final class Routes {
   /// On the Home tab's stack, so the bottom bar stays (ST-09 plan 4.5).
   static const import = '/home/import';
   static const paste = '/home/paste';
+
+  /// The text found, after reading (ST-10).
+  static const preview = '/home/preview';
 }
 
 GoRouter buildRouter() => GoRouter(
@@ -37,6 +41,10 @@ GoRouter buildRouter() => GoRouter(
                   builder: (_, _) => const ImportScreen(),
                 ),
                 GoRoute(path: 'paste', builder: (_, _) => const PasteScreen()),
+                GoRoute(
+                  path: 'preview',
+                  builder: (_, _) => const PreviewScreen(),
+                ),
               ],
             ),
           ],
