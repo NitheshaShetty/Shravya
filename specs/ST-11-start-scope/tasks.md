@@ -121,13 +121,15 @@ run (free now that the repo is public). Document-only pushes start nothing.
     now meets 3:1; the end field's label was the same as the checkbox's
     (now "End page"); the floating label is bold. The checks wait 2 s for
     colours to finish fading, and unfocus fields first.
-- [ ] **E2. Goldens:** the card on the Section tab and on the Page tab with
+- [x] **E2. Goldens:** the card on the Section tab and on the Page tab with
   a range, both themes; the preview golden updated.
   - **Check:** made by CI in F1, checked by eye.
   - *2026-12-04:* test cases written (`golden_test.dart`); the images come
     from CI in F1. The preview goldens are now 390 x 1400, so the text
     under the taller header still shows; the sheet opens from a paragraph.
-    A trial run on Windows (images thrown away) looked right.
+    A trial run on Windows (images thrown away) looked right. CI made the
+    8 images (run 47396277680); checked by eye: the card on both tabs, the
+    range, the scope line and "Starts here" are right in both themes.
 
 ## F. CI and phone
 
