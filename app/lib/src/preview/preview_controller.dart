@@ -33,6 +33,7 @@ class PreviewSettings {
     this.showSkipped = true,
     this.scope = const WholeScope(),
     this.resolved,
+    this.jumps = 0,
   });
 
   /// Show excluded blocks, muted and labelled (spec 4.4, Q3: on by default).
@@ -44,11 +45,19 @@ class PreviewSettings {
   /// Where [scope] starts and stops; null for the whole document.
   final ResolvedScope? resolved;
 
+  /// Counts the times the text should jump to the start (a choice from the
+  /// "Start from" card; a tapped paragraph is already on screen).
+  final int jumps;
+
   /// The chosen start, or null for the beginning.
   Position? get start => resolved?.start;
 
-  PreviewSettings withSkipped(bool on) =>
-      PreviewSettings(showSkipped: on, scope: scope, resolved: resolved);
+  PreviewSettings withSkipped(bool on) => PreviewSettings(
+    showSkipped: on,
+    scope: scope,
+    resolved: resolved,
+    jumps: jumps,
+  );
 }
 
 final previewControllerProvider =
@@ -71,19 +80,25 @@ class PreviewController extends Notifier<PreviewSettings> {
   }
 
   /// Keeps [scope], already [resolved]: on screen now, then in `scope.json`
-  /// (ST-11 spec 4.4). It replaces any earlier choice.
-  Future<void> choose(Scope scope, ResolvedScope resolved) async {
+  /// (ST-11 spec 4.4). It replaces any earlier choice. With [jump], the
+  /// text moves to the start.
+  Future<void> choose(
+    Scope scope,
+    ResolvedScope resolved, {
+    bool jump = false,
+  }) async {
     state = PreviewSettings(
       showSkipped: state.showSkipped,
       scope: scope,
       resolved: resolved,
+      jumps: state.jumps + (jump ? 1 : 0),
     );
     await _keep(scope);
   }
 
   /// "Start from the beginning": the whole document again.
   Future<void> reset() async {
-    state = PreviewSettings(showSkipped: state.showSkipped);
+    state = PreviewSettings(showSkipped: state.showSkipped, jumps: state.jumps);
     await _keep(const WholeScope());
   }
 

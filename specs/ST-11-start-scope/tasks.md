@@ -99,11 +99,15 @@ run (free now that the repo is public). Document-only pushes start nothing.
     marked, back keeps the card's state.
   - *2026-12-04:* done (`section_list_screen.dart`). It opens near the
     chosen section.
-- [ ] **D3. Choosing:** the scope line under the header, "Start from the
+- [x] **D3. Choosing:** the scope line under the header, "Start from the
   beginning", the "Starts here" and "Ends here" markers, the jump to the
   start.
   - **Check:** widget tests: each scope kind's line and markers; the start
     block on screen after choosing, deep in a 60-page document; the reset.
+  - *2026-12-04:* done. A choice from the card asks the text to jump; a
+    tapped paragraph doesn't (it is already on screen). "Ends here" is a
+    tag under the last block. The line uses the pages the user chose for a
+    range, and the resolved pages for a section.
 
 ## E. Quality checks (spec 6)
 

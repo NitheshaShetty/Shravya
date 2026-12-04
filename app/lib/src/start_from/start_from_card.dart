@@ -229,6 +229,6 @@ class StartFromCard extends Notifier<CardState> {
     if (r is! CardReady) return;
     await ref
         .read(previewControllerProvider.notifier)
-        .choose(r.scope, r.resolved);
+        .choose(r.scope, r.resolved, jump: true);
   }
 }

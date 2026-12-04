@@ -68,6 +68,19 @@ class _PreviewScreenState extends ConsumerState<PreviewScreen> {
       if (anchor != null) _afterFrame(() => _restore(anchor, 0));
     });
 
+    // The card chose a scope (ST-11 spec 4.4): show its start near the top.
+    ref.listen(previewControllerProvider.select((s) => s.jumps), (_, _) {
+      final start = ref.read(previewControllerProvider).start;
+      if (start == null) return;
+      _afterFrame(
+        () => _restore((
+          id: start.block,
+          page: start.page,
+          top: ShravyaSpace.l,
+        ), 0),
+      );
+    });
+
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (didPop, _) {
@@ -121,6 +134,7 @@ class _PreviewScreenState extends ConsumerState<PreviewScreen> {
               map: doc.map,
               settings: settings,
               onShowSkipped: _setShowSkipped,
+              onReset: ref.read(previewControllerProvider.notifier).reset,
             );
           }
           return ListenableBuilder(
@@ -231,12 +245,14 @@ class _Header extends StatelessWidget {
     required this.map,
     required this.settings,
     required this.onShowSkipped,
+    required this.onReset,
   });
 
   final ImportReady ready;
   final Manifest map;
   final PreviewSettings settings;
   final ValueChanged<bool> onShowSkipped;
+  final VoidCallback onReset;
 
   @override
   Widget build(BuildContext context) {
@@ -266,13 +282,20 @@ class _Header extends StatelessWidget {
         const SizedBox(height: ShravyaSpace.m),
         Semantics(
           liveRegion: true,
-          child: Text(
-            start == null
-                ? l10n.previewStartsAtBeginning
-                : l10n.previewStartsAtPage(start.page),
-            style: text.labelLarge,
-          ),
+          child: Text(scopeLine(l10n, map, settings), style: text.labelLarge),
         ),
+        if (start != null)
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: TextButton(
+              style: TextButton.styleFrom(
+                padding: const EdgeInsets.symmetric(horizontal: ShravyaSpace.s),
+                minimumSize: const Size(0, ShravyaSize.minTouch),
+              ),
+              onPressed: onReset,
+              child: Text(l10n.previewStartFromBeginning),
+            ),
+          ),
         const SizedBox(height: ShravyaSpace.xs),
         Text(l10n.previewListeningLater, style: text.bodyMedium),
         if (note != null) ...[
@@ -292,6 +315,32 @@ class _Header extends StatelessWidget {
         const SizedBox(height: ShravyaSpace.l),
       ],
     );
+  }
+}
+
+/// The line under the header: what will play (ST-11 spec 4.4).
+String scopeLine(AppLocalizations l, Manifest map, PreviewSettings settings) {
+  final r = settings.resolved;
+  if (r == null) return l.previewStartsAtBeginning;
+  final start = r.start.page;
+  switch (settings.scope) {
+    case StartFromScope(target: SectionTarget(:final section)):
+      final title = map.section(section)?.title;
+      return title == null
+          ? l.previewStartsAtPage(start)
+          : l.previewStartsAtSection(title, start);
+    case SectionOnlyScope(:final section):
+      final title = map.section(section)?.title ?? '';
+      final end = r.endBlock == null ? null : pageOfBlockId(r.endBlock!);
+      return end == null || end == start
+          ? l.previewPlaysSectionPage(title, start)
+          : l.previewPlaysSection(title, start, end);
+    case PageRangeScope(:final startPage, :final endPage):
+      return startPage == endPage
+          ? l.previewPlaysPage(startPage)
+          : l.previewPlaysPages(startPage, endPage);
+    case StartFromScope() || WholeScope():
+      return l.previewStartsAtPage(start);
   }
 }
 
@@ -402,6 +451,7 @@ class _PageItem extends StatelessWidget {
                     key: ValueKey(b.id),
                     block: b,
                     startsHere: settings.start?.block == b.id,
+                    endsHere: settings.resolved?.endBlock == b.id,
                     built: built,
                     onTap: canStartAt(b) ? () => onChoose(b) : null,
                   ),
@@ -419,12 +469,16 @@ class _BlockTile extends StatefulWidget {
     super.key,
     required this.block,
     required this.startsHere,
+    required this.endsHere,
     required this.built,
     required this.onTap,
   });
 
   final Block block;
   final bool startsHere;
+
+  /// The last block of a scope that stops (ST-11 spec 4.4).
+  final bool endsHere;
   final Map<String, _BlockTileState> built;
   final VoidCallback? onTap;
 
@@ -488,6 +542,7 @@ class _BlockTileState extends State<_BlockTile> {
       if (widget.startsHere) l10n.previewStartsHere,
       if (skipped) l10n.previewSkippedLabel(roleLabel(l10n, b.role)),
       b.text,
+      if (widget.endsHere) l10n.previewEndsHere,
     ].join('\n');
     return Semantics(
       container: true,
@@ -505,7 +560,7 @@ class _BlockTileState extends State<_BlockTile> {
             horizontal: ShravyaSpace.s,
             vertical: ShravyaSpace.s,
           ),
-          decoration: widget.startsHere
+          decoration: widget.startsHere || widget.endsHere
               ? BoxDecoration(
                   color: colors.chip,
                   borderRadius: BorderRadius.circular(ShravyaRadii.small),
@@ -532,6 +587,10 @@ class _BlockTileState extends State<_BlockTile> {
                 )
               else
                 body,
+              if (widget.endsHere) ...[
+                const SizedBox(height: ShravyaSpace.xs),
+                _Tag(l10n.previewEndsHere, accent: true),
+              ],
             ],
           ),
         ),

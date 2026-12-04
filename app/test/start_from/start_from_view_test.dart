@@ -1,6 +1,7 @@
 // The "Start from" card and the full section list (ST-11 tasks D1, D2).
 import 'dart:io';
 
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -9,6 +10,7 @@ import 'package:shravya/src/import/import_controller.dart';
 import 'package:shravya/src/import/import_store.dart';
 import 'package:shravya/src/preview/preview_controller.dart';
 import 'package:shravya/src/preview/preview_document.dart';
+import 'package:shravya/src/preview/preview_screen.dart';
 import 'package:shravya/src/start_from/section_list_screen.dart';
 import 'package:shravya/src/start_from/start_from_card.dart';
 import 'package:shravya/src/start_from/start_from_view.dart';
@@ -292,6 +294,146 @@ void main() {
       await tester.pageBack();
       await settle(tester);
       expect(buttonText(tester), 'Start from Part 3');
+    });
+  });
+
+  group('D3 choosing', () {
+    Future<void> choose(WidgetTester tester) async {
+      await tester.tap(
+        find.descendant(
+          of: find.byType(StartFromView),
+          matching: find.byType(FilledButton),
+        ),
+      );
+      await settle(tester);
+    }
+
+    ProviderContainer container(WidgetTester tester) =>
+        ProviderScope.containerOf(tester.element(find.byType(PreviewScreen)));
+
+    double topOf(WidgetTester tester, String text) =>
+        tester.getTopLeft(find.text(text)).dy;
+
+    testWidgets('section only: markers, the line, and the jump', (
+      tester,
+    ) async {
+      await pump(tester);
+      await tester.tap(find.text('3. Pricing'));
+      await settle(tester);
+      await tester.tap(find.text('Play only this section, then stop'));
+      await settle(tester);
+      await choose(tester);
+      // Jumped: the start is near the top of the list, under the app bar.
+      expect(find.text(filler(62)), findsOneWidget);
+      expect(topOf(tester, filler(62)), lessThan(200));
+      expect(find.text('Starts here'), findsOneWidget);
+      expect(find.text('Ends here'), findsOneWidget);
+      expect(
+        tester.getTopLeft(find.text('Ends here')).dy,
+        greaterThan(topOf(tester, filler(84))),
+      );
+      final settings = container(tester).read(previewControllerProvider);
+      expect(settings.resolved!.endBlock, 'p8-b4');
+    });
+
+    testWidgets('deep in a 60-page document the start comes on screen', (
+      tester,
+    ) async {
+      await pump(tester, sampleDoc(pages: 60, sections: false));
+      await typeStart(tester, '50');
+      await choose(tester);
+      expect(find.text(filler(502)), findsOneWidget);
+      expect(topOf(tester, filler(502)), inInclusiveRange(0, 300));
+      expect(find.text('Starts here'), findsOneWidget);
+    });
+
+    testWidgets('Start from the beginning removes the choice', (tester) async {
+      await pump(tester);
+      await choose(tester); // Start from Overview.
+      final list = find.byType(Scrollable).first;
+      await tester.scrollUntilVisible(
+        find.text('Start from the beginning'),
+        -300,
+        scrollable: list,
+      );
+      await settle(tester);
+      expect(find.text('Starts at 1. Overview (page 1)'), findsOneWidget);
+      await tester.tap(find.text('Start from the beginning'));
+      await settle(tester);
+      expect(find.text('Starts at the beginning'), findsOneWidget);
+      expect(find.text('Start from the beginning'), findsNothing);
+      expect(find.text('Starts here'), findsNothing);
+      expect(
+        container(tester).read(previewControllerProvider).scope,
+        isA<WholeScope>(),
+      );
+    });
+
+    test('the scope line for each kind', () {
+      final l = AppLocalizationsEn();
+      final m = sampleDoc().map;
+      ResolvedScope r(int page, [String? end]) => ResolvedScope(
+        start: Position(
+          documentId: 'd',
+          fingerprint: 'f',
+          block: 'p$page-b2',
+          offset: 0,
+          page: page,
+          section: null,
+          updatedAt: '2026-12-04T00:00:00Z',
+        ),
+        endBlock: end,
+        skippedPages: const [],
+        containingSection: null,
+      );
+      String line(Scope s, ResolvedScope? res) =>
+          scopeLine(l, m, PreviewSettings(scope: s, resolved: res));
+      expect(line(const WholeScope(), null), 'Starts at the beginning');
+      expect(
+        line(const StartFromScope(PageTarget(7)), r(7)),
+        'Starts at page 7',
+      );
+      expect(
+        line(const StartFromScope(PageTarget(2)), r(3)),
+        'Starts at page 3', // Page 2 has no text.
+      );
+      expect(
+        line(const StartFromScope(BlockTarget('p7-b3')), r(7)),
+        'Starts at page 7',
+      );
+      expect(
+        line(const StartFromScope(SectionTarget('s3')), r(6)),
+        'Starts at 3. Pricing (page 6)',
+      );
+      expect(
+        line(const SectionOnlyScope('s3'), r(6, 'p8-b4')),
+        'Plays 3. Pricing only (pages 6 to 8)',
+      );
+      expect(
+        line(const SectionOnlyScope('s3'), r(6, 'p6-b4')),
+        'Plays 3. Pricing only (page 6)',
+      );
+      expect(line(const PageRangeScope(10, 25), r(10)), 'Plays pages 10 to 25');
+      expect(line(const PageRangeScope(7, 7), r(7)), 'Plays page 7 only');
+    });
+
+    testWidgets('a tapped paragraph replaces the card choice, no jump', (
+      tester,
+    ) async {
+      await pump(tester);
+      await tester.tap(find.text('5. Appendix'));
+      await settle(tester);
+      await choose(tester);
+      final c = container(tester);
+      expect(c.read(previewControllerProvider).start!.block, 'p11-b2');
+      final jumps = c.read(previewControllerProvider).jumps;
+      await tester.tap(find.text(filler(113)));
+      await settle(tester);
+      await tester.tap(find.text('Start listening from here'));
+      await settle(tester);
+      expect(c.read(previewControllerProvider).start!.block, 'p11-b3');
+      expect(c.read(previewControllerProvider).jumps, jumps);
+      expect(find.text('Starts here'), findsOneWidget);
     });
   });
 }
