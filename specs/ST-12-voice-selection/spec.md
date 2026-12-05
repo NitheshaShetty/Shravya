@@ -7,8 +7,8 @@
 | **Design** | [design/README.md](../../design/README.md): `Preview` (the voice row "Aditi · English (India)" above the play button), `Settings` ("Default voice"). There is no mockup of the Voices tab: it follows the app's existing cards and lists. |
 | **Depends on** | [ST-08](../ST-08-app-shell/spec.md) (the Voices tab), [ST-10](../ST-10-text-preview/spec.md) (the preview), [ST-01](../ST-01-document-map-contract/spec.md) (the document language) |
 | **Used by** | ST-13 (speech uses the chosen voice), ST-14 (the player shows the voice name), ST-18 (the library keeps each document's voice) |
-| **Status** | Draft, 2026-12-05 |
-| **Next** | plan.md, after approval |
+| **Status** | Spec approved, 2026-12-05 |
+| **Next** | tasks.md (plan drafted) |
 
 ## 1. Why
 
@@ -188,8 +188,8 @@ of those messages.
 
 | # | Question | Recommendation |
 |---|---|---|
-| Q1 | Where is a document's voice changed? | In the **preview**, with a voice row as in the mockup ("Aditi · English (India)"). The player (ST-14) can show it too later. |
-| Q2 | What does the sample say? | A fixed sentence in the voice's language, for English and Hindi ("Hello. This is how your documents will sound." and its Hindi). For other languages, the first sentence of the open document when it is in that language, otherwise the English sentence. |
-| Q3 | Voices that need the internet: show them? | **Show them**, tagged "Needs internet", but never the automatic choice when an offline voice exists. Shravya is meant to work offline. |
-| Q4 | Which languages does the Voices tab start with? | The phone's language, with a filter for the others. Listing only English and Hindi would hide voices people may want. |
-| Q5 | Does the app choose a voice for the user before they open the Voices tab? | **Yes** (4.5), and it says which one in the preview. Nobody has to visit the Voices tab to start listening. |
+| Q1 | Where is a document's voice changed? | **Decided 2026-12-05:** In the **preview**, with a voice row as in the mockup ("Aditi · English (India)"). The player (ST-14) can show it too later. |
+| Q2 | What does the sample say? | **Decided 2026-12-05:** A fixed sentence in the voice's language, for English and Hindi ("Hello. This is how your documents will sound." and its Hindi). For other languages, the first sentence of the open document when it is in that language, otherwise the English sentence. |
+| Q3 | Voices that need the internet: show them? | **Decided 2026-12-05:** **Show them**, tagged "Needs internet", but never the automatic choice when an offline voice exists. Shravya is meant to work offline. |
+| Q4 | Which languages does the Voices tab start with? | **Decided 2026-12-05:** The phone's language, with a filter for the others. Listing only English and Hindi would hide voices people may want. |
+| Q5 | Does the app choose a voice for the user before they open the Voices tab? | **Decided 2026-12-05:** **Yes** (4.5), and it says which one in the preview. Nobody has to visit the Voices tab to start listening. |
