@@ -9,6 +9,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../l10n/app_localizations.dart';
 import '../theme/app_theme.dart';
 import '../theme/tokens.dart';
+import '../reading/reading_controller.dart';
 import '../voices/sample.dart';
 import 'tab_scroll.dart';
 
@@ -28,8 +29,10 @@ class AppShell extends ConsumerWidget {
       );
       return;
     }
-    // A voice sample stops when its tab is left (ST-12 spec 4.2).
+    // A voice sample stops when its tab is left (ST-12 spec 4.2), and so
+    // does reading (ST-13 spec Q3).
     ref.read(sampleProvider.notifier).stop();
+    ref.read(readingProvider.notifier).stop();
     navigationShell.goBranch(index);
   }
 
@@ -68,6 +71,7 @@ class AppShell extends ConsumerWidget {
         onPopInvokedWithResult: (didPop, _) {
           if (didPop) return;
           ref.read(sampleProvider.notifier).stop();
+          ref.read(readingProvider.notifier).stop();
           navigationShell.goBranch(AppTab.home.index);
         },
         child: Scaffold(

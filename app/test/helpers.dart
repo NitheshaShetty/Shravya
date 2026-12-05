@@ -73,3 +73,46 @@ Future<void> tapTab(WidgetTester tester, String label) async {
   );
   await tester.pumpAndSettle();
 }
+
+/// Runs [check] with the preview's text scrolled so no line is cut by the
+/// bottom of the list, then scrolls back. The contrast check reads a cut
+/// line's few visible pixels as unreadable text; on a phone the next scroll
+/// shows it whole (ST-13 D1).
+Future<void> withUncutPreviewText(
+  WidgetTester tester,
+  Future<void> Function() check,
+) async {
+  final list = find.byType(Scrollable).first;
+  final pos = tester.state<ScrollableState>(list).position;
+  final was = pos.pixels;
+  for (var i = 0; i < 8; i++) {
+    final bottom = tester.getRect(list).bottom;
+    double? cut;
+    // Lines, and the tappable blocks around them.
+    for (final e
+        in find
+            .descendant(
+              of: list,
+              matching: find.byWidgetPredicate(
+                (w) => w is RichText || w is InkWell,
+              ),
+            )
+            .evaluate()) {
+      final box = e.renderObject;
+      if (box is! RenderBox || !box.hasSize) continue;
+      final r = box.localToGlobal(Offset.zero) & box.size;
+      // A line close to the edge counts as cut too: its semantics box is a
+      // little taller than the text, and the check would read the bar's
+      // border as the text colour.
+      if (r.top < bottom && r.bottom > bottom - 12) {
+        cut = r.bottom - bottom + 13;
+      }
+    }
+    if (cut == null) break;
+    pos.jumpTo((pos.pixels + cut).clamp(0, pos.maxScrollExtent));
+    await tester.pump();
+  }
+  await check();
+  pos.jumpTo(was);
+  await tester.pump();
+}

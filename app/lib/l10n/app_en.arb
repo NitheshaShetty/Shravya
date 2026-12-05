@@ -403,7 +403,6 @@
     }
   },
   "previewStartsAtBeginning": "Starts at the beginning",
-  "previewListeningLater": "Listening comes in a later version. Your start point is kept.",
   "previewStartsHere": "Starts here",
   "previewStartHere": "Start listening from here",
   "previewChooseStartHint": "choose where listening starts",
@@ -769,5 +768,153 @@
       }
     }
   },
-  "documentVoiceTitle": "Voice for this document"
+  "documentVoiceTitle": "Voice for this document",
+  "readingPlay": "Play",
+  "readingPlaySectionOnly": "Play {section} only",
+  "@readingPlaySectionOnly": {
+    "placeholders": {
+      "section": {
+        "type": "String"
+      }
+    }
+  },
+  "readingPlayPages": "Play pages {start} to {end}",
+  "@readingPlayPages": {
+    "placeholders": {
+      "start": {
+        "type": "int"
+      },
+      "end": {
+        "type": "int"
+      }
+    }
+  },
+  "readingPlayPage": "Play page {page} only",
+  "@readingPlayPage": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      }
+    }
+  },
+  "readingPlayAgain": "Play again",
+  "readingPause": "Pause",
+  "readingResume": "Resume",
+  "readingStop": "Stop",
+  "readingPauseLabel": "Pause reading",
+  "readingResumeLabel": "Resume reading",
+  "readingStopLabel": "Stop reading",
+  "readingStarting": "Starting…",
+  "readingSpeedLabel": "Speed, {speed}",
+  "@readingSpeedLabel": {
+    "placeholders": {
+      "speed": {
+        "type": "String"
+      }
+    }
+  },
+  "readingPageOf": "Page {page} of {count}",
+  "@readingPageOf": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "readingPageOfApprox": "Page {page} of about {count}",
+  "@readingPageOfApprox": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "readingPageOfVirtual": "Virtual page {page} of {count}",
+  "@readingPageOfVirtual": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "readingWhere": "{page} · {section}",
+  "@readingWhere": {
+    "placeholders": {
+      "page": {
+        "type": "String"
+      },
+      "section": {
+        "type": "String"
+      }
+    }
+  },
+  "readingFinished": "Finished.",
+  "readingFinishedSection": "Finished {section}.",
+  "@readingFinishedSection": {
+    "placeholders": {
+      "section": {
+        "type": "String"
+      }
+    }
+  },
+  "readingFinishedPages": "Finished pages {start} to {end}.",
+  "@readingFinishedPages": {
+    "placeholders": {
+      "start": {
+        "type": "int"
+      },
+      "end": {
+        "type": "int"
+      }
+    }
+  },
+  "readingFinishedPage": "Finished page {page}.",
+  "@readingFinishedPage": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      }
+    }
+  },
+  "readingSkippedPage": "Page {page} has no text. Skipped.",
+  "@readingSkippedPage": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      }
+    }
+  },
+  "readingSkippedPages": "Pages {first} to {last} have no text. Skipped.",
+  "@readingSkippedPages": {
+    "placeholders": {
+      "first": {
+        "type": "int"
+      },
+      "last": {
+        "type": "int"
+      }
+    }
+  },
+  "readingFailed": "Reading stopped. Try again.",
+  "readingBackToText": "Back to where it's reading",
+  "previewVoiceSpeed": "{line} · {speed}",
+  "@previewVoiceSpeed": {
+    "placeholders": {
+      "line": {
+        "type": "String"
+      },
+      "speed": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -1,5 +1,6 @@
 // The preview screen (ST-10 spec 4.1 to 4.5, plan 3.4): the header, then the
 // text page by page, built only near the screen.
+import 'package:flutter/rendering.dart' show ScrollDirection;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart' show GoRouterHelper;
 import 'package:material_ui/material_ui.dart';
@@ -10,6 +11,8 @@ import '../../l10n/app_localizations.dart';
 import '../import/import_controller.dart';
 import '../import/import_state.dart';
 import '../import/message_text.dart';
+import '../reading/listening_bar.dart';
+import '../reading/reading_controller.dart';
 import '../router.dart';
 import '../theme/app_theme.dart';
 import '../theme/tokens.dart';
@@ -44,8 +47,23 @@ class _PreviewScreenState extends ConsumerState<PreviewScreen> {
   /// The blocks built now, by id.
   final _built = <String, _BlockTileState>{};
 
+  /// The text follows the block being read, until the user scrolls
+  /// (ST-13 spec 4.7).
+  bool _following = true;
+  late final ReadingController _reading;
+
+  @override
+  void initState() {
+    super.initState();
+    _reading = ref.read(readingProvider.notifier);
+  }
+
   @override
   void dispose() {
+    // Leaving the preview stops reading (ST-13 spec Q3). Providers can't
+    // change while the tree is being torn down, so just after.
+    final reading = _reading;
+    Future.microtask(reading.stop);
     _scroll.dispose();
     _list.dispose();
     super.dispose();
@@ -82,6 +100,17 @@ class _PreviewScreenState extends ConsumerState<PreviewScreen> {
       );
     });
 
+    // Reading moved to another block: keep it on screen.
+    ref.listen(readingProvider.select((s) => s.position?.block), (_, _) {
+      final s = ref.read(readingProvider);
+      if (!_following || !s.active || s.position == null) return;
+      _afterFrame(() => _show(s.position!));
+    });
+    ref.listen(readingProvider.select((s) => s.active), (_, active) {
+      if (active && !_following) setState(() => _following = true);
+    });
+
+    final reading = ref.watch(readingProvider);
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (didPop, _) {
@@ -93,10 +122,31 @@ class _PreviewScreenState extends ConsumerState<PreviewScreen> {
           top: false,
           bottom: false,
           child: switch ((ready, doc)) {
-            (ImportReady ready, AsyncData(value: final doc?)) => _text(
-              l10n,
-              ready,
-              doc,
+            (ImportReady ready, AsyncData(value: final doc?)) => Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Expanded(
+                  child: NotificationListener<UserScrollNotification>(
+                    onNotification: (n) {
+                      if (n.direction != ScrollDirection.idle &&
+                          _following &&
+                          ref.read(readingProvider).active) {
+                        setState(() => _following = false);
+                      }
+                      return false;
+                    },
+                    child: _text(l10n, ready, doc),
+                  ),
+                ),
+                // Pinned under the text, so Pause is always in reach
+                // (ST-13 spec 4.7).
+                ListeningBar(
+                  map: doc.map,
+                  onBackToText: reading.active && !_following
+                      ? _backToText
+                      : null,
+                ),
+              ],
             ),
             (_, AsyncError()) => Padding(
               padding: const EdgeInsets.all(ShravyaSpace.screen),
@@ -217,6 +267,24 @@ class _PreviewScreenState extends ConsumerState<PreviewScreen> {
     _afterFrame(() => _restore(anchor, attempt + 1));
   }
 
+  /// Brings [at]'s block on screen, near the top, unless it is already in
+  /// view.
+  void _show(Position at) {
+    final top = _listTop();
+    final y = top == null ? null : _built[at.block]?.top(top);
+    if (y != null && _scroll.hasClients) {
+      final height = _scroll.position.viewportDimension;
+      if (y.$1 >= 0 && y.$2 <= height) return;
+    }
+    _restore((id: at.block, page: at.page, top: ShravyaSpace.l), 0);
+  }
+
+  void _backToText() {
+    setState(() => _following = true);
+    final at = ref.read(readingProvider).position;
+    if (at != null) _afterFrame(() => _show(at));
+  }
+
   void _afterFrame(VoidCallback f) {
     WidgetsBinding.instance
       ..addPostFrameCallback((_) => f())
@@ -298,8 +366,6 @@ class _Header extends StatelessWidget {
               child: Text(l10n.previewStartFromBeginning),
             ),
           ),
-        const SizedBox(height: ShravyaSpace.xs),
-        Text(l10n.previewListeningLater, style: text.bodyMedium),
         if (note != null) ...[
           const SizedBox(height: ShravyaSpace.m),
           Text(messageText(l10n, note).body, style: text.bodyMedium),

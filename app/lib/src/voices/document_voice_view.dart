@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart' show GoRouterHelper;
 import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/app_localizations.dart';
+import '../reading/speed.dart';
 import '../router.dart';
 import '../theme/tokens.dart';
 import 'choose_voice.dart';
@@ -89,10 +90,13 @@ class DocumentVoiceRow extends ConsumerWidget {
               children: [
                 Expanded(
                   child: Text(
-                    // A numbered voice's name already says its language.
-                    voice.readableName == null
-                        ? label
-                        : l10n.previewVoiceLine(label, voice.language),
+                    l10n.previewVoiceSpeed(
+                      // A numbered voice's name already says its language.
+                      voice.readableName == null
+                          ? label
+                          : l10n.previewVoiceLine(label, voice.language),
+                      speedLabel(ref.watch(speedProvider)),
+                    ),
                     style: text.bodyLarge!.copyWith(
                       fontWeight: FontWeight.w600,
                     ),

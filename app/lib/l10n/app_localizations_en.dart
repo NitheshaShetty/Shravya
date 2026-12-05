@@ -559,10 +559,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get previewStartsAtBeginning => 'Starts at the beginning';
 
   @override
-  String get previewListeningLater =>
-      'Listening comes in a later version. Your start point is kept.';
-
-  @override
   String get previewStartsHere => 'Starts here';
 
   @override
@@ -832,4 +828,110 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get documentVoiceTitle => 'Voice for this document';
+
+  @override
+  String get readingPlay => 'Play';
+
+  @override
+  String readingPlaySectionOnly(String section) {
+    return 'Play $section only';
+  }
+
+  @override
+  String readingPlayPages(int start, int end) {
+    return 'Play pages $start to $end';
+  }
+
+  @override
+  String readingPlayPage(int page) {
+    return 'Play page $page only';
+  }
+
+  @override
+  String get readingPlayAgain => 'Play again';
+
+  @override
+  String get readingPause => 'Pause';
+
+  @override
+  String get readingResume => 'Resume';
+
+  @override
+  String get readingStop => 'Stop';
+
+  @override
+  String get readingPauseLabel => 'Pause reading';
+
+  @override
+  String get readingResumeLabel => 'Resume reading';
+
+  @override
+  String get readingStopLabel => 'Stop reading';
+
+  @override
+  String get readingStarting => 'Starting…';
+
+  @override
+  String readingSpeedLabel(String speed) {
+    return 'Speed, $speed';
+  }
+
+  @override
+  String readingPageOf(int page, int count) {
+    return 'Page $page of $count';
+  }
+
+  @override
+  String readingPageOfApprox(int page, int count) {
+    return 'Page $page of about $count';
+  }
+
+  @override
+  String readingPageOfVirtual(int page, int count) {
+    return 'Virtual page $page of $count';
+  }
+
+  @override
+  String readingWhere(String page, String section) {
+    return '$page · $section';
+  }
+
+  @override
+  String get readingFinished => 'Finished.';
+
+  @override
+  String readingFinishedSection(String section) {
+    return 'Finished $section.';
+  }
+
+  @override
+  String readingFinishedPages(int start, int end) {
+    return 'Finished pages $start to $end.';
+  }
+
+  @override
+  String readingFinishedPage(int page) {
+    return 'Finished page $page.';
+  }
+
+  @override
+  String readingSkippedPage(int page) {
+    return 'Page $page has no text. Skipped.';
+  }
+
+  @override
+  String readingSkippedPages(int first, int last) {
+    return 'Pages $first to $last have no text. Skipped.';
+  }
+
+  @override
+  String get readingFailed => 'Reading stopped. Try again.';
+
+  @override
+  String get readingBackToText => 'Back to where it\'s reading';
+
+  @override
+  String previewVoiceSpeed(String line, String speed) {
+    return '$line · $speed';
+  }
 }

@@ -922,12 +922,6 @@ abstract class AppLocalizations {
   /// **'Starts at the beginning'**
   String get previewStartsAtBeginning;
 
-  /// No description provided for @previewListeningLater.
-  ///
-  /// In en, this message translates to:
-  /// **'Listening comes in a later version. Your start point is kept.'**
-  String get previewListeningLater;
-
   /// No description provided for @previewStartsHere.
   ///
   /// In en, this message translates to:
@@ -1329,6 +1323,162 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Voice for this document'**
   String get documentVoiceTitle;
+
+  /// No description provided for @readingPlay.
+  ///
+  /// In en, this message translates to:
+  /// **'Play'**
+  String get readingPlay;
+
+  /// No description provided for @readingPlaySectionOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Play {section} only'**
+  String readingPlaySectionOnly(String section);
+
+  /// No description provided for @readingPlayPages.
+  ///
+  /// In en, this message translates to:
+  /// **'Play pages {start} to {end}'**
+  String readingPlayPages(int start, int end);
+
+  /// No description provided for @readingPlayPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Play page {page} only'**
+  String readingPlayPage(int page);
+
+  /// No description provided for @readingPlayAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Play again'**
+  String get readingPlayAgain;
+
+  /// No description provided for @readingPause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get readingPause;
+
+  /// No description provided for @readingResume.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume'**
+  String get readingResume;
+
+  /// No description provided for @readingStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get readingStop;
+
+  /// No description provided for @readingPauseLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause reading'**
+  String get readingPauseLabel;
+
+  /// No description provided for @readingResumeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume reading'**
+  String get readingResumeLabel;
+
+  /// No description provided for @readingStopLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop reading'**
+  String get readingStopLabel;
+
+  /// No description provided for @readingStarting.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting…'**
+  String get readingStarting;
+
+  /// No description provided for @readingSpeedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Speed, {speed}'**
+  String readingSpeedLabel(String speed);
+
+  /// No description provided for @readingPageOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {page} of {count}'**
+  String readingPageOf(int page, int count);
+
+  /// No description provided for @readingPageOfApprox.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {page} of about {count}'**
+  String readingPageOfApprox(int page, int count);
+
+  /// No description provided for @readingPageOfVirtual.
+  ///
+  /// In en, this message translates to:
+  /// **'Virtual page {page} of {count}'**
+  String readingPageOfVirtual(int page, int count);
+
+  /// No description provided for @readingWhere.
+  ///
+  /// In en, this message translates to:
+  /// **'{page} · {section}'**
+  String readingWhere(String page, String section);
+
+  /// No description provided for @readingFinished.
+  ///
+  /// In en, this message translates to:
+  /// **'Finished.'**
+  String get readingFinished;
+
+  /// No description provided for @readingFinishedSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Finished {section}.'**
+  String readingFinishedSection(String section);
+
+  /// No description provided for @readingFinishedPages.
+  ///
+  /// In en, this message translates to:
+  /// **'Finished pages {start} to {end}.'**
+  String readingFinishedPages(int start, int end);
+
+  /// No description provided for @readingFinishedPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Finished page {page}.'**
+  String readingFinishedPage(int page);
+
+  /// No description provided for @readingSkippedPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {page} has no text. Skipped.'**
+  String readingSkippedPage(int page);
+
+  /// No description provided for @readingSkippedPages.
+  ///
+  /// In en, this message translates to:
+  /// **'Pages {first} to {last} have no text. Skipped.'**
+  String readingSkippedPages(int first, int last);
+
+  /// No description provided for @readingFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading stopped. Try again.'**
+  String get readingFailed;
+
+  /// No description provided for @readingBackToText.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to where it\'s reading'**
+  String get readingBackToText;
+
+  /// No description provided for @previewVoiceSpeed.
+  ///
+  /// In en, this message translates to:
+  /// **'{line} · {speed}'**
+  String previewVoiceSpeed(String line, String speed);
 }
 
 class _AppLocalizationsDelegate

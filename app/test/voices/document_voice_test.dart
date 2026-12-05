@@ -84,13 +84,13 @@ void main() {
 
   testWidgets('the row names the automatic voice', (tester) async {
     await open(tester);
-    expect(find.text('Aditi · English (India)'), findsOneWidget);
+    expect(find.text('Aditi · English (India) · 1x'), findsOneWidget);
     expect(find.text('Change'), findsOneWidget);
   });
 
   testWidgets('a Hindi document gets a Hindi voice', (tester) async {
     await open(tester, language: 'hi');
-    expect(find.text('Lekha · Hindi (India)'), findsOneWidget);
+    expect(find.text('Lekha · Hindi (India) · 1x'), findsOneWidget);
   });
 
   testWidgets('Change: the document language, choose, back; default kept', (
@@ -111,7 +111,7 @@ void main() {
     await tester.pumpAndSettle();
     await files(tester);
     expect(find.text('Voice for this document'), findsNothing);
-    expect(find.text('English (India) voice 1'), findsOneWidget);
+    expect(find.text('English (India) voice 1 · 1x'), findsOneWidget);
     expect(store.saved, isNull);
     final kept = await tester.runAsync(() => folder().readVoice());
     expect(kept!.id, 'en-in-x-ena-local');
@@ -142,7 +142,7 @@ void main() {
       ),
       findsOneWidget,
     );
-    expect(find.text('Aditi · English (India)'), findsOneWidget);
+    expect(find.text('Aditi · English (India) · 1x'), findsOneWidget);
     await tester.tap(find.text('Choose another'));
     await tester.pumpAndSettle();
     expect(find.text('Voice for this document'), findsOneWidget);
@@ -178,7 +178,7 @@ void main() {
       ],
     );
     expect(find.text('No Tamil voice on this phone.'), findsOneWidget);
-    expect(find.text('Aditi · English (India)'), findsOneWidget);
+    expect(find.text('Aditi · English (India) · 1x'), findsOneWidget);
     await tester.tap(find.text('Open speech settings'));
     expect(opened, 1);
   });

@@ -113,7 +113,8 @@ void main() {
         findsOneWidget,
       );
       expect(find.text('Starts at the beginning'), findsOneWidget);
-      expect(find.textContaining('Listening comes in a later'), findsOneWidget);
+      // ST-13: the listening bar under the text.
+      expect(find.text('Play'), findsOneWidget);
       expect(find.textContaining('Page 2 has no text'), findsOneWidget);
       expect(find.text('Show skipped text'), findsOneWidget);
     });

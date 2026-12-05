@@ -91,7 +91,10 @@ void main() {
   String buttonText(WidgetTester tester) => tester
       .widget<Text>(
         find.descendant(
-          of: find.byType(FilledButton),
+          of: find.descendant(
+            of: find.byType(StartFromView),
+            matching: find.byType(FilledButton),
+          ),
           matching: find.byType(Text),
         ),
       )
