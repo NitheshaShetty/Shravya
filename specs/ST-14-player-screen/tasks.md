@@ -4,7 +4,7 @@
 |---|---|
 | **Spec** | [spec.md](spec.md) (approved 2026-12-05) |
 | **Plan** | [plan.md](plan.md) (approved 2026-12-05) |
-| **Status** | Tasks drafted, 2026-12-05 |
+| **Status** | Tasks approved, 2026-12-05. In progress. |
 
 Work top to bottom. Each task ends with a **Check** that must pass before
 ticking it. Commit after each group with the message prefix `ST-14:`.
@@ -18,7 +18,7 @@ run. Document-only pushes start nothing.
 
 ## A. Jumps (plan 3.2, 3.3)
 
-- [ ] **A1. The text walker:** `TextWalker` over `PreviewChunkSource`:
+- [x] **A1. The text walker:** `TextWalker` over `PreviewChunkSource`:
   spoken blocks forwards and backwards from a block, one page at a time,
   passing pages with no spoken text; `ScopeEdges` from a kept scope (spec
   3: "Section only" and page ranges use the scope; other scopes the
@@ -26,19 +26,30 @@ run. Document-only pushes start nothing.
   - **Check:** unit tests: both directions across pages, a page with no
     text and a page of only headers and footers, the first and last page;
     edges for each ST-11 scope kind.
-- [ ] **A2. 15 seconds:** `skipTarget` (back and forward, 225 characters ×
+  - *2026-12-05:* done (`lib/src/player/text_walker.dart`). The walker
+    gives each page's **stops** (the places reading can start) by running
+    ST-13's chunker on that page, so stops are exactly ST-13's sentence
+    starts and cut points. Each stop knows how many spoken characters come
+    before it on its page; pages are kept (16 at most).
+- [x] **A2. 15 seconds:** `skipTarget` (back and forward, 225 characters ×
   speed), with ST-13's sentence starts and cut points; at least one
   sentence; past the start edge → the start edge; past the end edge → "the
   end".
   - **Check:** unit tests at 0.5x, 1x and 2x; across blocks and pages; a
     page with no text; a long cut sentence; each edge; a scope of one
     sentence.
-- [ ] **A3. Sections:** `sectionTarget` (next; previous with the 3-second
+  - *2026-12-05:* done (`jumps.dart`). 0.5x is 113 characters (112.5,
+    rounded; the spec said 112, now fixed).
+- [x] **A3. Sections:** `sectionTarget` (next; previous with the 3-second
   rule, 45 characters × speed); the target is the section's first spoken
   block; turned off at the ends and the edges.
   - **Check:** unit tests: next and previous, less and more than 3 s read,
     first and last section, no sections, a section starting mid-page, each
     edge.
+  - *2026-12-05:* done. `sectionTarget` takes the section list, not the
+    whole map. A section with no spoken text of its own (its next section
+    starts before any) is passed over by Next. With a scope that starts
+    mid-section, Previous goes to the scope's start, not before. 23 tests.
 
 ## B. Reading changes and the kept switch (plan 3.4, 3.5, 3.9)
 

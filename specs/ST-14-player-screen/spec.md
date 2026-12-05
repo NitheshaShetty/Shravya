@@ -130,7 +130,7 @@ The phone's speech engine has no clock to seek in. "15 seconds" is turned
 into an amount of text:
 
 - **Distance:** 15 seconds × the reading rate = **225 characters at 1.0x**
-  (450 at 2.0x, 112 at 0.5x) of spoken text.
+  (450 at 2.0x, 113 at 0.5x, rounded) of spoken text.
 - **Back 15:** count that distance back from the start of the sentence being
   read, across blocks and pages, and start at the **start of the sentence
   that holds that point**. It always goes back at least one sentence, unless
