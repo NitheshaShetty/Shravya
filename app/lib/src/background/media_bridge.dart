@@ -65,6 +65,7 @@ class MediaBridge {
   bool _holding = false;
 
   void _dispose() {
+    if (!_controls.works) return;
     for (final s in _subs) {
       unawaited(s.cancel());
     }
