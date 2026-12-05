@@ -4,7 +4,7 @@
 |---|---|
 | **Spec** | [spec.md](spec.md) (approved 2026-12-05) |
 | **Plan** | [plan.md](plan.md) (approved 2026-12-05) |
-| **Status** | Tasks draft, 2026-12-05 |
+| **Status** | Tasks approved, 2026-12-05. In progress. |
 
 Work top to bottom. Each task ends with a **Check** that must pass before
 ticking it. Commit after each group with the message prefix `ST-13:`.
@@ -18,7 +18,7 @@ run. Document-only pushes start nothing.
 
 ## A. Chunks (plan 3.1, 3.2)
 
-- [ ] **A1. The chunker:** `SpeechChunk`, `ChunkPart`, `chunkBlocks`:
+- [x] **A1. The chunker:** `SpeechChunk`, `ChunkPart`, `chunkBlocks`:
   sentence ends from `sentenceEnds`, short sentences of one block joined up
   to 400 characters, long sentences cut at `, ; :` then at a space, a
   sentence over a page break (`continues`) as one chunk with two parts, a
@@ -27,13 +27,22 @@ run. Document-only pushes start nothing.
     ≤ 400 characters; the chunks of each block put back together equal its
     text, over every body block of the corpus documents used by the app
     tests.
-- [ ] **A2. The chunk feed:** `ChunkFeed` over `PreviewChunkSource`: body
+  - *2026-12-05:* done (`lib/src/reading/speech_chunk.dart`). Headings are
+    one sentence, and a lone number such as "3." is not a sentence end, so
+    "3. Pricing is…" stays whole. When a split paragraph's two halves meet
+    with no space between them, one space is added in the chunk text only.
+    The corpus PDF, DOCX and TXT are covered exactly.
+- [x] **A2. The chunk feed:** `ChunkFeed` over `PreviewChunkSource`: body
   blocks only, one page ahead, runs of pages with no spoken text attached
   to the next chunk, stop after the end block.
   - **Check:** unit tests: reads only the pages it needs (a counting
     source); an image-only page, a header-only page, a run of them, at the
     start and in the middle; each ST-11 scope kind stops in the right
     place; an empty scope gives nothing.
+  - *2026-12-05:* done (`chunk_feed.dart`). It reads one page per step,
+    plus the next page when a paragraph runs over the break. Pages that
+    ST-01's resolver skipped before the start are told with the first chunk.
+    No explicit read-ahead: the controller's 3 queued chunks give the time.
 
 ## B. Engine and speed (plan 3.3, 3.4)
 
