@@ -9,6 +9,7 @@ import 'preview/preview_screen.dart';
 import 'start_from/section_list_screen.dart';
 import 'settings/settings_screen.dart';
 import 'shell/app_shell.dart';
+import 'voices/document_voice_view.dart';
 import 'voices/voices_screen.dart';
 
 abstract final class Routes {
@@ -26,6 +27,9 @@ abstract final class Routes {
 
   /// The full section list of the "Start from" card (ST-11).
   static const previewSections = '/home/preview/sections';
+
+  /// The voice list for the open document (ST-12).
+  static const previewVoice = '/home/preview/voice';
 }
 
 GoRouter buildRouter() => GoRouter(
@@ -52,6 +56,10 @@ GoRouter buildRouter() => GoRouter(
                     GoRoute(
                       path: 'sections',
                       builder: (_, _) => const SectionListScreen(),
+                    ),
+                    GoRoute(
+                      path: 'voice',
+                      builder: (_, _) => const DocumentVoiceScreen(),
                     ),
                   ],
                 ),

@@ -104,13 +104,19 @@ run. Document-only pushes start nothing.
     finger. An engine error shows the no-voices message. The sample stops
     when the user leaves the tab (in `app_shell.dart`). Tests get a fake
     engine from `pumpApp`.
-- [ ] **D2. Preview voice row and "Change":** the row above the "Start
+- [x] **D2. Preview voice row and "Change":** the row above the "Start
   from" card; `/home/preview/voice` filtered to the document's language;
   choosing sets the document voice and goes back; the missing-voice and
   no-language-voice lines.
   - **Check:** widget tests: the row names the voice; "Change" and back;
     the default is unchanged; the messages; ST-10 and ST-11 tests still
     pass.
+  - *2026-12-05:* done (`document_voice_view.dart`). The missing-voice
+    note in the preview has "Choose another"; on the Voices tab the list is
+    right under the note, so it needs no button. Riverpod doesn't allow a
+    provider change while a screen is torn down: leaving "Change" stops the
+    sample just after. Widget tests that read `voice.json` let real file
+    work finish between pumps.
 
 ## E. Quality checks (spec 6)
 

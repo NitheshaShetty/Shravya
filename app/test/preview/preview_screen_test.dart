@@ -357,7 +357,8 @@ void main() {
     });
 
     testWidgets('a second choice replaces the first', (tester) async {
-      await pump(tester, size: const Size(390, 1600));
+      // Tall enough to show page 3 under the header (ST-12's voice row).
+      await pump(tester, size: const Size(390, 1700));
       Future<void> choose(String s) async {
         await tester.tap(find.text(s));
         await settle(tester);

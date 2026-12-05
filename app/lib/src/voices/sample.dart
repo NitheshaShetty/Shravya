@@ -153,6 +153,7 @@ class SampleController extends Notifier<SampleState> {
   /// Stops the sample, if one is playing.
   Future<void> stop() async {
     _timer?.cancel();
+    if (!ref.mounted) return; // The app is closing.
     final wasPlaying = state.playing;
     if (state.id != null) state = const SampleState();
     if (wasPlaying) await ref.read(voiceEngineProvider).stop();
