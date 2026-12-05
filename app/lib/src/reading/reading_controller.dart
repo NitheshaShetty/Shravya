@@ -135,24 +135,65 @@ class ReadingController extends Notifier<ReadingState> {
         s.position != null) {
       return startFrom(s.position!);
     }
+    final kept = await _keptScope();
+    if (kept == null) return;
+    final (scope, resolved) = kept;
+    _resolved = resolved;
+    state = ReadingState(status: ReadingStatus.starting, scope: scope);
+    await _start(resolved.start.block, resolved.start.offset, fromScope: true);
+  }
+
+  /// The kept scope (ST-11) and where it resolves, or null with no
+  /// document; a scope that can't be resolved fails reading.
+  Future<(Scope, ResolvedScope)?> _keptScope() async {
     final doc = _doc;
-    if (doc == null) return;
+    if (doc == null) return null;
     final settings = ref.read(previewControllerProvider);
     final scope = settings.resolved == null
         ? const WholeScope()
         : settings.scope;
-    final ResolvedScope resolved;
     try {
-      resolved =
+      final resolved =
           settings.resolved ??
           await resolveScope(doc.map, PreviewChunkSource(doc), scope);
+      return (scope, resolved);
     } on Object {
       state = ReadingState(status: ReadingStatus.failed, scope: scope);
-      return;
+      return null;
     }
-    _resolved = resolved;
-    state = ReadingState(status: ReadingStatus.starting, scope: scope);
-    await _start(resolved.start.block, resolved.start.offset, fromScope: true);
+  }
+
+  /// The scope being read, resolved; null before the first Play.
+  ResolvedScope? get resolved => _resolved;
+
+  /// Moves the place without speaking (ST-14 spec 4.7): reading is left
+  /// paused there, and Play goes on from it.
+  Future<void> moveTo(Position position) async {
+    if (!ref.mounted) return;
+    if (state.active) {
+      _halt();
+      unawaited(ref.read(voiceEngineProvider).stop());
+    }
+    var scope = state.scope;
+    if (_resolved == null) {
+      final kept = await _keptScope();
+      if (kept == null || !ref.mounted) return;
+      scope = kept.$1;
+      _resolved = kept.$2;
+    }
+    state = ReadingState(
+      status: ReadingStatus.paused,
+      position: position,
+      scope: scope,
+    );
+  }
+
+  /// Ends reading as reaching the end of the scope does (ST-14 spec 4.7).
+  Future<void> finishNow() async {
+    if (!ref.mounted) return;
+    final was = state.active;
+    _finish();
+    if (was) await ref.read(voiceEngineProvider).stop();
   }
 
   /// Reads from [position] to the end of the scope being read (ST-14 and

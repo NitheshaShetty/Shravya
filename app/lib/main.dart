@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
+import 'src/player/player_view.dart';
 import 'src/app.dart';
 import 'src/app_info.dart';
 import 'src/import/import_controller.dart';
@@ -23,6 +24,7 @@ Future<void> main() async {
   final store = await PrefsThemeChoiceStore.open();
   final voiceStore = await PrefsDefaultVoiceStore.open();
   final speedStore = await PrefsSpeedStore.open();
+  final viewStore = await PrefsPlayerViewStore.open();
   final version = await _version();
 
   // Imports left over from a closed app are dropped (ST-09 spec 4.7).
@@ -48,6 +50,7 @@ Future<void> main() async {
         importStoreProvider.overrideWithValue(imports),
         defaultVoiceStoreProvider.overrideWithValue(voiceStore),
         speedStoreProvider.overrideWithValue(speedStore),
+        playerViewStoreProvider.overrideWithValue(viewStore),
         if (version != null) appVersionProvider.overrideWithValue(version),
       ],
       child: const ShravyaApp(),

@@ -53,21 +53,30 @@ run. Document-only pushes start nothing.
 
 ## B. Reading changes and the kept switch (plan 3.4, 3.5, 3.9)
 
-- [ ] **B1. Move while paused, finish now:** `ReadingController.moveTo`
+- [x] **B1. Move while paused, finish now:** `ReadingController.moveTo`
   (keeps or makes `paused`; Resume starts there) and `finishNow` (the end,
   as reaching it does).
   - **Check:** controller tests with the fake engine: moveTo from paused,
     idle and finished; Resume after moveTo starts at the target; finishNow
     shows the finished state; ST-13 tests still pass.
-- [ ] **B2. Player actions:** `PlayerActions`: Back and Forward 15, Previous
+  - *2026-12-05:* done. `moveTo` resolves the kept scope when nothing
+    was read yet, so Resume still stops at the scope's end. The controller
+    now also gives its resolved scope (`resolved`), for the jump edges.
+- [x] **B2. Player actions:** `PlayerActions`: Back and Forward 15, Previous
   and Next section; taps within 250 ms add up to one jump; playing →
   `startFrom`, paused → `moveTo`; the buttons' on and off state.
   - **Check:** tests: one tap, three quick taps (45 s, one restart), taps
     while paused, Forward past the end finishes, the on and off states.
-- [ ] **B3. The kept switch:** `PlayerView`, `PlayerViewStore`
+  - *2026-12-05:* done (`player_actions.dart`). A tap of another button
+    drops the waiting one. Several taps of Next or Previous section step
+    one section each. The section buttons' state is a `FutureProvider`
+    that follows the position.
+- [x] **B3. The kept switch:** `PlayerView`, `PlayerViewStore`
   (`player_view`), memory store, opened in `main.dart`; first value Wave.
   - **Check:** unit tests: first value, kept after a restart, a bad value
     reads as Wave.
+  - *2026-12-05:* done (`player_view.dart`), opened in `main.dart`.
+    13 tests for B; reading and player tests: 98 pass.
 
 ## C. The screen (plan 3.1, 3.6 to 3.8, 3.10, 3.11)
 
