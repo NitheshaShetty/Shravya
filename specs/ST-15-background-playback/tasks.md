@@ -1,0 +1,107 @@
+# ST-15 · Background playback, lock screen and interruptions: Tasks
+
+| | |
+|---|---|
+| **Spec** | [spec.md](spec.md) (approved 2026-12-05) |
+| **Plan** | [plan.md](plan.md) (approved 2026-12-05) |
+| **Status** | Tasks approved, 2026-12-05. In progress. |
+
+Work top to bottom. Each task ends with a **Check** that must pass before
+ticking it. Commit after each group with the message prefix `ST-15:`.
+
+**Pushing:** ST-15 pushes are asked first. App pushes start the Linux `app`
+run. Document-only pushes start nothing.
+
+**(you)** marks steps that need you: a phone, a headset, a second phone for
+a call, or a judgement call.
+
+---
+
+## A. Setup (plan 3.5, 3.6)
+
+- [ ] **A1. Packages and native setup:** add `audio_service` and
+  `audio_session`; `MainActivity` extends `AudioServiceActivity`; the
+  manifest gets the service (`mediaPlayback`), the media button receiver
+  and the three permissions; `Info.plist` gets the `audio` background mode.
+  `AudioService.init` in `main.dart` with a do-nothing fallback, and the
+  handler given through a provider.
+  - **Check:** `flutter analyze` clean; all tests pass; the release APK
+    builds.
+- [ ] **A2. The app still starts as before on the Nord:** install the
+  release APK; run the ST-13 and ST-14 phone tests
+  (`nord_reading_test.sh`, `nord_player_test.sh`).
+  - **Check:** both pass; the app opens and reads as before (plan 7: the
+    new activity).
+
+## B. The phone side (plan 3.1)
+
+- [ ] **B1. `MediaControls`:** the interface, `MediaInfo`, `MediaCommand`;
+  the `audio_service` handler: show (title, line, playing or paused;
+  Back 15, Play or Pause, Forward 15, Stop; compact view the first three;
+  15-second intervals; no duration), clear, and the commands (rewind and
+  previous → back, fast forward and next → forward, task removed and
+  notification deleted → stop). A fake for tests.
+  - **Check:** unit tests on the handler: each phone call becomes the
+    right command; `show` gives the right controls and state; `clear`
+    leaves nothing playing.
+- [ ] **B2. `AudioFocus`:** the interface and the `audio_session` wrapper
+  (`speech()` set-up, pause when ducked): `take`, `release`, and events
+  begin (short / for good), end (resume or not), noisy. A fake for tests.
+  - **Check:** unit tests on the event mapping from `audio_session`'s
+    events.
+
+## C. The rules (plan 3.2, 3.3, 3.4)
+
+- [ ] **C1. The media bridge:** `mediaBridgeProvider`, listened to from
+  `ShravyaApp`: show and clear by reading state; the line ("2. Market ·
+  Page 3 of 12", or "Page 3 of 12") from the strings file without a
+  context; sent only on a page or section change; commands to
+  `readingProvider` and `playerActionsProvider`; ignored with no document.
+  Strings `mediaLine`, `mediaLinePage` and the button names.
+  - **Check:** unit tests with the fake controls: each reading state
+    (starting, playing, paused, failed → shown; idle, finished → cleared);
+    the line with and without sections; no new `show` on a word inside the
+    same page; each command; leaving the preview clears.
+- [ ] **C2. The interruption policy:** every row of plan 3.3; focus taken
+  before reading starts and released on stop and finish; the count for two
+  in a row; nothing resumes after a finish or a user action.
+  - **Check:** unit tests with the fake focus, one per row; two in a row;
+    finished meanwhile; paused by the user during a call.
+- [ ] **C3. Reading in the background:** remove the ST-13 "pause on hide";
+  the voice sample still stops on hide; with the do-nothing fallback,
+  reading still pauses when hidden.
+  - **Check:** the ST-13 test changes to "hiding the app keeps reading";
+    a sample test "hiding stops the sample"; a fallback test; the full
+    suite passes.
+
+## D. On the phones
+
+- [ ] **D1. Phone test:** `integration_test/background_test.dart` and
+  `tool/nord_background_test.sh`: start reading a long document, turn the
+  screen off with adb, wait (30 minutes by default), turn it on; read
+  `dumpsys media_session` for the title, line and state; send
+  `cmd media_session dispatch` play-pause, next and previous and check
+  reading; a second run with another app in front for 10 minutes.
+  - **Check:** on the Nord: reading went on the whole time; longest gap
+    between chunks ≤ 150 ms; the media session shows the right title, line
+    and state; the dispatched keys pause, resume, go forward and back.
+- [ ] **D2. (you) On the Nord and the Pixel by hand:** the notification and
+  the lock screen (lines, the four buttons, Stop); a headset's buttons
+  (wired or Bluetooth); a call from another phone; an alarm; music started
+  in another app; headphones unplugged; swiping the app away; swiping the
+  paused notification away; the volume buttons with the screen locked;
+  TalkBack on the lock screen.
+  - **Check:** as spec 4.1 to 4.6 and section 5.
+- [ ] **D3. (you) Push, asked first;** the `app` run green, then the iOS
+  build started by hand.
+  - **Check:** both green.
+
+## E. Close
+
+- [ ] **E1. README** for `app/` (background, the media bridge, the
+  interruption rules, the phone test); `CLAUDE.md` status.
+  - **Check:** read through.
+- [ ] **E2. Verification** against spec section 8 in `verification.md`,
+  saying plainly what could not be tried on an iPhone (spec Q5); story
+  table updated.
+  - **Check:** every criterion met.
