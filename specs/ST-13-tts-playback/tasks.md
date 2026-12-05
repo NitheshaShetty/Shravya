@@ -145,9 +145,14 @@ run. Document-only pushes start nothing.
 
 ## F. CI and phone
 
-- [ ] **F1. (you) Push, asked first;** goldens made by a hand-started run,
+- [x] **F1. (you) Push, asked first;** goldens made by a hand-started run,
   checked and committed.
   - **Check:** the `app` run is green.
+  - 2026-12-05: pushed through `f7a0b16`; the `app` run was green. Golden run
+    47525415274 made `reading_light` and `reading_dark` (the bar pinned at the
+    bottom, full width, with the skipped-page note) and updated the preview,
+    preview sheet and Start from images (the Play bar replaces the "later
+    version" line; the voice row ends in "· 1x"). Checked by eye.
 - [ ] **F2. Reading on the Nord:** an integration test reads a 10-page
   document with the real engine (gap log, time to first word) and starts a
   1,000-page one; a profile-mode scroll of the preview while reading.
