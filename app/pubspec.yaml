@@ -38,6 +38,7 @@ dependencies:
   android_intent_plus: ^6.1.0
   audio_service: 0.18.19
   audio_session: 0.2.4
+  just_audio: ^0.10.6
 
 dev_dependencies:
   flutter_test:
@@ -56,6 +57,7 @@ flutter:
 
   assets:
     - assets/icons/
+    - assets/audio/
     - assets/fonts/OFL-Manrope.txt
     - assets/fonts/OFL-Inter.txt
     - assets/fonts/OFL-NotoSansDevanagari.txt

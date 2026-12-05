@@ -7,6 +7,7 @@ import 'package:package_info_plus/package_info_plus.dart';
 import 'l10n/app_localizations.dart';
 import 'src/background/audio_focus.dart';
 import 'src/background/media_controls.dart';
+import 'src/background/silence.dart';
 import 'src/player/player_view.dart';
 import 'src/app.dart';
 import 'src/app_info.dart';
@@ -57,8 +58,10 @@ Future<void> main() async {
         speedStoreProvider.overrideWithValue(speedStore),
         playerViewStoreProvider.overrideWithValue(viewStore),
         mediaControlsProvider.overrideWithValue(media),
-        if (media.works)
+        if (media.works) ...[
           audioFocusProvider.overrideWithValue(SessionAudioFocus()),
+          silenceProvider.overrideWithValue(LoopedSilence()),
+        ],
         if (version != null) appVersionProvider.overrideWithValue(version),
       ],
       child: const ShravyaApp(),

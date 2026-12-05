@@ -3,6 +3,7 @@ import 'dart:async';
 
 import 'package:shravya/src/background/audio_focus.dart';
 import 'package:shravya/src/background/media_controls.dart';
+import 'package:shravya/src/background/silence.dart';
 
 class FakeMediaControls implements MediaControls {
   final shown = <MediaInfo>[];
@@ -49,4 +50,18 @@ class FakeAudioFocus implements AudioFocus {
 
   @override
   Stream<Interruption> get events => _events.stream;
+}
+
+class FakeSilence implements Silence {
+  bool on = false;
+  int starts = 0;
+
+  @override
+  Future<void> start() async {
+    on = true;
+    starts++;
+  }
+
+  @override
+  Future<void> stop() async => on = false;
 }

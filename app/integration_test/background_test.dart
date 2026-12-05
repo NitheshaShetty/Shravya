@@ -19,6 +19,7 @@ import 'package:shravya/l10n/app_localizations_en.dart';
 import 'package:shravya/src/app.dart';
 import 'package:shravya/src/background/audio_focus.dart';
 import 'package:shravya/src/background/media_controls.dart';
+import 'package:shravya/src/background/silence.dart';
 import 'package:shravya/src/import/import_controller.dart';
 import 'package:shravya/src/player/player_actions.dart';
 import 'package:shravya/src/player/player_view.dart';
@@ -78,6 +79,7 @@ void main() {
           previewDocumentProvider.overrideWith((ref) => doc),
           mediaControlsProvider.overrideWithValue(media),
           audioFocusProvider.overrideWithValue(SessionAudioFocus()),
+          silenceProvider.overrideWithValue(LoopedSilence()),
         ],
         child: const ShravyaApp(),
       ),

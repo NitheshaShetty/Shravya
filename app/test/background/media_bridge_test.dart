@@ -6,6 +6,7 @@ import 'package:shravya/l10n/app_localizations_en.dart';
 import 'package:shravya/src/background/audio_focus.dart';
 import 'package:shravya/src/background/media_bridge.dart';
 import 'package:shravya/src/background/media_controls.dart';
+import 'package:shravya/src/background/silence.dart';
 import 'package:shravya/src/import/import_controller.dart';
 import 'package:shravya/src/player/text_walker.dart' show compareAt;
 import 'package:shravya/src/preview/preview_controller.dart';
@@ -50,6 +51,7 @@ class Bench {
         speedPauseProvider.overrideWithValue(const Duration(milliseconds: 20)),
         mediaControlsProvider.overrideWithValue(controls),
         audioFocusProvider.overrideWithValue(focus),
+        silenceProvider.overrideWithValue(silence),
         mediaStringsProvider.overrideWithValue(AppLocalizationsEn()),
       ],
     );
@@ -60,6 +62,7 @@ class Bench {
   late final FakeEngine engine;
   late final FakeAudioFocus focus;
   final controls = FakeMediaControls();
+  final silence = FakeSilence();
   late final ProviderContainer c;
 
   ReadingController get ctl => c.read(readingProvider.notifier);
@@ -212,6 +215,43 @@ void main() {
       await settle();
       expect(b.state.status, ReadingStatus.idle);
       expect(b.controls.cleared, 1);
+    });
+  });
+
+  group('3.4a the silent sound', () {
+    test('runs while playing, stops on pause and goes on with play', () async {
+      expect(b.silence.on, isFalse);
+      await b.playPage3();
+      expect(b.silence.on, isTrue);
+      await b.ctl.pause();
+      await settle();
+      expect(b.silence.on, isFalse);
+      await b.ctl.play();
+      await settle();
+      expect(b.silence.on, isTrue);
+    });
+
+    test('stops on stop, the end and a failure', () async {
+      await b.playPage3();
+      await b.ctl.stop();
+      await settle();
+      expect(b.silence.on, isFalse);
+      await b.playPage3();
+      await b.ctl.finishNow();
+      await settle();
+      expect(b.silence.on, isFalse);
+      await b.ctl.play();
+      await settle();
+      await b.say(const SpeechStarted());
+      await b.say(const SpeechFailed());
+      expect(b.silence.on, isFalse);
+    });
+
+    test('stops when a call pauses reading', () async {
+      await b.playPage3();
+      b.focus.send(const InterruptionBegan(lasting: false));
+      await settle();
+      expect(b.silence.on, isFalse);
     });
   });
 

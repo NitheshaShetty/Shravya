@@ -29,6 +29,7 @@ rules are tested with fakes, without a phone.
 | Media notification, lock screen, headset buttons, staying alive | `audio_service` ^0.18.19 (MIT) | The usual Flutter package for this. Android: a `MediaSession`, the media notification and a `mediaPlayback` foreground service. iOS: Now Playing and the remote commands. It does not play sound itself, so it works with the phone's speech engine. |
 | Calls, other apps, headphones unplugged | `audio_session` ^0.2.4 (MIT) | Same author; asks Android for audio focus and sets the iOS audio session, then gives interruption and "becoming noisy" events on both. |
 | Speech | `flutter_tts` (as now) | No change, except the iOS audio session setting (3.6). |
+| A silent sound while reading (added 2026-12-05, 3.4a) | `just_audio` ^0.10.6 (MIT) | Plays a short silent file on repeat from Shravya's own process. Uses the same `audio_session`. |
 
 No other new packages.
 
@@ -130,6 +131,22 @@ finish. A user pause keeps it, so a quick resume needs no new request.
 - iOS: the "audio" background mode keeps the app running while the audio
   session is active and speech is playing.
 
+### 3.4a A silent sound while reading (added 2026-12-05, after D1)
+
+The first D1 runs on the Nord showed that Android sends headset and media
+keys to the app that last played sound itself (`Media button session is
+com.brave.browser`). The phone's speech engine plays from its own app, so
+Android never chose Shravya. The fix, also the one known for iOS Now
+Playing (3.6, spec Q5): while reading plays, Shravya plays a one-second
+silent file on repeat (`assets/audio/silence.wav`) with `just_audio`.
+- It runs while reading is starting or playing, and stops on pause, stop,
+  the end and a failure. Android keeps the last app that played as the
+  media button app, so a headset's Play still reaches Shravya when paused.
+- `just_audio` is told not to handle the audio session or interruptions
+  itself: the bridge and the rules in 3.3 do that.
+- Behind a small `Silence` interface (`start`, `stop`), with a fake for
+  tests.
+
 ### 3.5 Android setup
 
 - `MainActivity` extends `AudioServiceActivity` instead of `FlutterActivity`
@@ -151,8 +168,8 @@ finish. A user pause keeps it, so a quick resume needs no new request.
   `.spokenAudio` mode, so speech uses the same audio session that
   `audio_session` sets. Set once, at start.
 - **Not checkable here** (spec Q5): that Now Playing shows for the speech.
-  If an iPhone shows it missing later, the known fix is a silent sound
-  playing under the speech; it is noted in the verification, not built now.
+  The silent sound (3.4a) is the known fix, and it runs on iOS too; that it
+  works is noted in the verification as not tried on an iPhone.
 
 ### 3.7 Strings
 
@@ -200,7 +217,8 @@ changes: `MainActivity.kt`, `AndroidManifest.xml`, `Info.plist`.
 | Risk | What we do |
 |---|---|
 | OnePlus phones kill background apps hard, even with a foreground service | The 30-minute locked test on the Nord is the check. If it is killed, note the phone's "battery optimisation" setting in the app's help (later), and say so in the verification. |
-| iOS may not show Now Playing for synthesized speech (spec Q5) | Noted; the silent-sound fix is known but not built until an iPhone can check it. |
+| iOS may not show Now Playing for synthesized speech (spec Q5) | The silent sound (3.4a) is built; that it works on an iPhone is not checkable here. |
+| The silent sound uses battery | A tiny file, played only while reading; the speech engine already keeps the audio hardware on. |
 | The speech engine runs in its own process: its sound may use a different audio stream than "media" | Check by hand that the volume buttons change the reading volume with the screen locked. If not, set `flutter_tts`'s audio attributes. |
 | `AudioServiceActivity` changes how the app starts | The ST-08 to ST-14 phone tests run once on the Nord after the change (A task), before any other work. |
 | A screen reader shares the speech engine | TalkBack hand check on the lock screen (spec 5). |

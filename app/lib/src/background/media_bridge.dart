@@ -17,6 +17,7 @@ import '../voices/sample.dart';
 import 'audio_focus.dart';
 import 'interruptions.dart';
 import 'media_controls.dart';
+import 'silence.dart';
 
 /// The strings for the media lines, without a `BuildContext`.
 final mediaStringsProvider = Provider<AppLocalizations>(
@@ -40,6 +41,7 @@ class MediaBridge {
     // Without the phone side there is nothing to join (plan 3.5).
     if (!_controls.works) return;
     _focus = _ref.watch(audioFocusProvider);
+    _silence = _ref.watch(silenceProvider);
     _subs
       ..add(_controls.commands.listen(_command))
       ..add(_focus.events.listen(_interruption));
@@ -50,6 +52,7 @@ class MediaBridge {
   final Ref _ref;
   late final MediaControls _controls;
   late final AudioFocus _focus;
+  late final Silence _silence;
   final _subs = <StreamSubscription<Object?>>[];
   final rules = InterruptionRules();
 
@@ -66,6 +69,7 @@ class MediaBridge {
       unawaited(s.cancel());
     }
     if (_shown != null) _controls.clear();
+    unawaited(_silence.stop());
   }
 
   ReadingController get _reading => _ref.read(readingProvider.notifier);
@@ -73,6 +77,8 @@ class MediaBridge {
   void _readingChanged(ReadingState? before, ReadingState now) {
     final was = before?.status;
     if (was != now.status) {
+      // The silent sound runs while reading plays (plan 3.4a).
+      unawaited(now.active ? _silence.start() : _silence.stop());
       final ours = _ours;
       _ours = false;
       if (!ours) rules.userActed();
