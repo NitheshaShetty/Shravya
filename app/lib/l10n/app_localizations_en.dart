@@ -998,4 +998,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get playerOpen => 'Open player';
+
+  @override
+  String get mediaChannel => 'Reading';
+
+  @override
+  String mediaLine(String section, int page, int count) {
+    return '$section · Page $page of $count';
+  }
+
+  @override
+  String mediaLinePage(int page, int count) {
+    return 'Page $page of $count';
+  }
 }

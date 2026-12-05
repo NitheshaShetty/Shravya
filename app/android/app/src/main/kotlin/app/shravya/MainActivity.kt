@@ -1,5 +1,7 @@
 package app.shravya
 
-import io.flutter.embedding.android.FlutterActivity
+import com.ryanheise.audioservice.AudioServiceActivity
 
-class MainActivity : FlutterActivity()
+// AudioServiceActivity shares the Flutter engine with the media service,
+// so reading goes on in the background (ST-15).
+class MainActivity : AudioServiceActivity()

@@ -1,8 +1,11 @@
+import 'package:audio_service/audio_service.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
+import 'l10n/app_localizations.dart';
+import 'src/background/media_controls.dart';
 import 'src/player/player_view.dart';
 import 'src/app.dart';
 import 'src/app_info.dart';
@@ -26,6 +29,7 @@ Future<void> main() async {
   final speedStore = await PrefsSpeedStore.open();
   final viewStore = await PrefsPlayerViewStore.open();
   final version = await _version();
+  final media = await _mediaControls();
 
   // Imports left over from a closed app are dropped (ST-09 spec 4.7).
   final imports = await ImportStore.open();
@@ -51,11 +55,31 @@ Future<void> main() async {
         defaultVoiceStoreProvider.overrideWithValue(voiceStore),
         speedStoreProvider.overrideWithValue(speedStore),
         playerViewStoreProvider.overrideWithValue(viewStore),
+        mediaControlsProvider.overrideWithValue(media),
         if (version != null) appVersionProvider.overrideWithValue(version),
       ],
       child: const ShravyaApp(),
     ),
   );
+}
+
+/// The lock screen and notification controls (ST-15 plan 3.5). If the
+/// media service can't start, the app runs without them.
+Future<MediaControls> _mediaControls() async {
+  try {
+    final l = lookupAppLocalizations(
+      basicLocaleListResolution(
+        WidgetsBinding.instance.platformDispatcher.locales,
+        AppLocalizations.supportedLocales,
+      ),
+    );
+    return await AudioService.init<ShravyaAudioHandler>(
+      builder: () => ShravyaAudioHandler(MediaLabels.of(l)),
+      config: mediaConfig(l),
+    );
+  } catch (_) {
+    return const NoMediaControls();
+  }
 }
 
 Future<AppVersion?> _version() async {

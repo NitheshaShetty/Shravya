@@ -994,5 +994,35 @@
       }
     }
   },
-  "playerOpen": "Open player"
+  "playerOpen": "Open player",
+  "mediaChannel": "Reading",
+  "@mediaChannel": {
+    "description": "The name of the media notification channel in the phone's settings (ST-15)."
+  },
+  "mediaLine": "{section} · Page {page} of {count}",
+  "@mediaLine": {
+    "description": "The second line on the lock screen and in the notification (ST-15).",
+    "placeholders": {
+      "section": {
+        "type": "String"
+      },
+      "page": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mediaLinePage": "Page {page} of {count}",
+  "@mediaLinePage": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

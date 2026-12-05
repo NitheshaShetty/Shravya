@@ -1575,6 +1575,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open player'**
   String get playerOpen;
+
+  /// The name of the media notification channel in the phone's settings (ST-15).
+  ///
+  /// In en, this message translates to:
+  /// **'Reading'**
+  String get mediaChannel;
+
+  /// The second line on the lock screen and in the notification (ST-15).
+  ///
+  /// In en, this message translates to:
+  /// **'{section} · Page {page} of {count}'**
+  String mediaLine(String section, int page, int count);
+
+  /// No description provided for @mediaLinePage.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {page} of {count}'**
+  String mediaLinePage(int page, int count);
 }
 
 class _AppLocalizationsDelegate
