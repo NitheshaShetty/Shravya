@@ -7,8 +7,8 @@
 | **Design** | [design/README.md](../../design/README.md): `Player` (Text / Wave switch; dark in both themes) |
 | **Depends on** | [ST-11](../ST-11-start-scope/spec.md) (the kept scope, the section list), [ST-12](../ST-12-voice-selection/spec.md) (the document voice), [ST-13](../ST-13-tts-playback/spec.md) (reading, the position, `startFrom`, speed, the listening bar) |
 | **Used by** | ST-15 (lock screen and headphone buttons call the same skip and section actions), ST-16 (Go to, "Return to where you were"), ST-19 (Sleep) |
-| **Status** | Spec drafted, 2026-12-05 |
-| **Next** | plan.md, after approval |
+| **Status** | Spec approved, 2026-12-05 |
+| **Next** | plan.md (drafted) |
 
 ## 1. Why
 
