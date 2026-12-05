@@ -1,0 +1,124 @@
+# ST-14 · Audio player screen: Tasks
+
+| | |
+|---|---|
+| **Spec** | [spec.md](spec.md) (approved 2026-12-05) |
+| **Plan** | [plan.md](plan.md) (approved 2026-12-05) |
+| **Status** | Tasks drafted, 2026-12-05 |
+
+Work top to bottom. Each task ends with a **Check** that must pass before
+ticking it. Commit after each group with the message prefix `ST-14:`.
+
+**Pushing:** ST-14 pushes are asked first. App pushes start the Linux `app`
+run. Document-only pushes start nothing.
+
+**(you)** marks steps that need you: a phone or a judgement call.
+
+---
+
+## A. Jumps (plan 3.2, 3.3)
+
+- [ ] **A1. The text walker:** `TextWalker` over `PreviewChunkSource`:
+  spoken blocks forwards and backwards from a block, one page at a time,
+  passing pages with no spoken text; `ScopeEdges` from a kept scope (spec
+  3: "Section only" and page ranges use the scope; other scopes the
+  document's first and last spoken block).
+  - **Check:** unit tests: both directions across pages, a page with no
+    text and a page of only headers and footers, the first and last page;
+    edges for each ST-11 scope kind.
+- [ ] **A2. 15 seconds:** `skipTarget` (back and forward, 225 characters ×
+  speed), with ST-13's sentence starts and cut points; at least one
+  sentence; past the start edge → the start edge; past the end edge → "the
+  end".
+  - **Check:** unit tests at 0.5x, 1x and 2x; across blocks and pages; a
+    page with no text; a long cut sentence; each edge; a scope of one
+    sentence.
+- [ ] **A3. Sections:** `sectionTarget` (next; previous with the 3-second
+  rule, 45 characters × speed); the target is the section's first spoken
+  block; turned off at the ends and the edges.
+  - **Check:** unit tests: next and previous, less and more than 3 s read,
+    first and last section, no sections, a section starting mid-page, each
+    edge.
+
+## B. Reading changes and the kept switch (plan 3.4, 3.5, 3.9)
+
+- [ ] **B1. Move while paused, finish now:** `ReadingController.moveTo`
+  (keeps or makes `paused`; Resume starts there) and `finishNow` (the end,
+  as reaching it does).
+  - **Check:** controller tests with the fake engine: moveTo from paused,
+    idle and finished; Resume after moveTo starts at the target; finishNow
+    shows the finished state; ST-13 tests still pass.
+- [ ] **B2. Player actions:** `PlayerActions`: Back and Forward 15, Previous
+  and Next section; taps within 250 ms add up to one jump; playing →
+  `startFrom`, paused → `moveTo`; the buttons' on and off state.
+  - **Check:** tests: one tap, three quick taps (45 s, one restart), taps
+    while paused, Forward past the end finishes, the on and off states.
+- [ ] **B3. The kept switch:** `PlayerView`, `PlayerViewStore`
+  (`player_view`), memory store, opened in `main.dart`; first value Wave.
+  - **Check:** unit tests: first value, kept after a restart, a bad value
+    reads as Wave.
+
+## C. The screen (plan 3.1, 3.6 to 3.8, 3.10, 3.11)
+
+- [ ] **C1. Tokens, theme, strings, route:** the player tokens and
+  `playerTheme()`; the strings; `Routes.player` on the root navigator; Play
+  in the listening bar opens the player; the bar's "where" line opens it;
+  Minimise and Back close it with reading going on; the player closes if
+  the document goes away.
+  - **Check:** widget tests for each way in and out; reading is not
+    stopped by opening or closing; `no_literals_test` passes.
+- [ ] **C2. The screen:** header (Minimise, the switch, More options with
+  the voice line and Stop), "Section 3 of 5", the heading, the page line,
+  the progress bar with "Page 42" and the end page, the five controls, the
+  speed button, the note; a scrolling layout.
+  - **Check:** widget tests: each reading state; the lines move with the
+    position; each button calls its action and is off when it should be;
+    a document with no sections; Stop closes the player.
+- [ ] **C3. Text view:** the blocks around the position, the sentence being
+  read highlighted, kept in view (also inside a block taller than the
+  panel), following paused by a user scroll until the next sentence.
+  - **Check:** widget tests: the highlight covers exactly the sentence; it
+    follows; it stays on pause; a tall block.
+- [ ] **C4. Wave view:** 21 bars in one `CustomPaint`, moving while
+  playing, at rest otherwise, never moving with reduced motion, hidden from
+  screen readers; the sentence under them.
+  - **Check:** widget tests: moving while playing, still when paused,
+    finished or failed; with `disableAnimations` no running animation; the
+    bars are not in the semantics tree.
+
+## D. Accessibility and goldens
+
+- [ ] **D1. Accessibility and large text:** the ST-08 set on the player in
+  each state, Text and Wave, the More menu, the speed menu; the app light
+  and dark; 200% text on 360 x 640.
+  - **Check:** tests pass; no overflow; turned-off buttons say so.
+- [ ] **D2. Goldens:** player Text and Wave, with the app light and dark
+  (all four dark); preview goldens updated if the bar changed.
+  - **Check:** made by CI in E1, checked by eye.
+
+## E. CI and phone
+
+- [ ] **E1. (you) Push, asked first;** goldens made by a hand-started run,
+  checked and committed.
+  - **Check:** the `app` run is green.
+- [ ] **E2. The player on the Nord:** an integration test opens the player
+  while reading, times frames in profile mode with the wave moving and with
+  the text following, and logs where Back 15 and Forward 15 land (in
+  characters and in measured speech time).
+  - **Check:** frames under 16 ms (95th percentile); Back and Forward 15 at
+    1x move 10 to 20 seconds of speech.
+- [ ] **E3. (you) On the Nord by hand:** each control, a section only and a
+  page range, both views and the switch kept after closing the app, reduced
+  motion on, the app light and dark, largest text, TalkBack.
+  - **Check:** as the spec says.
+- [ ] **E4. (you) iOS build:** `app.yml` started by hand with `ios: true`,
+  asked first.
+  - **Check:** green.
+
+## F. Close
+
+- [ ] **F1. README** for `app/` (the player); `CLAUDE.md` status.
+  - **Check:** read through.
+- [ ] **F2. Verification** against spec section 8 in `verification.md`;
+  story table updated.
+  - **Check:** every criterion met.
