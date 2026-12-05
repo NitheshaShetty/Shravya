@@ -4,7 +4,7 @@
 |---|---|
 | **Spec** | [spec.md](spec.md) (approved 2026-12-05) |
 | **Plan** | [plan.md](plan.md) (approved 2026-12-05) |
-| **Status** | Tasks approved, 2026-12-05. In progress. |
+| **Status** | Tasks approved, 2026-12-05. Done, 2026-12-05. |
 
 Work top to bottom. Each task ends with a **Check** that must pass before
 ticking it. Commit after each group with the message prefix `ST-14:`.
@@ -174,14 +174,22 @@ run. Document-only pushes start nothing.
   motion on, the app light and dark, largest text, TalkBack.
   - **Check:** as the spec says.
   - 2026-12-05: passed on the Nord, TalkBack too (checked by the user).
-- [ ] **E4. (you) iOS build:** `app.yml` started by hand with `ios: true`,
+- [x] **E4. (you) iOS build:** `app.yml` started by hand with `ios: true`,
   asked first.
   - **Check:** green.
+  - 2026-12-05: check run 47536729797 green (commit `ac27a1a`, with the new
+    Text images); iOS run 47537385655 green (Linux and the iOS simulator
+    build).
 
 ## F. Close
 
-- [ ] **F1. README** for `app/` (the player); `CLAUDE.md` status.
+- [x] **F1. README** for `app/` (the player); `CLAUDE.md` status.
   - **Check:** read through.
-- [ ] **F2. Verification** against spec section 8 in `verification.md`;
+  - 2026-12-05: "Player (ST-14)" in `app/README.md`, and `lib/src/player/`
+    in its table; `CLAUDE.md` has ST-14 Done, the player folder and
+    `tool/nord_player_test.sh`.
+- [x] **F2. Verification** against spec section 8 in `verification.md`;
   story table updated.
   - **Check:** every criterion met.
+  - 2026-12-05: all 6 met ([verification.md](verification.md)); the story
+    table shows ST-14 Done.

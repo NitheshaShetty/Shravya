@@ -186,6 +186,41 @@ document, and scrolls while reading. On the Nord: gaps up to 13 ms, Play to
 speech about 250 ms (2 s the first time, while the voice loads).
 `tool/nord_reading_probe.sh` is the early probe (20 queued chunks).
 
+## Player (ST-14)
+
+Play (and the bar's "where" line) opens the player, a full screen that
+slides up over the tabs (`Routes.player`, on the root navigator). Minimise
+or Back closes it; reading goes on.
+
+- **Screen** (`player_screen.dart`): always dark (`playerTheme()`, colours
+  in `PlayerColors`), whatever the app theme. Header: Minimise, the
+  Text / Wave switch, and the More menu ("Read by …", "Stop reading").
+  Then "Section X of Y", the section name, "Document · Page X of N", the
+  page bar, the controls and the speed menu. With large text or a short
+  screen, the screen scrolls.
+- **Jumps** (`jumps.dart`, `text_walker.dart`, `player_actions.dart`):
+  "15 seconds" is an amount of text: 15 characters a second times the
+  speed (225 at 1x). Back and Forward land on a sentence start or a cut
+  point from the ST-13 chunker, and always move at least one sentence.
+  Previous section starts the section again after 3 seconds of it,
+  otherwise goes to the section before. "Section only" and page ranges
+  keep jumps inside them. Quick taps of one button add up to one jump.
+  Paused, a jump only moves the place; playing, reading starts there.
+- **Text view** (`text_panel.dart`): the blocks near the place, with the
+  sentence being read highlighted. It follows the reading until the user
+  scrolls.
+- **Wave view** (`wave_panel.dart`): 21 bars and the sentence being read.
+  The bars move only while reading, and never with reduced motion. Screen
+  readers skip them.
+- **The choice** (`player_view.dart`): Wave first; the choice is kept with
+  `shared_preferences` (key `player_view`).
+
+On a phone: `tool/nord_player_test.sh <device>` times frames with the wave
+moving and with the text following, and measures where Back 15 and
+Forward 15 land in seconds of speech. On the Nord: frames 13.4 ms build and
+7.7 ms raster at most (95th percentile); the voice reads 15.7 characters a
+second, so a 15-second jump moves about 17 seconds of speech.
+
 ## Where things are
 
 | Path | What |
@@ -198,6 +233,7 @@ speech about 250 ms (2 s the first time, while the voice loads).
 | `lib/src/start_from/` | The "Start from" card (ST-11): state, view, full section list, `scope.json`. |
 | `lib/src/voices/` | Voices (ST-12): engine, names, choice, saved voices, sample, Voices tab, document voice. |
 | `lib/src/reading/` | Reading (ST-13): chunks, feed, controller, speed, listening bar. |
+| `lib/src/player/` | The player (ST-14): screen, jumps, Text and Wave views, the view choice. |
 | `lib/l10n/app_en.arb` | All text the user sees. Run `flutter gen-l10n` after changing it. |
 | `assets/fonts/` | Manrope, Inter, Noto Sans Devanagari (variable fonts, OFL). |
 | `assets/icons/` | Bottom bar and Home card icons, from the mockups. |
