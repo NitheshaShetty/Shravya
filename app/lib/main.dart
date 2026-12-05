@@ -10,6 +10,7 @@ import 'src/import/import_store.dart';
 import 'src/theme/app_theme.dart';
 import 'src/theme/fonts.dart';
 import 'src/theme/theme_choice.dart';
+import 'src/voices/saved_voice.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -19,6 +20,7 @@ Future<void> main() async {
 
   // Read the saved theme before the first frame, so it never flashes.
   final store = await PrefsThemeChoiceStore.open();
+  final voiceStore = await PrefsDefaultVoiceStore.open();
   final version = await _version();
 
   // Imports left over from a closed app are dropped (ST-09 spec 4.7).
@@ -42,6 +44,7 @@ Future<void> main() async {
       overrides: [
         themeChoiceStoreProvider.overrideWithValue(store),
         importStoreProvider.overrideWithValue(imports),
+        defaultVoiceStoreProvider.overrideWithValue(voiceStore),
         if (version != null) appVersionProvider.overrideWithValue(version),
       ],
       child: const ShravyaApp(),

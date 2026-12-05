@@ -1,0 +1,193 @@
+// The phone's speech engine, as the app sees it (ST-12 plan 3.1): the
+// installed voices, the phone's default voice, and a short sample. The real
+// engine wraps `flutter_tts`; tests use a fake.
+import 'dart:async';
+
+import 'package:flutter_tts/flutter_tts.dart';
+
+/// One voice as the engine gives it, before naming (plan 3.2).
+class RawVoice {
+  const RawVoice({
+    required this.id,
+    required this.engineName,
+    required this.locale,
+    this.quality,
+    this.needsInternet = false,
+  });
+
+  /// What identifies the voice: Android's voice name, iOS's identifier.
+  final String id;
+
+  /// The engine's own name ("Aditi", or a code such as `en-in-x-ena-local`).
+  final String engineName;
+
+  /// A BCP 47 tag, such as `en-IN`.
+  final String locale;
+
+  /// The engine's quality word, lower case ("very high", "enhanced"), or
+  /// null when the engine doesn't say.
+  final String? quality;
+
+  final bool needsInternet;
+
+  /// What `flutter_tts` needs to select the voice. Android matches `name`
+  /// and `locale`; iOS uses `identifier` first.
+  Map<String, String> get selector => {
+    'name': engineName,
+    'locale': locale,
+    'identifier': id,
+  };
+
+  @override
+  String toString() => 'RawVoice($id, $locale)';
+}
+
+/// What happened to a sample.
+sealed class SampleEvent {
+  const SampleEvent();
+}
+
+final class SampleStarted extends SampleEvent {
+  const SampleStarted();
+}
+
+/// It ended, or was stopped.
+final class SampleDone extends SampleEvent {
+  const SampleDone();
+}
+
+final class SampleFailed extends SampleEvent {
+  const SampleFailed({this.network = false});
+
+  /// The engine said the voice needs the internet and couldn't reach it.
+  final bool network;
+}
+
+abstract class VoiceEngine {
+  /// The installed voices (plan 3.1: not-downloaded voices and the network
+  /// twin of a local voice are left out).
+  Future<List<RawVoice>> voices();
+
+  /// The phone's own default voice, or null when the engine doesn't say.
+  Future<RawVoice?> phoneDefault();
+
+  /// Stops any sample, then speaks [text] with [voice].
+  Future<void> speak(RawVoice voice, String text);
+
+  Future<void> stop();
+
+  Stream<SampleEvent> get events;
+}
+
+/// Turns one `flutter_tts` voice map into a [RawVoice], or null when it
+/// lacks a name or a locale.
+RawVoice? rawVoiceFrom(Map<Object?, Object?> map) {
+  final name = map['name']?.toString() ?? '';
+  final locale = (map['locale']?.toString() ?? '').replaceAll('_', '-');
+  if (name.isEmpty || locale.isEmpty) return null;
+  final identifier = map['identifier']?.toString() ?? '';
+  final quality = map['quality']?.toString().toLowerCase();
+  return RawVoice(
+    id: identifier.isNotEmpty ? identifier : name,
+    engineName: name,
+    locale: locale,
+    quality: quality == null || quality.isEmpty || quality == 'unknown'
+        ? null
+        : quality,
+    needsInternet: map['network_required']?.toString() == '1',
+  );
+}
+
+Set<String> _features(Map<Object?, Object?> map) =>
+    (map['features']?.toString() ?? '')
+        .split('\t')
+        .where((f) => f.isNotEmpty)
+        .toSet();
+
+/// The installed voices from `flutter_tts`'s voice list (Android and iOS
+/// shapes), as plan 3.1 says:
+/// - Android voices marked `notInstalled` are left out;
+/// - a `-network` voice is left out when its `-local` twin is there;
+/// - Android's per-language stand-ins (`legacySetLanguageVoice`) are left
+///   out when a real voice speaks that language.
+List<RawVoice> rawVoicesFrom(List<Object?> list) {
+  final kept = <(RawVoice, Set<String>)>[];
+  final seen = <String>{};
+  for (final item in list) {
+    if (item is! Map) continue;
+    final features = _features(item);
+    if (features.contains('notInstalled')) continue;
+    final voice = rawVoiceFrom(item);
+    if (voice == null || !seen.add('${voice.id}|${voice.locale}')) continue;
+    kept.add((voice, features));
+  }
+  final names = {for (final (v, _) in kept) v.engineName};
+  final realLocales = {
+    for (final (v, f) in kept)
+      if (!f.contains('legacySetLanguageVoice')) v.locale.toLowerCase(),
+  };
+  return [
+    for (final (v, f) in kept)
+      if (!(v.engineName.endsWith('-network') &&
+              names.contains(
+                '${v.engineName.substring(0, v.engineName.length - 8)}-local',
+              )) &&
+          !(f.contains('legacySetLanguageVoice') &&
+              realLocales.contains(v.locale.toLowerCase())))
+        v,
+  ];
+}
+
+/// Android reports errors as "Error from TextToSpeech (speak) - <code>";
+/// -6 and -7 are network errors.
+bool isNetworkError(Object? message) {
+  final m = RegExp(r'-\s*(-?\d+)\s*$').firstMatch('${message ?? ''}');
+  final code = m == null ? null : int.tryParse(m.group(1)!);
+  return code == -6 || code == -7;
+}
+
+/// The real engine.
+class FlutterTtsEngine implements VoiceEngine {
+  FlutterTtsEngine([FlutterTts? tts]) : _tts = tts ?? FlutterTts() {
+    _tts.setStartHandler(() => _events.add(const SampleStarted()));
+    _tts.setCompletionHandler(() => _events.add(const SampleDone()));
+    _tts.setCancelHandler(() => _events.add(const SampleDone()));
+    _tts.setErrorHandler(
+      (message) => _events.add(SampleFailed(network: isNetworkError(message))),
+    );
+  }
+
+  final FlutterTts _tts;
+  final _events = StreamController<SampleEvent>.broadcast();
+
+  @override
+  Stream<SampleEvent> get events => _events.stream;
+
+  @override
+  Future<List<RawVoice>> voices() async {
+    final list = await _tts.getVoices;
+    return list is List ? rawVoicesFrom(list) : const [];
+  }
+
+  @override
+  Future<RawVoice?> phoneDefault() async {
+    try {
+      final map = await _tts.getDefaultVoice;
+      return map is Map && map.isNotEmpty ? rawVoiceFrom(map) : null;
+    } on Object {
+      return null; // iOS has no such call.
+    }
+  }
+
+  @override
+  Future<void> speak(RawVoice voice, String text) async {
+    await _tts.stop();
+    await _tts.setVoice(voice.selector);
+    await _tts.speak(text);
+  }
+
+  @override
+  Future<void> stop() async {
+    await _tts.stop();
+  }
+}

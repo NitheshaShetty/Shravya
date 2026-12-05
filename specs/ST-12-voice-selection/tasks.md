@@ -4,7 +4,7 @@
 |---|---|
 | **Spec** | [spec.md](spec.md) (approved 2026-12-05) |
 | **Plan** | [plan.md](plan.md) (approved 2026-12-05) |
-| **Status** | Draft, 2026-12-05 |
+| **Status** | Tasks approved, 2026-12-05. In progress. |
 
 Work top to bottom. Each task ends with a **Check** that must pass before
 ticking it. Commit after each group with the message prefix `ST-12:`.
@@ -18,7 +18,7 @@ run. Document-only pushes start nothing.
 
 ## A. Engine and logic (plan 3.1 to 3.4)
 
-- [ ] **A1. Packages and the engine:** add `flutter_tts` and
+- [x] **A1. Packages and the engine:** add `flutter_tts` and
   `android_intent_plus`; the Android `<queries>` entry for the TTS service;
   the `VoiceEngine` interface, `RawVoice`, the real engine over
   `flutter_tts`, and a fake engine for tests (records what it was asked to
@@ -27,20 +27,36 @@ run. Document-only pushes start nothing.
     tests pass. Unit tests of the real engine's mapping from `flutter_tts`
     maps (Android and iOS shapes): not-installed voices dropped, the
     local-network twins kept once, ids and locales right.
-- [ ] **A2. Names and languages:** `VoiceInfo`; readable names and
+  - *2026-12-05:* done (`voice_engine.dart`). Android's per-language
+    stand-in voices (`legacySetLanguageVoice`) are also left out when a real
+    voice speaks the language. `flutter_tts` 4.2.5 still applies the Kotlin
+    Gradle plugin: Flutter warns that a future version will refuse it. Watch
+    for a new `flutter_tts` release. iOS has no "default voice" call: the
+    engine returns none there.
+- [x] **A2. Names and languages:** `VoiceInfo`; readable names and
   "[Language] voice N"; the language and region table; quality labels.
   - **Check:** unit tests: readable and code names, numbering stays the
     same when the list order changes, two voices with one name, a tag not in
     the table, each quality value.
-- [ ] **A3. `chooseVoice`:** the automatic choice (spec 4.5).
+  - *2026-12-05:* done (`voice_info.dart`). The language table is in
+    `lib/l10n/language_names_en.dart` (English names, as the rest of the
+    UI). Names with letters, spaces, dots, apostrophes and brackets count
+    as readable ("Samantha (Enhanced)").
+- [x] **A3. `chooseVoice`:** the automatic choice (spec 4.5).
   - **Check:** unit tests for each rule and tie-break: default voice that
     fits, region match, offline first, quality, the phone's default; `hi`;
     `unknown`; no voice for the language; nothing installed.
-- [ ] **A4. Saved choices:** the default voice in `shared_preferences`;
+  - *2026-12-05:* done (`choose_voice.dart`). The choice also says why
+    (default, language, fallback, no voice for the language, none), for the
+    preview's line.
+- [x] **A4. Saved choices:** the default voice in `shared_preferences`;
   `voice.json` in the import folder; matching a saved voice; a missing voice.
   - **Check:** tests: written and read back; survives a restart (fake
     preferences); a document voice doesn't change the default; a broken file
     reads as no choice; a missing voice keeps its saved entry.
+  - *2026-12-05:* done (`saved_voice.dart`). The saved name is the one
+    the user saw, so the missing-voice message can name it. The default
+    store is opened in `main.dart`, as the theme's is.
 
 ## B. State (plan 3.5)
 
