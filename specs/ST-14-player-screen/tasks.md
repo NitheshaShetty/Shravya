@@ -148,12 +148,21 @@ run. Document-only pushes start nothing.
 - [ ] **E1. (you) Push, asked first;** goldens made by a hand-started run,
   checked and committed.
   - **Check:** the `app` run is green.
-- [ ] **E2. The player on the Nord:** an integration test opens the player
+- [x] **E2. The player on the Nord:** an integration test opens the player
   while reading, times frames in profile mode with the wave moving and with
   the text following, and logs where Back 15 and Forward 15 land (in
   characters and in measured speech time).
   - **Check:** frames under 16 ms (95th percentile); Back and Forward 15 at
     1x move 10 to 20 seconds of speech.
+  - 2026-12-05: passed on the Nord (`tool/nord_player_test.sh`). The
+    voice reads 15.7 characters a second at 1x (the plan's guess: 15), so
+    Forward 15 skipped 16.9 s of speech and Back 15 went back 17.7 s.
+    Frames (95th percentile), wave moving: 4.0 ms build, 7.3 ms raster;
+    text following: 13.4 ms build, 7.7 ms raster. Learned: the first run
+    had 17.0 ms raster in the Text view; the panel's rounded clip was
+    dropped (the text now scrolls inside the panel's padding) and the panel
+    and the wave got their own repaint boundaries. The test now waits a
+    second after the switch, so it times following, not switching.
 - [ ] **E3. (you) On the Nord by hand:** each control, a section only and a
   page range, both views and the switch kept after closing the app, reduced
   motion on, the app light and dark, largest text, TalkBack.

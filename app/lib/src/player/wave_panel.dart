@@ -67,8 +67,10 @@ class _WavePanelState extends ConsumerState<WavePanel>
                   maxWidth: PlayerSize.waveFrame,
                   maxHeight: PlayerSize.waveFrame,
                 ),
-                child: CustomPaint(
-                  painter: WavePainter(_wave, moving: playing && !still),
+                child: RepaintBoundary(
+                  child: CustomPaint(
+                    painter: WavePainter(_wave, moving: playing && !still),
+                  ),
                 ),
               ),
             ),

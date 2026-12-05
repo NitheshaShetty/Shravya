@@ -158,28 +158,31 @@ class _TextPanelState extends ConsumerState<TextPanel> {
       _following = true;
       if (range != null) _reveal(range);
     }
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: ShravyaSpace.screen),
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: PlayerColors.panel,
-          borderRadius: BorderRadius.circular(ShravyaSpace.xl),
-        ),
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(ShravyaSpace.xl),
-          child: NotificationListener<UserScrollNotification>(
-            onNotification: (n) {
-              if (n.direction != ScrollDirection.idle) _following = false;
-              return false;
-            },
-            child: SingleChildScrollView(
-              controller: _scroll,
-              padding: const EdgeInsets.all(ShravyaSpace.xl),
-              child: DefaultTextStyle(
-                style: text.bodyLarge!,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: children,
+    // No rounded clip (it cost raster time on the Nord, E2): the text
+    // scrolls inside the panel's padding, so it never reaches the corners.
+    return RepaintBoundary(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: ShravyaSpace.screen),
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            color: PlayerColors.panel,
+            borderRadius: BorderRadius.circular(ShravyaSpace.xl),
+          ),
+          child: Padding(
+            padding: const EdgeInsets.all(ShravyaSpace.xl),
+            child: NotificationListener<UserScrollNotification>(
+              onNotification: (n) {
+                if (n.direction != ScrollDirection.idle) _following = false;
+                return false;
+              },
+              child: SingleChildScrollView(
+                controller: _scroll,
+                child: DefaultTextStyle(
+                  style: text.bodyLarge!,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: children,
+                  ),
                 ),
               ),
             ),
