@@ -111,10 +111,7 @@ void main() {
     await tester.pumpAndSettle();
     await files(tester);
     expect(find.text('Voice for this document'), findsNothing);
-    expect(
-      find.text('English (India) voice 1 · English (India)'),
-      findsOneWidget,
-    );
+    expect(find.text('English (India) voice 1'), findsOneWidget);
     expect(store.saved, isNull);
     final kept = await tester.runAsync(() => folder().readVoice());
     expect(kept!.id, 'en-in-x-ena-local');

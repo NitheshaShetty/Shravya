@@ -132,6 +132,14 @@ run. Document-only pushes start nothing.
 - [ ] **E2. Goldens:** the Voices tab in both themes; the preview golden
   updated for the voice row.
   - **Check:** made by CI in F1, checked by eye.
+  - *2026-12-05:* test cases written (`golden_test.dart`: `voices_light`,
+    `voices_dark`); the preview and Start-from goldens change too (the
+    voice row). Images come from CI in F1. A Windows trial looked right; it
+    showed the preview line repeating the language for a numbered voice
+    ("English (India) voice 1 · English (India)"): such voices now show
+    their name only. Also fixed: with no import folder to read, the row
+    said "No voices were found"; an unreadable folder now means no voice of
+    its own.
 
 ## F. CI and phone
 

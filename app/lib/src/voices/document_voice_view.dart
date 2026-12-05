@@ -89,7 +89,10 @@ class DocumentVoiceRow extends ConsumerWidget {
               children: [
                 Expanded(
                   child: Text(
-                    l10n.previewVoiceLine(label, voice.language),
+                    // A numbered voice's name already says its language.
+                    voice.readableName == null
+                        ? label
+                        : l10n.previewVoiceLine(label, voice.language),
                     style: text.bodyLarge!.copyWith(
                       fontWeight: FontWeight.w600,
                     ),

@@ -88,7 +88,11 @@ class OwnVoice extends AsyncNotifier<SavedVoice?> {
   Future<SavedVoice?> build() async {
     final id = ref.watch(readyImportIdProvider);
     if (id == null) return null;
-    return ref.read(importStoreProvider).folder(id).readVoice();
+    try {
+      return await ref.read(importStoreProvider).folder(id).readVoice();
+    } on Object {
+      return null; // No folder to read: no choice of its own.
+    }
   }
 
   /// Sets this document's voice; the default stays as it is.

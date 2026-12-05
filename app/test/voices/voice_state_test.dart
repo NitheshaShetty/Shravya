@@ -159,6 +159,22 @@ void main() {
       expect(again!.name, 'Sam');
     });
 
+    test('no import folder to read: no voice of its own', () async {
+      final c = ProviderContainer(
+        overrides: [
+          voiceEngineProvider.overrideWithValue(FakeEngine([enIn])),
+          phoneLocaleProvider.overrideWithValue('en-IN'),
+          importControllerProvider.overrideWith(
+            () => FixedController(sampleReady(), []),
+          ),
+          previewDocumentProvider.overrideWith((ref) => sampleDoc()),
+        ],
+      );
+      addTearDown(c.dispose);
+      final d = (await c.read(documentVoiceProvider.future))!;
+      expect((d.voice!.id, d.own), (enIn.id, false));
+    });
+
     test('a missing own voice: reported, the automatic choice used', () {
       final d = documentVoice(
         list: VoiceList(nameVoices([enIn, hiIn])),

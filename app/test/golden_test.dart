@@ -1,6 +1,6 @@
 // Screenshots of Home and Settings in Light and Dark (ST-08 task G4, spec
-// Q7), of the import screen (ST-09 task G2), the preview (ST-10 E2) and
-// the "Start from" card (ST-11 E2).
+// Q7), of the import screen (ST-09 task G2), the preview (ST-10 E2), the
+// "Start from" card (ST-11 E2) and the Voices tab (ST-12 E2).
 // Linux only: font drawing differs a little between systems. CI makes and
 // checks them; locally they are skipped.
 @Tags(['golden'])
@@ -21,11 +21,23 @@ import 'package:shravya/src/preview/preview_screen.dart';
 import 'package:shravya/src/preview/start_point.dart';
 import 'package:shravya/src/start_from/start_from_card.dart';
 import 'package:shravya/src/theme/theme_choice.dart';
+import 'package:shravya/src/voices/saved_voice.dart';
 import 'package:shravya_extract/shravya_extract.dart';
 
 import 'helpers.dart';
 import 'import/fakes.dart';
 import 'preview/sample.dart';
+import 'voices/fake_engine.dart';
+
+/// The Voices tab's voices: names, codes, tags, two languages.
+final _voices = [
+  voice('Aditi', 'en-IN', name: 'Aditi', quality: 'very high'),
+  voice('en-in-x-ena-local', 'en-IN', quality: 'very high'),
+  voice('en-in-x-enc-network', 'en-IN', quality: 'normal', needsInternet: true),
+  voice('en-in-x-end-local', 'en-IN', quality: 'normal'),
+  voice('Lekha', 'hi-IN', name: 'Lekha', quality: 'enhanced'),
+  voice('en-us-x-sfg-local', 'en-US', quality: 'high'),
+];
 
 const _info = ImportInfo(
   name: 'Annual report 2024.pdf',
@@ -77,6 +89,24 @@ void main() {
         );
       }, skip: !Platform.isLinux);
     }
+
+    // ST-12 task E2: the Voices tab, with a default voice chosen.
+    testWidgets('voices_${choice.name}', (tester) async {
+      setPhone(tester, size: const Size(390, 844));
+      await pumpApp(
+        tester,
+        store: MemoryThemeChoiceStore(choice),
+        engine: FakeEngine(_voices),
+        voiceStore: MemoryDefaultVoiceStore(
+          const SavedVoice(id: 'Aditi', locale: 'en-IN', name: 'Aditi'),
+        ),
+      );
+      await tapTab(tester, 'Voices');
+      await expectLater(
+        find.byType(MaterialApp),
+        matchesGoldenFile('goldens/voices_${choice.name}.png'),
+      );
+    }, skip: !Platform.isLinux);
 
     // ST-10 task E2: the top of a PDF with a start point and skipped text,
     // then the sheet. Since ST-11 the "Start from" card and the scope line
