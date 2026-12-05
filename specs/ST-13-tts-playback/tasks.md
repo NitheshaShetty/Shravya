@@ -166,11 +166,12 @@ run. Document-only pushes start nothing.
     Play on an open document (154 ms) with a freshly opened one (294 ms) and
     failed the 20% check; both starts now come from a freshly opened
     document.
-- [ ] **F3. (you) On the Nord by hand:** play, pause, resume, stop, every
+- [x] **F3. (you) On the Nord by hand:** play, pause, resume, stop, every
   speed, a section only and a page range, a page with no text, a Hindi
   document, a sample while reading, going to the background, dark theme,
   largest text, TalkBack.
   - **Check:** as the spec says, and no audible gaps.
+  - 2026-12-05: passed on the Nord, TalkBack too (checked by the user).
 - [ ] **F4. (you) iOS build:** `app.yml` started by hand with `ios: true`,
   asked first.
   - **Check:** green.
