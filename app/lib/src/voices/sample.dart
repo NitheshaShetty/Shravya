@@ -7,6 +7,7 @@ import 'package:shravya_contracts/shravya_contracts.dart';
 
 import '../preview/preview_controller.dart';
 import '../preview/preview_document.dart';
+import '../reading/reading_controller.dart';
 import 'voice_engine.dart';
 import 'voice_info.dart';
 import 'voice_state.dart';
@@ -114,6 +115,8 @@ class SampleController extends Notifier<SampleState> {
   /// Plays [voice]'s sample; on the voice that is playing, stops it.
   Future<void> play(VoiceInfo voice, SampleTexts texts) async {
     if (state.isAbout(voice) && state.playing) return stop();
+    // One speaker at a time: a sample pauses reading (ST-13 spec 4.4).
+    await ref.read(readingProvider.notifier).pause();
     final engine = ref.read(voiceEngineProvider);
     _timer?.cancel();
     state = SampleState(voice.id, voice.locale, SampleStatus.starting);

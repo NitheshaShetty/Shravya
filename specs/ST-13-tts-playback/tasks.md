@@ -63,28 +63,40 @@ run. Document-only pushes start nothing.
     restart (fake preferences); first use is 1.0x.
   - *2026-12-05:* done (`speed.dart`). Key `reading_speed`; an odd kept
     value reads as the nearest step. The store is opened in `main.dart`.
-- [ ] **B3. (you) Early phone probe:** a small integration test queues 20
+- [x] **B3. (you) Early phone probe:** a small integration test queues 20
   real chunks on the Nord and logs the gap between each Done and the next
   Started, and the word events.
   - **Check:** gaps ≤ 150 ms and word events arrive. If not, decide the
     change (join more sentences) before C.
+  - *2026-12-05:* run on the Nord (`tool/nord_reading_probe.sh`, profile
+    mode, voice `en-in-x-ena-local`, 1.0x). 20 chunks, queued 3 ahead:
+    gaps between a Done and the next Started 1 to 12 ms (median 3 ms).
+    Word events for every chunk (27 each), always with the chunk's own
+    text. The first word came 2.6 s after the first request: this voice
+    had not been loaded yet (as in ST-12 F2). No change needed.
 
 ## C. Reading controller (plan 3.4)
 
-- [ ] **C1. Play, position, end:** `readingProvider`: play a resolved
+- [x] **C1. Play, position, end:** `readingProvider`: play a resolved
   scope, keep 3 chunks queued, the position from Started and Word, the
   finished state, the generation number.
   - **Check:** controller tests with the fake engine: the position after
     each event (block, offset, page, section); never more than 3 chunks
     queued; each ST-11 scope kind and a tapped block finish in the right
     place; late events after a stop are ignored.
-- [ ] **C2. Pause, resume, start from, speed, errors:** pause at the
+  - *2026-12-05:* done (`reading_controller.dart`). Late events need no
+    separate check beyond the run number: a Done before the new head's
+    Started is dropped, and events are ignored unless reading is active.
+- [x] **C2. Pause, resume, start from, speed, errors:** pause at the
   sentence start; resume; start from a mid-sentence position; a speed
   change restarts at the sentence, a burst restarts once; failures and
   network failures; the skipped-pages note; pause on going to the
   background; one speaker (a sample stops reading, reading stops a sample).
   - **Check:** controller tests for each; pause then resume repeats at most
     one sentence.
+  - *2026-12-05:* done. No speech-owner provider: a sample pauses reading
+    (it keeps its place) and reading stops a sample, which was enough.
+    Full suite: 430 pass.
 
 ## D. Screens (plan 3.5)
 
