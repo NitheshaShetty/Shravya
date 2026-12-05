@@ -79,6 +79,12 @@ void main() {
     final startMs = await timePlay(tester, c);
     reading = c.read(readingProvider.notifier);
 
+    // Since ST-14, Play opens the player: close it to scroll the preview.
+    await tester.tap(find.byTooltip('Minimise player'));
+    for (var k = 0; k < 60; k++) {
+      await tester.pump(const Duration(milliseconds: 16));
+    }
+
     // Scroll the preview while it reads: frames must stay fast.
     await tester.pump(const Duration(seconds: 3));
     final frames = <FrameTiming>[];

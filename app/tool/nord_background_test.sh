@@ -8,7 +8,8 @@
 # Timeline after the test prints "ST15 PLAYING":
 #   0           Settings opens over Shravya
 #   other       the screen turns off
-#   other+locked  media keys: play-pause, play-pause, next, previous
+#   other+locked  media keys (as a headset sends): play-pause, play-pause,
+#               next, previous
 #   then        the screen turns on (still locked)
 # At each step the media session is read (dumpsys) and checked.
 # Results: "ST-15 D1 {...}" and build/integration_response_data.json;
@@ -30,7 +31,7 @@ fails=0
 session() { # $1: label. Prints and saves Shravya's media session.
   local s
   s=$("$adb" -s "$dev" shell dumpsys media_session | tr -d '\r' |
-    awk '/app\.shravya/{f=1} f&&/metadata|state=PlaybackState/{print} /^$/{f=0}' | head -4)
+    awk '/app\.shravya/{f=1} f&&/metadata|state=PlaybackState/{print} /^$/{f=0}' | head -2)
   printf '== %s\n%s\n' "$1" "$s" >> "$snaps"
   printf '%s\n' "$s"
 }
@@ -45,7 +46,8 @@ check() { # $1: label, $2: state number (3 playing, 2 paused), $3: text to find
   fi
 }
 
-key() { "$adb" -s "$dev" shell cmd media_session dispatch "$1" > /dev/null; }
+# A headset's keys (cmd media_session dispatch needs a package on Android 12).
+key() { "$adb" -s "$dev" shell input keyevent "$1"; }
 
 flutter drive --profile -d "$dev" \
   --driver=test_driver/integration_test.dart \
@@ -76,12 +78,12 @@ at $((other * 60 + 60))
 check "screen off" 3 "Page "
 at $((other * 60 + locked * 60))
 check "screen off, at the end" 3 "Page "
-key play-pause; sleep 5
+key KEYCODE_MEDIA_PLAY_PAUSE; sleep 5
 check "key: pause" 2 "Page "
-key play-pause; sleep 8
+key KEYCODE_MEDIA_PLAY_PAUSE; sleep 8
 check "key: play" 3 "Page "
-key next; sleep 6
-key previous; sleep 6
+key KEYCODE_MEDIA_NEXT; sleep 6
+key KEYCODE_MEDIA_PREVIOUS; sleep 6
 "$adb" -s "$dev" shell input keyevent KEYCODE_WAKEUP
 
 wait "$drive"

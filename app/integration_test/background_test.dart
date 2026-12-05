@@ -39,13 +39,16 @@ const lockedMinutes = int.fromEnvironment('BG_LOCKED', defaultValue: 30);
 const keysSeconds = 40;
 
 class Sample {
-  Sample(this.seconds, this.status, this.page);
+  Sample(this.seconds, this.status, this.page, this.gaps);
   final int seconds;
   final ReadingStatus status;
   final int? page;
 
+  /// How many gaps between chunks were measured so far.
+  final int gaps;
+
   @override
-  String toString() => '$seconds s ${status.name} p$page';
+  String toString() => '$seconds s ${status.name} p$page g$gaps';
 }
 
 void main() {
@@ -111,10 +114,19 @@ void main() {
     // The script waits for this line.
     debugPrint('ST15 PLAYING');
 
+    final gapList = c.read(readingProvider.notifier).gaps;
     final timer = Timer.periodic(const Duration(seconds: 15), (_) {
       final s = state();
-      samples.add(Sample(clock.elapsed.inSeconds, s.status, s.position?.page));
+      samples.add(
+        Sample(
+          clock.elapsed.inSeconds,
+          s.status,
+          s.position?.page,
+          gapList.length,
+        ),
+      );
     });
+    final gapsAtStart = gapList.length;
     final otherEnd = otherMinutes * 60;
     final lockedEnd = otherEnd + lockedMinutes * 60;
     final keysEnd = lockedEnd + keysSeconds;
@@ -132,6 +144,18 @@ void main() {
 
     final other = during(10, otherEnd);
     final locked = during(otherEnd + 10, lockedEnd);
+    // The gaps measured in each part, by the sample counts.
+    List<int> gapsIn(List<Sample> l, int from) {
+      if (l.isEmpty) return const [];
+      final a = from;
+      final b = l.last.gaps;
+      return gaps.sublist(a.clamp(0, gaps.length), b.clamp(0, gaps.length));
+    }
+
+    int top(List<int> l) => l.isEmpty ? 0 : l.reduce((a, b) => a > b ? a : b);
+    final otherGaps = gapsIn(other, gapsAtStart);
+    final lockedGaps = gapsIn(locked, other.isEmpty ? 0 : other.last.gaps);
+    List<int> worst(List<int> l) => ([...l]..sort()).reversed.take(5).toList();
     final result = {
       'otherMinutes': otherMinutes,
       'lockedMinutes': lockedMinutes,
@@ -141,6 +165,12 @@ void main() {
       'lockedPages': pagesRead(locked),
       'gaps': gaps.length,
       'maxGapMs': maxGap,
+      'otherMaxGapMs': top(otherGaps),
+      'otherWorstGaps': worst(otherGaps),
+      'lockedMaxGapMs': top(lockedGaps),
+      'lockedWorstGaps': worst(lockedGaps),
+      'over150': gaps.where((g) => g > 150).length,
+      'allWorstGaps': worst(gaps),
       'jumps': jumps,
       'transitions': transitions,
       'endStatus': state().status.name,
