@@ -169,10 +169,11 @@ run. Document-only pushes start nothing.
     dropped (the text now scrolls inside the panel's padding) and the panel
     and the wave got their own repaint boundaries. The test now waits a
     second after the switch, so it times following, not switching.
-- [ ] **E3. (you) On the Nord by hand:** each control, a section only and a
+- [x] **E3. (you) On the Nord by hand:** each control, a section only and a
   page range, both views and the switch kept after closing the app, reduced
   motion on, the app light and dark, largest text, TalkBack.
   - **Check:** as the spec says.
+  - 2026-12-05: passed on the Nord, TalkBack too (checked by the user).
 - [ ] **E4. (you) iOS build:** `app.yml` started by hand with `ios: true`,
   asked first.
   - **Check:** green.
