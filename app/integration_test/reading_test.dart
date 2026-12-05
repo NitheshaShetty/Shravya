@@ -68,13 +68,16 @@ void main() {
   testWidgets('reading with the real engine', (tester) async {
     binding.framePolicy = LiveTestWidgetsFlutterBindingFramePolicy.fullyLive;
     var c = await open(tester, sampleDoc(pages: 10));
-    final reading = c.read(readingProvider.notifier);
+    var reading = c.read(readingProvider.notifier);
 
     // The first use loads the voice (ST-12 F2): not part of the measure.
     final coldMs = await timePlay(tester, c);
     await reading.stop();
     await tester.pump(const Duration(milliseconds: 500));
+    // Then a freshly opened document, as the 1,000-page one below is.
+    c = await open(tester, sampleDoc(pages: 10));
     final startMs = await timePlay(tester, c);
+    reading = c.read(readingProvider.notifier);
 
     // Scroll the preview while it reads: frames must stay fast.
     await tester.pump(const Duration(seconds: 3));

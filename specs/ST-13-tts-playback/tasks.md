@@ -153,11 +153,19 @@ run. Document-only pushes start nothing.
     bottom, full width, with the skipped-page note) and updated the preview,
     preview sheet and Start from images (the Play bar replaces the "later
     version" line; the voice row ends in "· 1x"). Checked by eye.
-- [ ] **F2. Reading on the Nord:** an integration test reads a 10-page
+- [x] **F2. Reading on the Nord:** an integration test reads a 10-page
   document with the real engine (gap log, time to first word) and starts a
   1,000-page one; a profile-mode scroll of the preview while reading.
   - **Check:** gaps ≤ 150 ms; first word < 1 s (voice loaded); the
     1,000-page start within 20% of the 10-page start; no dropped frames.
+  - 2026-12-05: passed on the Nord (`tool/nord_reading_test.sh`). Start
+    after Play 250 ms (10 pages) and 248 ms (1,000 pages); first Play ever
+    2.0 s (voice loading, not measured). 28 gaps, longest 13 ms, median 3.
+    Scrolling while reading: 1,137 frames, 95th percentile 7.7 ms build and
+    9.6 ms raster; reading went on. Learned: the first try compared a second
+    Play on an open document (154 ms) with a freshly opened one (294 ms) and
+    failed the 20% check; both starts now come from a freshly opened
+    document.
 - [ ] **F3. (you) On the Nord by hand:** play, pause, resume, stop, every
   speed, a section only and a page range, a page with no text, a Hindi
   document, a sample while reading, going to the background, dark theme,
