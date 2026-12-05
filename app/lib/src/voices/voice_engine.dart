@@ -1,8 +1,11 @@
 // The phone's speech engine, as the app sees it (ST-12 plan 3.1): the
-// installed voices, the phone's default voice, and a short sample. The real
-// engine wraps `flutter_tts`; tests use a fake.
+// installed voices, the phone's default voice, and a short sample. Since
+// ST-13 (plan 3.3) it also reads a document: chunks queued one after
+// another, with start, word and done events. The real engine wraps
+// `flutter_tts`; tests use a fake.
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 
 /// One voice as the engine gives it, before naming (plan 3.2).
@@ -63,6 +66,40 @@ final class SampleFailed extends SampleEvent {
   final bool network;
 }
 
+/// What happened while reading (ST-13 plan 3.3). Android's start and done
+/// events carry no request id: they come in the order requests were queued.
+sealed class SpeechEvent {
+  const SpeechEvent();
+}
+
+/// The next queued request started.
+final class SpeechStarted extends SpeechEvent {
+  const SpeechStarted();
+}
+
+/// A word of the request being spoken: [start] to [end] in [text].
+final class SpeechWord extends SpeechEvent {
+  const SpeechWord(this.text, this.start, this.end);
+  final String text;
+  final int start;
+  final int end;
+}
+
+/// The request being spoken ended.
+final class SpeechDone extends SpeechEvent {
+  const SpeechDone();
+}
+
+/// Speech was stopped.
+final class SpeechCancelled extends SpeechEvent {
+  const SpeechCancelled();
+}
+
+final class SpeechFailed extends SpeechEvent {
+  const SpeechFailed({this.network = false});
+  final bool network;
+}
+
 abstract class VoiceEngine {
   /// The installed voices (plan 3.1: not-downloaded voices and the network
   /// twin of a local voice are left out).
@@ -71,12 +108,22 @@ abstract class VoiceEngine {
   /// The phone's own default voice, or null when the engine doesn't say.
   Future<RawVoice?> phoneDefault();
 
-  /// Stops any sample, then speaks [text] with [voice].
-  Future<void> speak(RawVoice voice, String text);
+  /// Stops any speech, then speaks [text] with [voice] at [rate] (an
+  /// engine rate, see `engineRate`; null keeps the last one).
+  Future<void> speak(RawVoice voice, String text, {double? rate});
 
   Future<void> stop();
 
   Stream<SampleEvent> get events;
+
+  /// Stops any speech and gets ready to read with [voice] at [rate]: later
+  /// [enqueue] calls queue up instead of replacing each other.
+  Future<void> prepare(RawVoice voice, double rate);
+
+  /// Queues [text] after the requests already queued.
+  Future<void> enqueue(String text);
+
+  Stream<SpeechEvent> get speech;
 }
 
 /// Turns one `flutter_tts` voice map into a [RawVoice], or null when it
@@ -148,20 +195,47 @@ bool isNetworkError(Object? message) {
 
 /// The real engine.
 class FlutterTtsEngine implements VoiceEngine {
-  FlutterTtsEngine([FlutterTts? tts]) : _tts = tts ?? FlutterTts() {
-    _tts.setStartHandler(() => _events.add(const SampleStarted()));
-    _tts.setCompletionHandler(() => _events.add(const SampleDone()));
-    _tts.setCancelHandler(() => _events.add(const SampleDone()));
-    _tts.setErrorHandler(
-      (message) => _events.add(SampleFailed(network: isNetworkError(message))),
+  FlutterTtsEngine([FlutterTts? tts, TargetPlatform? platform])
+    : _tts = tts ?? FlutterTts(),
+      _android = (platform ?? defaultTargetPlatform) == TargetPlatform.android {
+    _tts.setStartHandler(() {
+      _events.add(const SampleStarted());
+      _speech.add(const SpeechStarted());
+    });
+    _tts.setCompletionHandler(() {
+      _events.add(const SampleDone());
+      _speech.add(const SpeechDone());
+    });
+    _tts.setCancelHandler(() {
+      _events.add(const SampleDone());
+      _speech.add(const SpeechCancelled());
+    });
+    _tts.setProgressHandler(
+      (text, start, end, _) => _speech.add(SpeechWord(text, start, end)),
     );
+    _tts.setErrorHandler((message) {
+      final network = isNetworkError(message);
+      _events.add(SampleFailed(network: network));
+      _speech.add(SpeechFailed(network: network));
+    });
   }
 
   final FlutterTts _tts;
+  final bool _android;
   final _events = StreamController<SampleEvent>.broadcast();
+  final _speech = StreamController<SpeechEvent>.broadcast();
+
+  // Android's queue mode: 0 replaces what is speaking, 1 queues after it.
+  // iOS always queues; `stop` clears its queue.
+  Future<void> _queueMode(int mode) async {
+    if (_android) await _tts.setQueueMode(mode);
+  }
 
   @override
   Stream<SampleEvent> get events => _events.stream;
+
+  @override
+  Stream<SpeechEvent> get speech => _speech.stream;
 
   @override
   Future<List<RawVoice>> voices() async {
@@ -180,9 +254,24 @@ class FlutterTtsEngine implements VoiceEngine {
   }
 
   @override
-  Future<void> speak(RawVoice voice, String text) async {
+  Future<void> speak(RawVoice voice, String text, {double? rate}) async {
     await _tts.stop();
+    await _queueMode(0);
     await _tts.setVoice(voice.selector);
+    if (rate != null) await _tts.setSpeechRate(rate);
+    await _tts.speak(text);
+  }
+
+  @override
+  Future<void> prepare(RawVoice voice, double rate) async {
+    await _tts.stop();
+    await _queueMode(1);
+    await _tts.setVoice(voice.selector);
+    await _tts.setSpeechRate(rate);
+  }
+
+  @override
+  Future<void> enqueue(String text) async {
     await _tts.speak(text);
   }
 

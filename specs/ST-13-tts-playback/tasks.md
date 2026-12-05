@@ -46,15 +46,23 @@ run. Document-only pushes start nothing.
 
 ## B. Engine and speed (plan 3.3, 3.4)
 
-- [ ] **B1. The engine, extended:** `SpeechEngine` (`prepare`, `enqueue`,
+- [x] **B1. The engine, extended:** `SpeechEngine` (`prepare`, `enqueue`,
   `speech` events) on `FlutterTtsEngine`; queue mode per use; the speech
   owner; the fake engine replays Started, Word, Done and Failed, also late.
   - **Check:** unit tests of the event mapping from `flutter_tts` handler
     calls; ST-12 tests still pass; a sample still flushes the queue.
-- [ ] **B2. Speed:** the 7 steps; the Android and iOS rate tables; the kept
+  - *2026-12-05:* done. The `VoiceEngine` interface gained `prepare`,
+    `enqueue` and a `speech` event stream, rather than a second interface:
+    one `flutter_tts` object has one set of handlers. Android sets the
+    queue mode (1 for reading, 0 for a sample); iOS always queues and
+    `stop` clears it. A sample can now pass a rate. The speech owner moves
+    to C2, with the rest of "one speaker".
+- [x] **B2. Speed:** the 7 steps; the Android and iOS rate tables; the kept
   speed in `shared_preferences`.
   - **Check:** unit tests: each step's rate on both platforms; kept after a
     restart (fake preferences); first use is 1.0x.
+  - *2026-12-05:* done (`speed.dart`). Key `reading_speed`; an odd kept
+    value reads as the nearest step. The store is opened in `main.dart`.
 - [ ] **B3. (you) Early phone probe:** a small integration test queues 20
   real chunks on the Nord and logs the gap between each Done and the next
   Started, and the word events.

@@ -32,14 +32,26 @@ class FakeEngine implements VoiceEngine {
 
   int listCalls = 0;
   final spoken = <(RawVoice, String)>[];
+  final rates = <double?>[];
   int stops = 0;
   final _events = StreamController<SampleEvent>.broadcast();
+  final _speech = StreamController<SpeechEvent>.broadcast();
+
+  /// The reading set-ups, and the texts queued since the last one.
+  final prepared = <(RawVoice, double)>[];
+  final queued = <String>[];
 
   @override
   Stream<SampleEvent> get events => _events.stream;
 
+  @override
+  Stream<SpeechEvent> get speech => _speech.stream;
+
   /// Sends an event as the engine would.
   void emit(SampleEvent e) => _events.add(e);
+
+  /// Sends a reading event as the engine would.
+  void say(SpeechEvent e) => _speech.add(e);
 
   @override
   Future<List<RawVoice>> voices() async {
@@ -52,13 +64,25 @@ class FakeEngine implements VoiceEngine {
   Future<RawVoice?> phoneDefault() async => defaultVoice;
 
   @override
-  Future<void> speak(RawVoice voice, String text) async {
+  Future<void> speak(RawVoice voice, String text, {double? rate}) async {
     spoken.add((voice, text));
+    rates.add(rate);
     if (autoStart) emit(const SampleStarted());
   }
 
   @override
   Future<void> stop() async {
     stops++;
+  }
+
+  @override
+  Future<void> prepare(RawVoice voice, double rate) async {
+    prepared.add((voice, rate));
+    queued.clear();
+  }
+
+  @override
+  Future<void> enqueue(String text) async {
+    queued.add(text);
   }
 }
