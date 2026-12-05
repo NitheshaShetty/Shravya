@@ -96,6 +96,7 @@ class DocumentVoiceRow extends ConsumerWidget {
                   ),
                 ),
                 Semantics(
+                  container: true,
                   button: true,
                   label: l10n.previewVoiceChangeLabel(label),
                   excludeSemantics: true,

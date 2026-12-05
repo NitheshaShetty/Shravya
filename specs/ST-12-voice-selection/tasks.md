@@ -120,10 +120,15 @@ run. Document-only pushes start nothing.
 
 ## E. Quality checks (spec 6)
 
-- [ ] **E1. Accessibility and large text** on the Voices tab, the row, the
+- [x] **E1. Accessibility and large text** on the Voices tab, the row, the
   preview voice row, "Change" and the messages, both themes (the ST-08
   set).
   - **Check:** all pass.
+  - *2026-12-05:* done (`voices_accessibility_test.dart`). Found and
+    fixed: the preview's "Change" label wasn't its own screen-reader item,
+    so TalkBack would have read the whole header as one button. All the
+    guidelines passed first time on the rows, chips, notes and messages.
+    Only one row shows a sample state at a time (by design).
 - [ ] **E2. Goldens:** the Voices tab in both themes; the preview golden
   updated for the voice row.
   - **Check:** made by CI in F1, checked by eye.
