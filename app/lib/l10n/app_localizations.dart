@@ -160,12 +160,6 @@ abstract class AppLocalizations {
   /// **'Voices'**
   String get voicesTitle;
 
-  /// No description provided for @voicesPlaceholder.
-  ///
-  /// In en, this message translates to:
-  /// **'The voices you can listen with will appear here.'**
-  String get voicesPlaceholder;
-
   /// No description provided for @settingsTitle.
   ///
   /// In en, this message translates to:
@@ -1173,6 +1167,168 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Start from the beginning'**
   String get previewStartFromBeginning;
+
+  /// No description provided for @voicesAllLanguages.
+  ///
+  /// In en, this message translates to:
+  /// **'All languages'**
+  String get voicesAllLanguages;
+
+  /// No description provided for @voicesLanguageCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{language} · {count}'**
+  String voicesLanguageCount(String language, int count);
+
+  /// A voice whose phone name is a code, such as "English (India) voice 2".
+  ///
+  /// In en, this message translates to:
+  /// **'{language} voice {number}'**
+  String voicesNumbered(String language, int number);
+
+  /// Two voices with the same name in one language.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} {number}'**
+  String voicesNameNumbered(String name, int number);
+
+  /// No description provided for @voicesHighQuality.
+  ///
+  /// In en, this message translates to:
+  /// **'High quality'**
+  String get voicesHighQuality;
+
+  /// No description provided for @voicesStandardQuality.
+  ///
+  /// In en, this message translates to:
+  /// **'Standard'**
+  String get voicesStandardQuality;
+
+  /// No description provided for @voicesNeedsInternet.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs internet'**
+  String get voicesNeedsInternet;
+
+  /// No description provided for @voicesDefaultTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Default'**
+  String get voicesDefaultTag;
+
+  /// No description provided for @voicesThisDocumentTag.
+  ///
+  /// In en, this message translates to:
+  /// **'This document'**
+  String get voicesThisDocumentTag;
+
+  /// No description provided for @voicesHear.
+  ///
+  /// In en, this message translates to:
+  /// **'Hear {name}'**
+  String voicesHear(String name);
+
+  /// No description provided for @voicesStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop {name}'**
+  String voicesStop(String name);
+
+  /// No description provided for @voicesNowDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is now your default voice'**
+  String voicesNowDefault(String name);
+
+  /// No description provided for @voicesLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading voices…'**
+  String get voicesLoading;
+
+  /// No description provided for @voicesNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No voices were found on this phone.'**
+  String get voicesNone;
+
+  /// No description provided for @voicesOpenSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open speech settings'**
+  String get voicesOpenSettings;
+
+  /// No description provided for @voicesIosDirections.
+  ///
+  /// In en, this message translates to:
+  /// **'Add voices in Settings, Accessibility, Spoken Content, Voices.'**
+  String get voicesIosDirections;
+
+  /// No description provided for @voicesMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'{old} is no longer on this phone. Shravya will use {instead} instead.'**
+  String voicesMissing(String old, String instead);
+
+  /// No description provided for @voicesChooseAnother.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose another'**
+  String get voicesChooseAnother;
+
+  /// No description provided for @voicesSampleFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t play the sample.'**
+  String get voicesSampleFailed;
+
+  /// No description provided for @voicesSampleNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs internet. Try again when you\'re online.'**
+  String get voicesSampleNetwork;
+
+  /// Spoken by English voices as their sample.
+  ///
+  /// In en, this message translates to:
+  /// **'Hello. This is how your documents will sound.'**
+  String get voicesSampleEnglish;
+
+  /// Spoken by Hindi voices as their sample. Always Hindi.
+  ///
+  /// In en, this message translates to:
+  /// **'नमस्ते। आपके दस्तावेज़ ऐसे सुनाई देंगे।'**
+  String get voicesSampleHindi;
+
+  /// No description provided for @previewVoiceLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} · {language}'**
+  String previewVoiceLine(String name, String language);
+
+  /// No description provided for @previewVoiceChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get previewVoiceChange;
+
+  /// No description provided for @previewVoiceChangeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the voice for this document, now {name}'**
+  String previewVoiceChangeLabel(String name);
+
+  /// No description provided for @previewNoLanguageVoice.
+  ///
+  /// In en, this message translates to:
+  /// **'No {language} voice on this phone.'**
+  String previewNoLanguageVoice(String language);
+
+  /// No description provided for @documentVoiceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice for this document'**
+  String get documentVoiceTitle;
 }
 
 class _AppLocalizationsDelegate

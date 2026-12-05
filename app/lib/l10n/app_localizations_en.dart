@@ -43,10 +43,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get voicesTitle => 'Voices';
 
   @override
-  String get voicesPlaceholder =>
-      'The voices you can listen with will appear here.';
-
-  @override
   String get settingsTitle => 'Settings';
 
   @override
@@ -732,4 +728,108 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get previewStartFromBeginning => 'Start from the beginning';
+
+  @override
+  String get voicesAllLanguages => 'All languages';
+
+  @override
+  String voicesLanguageCount(String language, int count) {
+    return '$language · $count';
+  }
+
+  @override
+  String voicesNumbered(String language, int number) {
+    return '$language voice $number';
+  }
+
+  @override
+  String voicesNameNumbered(String name, int number) {
+    return '$name $number';
+  }
+
+  @override
+  String get voicesHighQuality => 'High quality';
+
+  @override
+  String get voicesStandardQuality => 'Standard';
+
+  @override
+  String get voicesNeedsInternet => 'Needs internet';
+
+  @override
+  String get voicesDefaultTag => 'Default';
+
+  @override
+  String get voicesThisDocumentTag => 'This document';
+
+  @override
+  String voicesHear(String name) {
+    return 'Hear $name';
+  }
+
+  @override
+  String voicesStop(String name) {
+    return 'Stop $name';
+  }
+
+  @override
+  String voicesNowDefault(String name) {
+    return '$name is now your default voice';
+  }
+
+  @override
+  String get voicesLoading => 'Loading voices…';
+
+  @override
+  String get voicesNone => 'No voices were found on this phone.';
+
+  @override
+  String get voicesOpenSettings => 'Open speech settings';
+
+  @override
+  String get voicesIosDirections =>
+      'Add voices in Settings, Accessibility, Spoken Content, Voices.';
+
+  @override
+  String voicesMissing(String old, String instead) {
+    return '$old is no longer on this phone. Shravya will use $instead instead.';
+  }
+
+  @override
+  String get voicesChooseAnother => 'Choose another';
+
+  @override
+  String get voicesSampleFailed => 'Couldn\'t play the sample.';
+
+  @override
+  String get voicesSampleNetwork =>
+      'Needs internet. Try again when you\'re online.';
+
+  @override
+  String get voicesSampleEnglish =>
+      'Hello. This is how your documents will sound.';
+
+  @override
+  String get voicesSampleHindi => 'नमस्ते। आपके दस्तावेज़ ऐसे सुनाई देंगे।';
+
+  @override
+  String previewVoiceLine(String name, String language) {
+    return '$name · $language';
+  }
+
+  @override
+  String get previewVoiceChange => 'Change';
+
+  @override
+  String previewVoiceChangeLabel(String name) {
+    return 'Change the voice for this document, now $name';
+  }
+
+  @override
+  String previewNoLanguageVoice(String language) {
+    return 'No $language voice on this phone.';
+  }
+
+  @override
+  String get documentVoiceTitle => 'Voice for this document';
 }

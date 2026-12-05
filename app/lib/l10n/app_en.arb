@@ -14,7 +14,6 @@
   "libraryTitle": "Library",
   "libraryPlaceholder": "Your converted documents will appear here.",
   "voicesTitle": "Voices",
-  "voicesPlaceholder": "The voices you can listen with will appear here.",
   "settingsTitle": "Settings",
   "appearanceSection": "Appearance",
   "themeGroupLabel": "Theme",
@@ -650,5 +649,125 @@
     }
   },
   "previewEndsHere": "Ends here",
-  "previewStartFromBeginning": "Start from the beginning"
+  "previewStartFromBeginning": "Start from the beginning",
+  "voicesAllLanguages": "All languages",
+  "voicesLanguageCount": "{language} · {count}",
+  "@voicesLanguageCount": {
+    "placeholders": {
+      "language": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "voicesNumbered": "{language} voice {number}",
+  "@voicesNumbered": {
+    "description": "A voice whose phone name is a code, such as \"English (India) voice 2\".",
+    "placeholders": {
+      "language": {
+        "type": "String"
+      },
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "voicesNameNumbered": "{name} {number}",
+  "@voicesNameNumbered": {
+    "description": "Two voices with the same name in one language.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "voicesHighQuality": "High quality",
+  "voicesStandardQuality": "Standard",
+  "voicesNeedsInternet": "Needs internet",
+  "voicesDefaultTag": "Default",
+  "voicesThisDocumentTag": "This document",
+  "voicesHear": "Hear {name}",
+  "@voicesHear": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "voicesStop": "Stop {name}",
+  "@voicesStop": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "voicesNowDefault": "{name} is now your default voice",
+  "@voicesNowDefault": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "voicesLoading": "Loading voices…",
+  "voicesNone": "No voices were found on this phone.",
+  "voicesOpenSettings": "Open speech settings",
+  "voicesIosDirections": "Add voices in Settings, Accessibility, Spoken Content, Voices.",
+  "voicesMissing": "{old} is no longer on this phone. Shravya will use {instead} instead.",
+  "@voicesMissing": {
+    "placeholders": {
+      "old": {
+        "type": "String"
+      },
+      "instead": {
+        "type": "String"
+      }
+    }
+  },
+  "voicesChooseAnother": "Choose another",
+  "voicesSampleFailed": "Couldn't play the sample.",
+  "voicesSampleNetwork": "Needs internet. Try again when you're online.",
+  "voicesSampleEnglish": "Hello. This is how your documents will sound.",
+  "@voicesSampleEnglish": {
+    "description": "Spoken by English voices as their sample."
+  },
+  "voicesSampleHindi": "नमस्ते। आपके दस्तावेज़ ऐसे सुनाई देंगे।",
+  "@voicesSampleHindi": {
+    "description": "Spoken by Hindi voices as their sample. Always Hindi."
+  },
+  "previewVoiceLine": "{name} · {language}",
+  "@previewVoiceLine": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "previewVoiceChange": "Change",
+  "previewVoiceChangeLabel": "Change the voice for this document, now {name}",
+  "@previewVoiceChangeLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "previewNoLanguageVoice": "No {language} voice on this phone.",
+  "@previewNoLanguageVoice": {
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "documentVoiceTitle": "Voice for this document"
 }

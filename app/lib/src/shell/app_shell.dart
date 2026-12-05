@@ -9,6 +9,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../l10n/app_localizations.dart';
 import '../theme/app_theme.dart';
 import '../theme/tokens.dart';
+import '../voices/sample.dart';
 import 'tab_scroll.dart';
 
 class AppShell extends ConsumerWidget {
@@ -27,6 +28,8 @@ class AppShell extends ConsumerWidget {
       );
       return;
     }
+    // A voice sample stops when its tab is left (ST-12 spec 4.2).
+    ref.read(sampleProvider.notifier).stop();
     navigationShell.goBranch(index);
   }
 
@@ -63,7 +66,9 @@ class AppShell extends ConsumerWidget {
         // On Home, back leaves the app. On another tab, it goes to Home.
         canPop: onHome,
         onPopInvokedWithResult: (didPop, _) {
-          if (!didPop) navigationShell.goBranch(AppTab.home.index);
+          if (didPop) return;
+          ref.read(sampleProvider.notifier).stop();
+          navigationShell.goBranch(AppTab.home.index);
         },
         child: Scaffold(
           body: navigationShell,

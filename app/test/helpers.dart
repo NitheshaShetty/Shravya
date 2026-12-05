@@ -4,6 +4,17 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shravya/src/app.dart';
 import 'package:shravya/src/theme/theme_choice.dart';
+import 'package:shravya/src/voices/saved_voice.dart';
+import 'package:shravya/src/voices/voice_engine.dart';
+import 'package:shravya/src/voices/voice_state.dart';
+
+import 'voices/fake_engine.dart';
+
+/// The voices of the fake engine pumpApp uses unless told otherwise.
+final testVoices = [
+  voice('en-in-x-ena-local', 'en-IN', quality: 'very high'),
+  voice('Lekha', 'hi-IN', name: 'Lekha', quality: 'enhanced'),
+];
 
 /// Sets the test phone's size (logical pixels), light or dark setting and
 /// text size. Everything is reset when the test ends.
@@ -27,6 +38,9 @@ Future<void> pumpApp(
   WidgetTester tester, {
   ThemeChoiceStore? store,
   List<Override> overrides = const [],
+  VoiceEngine? engine,
+  DefaultVoiceStore? voiceStore,
+  String phoneLocale = 'en-IN',
 }) async {
   await tester.pumpWidget(
     ProviderScope(
@@ -34,6 +48,12 @@ Future<void> pumpApp(
         themeChoiceStoreProvider.overrideWithValue(
           store ?? MemoryThemeChoiceStore(),
         ),
+        // The phone's speech engine: a fake with two voices (ST-12).
+        voiceEngineProvider.overrideWithValue(engine ?? FakeEngine(testVoices)),
+        defaultVoiceStoreProvider.overrideWithValue(
+          voiceStore ?? MemoryDefaultVoiceStore(),
+        ),
+        phoneLocaleProvider.overrideWithValue(phoneLocale),
         ...overrides,
       ],
       child: const ShravyaApp(),

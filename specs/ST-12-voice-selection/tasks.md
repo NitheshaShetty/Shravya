@@ -83,19 +83,27 @@ run. Document-only pushes start nothing.
 
 ## C. Strings
 
-- [ ] **C1. Strings:** every line in spec 4 and 5 in `app_en.arb`; the
+- [x] **C1. Strings:** every line in spec 4 and 5 in `app_en.arb`; the
   ST-08 placeholder line removed.
   - **Check:** `flutter gen-l10n`; the no-literals test passes.
+  - *2026-12-05:* done. 28 strings; the sample sentences are in the string
+    file too (the Hindi one stays Hindi in any UI language).
 
 ## D. Screens (plan 3.6)
 
-- [ ] **D1. Voices tab:** the language filter with counts, the lazy list,
+- [x] **D1. Voices tab:** the language filter with counts, the lazy list,
   the voice row (tags, "Default", play and stop), choosing the default with
   its confirmation, "Loading voices…", the no-voices message with "Open
   speech settings" (Android) or the directions (iOS).
   - **Check:** widget tests with the fake engine: filter and counts, "All
     languages", the phone's language first, 400 voices built lazily, rows and
     tags, play and stop, choosing, the messages.
+  - *2026-12-05:* done (`voice_list.dart`, `voices_screen.dart`). The list
+    is shared with D2 (`VoicePicker`). The filter keeps the order it opened
+    with: moving the chosen chip to the front made it jump under the
+    finger. An engine error shows the no-voices message. The sample stops
+    when the user leaves the tab (in `app_shell.dart`). Tests get a fake
+    engine from `pumpApp`.
 - [ ] **D2. Preview voice row and "Change":** the row above the "Start
   from" card; `/home/preview/voice` filtered to the document's language;
   choosing sets the document voice and goes back; the missing-voice and

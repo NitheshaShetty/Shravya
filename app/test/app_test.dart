@@ -51,10 +51,8 @@ void main() {
         findsOneWidget,
       );
       await tapTab(tester, 'Voices');
-      expect(
-        find.text('The voices you can listen with will appear here.'),
-        findsOneWidget,
-      );
+      // The phone's voices since ST-12.
+      expect(find.text('All languages'), findsOneWidget);
       await tapTab(tester, 'Settings');
       expect(find.text('APPEARANCE'), findsOneWidget);
       await tapTab(tester, 'Home');
