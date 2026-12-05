@@ -124,13 +124,24 @@ run. Document-only pushes start nothing.
 
 ## D. Accessibility and goldens
 
-- [ ] **D1. Accessibility and large text:** the ST-08 set on the player in
+- [x] **D1. Accessibility and large text:** the ST-08 set on the player in
   each state, Text and Wave, the More menu, the speed menu; the app light
   and dark; 200% text on 360 x 640.
   - **Check:** tests pass; no overflow; turned-off buttons say so.
-- [ ] **D2. Goldens:** player Text and Wave, with the app light and dark
+  - *2026-12-05:* done (`player_accessibility_test.dart`). Flutter's
+    contrast check reads all the colours in a text's box, so it misreads
+    two cases: text under an open menu, and the Text view's paragraph, which
+    has two backgrounds (the highlight and the panel). There, the screen
+    check is left out and each colour pair is checked from the tokens
+    instead (all at least 4.5:1). Turned-off section buttons are "disabled"
+    for screen readers. Full suite: 505 pass.
+- [x] **D2. Goldens:** player Text and Wave, with the app light and dark
   (all four dark); preview goldens updated if the bar changed.
   - **Check:** made by CI in E1, checked by eye.
+  - *2026-12-05:* cases `player_wave_*` and `player_text_*` (page 3 of
+    2. Market, 1.25x, after the page 2 skip). A Windows trial looked like
+    the mockup. The ST-13 `reading_*` case closes the player after Play.
+    The images come from CI in E1.
 
 ## E. CI and phone
 

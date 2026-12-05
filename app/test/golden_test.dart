@@ -1,7 +1,7 @@
 // Screenshots of Home and Settings in Light and Dark (ST-08 task G4, spec
 // Q7), of the import screen (ST-09 task G2), the preview (ST-10 E2), the
-// "Start from" card (ST-11 E2), the Voices tab (ST-12 E2) and the
-// listening bar while reading (ST-13 E2).
+// "Start from" card (ST-11 E2), the Voices tab (ST-12 E2), the
+// listening bar while reading (ST-13 E2) and the player (ST-14 D2).
 // Linux only: font drawing differs a little between systems. CI makes and
 // checks them; locally they are skipped.
 @Tags(['golden'])
@@ -17,6 +17,7 @@ import 'package:shravya/src/import/import_controller.dart';
 import 'package:shravya/src/import/import_message.dart';
 import 'package:shravya/src/import/import_state.dart';
 import 'package:shravya/src/import/quick_check.dart';
+import 'package:shravya/src/player/player_view.dart';
 import 'package:shravya/src/preview/preview_controller.dart';
 import 'package:shravya/src/preview/preview_screen.dart';
 import 'package:shravya/src/preview/start_point.dart';
@@ -222,8 +223,8 @@ void main() {
       GoRouterHelper(tester.element(find.byType(NavigationBar)))
           .go('/home/preview');
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Play'));
-      await tester.pumpAndSettle();
+      // Play opens the player (ST-14): close it to see the bar.
+      await playFromBar(tester, find.text('Play'));
       for (var i = 0; i < 5; i++) {
         engine.say(const SpeechStarted());
         await tester.pumpAndSettle();
@@ -237,5 +238,61 @@ void main() {
         matchesGoldenFile('goldens/reading_${choice.name}.png'),
       );
     }, skip: !Platform.isLinux);
+
+    // ST-14 task D2: the player while reading page 3 of 2. Market, after
+    // page 2 was skipped, at 1.25x; Wave and Text. Dark in both themes.
+    for (final view in PlayerView.values) {
+      testWidgets('player_${view.name}_${choice.name}', (tester) async {
+        await playerShot(tester, choice, view);
+        await expectLater(
+          find.byType(MaterialApp),
+          matchesGoldenFile('goldens/player_${view.name}_${choice.name}.png'),
+        );
+      }, skip: !Platform.isLinux);
+    }
   }
+}
+
+/// The player while reading page 3, in [view].
+Future<void> playerShot(
+  WidgetTester tester,
+  ThemeChoice choice,
+  PlayerView view,
+) async {
+  setPhone(tester, size: const Size(390, 844));
+  final engine = FakeEngine(_voices);
+  await pumpApp(
+    tester,
+    store: MemoryThemeChoiceStore(choice),
+    engine: engine,
+    overrides: [
+      importControllerProvider.overrideWith(
+        () => FixedController(sampleReady(), []),
+      ),
+      previewDocumentProvider.overrideWith((ref) => sampleDoc()),
+      cardPauseProvider.overrideWithValue(Duration.zero),
+      speedStoreProvider.overrideWithValue(MemorySpeedStore(1.25)),
+      playerViewStoreProvider.overrideWithValue(MemoryPlayerViewStore(view)),
+    ],
+  );
+  GoRouterHelper(tester.element(find.byType(NavigationBar)))
+      .go('/home/preview');
+  await tester.pumpAndSettle();
+  await tester.tap(find.text('Play'));
+  // The wave moves while reading: pump set times, never to settle.
+  Future<void> frames([int n = 12]) async {
+    for (var i = 0; i < n; i++) {
+      await tester.pump(const Duration(milliseconds: 50));
+    }
+  }
+
+  await frames();
+  for (var i = 0; i < 5; i++) {
+    engine.say(const SpeechStarted());
+    await frames(2);
+    engine.say(const SpeechDone());
+    await frames(2);
+  }
+  engine.say(const SpeechStarted());
+  await frames(20);
 }
