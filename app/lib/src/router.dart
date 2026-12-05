@@ -1,10 +1,13 @@
 // Navigation (plan 4.4): 4 tabs, each with its own stack and scroll place.
 import 'package:go_router/go_router.dart';
 
+import 'package:material_ui/material_ui.dart';
+
 import 'home/home_screen.dart';
 import 'import/import_screen.dart';
 import 'import/paste_screen.dart';
 import 'library/library_screen.dart';
+import 'player/player_screen.dart';
 import 'preview/preview_screen.dart';
 import 'start_from/section_list_screen.dart';
 import 'settings/settings_screen.dart';
@@ -30,68 +33,84 @@ abstract final class Routes {
 
   /// The voice list for the open document (ST-12).
   static const previewVoice = '/home/preview/voice';
+
+  /// The player (ST-14): above the tabs, with the preview kept under it.
+  static const player = '/home/preview/player';
 }
 
-GoRouter buildRouter() => GoRouter(
-  initialLocation: Routes.home,
-  routes: [
-    StatefulShellRoute.indexedStack(
-      builder: (context, state, shell) => AppShell(navigationShell: shell),
-      branches: [
-        StatefulShellBranch(
-          routes: [
-            GoRoute(
-              path: Routes.home,
-              builder: (_, _) => const HomeScreen(),
-              routes: [
-                GoRoute(
-                  path: 'import',
-                  builder: (_, _) => const ImportScreen(),
-                ),
-                GoRoute(path: 'paste', builder: (_, _) => const PasteScreen()),
-                GoRoute(
-                  path: 'preview',
-                  builder: (_, _) => const PreviewScreen(),
-                  routes: [
-                    GoRoute(
-                      path: 'sections',
-                      builder: (_, _) => const SectionListScreen(),
-                    ),
-                    GoRoute(
-                      path: 'voice',
-                      builder: (_, _) => const DocumentVoiceScreen(),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ],
-        ),
-        StatefulShellBranch(
-          routes: [
-            GoRoute(
-              path: Routes.library,
-              builder: (_, _) => const LibraryScreen(),
-            ),
-          ],
-        ),
-        StatefulShellBranch(
-          routes: [
-            GoRoute(
-              path: Routes.voices,
-              builder: (_, _) => const VoicesScreen(),
-            ),
-          ],
-        ),
-        StatefulShellBranch(
-          routes: [
-            GoRoute(
-              path: Routes.settings,
-              builder: (_, _) => const SettingsScreen(),
-            ),
-          ],
-        ),
-      ],
-    ),
-  ],
-);
+GoRouter buildRouter() {
+  final root = GlobalKey<NavigatorState>();
+  return GoRouter(
+    navigatorKey: root,
+    initialLocation: Routes.home,
+    routes: [
+      StatefulShellRoute.indexedStack(
+        builder: (context, state, shell) => AppShell(navigationShell: shell),
+        branches: [
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: Routes.home,
+                builder: (_, _) => const HomeScreen(),
+                routes: [
+                  GoRoute(
+                    path: 'import',
+                    builder: (_, _) => const ImportScreen(),
+                  ),
+                  GoRoute(
+                    path: 'paste',
+                    builder: (_, _) => const PasteScreen(),
+                  ),
+                  GoRoute(
+                    path: 'preview',
+                    builder: (_, _) => const PreviewScreen(),
+                    routes: [
+                      GoRoute(
+                        path: 'sections',
+                        builder: (_, _) => const SectionListScreen(),
+                      ),
+                      GoRoute(
+                        path: 'voice',
+                        builder: (_, _) => const DocumentVoiceScreen(),
+                      ),
+                      GoRoute(
+                        path: 'player',
+                        parentNavigatorKey: root,
+                        pageBuilder: (context, state) =>
+                            playerPage(state.pageKey),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: Routes.library,
+                builder: (_, _) => const LibraryScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: Routes.voices,
+                builder: (_, _) => const VoicesScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: Routes.settings,
+                builder: (_, _) => const SettingsScreen(),
+              ),
+            ],
+          ),
+        ],
+      ),
+    ],
+  );
+}

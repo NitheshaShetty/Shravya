@@ -106,6 +106,28 @@ class ShravyaColors extends ThemeExtension<ShravyaColors> {
     onAccentButtonText: Color(0xFF1B1A2E),
   );
 
+  /// The player (ST-14): dark in both app themes, from the `Player`
+  /// mockup.
+  static const player = ShravyaColors(
+    background: PlayerColors.background,
+    card: PlayerColors.panel,
+    bar: PlayerColors.background,
+    text: PlayerColors.text,
+    textSecondary: PlayerColors.textSoft,
+    border: PlayerColors.line,
+    chip: PlayerColors.raised,
+    accent: PlayerColors.accent,
+    accentText: PlayerColors.link,
+    selectedOutline: PlayerColors.wave,
+    highlight: PlayerColors.amber,
+    onAccent: PlayerColors.text,
+    onAccentSecondary: Color(0xFFE4E2FA),
+    previewBar: PlayerColors.line,
+    onAccentChip: Color(0x29FFFFFF),
+    onAccentOutline: Color(0x80FFFFFF),
+    onAccentButtonText: PlayerColors.background,
+  );
+
   @override
   ShravyaColors copyWith() => this;
 
@@ -133,6 +155,56 @@ class ShravyaColors extends ThemeExtension<ShravyaColors> {
       onAccentButtonText: l(onAccentButtonText, other.onAccentButtonText),
     );
   }
+}
+
+/// The player's own colours (ST-14 spec 4.11), from the `Player` mockup.
+abstract final class PlayerColors {
+  static const background = Color(0xFF1B1A2E);
+
+  /// The Text view's panel.
+  static const panel = Color(0xFF242240);
+
+  /// The switch's track, the menu.
+  static const raised = Color(0xFF2E2C4A);
+
+  /// The progress bar's track, button outlines.
+  static const line = Color(0xFF3A3858);
+  static const text = Color(0xFFFFFFFF);
+  static const textSoft = Color(0xFFC9C7DD);
+
+  /// Text around the sentence being read (4.8:1 on the panel).
+  static const textDim = Color(0xFF8F8DAA);
+
+  /// "Section 3 of 5", the middle wave bars.
+  static const amber = Color(0xFFE8A33D);
+  static const wave = Color(0xFF8B89F0);
+  static const accent = Color(0xFF3D3BB8);
+
+  /// Links and text buttons.
+  static const link = Color(0xFFC9C7FF);
+}
+
+/// Sizes in the player (ST-14), from the `Player` mockup.
+abstract final class PlayerSize {
+  static const double heading = 30;
+  static const double sentence = 17;
+  static const double playButton = 76;
+  static const double sideButton = 56;
+  static const double controlIcon = 26;
+  static const double playIcon = 30;
+  static const double progressHeight = 6;
+  static const double progressThumb = 16;
+  static const double switchHeight = 38;
+  static const double optionHeight = 48;
+  static const double waveFrame = 220;
+  static const double waveBarWidth = 5;
+  static const double waveBarGap = 4;
+
+  /// The mockup's 21 bar heights; the middle five are amber.
+  static const List<double> waveBars = [
+    24, 40, 62, 48, 86, 70, 104, 92, 126, 110, 136, //
+    110, 126, 92, 104, 70, 86, 48, 62, 40, 24,
+  ];
 }
 
 /// Corner sizes.

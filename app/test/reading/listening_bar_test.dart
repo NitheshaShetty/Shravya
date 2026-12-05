@@ -118,8 +118,7 @@ void main() {
 
     testWidgets('play, pause, resume, stop', (tester) async {
       final engine = await open(tester);
-      await tester.tap(find.text('Play'));
-      await tester.pumpAndSettle();
+      await playFromBar(tester, find.text('Play'));
       expect(engine.queued, hasLength(3));
       expect(find.text('Starting…'), findsOneWidget);
       await say(tester, engine, const SpeechStarted());
@@ -158,8 +157,7 @@ void main() {
     testWidgets('pages with no text, finished, and failures', (tester) async {
       final engine = await open(tester);
       await choose(tester, const PageRangeScope(1, 3));
-      await tester.tap(find.text('Play pages 1 to 3'));
-      await tester.pumpAndSettle();
+      await playFromBar(tester, find.text('Play pages 1 to 3'));
       for (var i = 0; i < 5; i++) {
         await say(tester, engine, const SpeechStarted());
         await say(tester, engine, const SpeechDone());
@@ -172,8 +170,7 @@ void main() {
       }
       expect(find.text('Finished pages 1 to 3.'), findsOneWidget);
       expect(find.text('Play again'), findsOneWidget);
-      await tester.tap(find.text('Play again'));
-      await tester.pumpAndSettle();
+      await playFromBar(tester, find.text('Play again'));
       await say(tester, engine, const SpeechStarted());
       await say(tester, engine, const SpeechFailed());
       expect(find.text('Reading stopped. Try again.'), findsOneWidget);
@@ -193,8 +190,7 @@ void main() {
     testWidgets('the text follows the block being read', (tester) async {
       final engine = await open(tester);
       await choose(tester, const StartFromScope(PageTarget(8)));
-      await tester.tap(find.text('Play'));
-      await tester.pumpAndSettle();
+      await playFromBar(tester, find.text('Play'));
       await say(tester, engine, const SpeechStarted());
       await tester.pumpAndSettle();
       expect(find.text(filler(82)).hitTestable(), findsOneWidget);
@@ -205,8 +201,7 @@ void main() {
     ) async {
       final engine = await open(tester);
       await choose(tester, const StartFromScope(PageTarget(8)));
-      await tester.tap(find.text('Play'));
-      await tester.pumpAndSettle();
+      await playFromBar(tester, find.text('Play'));
       await say(tester, engine, const SpeechStarted());
       await tester.drag(find.byType(Scrollable).first, const Offset(0, 3000));
       await tester.pumpAndSettle();
@@ -224,8 +219,7 @@ void main() {
 
     testWidgets('another tab stops reading', (tester) async {
       final engine = await open(tester);
-      await tester.tap(find.text('Play'));
-      await tester.pumpAndSettle();
+      await playFromBar(tester, find.text('Play'));
       await say(tester, engine, const SpeechStarted());
       final stops = engine.stops;
       await tapTab(tester, 'Library');
@@ -238,8 +232,7 @@ void main() {
 
     testWidgets('Back from the preview stops reading', (tester) async {
       final engine = await open(tester);
-      await tester.tap(find.text('Play'));
-      await tester.pumpAndSettle();
+      await playFromBar(tester, find.text('Play'));
       await say(tester, engine, const SpeechStarted());
       final stops = engine.stops;
       await tester.pageBack();

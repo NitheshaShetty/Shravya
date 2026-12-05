@@ -73,10 +73,12 @@ TextTheme _textTheme(ShravyaColors c) {
   );
 }
 
-ThemeData buildTheme(Brightness brightness) {
-  final c = brightness == Brightness.dark
-      ? ShravyaColors.dark
-      : ShravyaColors.light;
+ThemeData buildTheme(Brightness brightness, {ShravyaColors? colors}) {
+  final c =
+      colors ??
+      (brightness == Brightness.dark
+          ? ShravyaColors.dark
+          : ShravyaColors.light);
   final text = _textTheme(c);
   final scheme = ColorScheme(
     brightness: brightness,
@@ -144,6 +146,10 @@ ThemeData buildTheme(Brightness brightness) {
     ),
   );
 }
+
+/// The player's theme: dark in both app themes (ST-14 spec 4.11).
+ThemeData playerTheme() =>
+    buildTheme(Brightness.dark, colors: ShravyaColors.player);
 
 /// Status bar and Android navigation bar style for a brightness: icons that
 /// can be read on the app's background, and the bar colour from the tokens.

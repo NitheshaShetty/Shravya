@@ -916,5 +916,83 @@
         "type": "String"
       }
     }
-  }
+  },
+  "playerMinimise": "Minimise player",
+  "playerViewGroup": "Display mode",
+  "playerViewText": "Text",
+  "playerViewWave": "Wave",
+  "playerMore": "More options",
+  "playerReadBy": "Read by {voice}",
+  "@playerReadBy": {
+    "placeholders": {
+      "voice": {
+        "type": "String"
+      }
+    }
+  },
+  "playerSectionOf": "Section {n} of {count}",
+  "@playerSectionOf": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "playerTitleLine": "{title} · {page}",
+  "@playerTitleLine": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "page": {
+        "type": "String"
+      }
+    }
+  },
+  "playerPage": "Page {page}",
+  "@playerPage": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      }
+    }
+  },
+  "playerSectionEnds": "Section ends p. {page}",
+  "@playerSectionEnds": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      }
+    }
+  },
+  "playerRangeEnds": "Ends p. {page}",
+  "@playerRangeEnds": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      }
+    }
+  },
+  "playerPreviousSection": "Previous section",
+  "playerNextSection": "Next section",
+  "playerBack": "Back {seconds} seconds",
+  "@playerBack": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "playerForward": "Forward {seconds} seconds",
+  "@playerForward": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "playerOpen": "Open player"
 }

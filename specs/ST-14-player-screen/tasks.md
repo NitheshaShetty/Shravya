@@ -80,31 +80,47 @@ run. Document-only pushes start nothing.
 
 ## C. The screen (plan 3.1, 3.6 to 3.8, 3.10, 3.11)
 
-- [ ] **C1. Tokens, theme, strings, route:** the player tokens and
+- [x] **C1. Tokens, theme, strings, route:** the player tokens and
   `playerTheme()`; the strings; `Routes.player` on the root navigator; Play
   in the listening bar opens the player; the bar's "where" line opens it;
   Minimise and Back close it with reading going on; the player closes if
   the document goes away.
   - **Check:** widget tests for each way in and out; reading is not
     stopped by opening or closing; `no_literals_test` passes.
-- [ ] **C2. The screen:** header (Minimise, the switch, More options with
+  - *2026-12-05:* done. `PlayerColors`, `PlayerSize` and
+    `ShravyaColors.player` in the tokens; `playerTheme()`; 16 strings. Play
+    and Play again open the player; Resume does not (the user who minimised
+    it to read the text stays there). The bar's "where" line is now a button
+    that opens the player, also when paused or finished. The ST-13 bar tests
+    close the player after Play (`playFromBar`).
+- [x] **C2. The screen:** header (Minimise, the switch, More options with
   the voice line and Stop), "Section 3 of 5", the heading, the page line,
   the progress bar with "Page 42" and the end page, the five controls, the
   speed button, the note; a scrolling layout.
   - **Check:** widget tests: each reading state; the lines move with the
     position; each button calls its action and is off when it should be;
     a document with no sections; Stop closes the player.
-- [ ] **C3. Text view:** the blocks around the position, the sentence being
+  - *2026-12-05:* done (`player_screen.dart`). With large text (over
+    130%) or a screen under 600 high, the whole player scrolls and the
+    middle panel has a fixed height; otherwise the middle takes the free
+    space. The speed button keeps the bar's menu (`SpeedMenu`, now public).
+- [x] **C3. Text view:** the blocks around the position, the sentence being
   read highlighted, kept in view (also inside a block taller than the
   panel), following paused by a user scroll until the next sentence.
   - **Check:** widget tests: the highlight covers exactly the sentence; it
     follows; it stays on pause; a tall block.
-- [ ] **C4. Wave view:** 21 bars in one `CustomPaint`, moving while
+  - *2026-12-05:* done (`text_panel.dart`). The sentence's top comes from
+    the paragraph's text boxes, so a sentence deep in a long block is
+    scrolled to as well.
+- [x] **C4. Wave view:** 21 bars in one `CustomPaint`, moving while
   playing, at rest otherwise, never moving with reduced motion, hidden from
   screen readers; the sentence under them.
   - **Check:** widget tests: moving while playing, still when paused,
     finished or failed; with `disableAnimations` no running animation; the
     bars are not in the semantics tree.
+  - *2026-12-05:* done (`wave_panel.dart`). One controller, one painter.
+    Widget tests can't use `pumpAndSettle` while the wave moves; they pump
+    frames. Full suite: 495 pass.
 
 ## D. Accessibility and goldens
 

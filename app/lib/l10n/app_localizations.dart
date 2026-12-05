@@ -1479,6 +1479,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{line} · {speed}'**
   String previewVoiceSpeed(String line, String speed);
+
+  /// No description provided for @playerMinimise.
+  ///
+  /// In en, this message translates to:
+  /// **'Minimise player'**
+  String get playerMinimise;
+
+  /// No description provided for @playerViewGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Display mode'**
+  String get playerViewGroup;
+
+  /// No description provided for @playerViewText.
+  ///
+  /// In en, this message translates to:
+  /// **'Text'**
+  String get playerViewText;
+
+  /// No description provided for @playerViewWave.
+  ///
+  /// In en, this message translates to:
+  /// **'Wave'**
+  String get playerViewWave;
+
+  /// No description provided for @playerMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More options'**
+  String get playerMore;
+
+  /// No description provided for @playerReadBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Read by {voice}'**
+  String playerReadBy(String voice);
+
+  /// No description provided for @playerSectionOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Section {n} of {count}'**
+  String playerSectionOf(int n, int count);
+
+  /// No description provided for @playerTitleLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{title} · {page}'**
+  String playerTitleLine(String title, String page);
+
+  /// No description provided for @playerPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {page}'**
+  String playerPage(int page);
+
+  /// No description provided for @playerSectionEnds.
+  ///
+  /// In en, this message translates to:
+  /// **'Section ends p. {page}'**
+  String playerSectionEnds(int page);
+
+  /// No description provided for @playerRangeEnds.
+  ///
+  /// In en, this message translates to:
+  /// **'Ends p. {page}'**
+  String playerRangeEnds(int page);
+
+  /// No description provided for @playerPreviousSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous section'**
+  String get playerPreviousSection;
+
+  /// No description provided for @playerNextSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Next section'**
+  String get playerNextSection;
+
+  /// No description provided for @playerBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back {seconds} seconds'**
+  String playerBack(int seconds);
+
+  /// No description provided for @playerForward.
+  ///
+  /// In en, this message translates to:
+  /// **'Forward {seconds} seconds'**
+  String playerForward(int seconds);
+
+  /// No description provided for @playerOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open player'**
+  String get playerOpen;
 }
 
 class _AppLocalizationsDelegate

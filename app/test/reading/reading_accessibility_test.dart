@@ -99,8 +99,7 @@ void main() {
       final semantics = tester.ensureSemantics();
       final engine = await open(tester, choice);
       await guidelines(tester); // Idle.
-      await tester.tap(inBar(find.text('Play')));
-      await tester.pumpAndSettle();
+      await playFromBar(tester, inBar(find.text('Play')));
       await guidelines(tester); // Starting.
       for (var i = 0; i < 5; i++) {
         await say(tester, engine, const SpeechStarted());
@@ -131,8 +130,7 @@ void main() {
         textScale: 2,
       );
       expect(tester.takeException(), isNull);
-      await tester.tap(inBar(find.text('Play')));
-      await tester.pumpAndSettle();
+      await playFromBar(tester, inBar(find.text('Play')));
       for (var i = 0; i < 5; i++) {
         await say(tester, engine, const SpeechStarted());
         await say(tester, engine, const SpeechDone());
@@ -165,8 +163,7 @@ void main() {
       tester.getSemantics(find.bySemanticsLabel('Speed, 1.25x')),
       isSemantics(label: 'Speed, 1.25x', isButton: true, hasTapAction: true),
     );
-    await tester.tap(inBar(find.text('Play')));
-    await tester.pumpAndSettle();
+    await playFromBar(tester, inBar(find.text('Play')));
     await say(tester, engine, const SpeechStarted());
     for (final label in ['Pause reading', 'Stop reading']) {
       expect(

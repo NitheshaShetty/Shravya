@@ -116,3 +116,15 @@ Future<void> withUncutPreviewText(
   pos.jumpTo(was);
   await tester.pump();
 }
+
+/// Taps a Play button in the listening bar, which opens the player
+/// (ST-14), and closes the player again to get back to the bar.
+Future<void> playFromBar(WidgetTester tester, Finder play) async {
+  await tester.tap(play);
+  await tester.pumpAndSettle();
+  final minimise = find.byTooltip('Minimise player');
+  if (minimise.evaluate().isNotEmpty) {
+    await tester.tap(minimise);
+    await tester.pumpAndSettle();
+  }
+}

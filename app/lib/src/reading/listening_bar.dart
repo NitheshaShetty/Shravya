@@ -1,12 +1,16 @@
 // The listening bar in the preview (ST-13 spec 4.7, plan 3.5): Play, then
 // Pause / Resume, Stop, the speed, where it is reading, and the notes.
-// The player (ST-14) takes over later.
+// Play and the "where" line open the player (ST-14).
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shravya_contracts/shravya_contracts.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../preview/preview_controller.dart';
+import '../router.dart';
 import '../theme/tokens.dart';
 import 'reading_controller.dart';
 import 'speed.dart';
@@ -128,7 +132,10 @@ class ListeningBar extends ConsumerWidget {
       );
     } else {
       main = FilledButton.icon(
-        onPressed: reading.play,
+        onPressed: () {
+          unawaited(reading.play());
+          unawaited(context.push(Routes.player));
+        },
         icon: const Icon(Icons.play_arrow),
         label: Text(
           s.status == ReadingStatus.finished
@@ -171,14 +178,37 @@ class ListeningBar extends ConsumerWidget {
                     label: Text(l10n.readingBackToText),
                   ),
                 ),
-              if (started) ...[
-                Text(
-                  s.position == null
-                      ? l10n.readingStarting
-                      : whereLine(l10n, map, s.position!),
-                  style: text.bodyLarge!.copyWith(fontWeight: FontWeight.w600),
+              if (started || s.position != null) ...[
+                Semantics(
+                  container: true,
+                  button: true,
+                  hint: l10n.playerOpen,
+                  child: InkWell(
+                    borderRadius: BorderRadius.circular(ShravyaRadii.small),
+                    onTap: () => context.push(Routes.player),
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(
+                        minHeight: ShravyaSize.minTouch,
+                      ),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              s.position == null
+                                  ? l10n.readingStarting
+                                  : whereLine(l10n, map, s.position!),
+                              style: text.bodyLarge!.copyWith(
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ),
+                          Icon(Icons.keyboard_arrow_up, color: colors.text),
+                        ],
+                      ),
+                    ),
+                  ),
                 ),
-                const SizedBox(height: ShravyaSpace.s),
+                const SizedBox(height: ShravyaSpace.xs),
               ],
               Wrap(
                 spacing: ShravyaSpace.s,
@@ -196,7 +226,7 @@ class ListeningBar extends ConsumerWidget {
                         label: Text(l10n.readingStop),
                       ),
                     ),
-                  _SpeedButton(speed: speed),
+                  SpeedMenu(speed: speed),
                 ],
               ),
               if (note != null) ...[
@@ -225,10 +255,13 @@ class ListeningBar extends ConsumerWidget {
       );
 }
 
-class _SpeedButton extends ConsumerWidget {
-  const _SpeedButton({required this.speed});
+/// The speed and its menu of the seven steps (ST-13 spec 4.5); the player
+/// (ST-14) shows it as an outlined button.
+class SpeedMenu extends ConsumerWidget {
+  const SpeedMenu({super.key, required this.speed, this.outlined = false});
 
   final double speed;
+  final bool outlined;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -254,13 +287,27 @@ class _SpeedButton extends ConsumerWidget {
         label: l10n.readingSpeedLabel(label),
         excludeSemantics: true,
         onTap: () => menu.isOpen ? menu.close() : menu.open(),
-        child: TextButton(
-          style: TextButton.styleFrom(
-            minimumSize: const Size(ShravyaSize.minTouch, ShravyaSize.minTouch),
-          ),
-          onPressed: () => menu.isOpen ? menu.close() : menu.open(),
-          child: Text(label),
-        ),
+        child: outlined
+            ? OutlinedButton(
+                style: OutlinedButton.styleFrom(
+                  minimumSize: const Size(96, PlayerSize.optionHeight),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(ShravyaRadii.small),
+                  ),
+                ),
+                onPressed: () => menu.isOpen ? menu.close() : menu.open(),
+                child: Text(label),
+              )
+            : TextButton(
+                style: TextButton.styleFrom(
+                  minimumSize: const Size(
+                    ShravyaSize.minTouch,
+                    ShravyaSize.minTouch,
+                  ),
+                ),
+                onPressed: () => menu.isOpen ? menu.close() : menu.open(),
+                child: Text(label),
+              ),
       ),
     );
   }

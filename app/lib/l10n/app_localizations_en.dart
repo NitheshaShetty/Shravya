@@ -934,4 +934,68 @@ class AppLocalizationsEn extends AppLocalizations {
   String previewVoiceSpeed(String line, String speed) {
     return '$line · $speed';
   }
+
+  @override
+  String get playerMinimise => 'Minimise player';
+
+  @override
+  String get playerViewGroup => 'Display mode';
+
+  @override
+  String get playerViewText => 'Text';
+
+  @override
+  String get playerViewWave => 'Wave';
+
+  @override
+  String get playerMore => 'More options';
+
+  @override
+  String playerReadBy(String voice) {
+    return 'Read by $voice';
+  }
+
+  @override
+  String playerSectionOf(int n, int count) {
+    return 'Section $n of $count';
+  }
+
+  @override
+  String playerTitleLine(String title, String page) {
+    return '$title · $page';
+  }
+
+  @override
+  String playerPage(int page) {
+    return 'Page $page';
+  }
+
+  @override
+  String playerSectionEnds(int page) {
+    return 'Section ends p. $page';
+  }
+
+  @override
+  String playerRangeEnds(int page) {
+    return 'Ends p. $page';
+  }
+
+  @override
+  String get playerPreviousSection => 'Previous section';
+
+  @override
+  String get playerNextSection => 'Next section';
+
+  @override
+  String playerBack(int seconds) {
+    return 'Back $seconds seconds';
+  }
+
+  @override
+  String playerForward(int seconds) {
+    return 'Forward $seconds seconds';
+  }
+
+  @override
+  String get playerOpen => 'Open player';
 }
