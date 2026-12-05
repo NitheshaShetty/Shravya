@@ -108,6 +108,7 @@ class ListeningBar extends ConsumerWidget {
     if (s.active) {
       main = _labelled(
         l10n.readingPauseLabel,
+        reading.pause,
         FilledButton.icon(
           onPressed: reading.pause,
           icon: const Icon(Icons.pause),
@@ -118,6 +119,7 @@ class ListeningBar extends ConsumerWidget {
         (s.status == ReadingStatus.failed && s.position != null)) {
       main = _labelled(
         l10n.readingResumeLabel,
+        reading.play,
         FilledButton.icon(
           onPressed: reading.play,
           icon: const Icon(Icons.play_arrow),
@@ -187,6 +189,7 @@ class ListeningBar extends ConsumerWidget {
                   if (started || s.status == ReadingStatus.failed)
                     _labelled(
                       l10n.readingStopLabel,
+                      reading.stop,
                       OutlinedButton.icon(
                         onPressed: reading.stop,
                         icon: const Icon(Icons.stop),
@@ -211,13 +214,15 @@ class ListeningBar extends ConsumerWidget {
   }
 
   /// A button that a screen reader names with [label] instead of its text.
-  static Widget _labelled(String label, Widget button) => Semantics(
-    container: true,
-    button: true,
-    label: label,
-    excludeSemantics: true,
-    child: button,
-  );
+  static Widget _labelled(String label, VoidCallback onTap, Widget button) =>
+      Semantics(
+        container: true,
+        button: true,
+        label: label,
+        excludeSemantics: true,
+        onTap: onTap,
+        child: button,
+      );
 }
 
 class _SpeedButton extends ConsumerWidget {

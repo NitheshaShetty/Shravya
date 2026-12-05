@@ -127,14 +127,21 @@ run. Document-only pushes start nothing.
 
 ## E. Accessibility and goldens
 
-- [ ] **E1. Accessibility and large text:** the bar in every state and the
+- [x] **E1. Accessibility and large text:** the bar in every state and the
   voice row with the speed.
   - **Check:** accessibility tests (ST-08 set), both themes; 200% text on
     360 x 640 with no overflow; screen reader labels for each button
     ("Pause reading", "Speed, 1.25x").
-- [ ] **E2. Goldens:** preview goldens updated for the bar and the speed;
+  - *2026-12-05:* done (`reading_accessibility_test.dart`). Found a real
+    TalkBack fault: the relabelled Pause, Resume and Stop buttons had lost
+    their tap action for screen readers; fixed. At 200% text the bar
+    stays within 40% of the screen and scrolls inside.
+- [x] **E2. Goldens:** preview goldens updated for the bar and the speed;
   new cases for the bar while playing, in both themes.
   - **Check:** made by CI in F1, checked by eye.
+  - *2026-12-05:* cases `reading_light` and `reading_dark` (reading page
+    3 at 1.25x, after page 2 was skipped). A Windows trial looked right.
+    The images come from CI in F1, with the updated preview images.
 
 ## F. CI and phone
 

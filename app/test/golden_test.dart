@@ -1,6 +1,7 @@
 // Screenshots of Home and Settings in Light and Dark (ST-08 task G4, spec
 // Q7), of the import screen (ST-09 task G2), the preview (ST-10 E2), the
-// "Start from" card (ST-11 E2) and the Voices tab (ST-12 E2).
+// "Start from" card (ST-11 E2), the Voices tab (ST-12 E2) and the
+// listening bar while reading (ST-13 E2).
 // Linux only: font drawing differs a little between systems. CI makes and
 // checks them; locally they are skipped.
 @Tags(['golden'])
@@ -19,8 +20,10 @@ import 'package:shravya/src/import/quick_check.dart';
 import 'package:shravya/src/preview/preview_controller.dart';
 import 'package:shravya/src/preview/preview_screen.dart';
 import 'package:shravya/src/preview/start_point.dart';
+import 'package:shravya/src/reading/speed.dart';
 import 'package:shravya/src/start_from/start_from_card.dart';
 import 'package:shravya/src/theme/theme_choice.dart';
+import 'package:shravya/src/voices/voice_engine.dart';
 import 'package:shravya/src/voices/saved_voice.dart';
 import 'package:shravya_extract/shravya_extract.dart';
 
@@ -198,5 +201,41 @@ void main() {
         );
       }, skip: !Platform.isLinux);
     }
+    // ST-13 task E2: reading page 3, after page 2 was skipped, at 1.25x;
+    // the text has followed the reading.
+    testWidgets('reading_${choice.name}', (tester) async {
+      setPhone(tester, size: const Size(390, 844));
+      final engine = FakeEngine(_voices);
+      await pumpApp(
+        tester,
+        store: MemoryThemeChoiceStore(choice),
+        engine: engine,
+        overrides: [
+          importControllerProvider.overrideWith(
+            () => FixedController(sampleReady(), []),
+          ),
+          previewDocumentProvider.overrideWith((ref) => sampleDoc()),
+          cardPauseProvider.overrideWithValue(Duration.zero),
+          speedStoreProvider.overrideWithValue(MemorySpeedStore(1.25)),
+        ],
+      );
+      GoRouterHelper(tester.element(find.byType(NavigationBar)))
+          .go('/home/preview');
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Play'));
+      await tester.pumpAndSettle();
+      for (var i = 0; i < 5; i++) {
+        engine.say(const SpeechStarted());
+        await tester.pumpAndSettle();
+        engine.say(const SpeechDone());
+        await tester.pumpAndSettle();
+      }
+      engine.say(const SpeechStarted());
+      await tester.pumpAndSettle();
+      await expectLater(
+        find.byType(MaterialApp),
+        matchesGoldenFile('goldens/reading_${choice.name}.png'),
+      );
+    }, skip: !Platform.isLinux);
   }
 }
