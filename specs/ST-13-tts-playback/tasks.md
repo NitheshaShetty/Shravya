@@ -4,7 +4,7 @@
 |---|---|
 | **Spec** | [spec.md](spec.md) (approved 2026-12-05) |
 | **Plan** | [plan.md](plan.md) (approved 2026-12-05) |
-| **Status** | Tasks approved, 2026-12-05. In progress. |
+| **Status** | Tasks approved, 2026-12-05. Done, 2026-12-05. |
 
 Work top to bottom. Each task ends with a **Check** that must pass before
 ticking it. Commit after each group with the message prefix `ST-13:`.
@@ -172,14 +172,21 @@ run. Document-only pushes start nothing.
   largest text, TalkBack.
   - **Check:** as the spec says, and no audible gaps.
   - 2026-12-05: passed on the Nord, TalkBack too (checked by the user).
-- [ ] **F4. (you) iOS build:** `app.yml` started by hand with `ios: true`,
+- [x] **F4. (you) iOS build:** `app.yml` started by hand with `ios: true`,
   asked first.
   - **Check:** green.
+  - 2026-12-05: run 47527590165 (commit `2ada455`): Linux and the iOS
+    simulator build green. The push run for the same commit was cancelled
+    by the workflow's concurrency rule when the hand run started; the hand
+    run's Linux job ran the same checks.
 
 ## G. Close
 
-- [ ] **G1. README** for `app/` (reading); `CLAUDE.md` status.
+- [x] **G1. README** for `app/` (reading); `CLAUDE.md` status.
   - **Check:** read through.
-- [ ] **G2. Verification** against spec section 8 in `verification.md`;
+  - 2026-12-05: a "Reading (ST-13)" part in `app/README.md`; `CLAUDE.md`
+    status, the reading folder and the phone test.
+- [x] **G2. Verification** against spec section 8 in `verification.md`;
   story table updated.
   - **Check:** every criterion met.
+  - 2026-12-05: [verification.md](verification.md): all 6 criteria PASS.

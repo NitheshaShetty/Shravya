@@ -14,7 +14,7 @@ Shravya turns documents (PDF, DOCX, TXT) into audio. The PRD is `docs/PRD_v1.2.m
 ## Status
 
 - ST-01 (document map contract), ST-02 (PDF), ST-03 (DOCX), ST-04 (TXT extraction), ST-05 (section detection), ST-06 (text cleanup) and ST-07 (empty, image-only and corrupted files) are **Done**. ADR 0001 (extraction on the device) is confirmed.
-- ST-08 (app shell, navigation and theme), ST-09 (document import and validation) and ST-10 (extracted text preview) are **Done** (iOS build passed 2026-12-04). ST-11 (start from section, page or range) is **Done** (2026-12-05; iOS build passed; TalkBack checked on the Nord, for ST-10 too). ST-12 (voice selection and preview) is **Done** (2026-12-05; checked on the Nord, TalkBack too).
+- ST-08 (app shell, navigation and theme), ST-09 (document import and validation) and ST-10 (extracted text preview) are **Done** (iOS build passed 2026-12-04). ST-11 (start from section, page or range) is **Done** (2026-12-05; iOS build passed; TalkBack checked on the Nord, for ST-10 too). ST-12 (voice selection and preview) is **Done** (2026-12-05; checked on the Nord, TalkBack too). ST-13 (reading with the phone's speech engine: chunks, position, speed, the listening bar) is **Done** (2026-12-05; iOS build passed; checked on the Nord, TalkBack too).
 - `pdf-linux.yml` (started by hand) runs the PDF tests, corpus report and fuzz on Linux only: far cheaper than the full `extract` run. Pushing with `[skip ci]` and then starting it saves Actions minutes.
 
 ## Packages
@@ -25,7 +25,7 @@ Shravya turns documents (PDF, DOCX, TXT) into audio. The PRD is `docs/PRD_v1.2.m
 - `packages/shravya_extract_docx`: DOCX extractor. Pure Dart (`archive`, `xml`).
 - `packages/shravya_extract_txt`: TXT extractor, virtual pages. Pure Dart, no outside packages.
 - `tools/extract_bench`: Flutter app that benchmarks extraction on phones.
-- `app/`: the Shravya Flutter app (ST-08): 4 tabs, design tokens in `lib/src/theme/`, theme choice, English strings in `lib/l10n/`; document import in `lib/src/import/` (ST-09); text preview in `lib/src/preview/` (ST-10); the "Start from" card in `lib/src/start_from/` (ST-11); voices in `lib/src/voices/` (ST-12, `flutter_tts`). Riverpod, go_router. Tests run locally; goldens on Linux CI only (`app.yml`, Linux on push to `app/` or the extraction packages, iOS by hand). Phone tests: `app/tool/nord_import_test.sh`, `app/tool/nord_preview_speed.sh`, `app/tool/nord_voices_test.sh` (profile mode, `flutter drive`).
+- `app/`: the Shravya Flutter app (ST-08): 4 tabs, design tokens in `lib/src/theme/`, theme choice, English strings in `lib/l10n/`; document import in `lib/src/import/` (ST-09); text preview in `lib/src/preview/` (ST-10); the "Start from" card in `lib/src/start_from/` (ST-11); voices in `lib/src/voices/` (ST-12, `flutter_tts`); reading in `lib/src/reading/` (ST-13). Riverpod, go_router. Tests run locally; goldens on Linux CI only (`app.yml`, Linux on push to `app/` or the extraction packages, iOS by hand). Phone tests: `app/tool/nord_import_test.sh`, `app/tool/nord_preview_speed.sh`, `app/tool/nord_voices_test.sh`, `app/tool/nord_reading_test.sh` (profile mode, `flutter drive`; each removes the app from the phone, so reinstall the release APK after).
 
 ## Machine limits (Windows dev PC)
 

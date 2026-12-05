@@ -4,14 +4,16 @@ The Flutter app for Android and iOS. ST-08 built the frame: 4 tabs (Home,
 Library, Voices, Settings), the design tokens, and the Light / Dark / System
 theme choice. ST-09 added document import: pick a PDF, Word or text file (or
 paste text), check it, and read it into a document map. ST-10 added the text
-preview, ST-11 the "Start from" card, and ST-12 the Voices tab and a
-voice for each document. Later stories fill in the other tabs.
+preview, ST-11 the "Start from" card, ST-12 the Voices tab and a
+voice for each document, and ST-13 reading aloud from the preview. Later
+stories fill in the other tabs.
 
 Spec, plan and tasks: [ST-08](../specs/ST-08-app-shell/spec.md),
 [ST-09](../specs/ST-09-document-import/spec.md),
 [ST-10](../specs/ST-10-text-preview/spec.md),
 [ST-11](../specs/ST-11-start-scope/spec.md),
-[ST-12](../specs/ST-12-voice-selection/spec.md).
+[ST-12](../specs/ST-12-voice-selection/spec.md),
+[ST-13](../specs/ST-13-tts-playback/spec.md).
 
 ## Run and test
 
@@ -103,7 +105,7 @@ starts and, if wanted, where it stops.
   4 to 5". "Start from the beginning" clears it. The last block to play has
   an "Ends here" tag.
 - Tapping a paragraph ("Start listening from here") is a scope too, and
-  replaces the card's choice. Until the player (ST-13), nothing plays.
+  replaces the card's choice, and starts reading there (ST-13).
 
 Code: `lib/src/start_from/` (page input checks, section facts, the scope
 file, the card's state and view, the full list).
@@ -145,6 +147,45 @@ times the list and the samples. The Nord's list is kept as
 slower (the phone loads the voice: 3.2 s for Hindi on the Nord); later
 samples start in under 1 s.
 
+## Reading (ST-13)
+
+Reading uses the phone's own speech engine (`flutter_tts`), with the
+document voice from ST-12.
+
+- **Chunks** (`speech_chunk.dart`): the spoken text is cut into chunks of
+  at most 400 characters, each ending at a sentence end (`.!?।`, not after
+  common abbreviations), within one block. A long sentence is cut at a
+  comma, semicolon or colon, else at a space. Each chunk knows its block,
+  offsets, page and section.
+- **Feed** (`chunk_feed.dart`): chunks are made as reading goes, one page
+  at a time, from the preview's chunk files. The whole document is never in
+  memory, so a 1,000-page document starts as fast as a short one. Pages with
+  nothing to speak are passed with the next chunk, for the "skipped" note.
+- **Controller** (`reading_controller.dart`, `readingProvider`): keeps 3
+  chunks queued in the engine (Android queue mode `QUEUE_ADD`; iOS always
+  queues), so there are no gaps. The position moves at each chunk, each
+  sentence and each word the engine reports. Play starts at the kept scope
+  (ST-11); Pause keeps the start of the sentence, and Resume says it again;
+  Stop goes back to the scope's start. `startFrom(Position)` is for later
+  stories. A sample pauses reading, and reading stops a sample. Going to the
+  background pauses.
+- **Speed** (`speed.dart`): 0.5x to 2x in 7 steps, one for the whole app,
+  kept with `shared_preferences` (key `reading_speed`). Android's rate is
+  half the step; iOS uses its own table. A change while reading starts the
+  sentence again at the new speed (only the last of quick changes counts).
+- **The listening bar** (`listening_bar.dart`): pinned under the preview's
+  text, at most 40% of the screen. Play (or "Play pages 4 to 5", "Play
+  {section} only"), Pause / Resume, Stop, the speed menu, "Page X of N ·
+  section", and a note for skipped pages, the end, or a failure. The text
+  follows the block being read until the user scrolls; then "Back to where
+  it's reading" shows. Leaving the preview (Back, another tab) stops reading.
+
+On a phone: `tool/nord_reading_test.sh <device>` reads a 10-page document,
+logs the gaps between chunks, times Play on a 10-page and a 1,000-page
+document, and scrolls while reading. On the Nord: gaps up to 13 ms, Play to
+speech about 250 ms (2 s the first time, while the voice loads).
+`tool/nord_reading_probe.sh` is the early probe (20 queued chunks).
+
 ## Where things are
 
 | Path | What |
@@ -156,6 +197,7 @@ samples start in under 1 s.
 | `lib/src/preview/` | The preview (ST-10): document and chunk cache, start point, screen. |
 | `lib/src/start_from/` | The "Start from" card (ST-11): state, view, full section list, `scope.json`. |
 | `lib/src/voices/` | Voices (ST-12): engine, names, choice, saved voices, sample, Voices tab, document voice. |
+| `lib/src/reading/` | Reading (ST-13): chunks, feed, controller, speed, listening bar. |
 | `lib/l10n/app_en.arb` | All text the user sees. Run `flutter gen-l10n` after changing it. |
 | `assets/fonts/` | Manrope, Inter, Noto Sans Devanagari (variable fonts, OFL). |
 | `assets/icons/` | Bottom bar and Home card icons, from the mockups. |
