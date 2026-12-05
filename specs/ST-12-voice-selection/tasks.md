@@ -60,17 +60,26 @@ run. Document-only pushes start nothing.
 
 ## B. State (plan 3.5)
 
-- [ ] **B1. Providers:** the engine, the voice list (read again when the app
+- [x] **B1. Providers:** the engine, the voice list (read again when the app
   comes back to the front), the default voice, the document voice with its
   missing-voice note.
   - **Check:** unit tests with the fake engine: list loading and errors,
     reload on resume, the document voice for each case in spec 4.5 and 4.6.
-- [ ] **B2. The sample:** one at a time, the English, Hindi and document
+  - *2026-12-05:* done (`voice_state.dart`). Riverpod 3 retries a failed
+    provider by itself, so the voice list never settled on an engine error;
+    retry is off for the voice providers (the list is read again on resume
+    instead). A missing default voice is reported in the preview only when
+    it would have been used for that document.
+- [x] **B2. The sample:** one at a time, the English, Hindi and document
   sentences (plan 3.7), the 5-second limit, stopping on leaving and in the
   background, the error states.
   - **Check:** unit tests: a second sample stops the first; the right text
     and voice reach the engine; a slow start fails; the network error;
     going to the background stops it.
+  - *2026-12-05:* done (`sample.dart`). Starting a sample makes the
+    engine report the one before as "done": that is ignored while the new
+    one starts. The document sentence comes from the first paragraph
+    (headings aren't sentences). Leaving the screen is wired in D1 and D2.
 
 ## C. Strings
 

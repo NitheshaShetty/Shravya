@@ -8,6 +8,7 @@ Manifest map({
   String title = 'Q3 Product Spec',
   List<PageInfo>? pageInfos,
   List<Section> sectionList = const [],
+  String language = 'en',
 }) => Manifest(
   schemaVersion: '1.1',
   documentId: '00000000-0000-4000-8000-000000000001',
@@ -18,7 +19,7 @@ Manifest map({
     sizeBytes: 1000,
   ),
   title: title,
-  language: 'en',
+  language: language,
   extractor: const ExtractorInfo(name: 'test', version: '0.0.0'),
   createdAt: '2026-12-04T00:00:00Z',
   pageKind: kind,

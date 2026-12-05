@@ -72,6 +72,7 @@ PreviewDocument sampleDoc({
   int pages = 12,
   PageKind kind = PageKind.pdf,
   bool sections = true,
+  String language = 'en',
 }) {
   final blocks = sampleBlocks(pages);
   final perPage = <int, int>{};
@@ -80,6 +81,7 @@ PreviewDocument sampleDoc({
   }
   final m = map(
     pages: pages,
+    language: language,
     kind: kind,
     sections: sections ? sampleSections.length : 0,
     sectionList: [
