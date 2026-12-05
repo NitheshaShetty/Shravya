@@ -1,0 +1,3786 @@
+[
+{
+"features": "networkTimeoutMs\tnotInstalled\tlegacySetLanguageVoice\tnetworkRetriesCount",
+"latency": "low",
+"locale": "ar",
+"name": "ar-language",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "ar",
+"name": "ar-xa-x-arc-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "ar",
+"name": "ar-xa-x-arc-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "ar",
+"name": "ar-xa-x-ard-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "ar",
+"name": "ar-xa-x-ard-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "ar",
+"name": "ar-xa-x-are-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "ar",
+"name": "ar-xa-x-are-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "ar",
+"name": "ar-xa-x-arz-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "ar",
+"name": "ar-xa-x-arz-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tlegacySetLanguageVoice\tnetworkRetriesCount",
+"latency": "low",
+"locale": "as-IN",
+"name": "as-IN-language",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "as-IN",
+"name": "as-in-x-end-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tlegacySetLanguageVoice\tnetworkRetriesCount",
+"latency": "low",
+"locale": "bg-BG",
+"name": "bg-bg-language",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "bg-BG",
+"name": "bg-bg-x-ifk-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "bg-BG",
+"name": "bg-bg-x-ifk-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tlegacySetLanguageVoice\tnetworkRetriesCount",
+"latency": "low",
+"locale": "bn-BD",
+"name": "bn-BD-language",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tlegacySetLanguageVoice\tnetworkRetriesCount",
+"latency": "low",
+"locale": "bn-IN",
+"name": "bn-IN-language",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "bn-BD",
+"name": "bn-bd-x-ban-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "bn-BD",
+"name": "bn-bd-x-ban-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "bn-IN",
+"name": "bn-in-x-bnc-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "bn-IN",
+"name": "bn-in-x-bnc-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "bn-IN",
+"name": "bn-in-x-bnd-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "bn-IN",
+"name": "bn-in-x-bnd-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tlegacySetLanguageVoice\tnetworkRetriesCount",
+"latency": "low",
+"locale": "brx-IN",
+"name": "brx-IN-language",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "brx-IN",
+"name": "brx-in-x-end-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tlegacySetLanguageVoice\tnetworkRetriesCount",
+"latency": "low",
+"locale": "bs-BA",
+"name": "bs-ba-language",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "bs-BA",
+"name": "bs-ba-x-bsm-local",
+"network_required": "0",
+"quality": "low"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "bs-BA",
+"name": "bs-ba-x-bsm-network",
+"network_required": "1",
+"quality": "low"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tlegacySetLanguageVoice\tnetworkRetriesCount",
+"latency": "low",
+"locale": "ca-ES",
+"name": "ca-ES-language",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "ca-ES",
+"name": "ca-es-x-caf-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "ca-ES",
+"name": "ca-es-x-caf-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "zh-CN",
+"name": "cmn-cn-x-ccc-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "zh-CN",
+"name": "cmn-cn-x-ccc-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "zh-CN",
+"name": "cmn-cn-x-ccd-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "zh-CN",
+"name": "cmn-cn-x-ccd-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "zh-CN",
+"name": "cmn-cn-x-cce-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "zh-CN",
+"name": "cmn-cn-x-cce-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "zh-CN",
+"name": "cmn-cn-x-ssa-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "zh-CN",
+"name": "cmn-cn-x-ssa-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "zh-TW",
+"name": "cmn-tw-x-ctc-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "zh-TW",
+"name": "cmn-tw-x-ctc-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "zh-TW",
+"name": "cmn-tw-x-ctd-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "zh-TW",
+"name": "cmn-tw-x-ctd-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "zh-TW",
+"name": "cmn-tw-x-cte-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "zh-TW",
+"name": "cmn-tw-x-cte-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tlegacySetLanguageVoice\tnetworkRetriesCount",
+"latency": "low",
+"locale": "cs-CZ",
+"name": "cs-CZ-language",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "cs-CZ",
+"name": "cs-cz-x-jfs-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "cs-CZ",
+"name": "cs-cz-x-jfs-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tlegacySetLanguageVoice\tnetworkRetriesCount",
+"latency": "low",
+"locale": "cy-GB",
+"name": "cy-GB-language",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "cy-GB",
+"name": "cy-gb-x-cyf-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "cy-GB",
+"name": "cy-gb-x-cyf-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tlegacySetLanguageVoice\tnetworkRetriesCount",
+"latency": "low",
+"locale": "da-DK",
+"name": "da-DK-language",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "da-DK",
+"name": "da-dk-x-kfm-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "da-DK",
+"name": "da-dk-x-kfm-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "da-DK",
+"name": "da-dk-x-nmm-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "da-DK",
+"name": "da-dk-x-nmm-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "da-DK",
+"name": "da-dk-x-sfp-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "da-DK",
+"name": "da-dk-x-sfp-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "da-DK",
+"name": "da-dk-x-vfb-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "da-DK",
+"name": "da-dk-x-vfb-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tlegacySetLanguageVoice\tnetworkRetriesCount",
+"latency": "low",
+"locale": "de-DE",
+"name": "de-DE-language",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "de-DE",
+"name": "de-de-x-dea-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "de-DE",
+"name": "de-de-x-dea-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "de-DE",
+"name": "de-de-x-deb-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "de-DE",
+"name": "de-de-x-deb-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "de-DE",
+"name": "de-de-x-deg-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "de-DE",
+"name": "de-de-x-deg-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "de-DE",
+"name": "de-de-x-nfh-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "de-DE",
+"name": "de-de-x-nfh-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tlegacySetLanguageVoice\tnetworkRetriesCount",
+"latency": "low",
+"locale": "doi-IN",
+"name": "doi-IN-language",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "doi-IN",
+"name": "doi-in-x-end-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tlegacySetLanguageVoice\tnetworkRetriesCount",
+"latency": "low",
+"locale": "el-GR",
+"name": "el-GR-language",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "el-GR",
+"name": "el-gr-x-vfz-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "el-GR",
+"name": "el-gr-x-vfz-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tlegacySetLanguageVoice\tnetworkRetriesCount",
+"latency": "low",
+"locale": "en-AU",
+"name": "en-AU-language",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tlegacySetLanguageVoice\tnetworkRetriesCount",
+"latency": "low",
+"locale": "en-GB",
+"name": "en-GB-language",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tlegacySetLanguageVoice\tnetworkRetriesCount",
+"latency": "low",
+"locale": "en-IN",
+"name": "en-IN-language",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tlegacySetLanguageVoice\tnetworkRetriesCount",
+"latency": "low",
+"locale": "en-NG",
+"name": "en-NG-language",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tlegacySetLanguageVoice\tnetworkRetriesCount",
+"latency": "low",
+"locale": "en-US",
+"name": "en-US-language",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "en-AU",
+"name": "en-au-x-aua-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "en-AU",
+"name": "en-au-x-aua-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "en-AU",
+"name": "en-au-x-aub-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "en-AU",
+"name": "en-au-x-aub-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "en-AU",
+"name": "en-au-x-auc-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "en-AU",
+"name": "en-au-x-auc-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "en-AU",
+"name": "en-au-x-aud-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "en-AU",
+"name": "en-au-x-aud-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "en-GB",
+"name": "en-gb-x-gba-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "en-GB",
+"name": "en-gb-x-gba-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "en-GB",
+"name": "en-gb-x-gbb-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "en-GB",
+"name": "en-gb-x-gbb-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "en-GB",
+"name": "en-gb-x-gbc-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "en-GB",
+"name": "en-gb-x-gbc-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "en-GB",
+"name": "en-gb-x-gbd-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "en-GB",
+"name": "en-gb-x-gbd-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "en-GB",
+"name": "en-gb-x-gbg-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "en-GB",
+"name": "en-gb-x-gbg-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "en-GB",
+"name": "en-gb-x-rjs-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "en-GB",
+"name": "en-gb-x-rjs-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnetworkRetriesCount",
+"latency": "low",
+"locale": "en-IN",
+"name": "en-in-x-ena-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnetworkRetriesCount",
+"latency": "low",
+"locale": "en-IN",
+"name": "en-in-x-ena-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnetworkRetriesCount",
+"latency": "low",
+"locale": "en-IN",
+"name": "en-in-x-enc-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnetworkRetriesCount",
+"latency": "low",
+"locale": "en-IN",
+"name": "en-in-x-enc-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnetworkRetriesCount",
+"latency": "low",
+"locale": "en-IN",
+"name": "en-in-x-end-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnetworkRetriesCount",
+"latency": "low",
+"locale": "en-IN",
+"name": "en-in-x-end-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnetworkRetriesCount",
+"latency": "low",
+"locale": "en-IN",
+"name": "en-in-x-ene-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnetworkRetriesCount",
+"latency": "low",
+"locale": "en-IN",
+"name": "en-in-x-ene-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "en-NG",
+"name": "en-ng-x-tfn-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "en-NG",
+"name": "en-ng-x-tfn-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnetworkRetriesCount",
+"latency": "low",
+"locale": "en-US",
+"name": "en-us-x-iob-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnetworkRetriesCount",
+"latency": "low",
+"locale": "en-US",
+"name": "en-us-x-iob-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnetworkRetriesCount",
+"latency": "low",
+"locale": "en-US",
+"name": "en-us-x-iog-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnetworkRetriesCount",
+"latency": "low",
+"locale": "en-US",
+"name": "en-us-x-iog-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnetworkRetriesCount",
+"latency": "low",
+"locale": "en-US",
+"name": "en-us-x-iol-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnetworkRetriesCount",
+"latency": "low",
+"locale": "en-US",
+"name": "en-us-x-iol-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnetworkRetriesCount",
+"latency": "low",
+"locale": "en-US",
+"name": "en-us-x-iom-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnetworkRetriesCount",
+"latency": "low",
+"locale": "en-US",
+"name": "en-us-x-iom-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnetworkRetriesCount",
+"latency": "low",
+"locale": "en-US",
+"name": "en-us-x-sfg-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnetworkRetriesCount",
+"latency": "low",
+"locale": "en-US",
+"name": "en-us-x-sfg-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnetworkRetriesCount",
+"latency": "low",
+"locale": "en-US",
+"name": "en-us-x-tpc-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnetworkRetriesCount",
+"latency": "low",
+"locale": "en-US",
+"name": "en-us-x-tpc-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnetworkRetriesCount",
+"latency": "low",
+"locale": "en-US",
+"name": "en-us-x-tpd-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnetworkRetriesCount",
+"latency": "low",
+"locale": "en-US",
+"name": "en-us-x-tpd-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnetworkRetriesCount",
+"latency": "low",
+"locale": "en-US",
+"name": "en-us-x-tpf-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnetworkRetriesCount",
+"latency": "low",
+"locale": "en-US",
+"name": "en-us-x-tpf-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tlegacySetLanguageVoice\tnetworkRetriesCount",
+"latency": "low",
+"locale": "es-ES",
+"name": "es-ES-language",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tlegacySetLanguageVoice\tnetworkRetriesCount",
+"latency": "low",
+"locale": "es-US",
+"name": "es-US-language",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "es-ES",
+"name": "es-es-x-eea-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "es-ES",
+"name": "es-es-x-eea-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "es-ES",
+"name": "es-es-x-eec-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "es-ES",
+"name": "es-es-x-eec-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "es-ES",
+"name": "es-es-x-eed-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "es-ES",
+"name": "es-es-x-eed-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "es-ES",
+"name": "es-es-x-eee-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "es-ES",
+"name": "es-es-x-eef-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "es-US",
+"name": "es-us-x-esc-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "es-US",
+"name": "es-us-x-esc-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "es-US",
+"name": "es-us-x-esd-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "es-US",
+"name": "es-us-x-esd-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "es-US",
+"name": "es-us-x-esf-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "es-US",
+"name": "es-us-x-esf-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "es-US",
+"name": "es-us-x-sfb-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "es-US",
+"name": "es-us-x-sfb-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tlegacySetLanguageVoice\tnetworkRetriesCount",
+"latency": "low",
+"locale": "et-EE",
+"name": "et-EE-language",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "et-EE",
+"name": "et-ee-x-tms-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "et-EE",
+"name": "et-ee-x-tms-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tlegacySetLanguageVoice\tnetworkRetriesCount",
+"latency": "low",
+"locale": "fi-FI",
+"name": "fi-FI-language",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "fi-FI",
+"name": "fi-fi-x-afi-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "fi-FI",
+"name": "fi-fi-x-afi-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tlegacySetLanguageVoice\tnetworkRetriesCount",
+"latency": "low",
+"locale": "fil-PH",
+"name": "fil-PH-language",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "fil-PH",
+"name": "fil-ph-x-cfc-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "fil-PH",
+"name": "fil-ph-x-cfc-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "fil-PH",
+"name": "fil-ph-x-fic-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "fil-PH",
+"name": "fil-ph-x-fic-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "fil-PH",
+"name": "fil-ph-x-fid-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "fil-PH",
+"name": "fil-ph-x-fid-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "fil-PH",
+"name": "fil-ph-x-fie-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "fil-PH",
+"name": "fil-ph-x-fie-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tlegacySetLanguageVoice\tnetworkRetriesCount",
+"latency": "low",
+"locale": "fr-CA",
+"name": "fr-CA-language",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tlegacySetLanguageVoice\tnetworkRetriesCount",
+"latency": "low",
+"locale": "fr-FR",
+"name": "fr-FR-language",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "fr-CA",
+"name": "fr-ca-x-caa-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "fr-CA",
+"name": "fr-ca-x-caa-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "fr-CA",
+"name": "fr-ca-x-cab-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "fr-CA",
+"name": "fr-ca-x-cab-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "fr-CA",
+"name": "fr-ca-x-cac-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "fr-CA",
+"name": "fr-ca-x-cac-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "fr-CA",
+"name": "fr-ca-x-cad-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "fr-CA",
+"name": "fr-ca-x-cad-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "fr-FR",
+"name": "fr-fr-x-fra-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "fr-FR",
+"name": "fr-fr-x-fra-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "fr-FR",
+"name": "fr-fr-x-frb-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "fr-FR",
+"name": "fr-fr-x-frb-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "fr-FR",
+"name": "fr-fr-x-frc-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "fr-FR",
+"name": "fr-fr-x-frc-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "fr-FR",
+"name": "fr-fr-x-frd-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "fr-FR",
+"name": "fr-fr-x-frd-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "fr-FR",
+"name": "fr-fr-x-vlf-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "fr-FR",
+"name": "fr-fr-x-vlf-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tlegacySetLanguageVoice\tnetworkRetriesCount",
+"latency": "low",
+"locale": "gu-IN",
+"name": "gu-IN-language",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "gu-IN",
+"name": "gu-in-x-guc-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "gu-IN",
+"name": "gu-in-x-guc-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "gu-IN",
+"name": "gu-in-x-gud-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "gu-IN",
+"name": "gu-in-x-gud-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tlegacySetLanguageVoice\tnetworkRetriesCount",
+"latency": "low",
+"locale": "he-IL",
+"name": "he-il-language",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "he-IL",
+"name": "he-il-x-heb-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "he-IL",
+"name": "he-il-x-heb-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "he-IL",
+"name": "he-il-x-hec-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "he-IL",
+"name": "he-il-x-hec-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "he-IL",
+"name": "he-il-x-hed-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "he-IL",
+"name": "he-il-x-hed-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "he-IL",
+"name": "he-il-x-hee-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "he-IL",
+"name": "he-il-x-hee-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tlegacySetLanguageVoice\tnetworkRetriesCount",
+"latency": "low",
+"locale": "hi-IN",
+"name": "hi-IN-language",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnetworkRetriesCount",
+"latency": "low",
+"locale": "hi-IN",
+"name": "hi-in-x-hia-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnetworkRetriesCount",
+"latency": "low",
+"locale": "hi-IN",
+"name": "hi-in-x-hia-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnetworkRetriesCount",
+"latency": "low",
+"locale": "hi-IN",
+"name": "hi-in-x-hic-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnetworkRetriesCount",
+"latency": "low",
+"locale": "hi-IN",
+"name": "hi-in-x-hic-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnetworkRetriesCount",
+"latency": "low",
+"locale": "hi-IN",
+"name": "hi-in-x-hid-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnetworkRetriesCount",
+"latency": "low",
+"locale": "hi-IN",
+"name": "hi-in-x-hid-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnetworkRetriesCount",
+"latency": "low",
+"locale": "hi-IN",
+"name": "hi-in-x-hie-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnetworkRetriesCount",
+"latency": "low",
+"locale": "hi-IN",
+"name": "hi-in-x-hie-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tlegacySetLanguageVoice\tnetworkRetriesCount",
+"latency": "low",
+"locale": "hr-HR",
+"name": "hr-HR-language",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "hr-HR",
+"name": "hr-hr-x-hra-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "hr-HR",
+"name": "hr-hr-x-hra-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "hr-HR",
+"name": "hr-hr-x-hrb-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "hr-HR",
+"name": "hr-hr-x-hrb-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tlegacySetLanguageVoice\tnetworkRetriesCount",
+"latency": "low",
+"locale": "hu-HU",
+"name": "hu-HU-language",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "hu-HU",
+"name": "hu-hu-x-kfl-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "hu-HU",
+"name": "hu-hu-x-kfl-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tlegacySetLanguageVoice\tnetworkRetriesCount",
+"latency": "low",
+"locale": "id-ID",
+"name": "id-ID-language",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "id-ID",
+"name": "id-id-x-dfz-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "id-ID",
+"name": "id-id-x-dfz-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "id-ID",
+"name": "id-id-x-idc-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "id-ID",
+"name": "id-id-x-idc-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "id-ID",
+"name": "id-id-x-idd-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "id-ID",
+"name": "id-id-x-idd-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "id-ID",
+"name": "id-id-x-ide-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "id-ID",
+"name": "id-id-x-ide-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tlegacySetLanguageVoice\tnetworkRetriesCount",
+"latency": "low",
+"locale": "is-IS",
+"name": "is-is-language",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "is-IS",
+"name": "is-is-x-isf-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "is-IS",
+"name": "is-is-x-isf-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tlegacySetLanguageVoice\tnetworkRetriesCount",
+"latency": "low",
+"locale": "it-IT",
+"name": "it-IT-language",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "it-IT",
+"name": "it-it-x-itb-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "it-IT",
+"name": "it-it-x-itb-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "it-IT",
+"name": "it-it-x-itc-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "it-IT",
+"name": "it-it-x-itc-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "it-IT",
+"name": "it-it-x-itd-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "it-IT",
+"name": "it-it-x-itd-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "it-IT",
+"name": "it-it-x-kda-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "it-IT",
+"name": "it-it-x-kda-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tlegacySetLanguageVoice\tnetworkRetriesCount",
+"latency": "low",
+"locale": "ja-JP",
+"name": "ja-JP-language",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "ja-JP",
+"name": "ja-jp-x-htm-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "ja-JP",
+"name": "ja-jp-x-htm-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "ja-JP",
+"name": "ja-jp-x-jab-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "ja-JP",
+"name": "ja-jp-x-jab-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "ja-JP",
+"name": "ja-jp-x-jac-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "ja-JP",
+"name": "ja-jp-x-jac-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "ja-JP",
+"name": "ja-jp-x-jad-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "ja-JP",
+"name": "ja-jp-x-jad-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tlegacySetLanguageVoice\tnetworkRetriesCount",
+"latency": "low",
+"locale": "jv-ID",
+"name": "jv-ID-language",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "jv-ID",
+"name": "jv-id-x-jvf-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "jv-ID",
+"name": "jv-id-x-jvf-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tlegacySetLanguageVoice\tnetworkRetriesCount",
+"latency": "low",
+"locale": "km-KH",
+"name": "km-KH-language",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "km-KH",
+"name": "km-kh-x-khm-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "km-KH",
+"name": "km-kh-x-khm-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tlegacySetLanguageVoice\tnetworkRetriesCount",
+"latency": "low",
+"locale": "kn-IN",
+"name": "kn-IN-language",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "kn-IN",
+"name": "kn-in-x-knc-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "kn-IN",
+"name": "kn-in-x-knc-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "kn-IN",
+"name": "kn-in-x-knd-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "kn-IN",
+"name": "kn-in-x-knd-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tlegacySetLanguageVoice\tnetworkRetriesCount",
+"latency": "low",
+"locale": "ko-KR",
+"name": "ko-KR-language",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "ko-KR",
+"name": "ko-kr-x-ism-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "ko-KR",
+"name": "ko-kr-x-ism-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "ko-KR",
+"name": "ko-kr-x-kob-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "ko-KR",
+"name": "ko-kr-x-kob-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "ko-KR",
+"name": "ko-kr-x-koc-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "ko-KR",
+"name": "ko-kr-x-koc-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "ko-KR",
+"name": "ko-kr-x-kod-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "ko-KR",
+"name": "ko-kr-x-kod-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tlegacySetLanguageVoice\tnetworkRetriesCount",
+"latency": "low",
+"locale": "kok-IN",
+"name": "kok-IN-language",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "kok-IN",
+"name": "kok-in-x-end-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tlegacySetLanguageVoice\tnetworkRetriesCount",
+"latency": "low",
+"locale": "ks-IN",
+"name": "ks-IN-language",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "ks-IN",
+"name": "ks-in-x-end-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tlegacySetLanguageVoice\tnetworkRetriesCount",
+"latency": "low",
+"locale": "lt-LT",
+"name": "lt-lt-language",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "lt-LT",
+"name": "lt-lt-x-amc-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "lt-LT",
+"name": "lt-lt-x-amc-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tlegacySetLanguageVoice\tnetworkRetriesCount",
+"latency": "low",
+"locale": "lv-LV",
+"name": "lv-LV-language",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "lv-LV",
+"name": "lv-lv-x-imr-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "lv-LV",
+"name": "lv-lv-x-imr-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tlegacySetLanguageVoice\tnetworkRetriesCount",
+"latency": "low",
+"locale": "mai-IN",
+"name": "mai-IN-language",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "mai-IN",
+"name": "mai-in-x-end-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tlegacySetLanguageVoice\tnetworkRetriesCount",
+"latency": "low",
+"locale": "ml-IN",
+"name": "ml-IN-language",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "ml-IN",
+"name": "ml-in-x-mlc-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "ml-IN",
+"name": "ml-in-x-mlc-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "ml-IN",
+"name": "ml-in-x-mle-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "ml-IN",
+"name": "ml-in-x-mle-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tlegacySetLanguageVoice\tnetworkRetriesCount",
+"latency": "low",
+"locale": "mni-IN",
+"name": "mni-IN-language",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "mni-IN",
+"name": "mni-in-x-end-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tlegacySetLanguageVoice\tnetworkRetriesCount",
+"latency": "low",
+"locale": "mr-IN",
+"name": "mr-IN-language",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "mr-IN",
+"name": "mr-in-x-mra-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "mr-IN",
+"name": "mr-in-x-mra-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "mr-IN",
+"name": "mr-in-x-mrc-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "mr-IN",
+"name": "mr-in-x-mrc-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "mr-IN",
+"name": "mr-in-x-mrd-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "mr-IN",
+"name": "mr-in-x-mrd-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tlegacySetLanguageVoice\tnetworkRetriesCount",
+"latency": "low",
+"locale": "ms-MY",
+"name": "ms-MY-language",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "ms-MY",
+"name": "ms-my-x-msc-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "ms-MY",
+"name": "ms-my-x-msc-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "ms-MY",
+"name": "ms-my-x-msd-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "ms-MY",
+"name": "ms-my-x-msd-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "ms-MY",
+"name": "ms-my-x-mse-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "ms-MY",
+"name": "ms-my-x-mse-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "ms-MY",
+"name": "ms-my-x-msg-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "ms-MY",
+"name": "ms-my-x-msg-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tlegacySetLanguageVoice\tnetworkRetriesCount",
+"latency": "low",
+"locale": "nb-NO",
+"name": "nb-NO-language",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "nb-NO",
+"name": "nb-no-x-cfl-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "nb-NO",
+"name": "nb-no-x-cfl-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "nb-NO",
+"name": "nb-no-x-cmj-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "nb-NO",
+"name": "nb-no-x-cmj-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "nb-NO",
+"name": "nb-no-x-rfj-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "nb-NO",
+"name": "nb-no-x-rfj-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "nb-NO",
+"name": "nb-no-x-tfs-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "nb-NO",
+"name": "nb-no-x-tfs-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "nb-NO",
+"name": "nb-no-x-tmg-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "nb-NO",
+"name": "nb-no-x-tmg-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tlegacySetLanguageVoice\tnetworkRetriesCount",
+"latency": "low",
+"locale": "ne-NP",
+"name": "ne-NP-language",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "ne-NP",
+"name": "ne-np-x-nep-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "ne-NP",
+"name": "ne-np-x-nep-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tlegacySetLanguageVoice\tnetworkRetriesCount",
+"latency": "low",
+"locale": "nl-BE",
+"name": "nl-BE-language",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tlegacySetLanguageVoice\tnetworkRetriesCount",
+"latency": "low",
+"locale": "nl-NL",
+"name": "nl-NL-language",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "nl-BE",
+"name": "nl-be-x-bec-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "nl-BE",
+"name": "nl-be-x-bec-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "nl-BE",
+"name": "nl-be-x-bed-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "nl-BE",
+"name": "nl-be-x-bed-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "nl-NL",
+"name": "nl-nl-x-bmh-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "nl-NL",
+"name": "nl-nl-x-bmh-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "nl-NL",
+"name": "nl-nl-x-dma-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "nl-NL",
+"name": "nl-nl-x-dma-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "nl-NL",
+"name": "nl-nl-x-lfc-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "nl-NL",
+"name": "nl-nl-x-lfc-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "nl-NL",
+"name": "nl-nl-x-tfb-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "nl-NL",
+"name": "nl-nl-x-tfb-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "nl-NL",
+"name": "nl-nl-x-yfr-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "nl-NL",
+"name": "nl-nl-x-yfr-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tlegacySetLanguageVoice\tnetworkRetriesCount",
+"latency": "low",
+"locale": "or-IN",
+"name": "or-IN-language",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "or-IN",
+"name": "or-in-x-end-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tlegacySetLanguageVoice\tnetworkRetriesCount",
+"latency": "low",
+"locale": "pa-IN",
+"name": "pa-IN-language",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "pa-IN",
+"name": "pa-in-x-pac-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "pa-IN",
+"name": "pa-in-x-pac-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "pa-IN",
+"name": "pa-in-x-pad-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "pa-IN",
+"name": "pa-in-x-pad-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "pa-IN",
+"name": "pa-in-x-pae-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "pa-IN",
+"name": "pa-in-x-pae-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "pa-IN",
+"name": "pa-in-x-pag-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "pa-IN",
+"name": "pa-in-x-pag-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tlegacySetLanguageVoice\tnetworkRetriesCount",
+"latency": "low",
+"locale": "pl-PL",
+"name": "pl-PL-language",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "pl-PL",
+"name": "pl-pl-x-afb-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "pl-PL",
+"name": "pl-pl-x-afb-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "pl-PL",
+"name": "pl-pl-x-bmg-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "pl-PL",
+"name": "pl-pl-x-bmg-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "pl-PL",
+"name": "pl-pl-x-jmk-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "pl-PL",
+"name": "pl-pl-x-jmk-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "pl-PL",
+"name": "pl-pl-x-oda-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "pl-PL",
+"name": "pl-pl-x-oda-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "pl-PL",
+"name": "pl-pl-x-zfg-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "pl-PL",
+"name": "pl-pl-x-zfg-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tlegacySetLanguageVoice\tnetworkRetriesCount",
+"latency": "low",
+"locale": "pt-BR",
+"name": "pt-BR-language",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tlegacySetLanguageVoice\tnetworkRetriesCount",
+"latency": "low",
+"locale": "pt-PT",
+"name": "pt-PT-language",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "pt-BR",
+"name": "pt-br-x-afs-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "pt-BR",
+"name": "pt-br-x-afs-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "pt-BR",
+"name": "pt-br-x-ptd-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "pt-BR",
+"name": "pt-br-x-ptd-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "pt-BR",
+"name": "pt-br-x-pte-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "pt-BR",
+"name": "pt-br-x-pte-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "pt-PT",
+"name": "pt-pt-x-jfb-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "pt-PT",
+"name": "pt-pt-x-jfb-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "pt-PT",
+"name": "pt-pt-x-jmn-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "pt-PT",
+"name": "pt-pt-x-jmn-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "pt-PT",
+"name": "pt-pt-x-pmj-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "pt-PT",
+"name": "pt-pt-x-pmj-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "pt-PT",
+"name": "pt-pt-x-sfs-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "pt-PT",
+"name": "pt-pt-x-sfs-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tlegacySetLanguageVoice\tnetworkRetriesCount",
+"latency": "low",
+"locale": "ro-RO",
+"name": "ro-RO-language",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "ro-RO",
+"name": "ro-ro-x-vfv-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "ro-RO",
+"name": "ro-ro-x-vfv-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tlegacySetLanguageVoice\tnetworkRetriesCount",
+"latency": "low",
+"locale": "ru-RU",
+"name": "ru-RU-language",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "ru-RU",
+"name": "ru-ru-x-dfc-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "ru-RU",
+"name": "ru-ru-x-dfc-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "ru-RU",
+"name": "ru-ru-x-ruc-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "ru-RU",
+"name": "ru-ru-x-ruc-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "ru-RU",
+"name": "ru-ru-x-rud-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "ru-RU",
+"name": "ru-ru-x-rud-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "ru-RU",
+"name": "ru-ru-x-rue-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "ru-RU",
+"name": "ru-ru-x-rue-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "ru-RU",
+"name": "ru-ru-x-ruf-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "ru-RU",
+"name": "ru-ru-x-ruf-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tlegacySetLanguageVoice\tnetworkRetriesCount",
+"latency": "low",
+"locale": "sa-IN",
+"name": "sa-IN-language",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "sa-IN",
+"name": "sa-in-x-end-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tlegacySetLanguageVoice\tnetworkRetriesCount",
+"latency": "low",
+"locale": "sat-IN",
+"name": "sat-IN-language",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "sat-IN",
+"name": "sat-in-x-end-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tlegacySetLanguageVoice\tnetworkRetriesCount",
+"latency": "low",
+"locale": "sd-IN",
+"name": "sd-IN-language",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "sd-IN",
+"name": "sd-in-x-end-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tlegacySetLanguageVoice\tnetworkRetriesCount",
+"latency": "low",
+"locale": "si-LK",
+"name": "si-LK-language",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "si-LK",
+"name": "si-lk-x-sin-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "si-LK",
+"name": "si-lk-x-sin-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tlegacySetLanguageVoice\tnetworkRetriesCount",
+"latency": "low",
+"locale": "sk-SK",
+"name": "sk-SK-language",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "sk-SK",
+"name": "sk-sk-x-sfk-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "sk-SK",
+"name": "sk-sk-x-sfk-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tlegacySetLanguageVoice\tnetworkRetriesCount",
+"latency": "low",
+"locale": "sl-SI",
+"name": "sl-SI-language",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "sl-SI",
+"name": "sl-si-x-frm-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tlegacySetLanguageVoice\tnetworkRetriesCount",
+"latency": "low",
+"locale": "sq-AL",
+"name": "sq-al-language",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "sq-AL",
+"name": "sq-al-x-sqm-local",
+"network_required": "0",
+"quality": "low"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "sq-AL",
+"name": "sq-al-x-sqm-network",
+"network_required": "1",
+"quality": "low"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tlegacySetLanguageVoice\tnetworkRetriesCount",
+"latency": "low",
+"locale": "sr-RS",
+"name": "sr-rs-language",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "sr-RS",
+"name": "sr-rs-x-enl-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "sr-RS",
+"name": "sr-rs-x-enl-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tlegacySetLanguageVoice\tnetworkRetriesCount",
+"latency": "low",
+"locale": "su-ID",
+"name": "su-ID-language",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "su-ID",
+"name": "su-id-x-suf-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "su-ID",
+"name": "su-id-x-suf-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tlegacySetLanguageVoice\tnetworkRetriesCount",
+"latency": "low",
+"locale": "sv-SE",
+"name": "sv-SE-language",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "sv-SE",
+"name": "sv-se-x-afp-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "sv-SE",
+"name": "sv-se-x-afp-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "sv-SE",
+"name": "sv-se-x-cfg-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "sv-SE",
+"name": "sv-se-x-cfg-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "sv-SE",
+"name": "sv-se-x-cmh-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "sv-SE",
+"name": "sv-se-x-cmh-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "sv-SE",
+"name": "sv-se-x-dmc-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "sv-SE",
+"name": "sv-se-x-dmc-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "sv-SE",
+"name": "sv-se-x-lfs-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "sv-SE",
+"name": "sv-se-x-lfs-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tlegacySetLanguageVoice\tnetworkRetriesCount",
+"latency": "low",
+"locale": "sw-KE",
+"name": "sw-ke-language",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "sw-KE",
+"name": "sw-ke-x-swm-local",
+"network_required": "0",
+"quality": "low"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "sw-KE",
+"name": "sw-ke-x-swm-network",
+"network_required": "1",
+"quality": "low"
+},
+{
+"features": "networkTimeoutMs\tlegacySetLanguageVoice\tnetworkRetriesCount",
+"latency": "low",
+"locale": "ta-IN",
+"name": "ta-IN-language",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnetworkRetriesCount",
+"latency": "low",
+"locale": "ta-IN",
+"name": "ta-in-x-tac-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnetworkRetriesCount",
+"latency": "low",
+"locale": "ta-IN",
+"name": "ta-in-x-tac-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnetworkRetriesCount",
+"latency": "low",
+"locale": "ta-IN",
+"name": "ta-in-x-tad-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnetworkRetriesCount",
+"latency": "low",
+"locale": "ta-IN",
+"name": "ta-in-x-tad-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tlegacySetLanguageVoice\tnetworkRetriesCount",
+"latency": "low",
+"locale": "te-IN",
+"name": "te-IN-language",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "te-IN",
+"name": "te-in-x-tee-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "te-IN",
+"name": "te-in-x-tee-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "te-IN",
+"name": "te-in-x-teg-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "te-IN",
+"name": "te-in-x-teg-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tlegacySetLanguageVoice\tnetworkRetriesCount",
+"latency": "low",
+"locale": "th-TH",
+"name": "th-TH-language",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "th-TH",
+"name": "th-th-x-thc-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "th-TH",
+"name": "th-th-x-thc-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "th-TH",
+"name": "th-th-x-thd-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "th-TH",
+"name": "th-th-x-thd-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tlegacySetLanguageVoice\tnetworkRetriesCount",
+"latency": "low",
+"locale": "tr-TR",
+"name": "tr-TR-language",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "tr-TR",
+"name": "tr-tr-x-ama-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "tr-TR",
+"name": "tr-tr-x-ama-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "tr-TR",
+"name": "tr-tr-x-cfs-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "tr-TR",
+"name": "tr-tr-x-cfs-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "tr-TR",
+"name": "tr-tr-x-efu-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "tr-TR",
+"name": "tr-tr-x-efu-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "tr-TR",
+"name": "tr-tr-x-mfm-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "tr-TR",
+"name": "tr-tr-x-mfm-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "tr-TR",
+"name": "tr-tr-x-tmc-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "tr-TR",
+"name": "tr-tr-x-tmc-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tlegacySetLanguageVoice\tnetworkRetriesCount",
+"latency": "low",
+"locale": "uk-UA",
+"name": "uk-UA-language",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "uk-UA",
+"name": "uk-ua-x-hfd-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "uk-UA",
+"name": "uk-ua-x-hfd-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tlegacySetLanguageVoice\tnetworkRetriesCount",
+"latency": "low",
+"locale": "ur-IN",
+"name": "ur-IN-language",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tlegacySetLanguageVoice\tnetworkRetriesCount",
+"latency": "low",
+"locale": "ur-PK",
+"name": "ur-PK-language",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "ur-IN",
+"name": "ur-in-x-urb-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "ur-IN",
+"name": "ur-in-x-urb-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "ur-IN",
+"name": "ur-in-x-urc-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "ur-IN",
+"name": "ur-in-x-urc-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "ur-PK",
+"name": "ur-pk-x-cfn-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "ur-PK",
+"name": "ur-pk-x-cfn-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tlegacySetLanguageVoice\tnetworkRetriesCount",
+"latency": "low",
+"locale": "vi-VN",
+"name": "vi-VN-language",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "vi-VN",
+"name": "vi-vn-x-gft-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "vi-VN",
+"name": "vi-vn-x-gft-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "vi-VN",
+"name": "vi-vn-x-vic-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "vi-VN",
+"name": "vi-vn-x-vic-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "vi-VN",
+"name": "vi-vn-x-vid-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "vi-VN",
+"name": "vi-vn-x-vid-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "vi-VN",
+"name": "vi-vn-x-vie-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "vi-VN",
+"name": "vi-vn-x-vie-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "vi-VN",
+"name": "vi-vn-x-vif-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "vi-VN",
+"name": "vi-vn-x-vif-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tlegacySetLanguageVoice\tnetworkRetriesCount",
+"latency": "low",
+"locale": "yue-HK",
+"name": "yue-HK-language",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "yue-HK",
+"name": "yue-hk-x-jar-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "yue-HK",
+"name": "yue-hk-x-jar-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "yue-HK",
+"name": "yue-hk-x-yuc-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "yue-HK",
+"name": "yue-hk-x-yuc-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "yue-HK",
+"name": "yue-hk-x-yud-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "yue-HK",
+"name": "yue-hk-x-yud-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "yue-HK",
+"name": "yue-hk-x-yue-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "yue-HK",
+"name": "yue-hk-x-yue-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "yue-HK",
+"name": "yue-hk-x-yuf-local",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tnetworkRetriesCount",
+"latency": "low",
+"locale": "yue-HK",
+"name": "yue-hk-x-yuf-network",
+"network_required": "1",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tlegacySetLanguageVoice\tnetworkRetriesCount",
+"latency": "low",
+"locale": "zh-CN",
+"name": "zh-CN-language",
+"network_required": "0",
+"quality": "high"
+},
+{
+"features": "networkTimeoutMs\tnotInstalled\tlegacySetLanguageVoice\tnetworkRetriesCount",
+"latency": "low",
+"locale": "zh-TW",
+"name": "zh-TW-language",
+"network_required": "0",
+"quality": "high"
+}
+]

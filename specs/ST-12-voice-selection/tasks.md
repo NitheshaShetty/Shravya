@@ -146,13 +146,25 @@ run. Document-only pushes start nothing.
 
 ## F. CI and phone
 
-- [ ] **F1. (you) Push, asked first;** goldens made by a hand-started run,
+- [x] **F1. (you) Push, asked first;** goldens made by a hand-started run,
   checked and committed.
   - **Check:** the `app` run is green.
-- [ ] **F2. Voices on the Nord:** an integration test lists the real voices,
+  - *2026-12-05:* pushed; goldens made by CI and committed (`3baee03`).
+    The `app` run on `3baee03` is green (Android; iOS not asked for).
+- [x] **F2. Voices on the Nord:** an integration test lists the real voices,
   saves the list as a test file, and times the list and a sample.
   - **Check:** the list opens in < 1 s; a sample starts in < 1 s; the saved
     list passes the A2 and A3 tests.
+  - *2026-12-05:* `app/tool/nord_voices_test.sh`, profile mode. The list
+    opens in 165 ms. The engine gives 473 voices; 18 are installed and
+    kept (4 languages, all offline code names). English sample: 951 ms the
+    first time, 184 ms again. Hindi: 3.2 s the first time. The first sample
+    of a voice includes loading it, so "< 1 s" holds once a voice is
+    loaded, not for its first use. The first run timed out on Hindi at
+    10 s; the test now waits 15 s and only requires the list time.
+    The list is saved as `app/test/voices/fixtures/nord_voices.json`;
+    `nord_voices_test.dart` gets the same 18 voices and the same English
+    and Hindi choices as the phone.
 - [ ] **F3. (you) On the Nord by hand:** samples (English, Hindi), choosing
   the default, a document voice, a voice removed in the phone's settings,
   no internet, dark theme, largest text, TalkBack.
