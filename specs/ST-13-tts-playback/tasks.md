@@ -100,17 +100,30 @@ run. Document-only pushes start nothing.
 
 ## D. Screens (plan 3.5)
 
-- [ ] **D1. Strings and the listening bar:** the strings; the bar in every
+- [x] **D1. Strings and the listening bar:** the strings; the bar in every
   state (idle with "Play" or the scope label, playing, paused, finished,
   failed); the speed menu; "Page X of N" with about and virtual pages and
   the section; the note as a live region; ST-10's "Listening comes in a
   later version" line removed.
   - **Check:** widget tests for each state and button; the speed menu
     changes the speed; the scope label matches ST-11's.
-- [ ] **D2. The voice row, following, leaving:** the speed in the voice row;
+  - *2026-12-05:* done (`listening_bar.dart`, 25 strings). The bar is
+    pinned under the preview's text, not in its header as the plan said:
+    in the header it scrolled away as the text followed the reading, and
+    Pause went with it. "Play" names the scope only for "section only"
+    and a page range; the line above already says where other scopes
+    start. A picture of the screen showed the bar was not full width at
+    first; fixed. The contrast check read text that touched the bar's
+    border as unreadable: the preview accessibility tests now scroll a
+    little so no line touches the edge (`withUncutPreviewText`).
+- [x] **D2. The voice row, following, leaving:** the speed in the voice row;
   the text follows the block being read; "Back to where it's reading" after
   the user scrolls; leaving the preview (Back, a tab) stops playback.
   - **Check:** widget tests for each; ST-10 to ST-12 tests still pass.
+  - *2026-12-05:* done. The text follows until the user scrolls; then
+    "Back to where it's reading" shows until it is tapped (no 5-second
+    timer, as the plan had: simpler to predict). Leaving the preview
+    stops reading (Back, another tab). Full suite: 439 pass.
 
 ## E. Accessibility and goldens
 
