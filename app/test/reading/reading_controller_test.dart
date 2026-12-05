@@ -1,7 +1,9 @@
 // The reading controller (ST-13 tasks C1 and C2, spec 4.3 to 4.6).
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shravya/src/background/media_controls.dart';
 import 'package:shravya/src/import/import_controller.dart';
 import 'package:shravya/src/preview/preview_controller.dart';
 import 'package:shravya/src/preview/preview_document.dart';
@@ -14,6 +16,7 @@ import 'package:shravya/src/voices/voice_info.dart';
 import 'package:shravya/src/voices/voice_state.dart';
 import 'package:shravya_contracts/shravya_contracts.dart';
 
+import '../background/fakes.dart';
 import '../import/fakes.dart';
 import '../preview/sample.dart';
 import '../voices/fake_engine.dart';
@@ -69,7 +72,11 @@ class Reading {
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  Reading setUpWith({VoiceInfo? voice, double speed = 1.0}) {
+  Reading setUpWith({
+    VoiceInfo? voice,
+    double speed = 1.0,
+    List<Override> extra = const [],
+  }) {
     final doc = sampleDoc();
     final engine = FakeEngine(voices.map((v) => v.raw).toList());
     final c = ProviderContainer(
@@ -84,6 +91,7 @@ void main() {
         ),
         speedStoreProvider.overrideWithValue(MemorySpeedStore(speed)),
         speedPauseProvider.overrideWithValue(const Duration(milliseconds: 20)),
+        ...extra,
       ],
     );
     addTearDown(c.dispose);
@@ -215,8 +223,12 @@ void main() {
   });
 
   group('C2 pause, resume, start from, speed, errors', () {
-    Future<Reading> onFiller({double speed = 1.0, VoiceInfo? voice}) async {
-      final r = setUpWith(speed: speed, voice: voice);
+    Future<Reading> onFiller({
+      double speed = 1.0,
+      VoiceInfo? voice,
+      List<Override> extra = const [],
+    }) async {
+      final r = setUpWith(speed: speed, voice: voice, extra: extra);
       await r.choose(const StartFromScope(PageTarget(3)));
       await r.ctl.play();
       await settle();
@@ -301,16 +313,33 @@ void main() {
       },
     );
 
-    test('going to the background pauses', () async {
-      final r = await onFiller();
+    void hideAndShow(void Function() whileHidden) {
       final binding = TestWidgetsFlutterBinding.instance;
       binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
       binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
       binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
-      await settle();
-      expect(r.state.status, ReadingStatus.paused);
+      whileHidden();
       binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
       binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    }
+
+    // ST-15 C3: reading goes on in the background.
+    test('hiding the app keeps reading', () async {
+      final r = await onFiller(
+        extra: [mediaControlsProvider.overrideWithValue(FakeMediaControls())],
+      );
+      late ReadingStatus hidden;
+      hideAndShow(() => hidden = r.state.status);
+      await settle();
+      expect(hidden, ReadingStatus.playing);
+      expect(r.state.status, ReadingStatus.playing);
+    });
+
+    test('without the media service, hiding pauses (as before)', () async {
+      final r = await onFiller();
+      hideAndShow(() {});
+      await settle();
+      expect(r.state.status, ReadingStatus.paused);
     });
 
     test(

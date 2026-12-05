@@ -9,6 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart' show AppLifecycleListener;
 import 'package:shravya_contracts/shravya_contracts.dart';
 
+import '../background/media_controls.dart';
 import '../preview/preview_controller.dart';
 import '../preview/preview_document.dart';
 import '../voices/sample.dart';
@@ -109,12 +110,14 @@ class ReadingController extends Notifier<ReadingState> {
     ref.watch(readyImportIdProvider); // A new import starts afresh.
     final engine = ref.read(voiceEngineProvider);
     final sub = engine.speech.listen(_onEvent);
-    // Until ST-15, reading pauses in the background (spec Q4).
-    final listener = AppLifecycleListener(onHide: pause);
+    // Reading goes on in the background (ST-15 plan 3.4), unless the media
+    // service could not start: then it pauses, as before (ST-13 Q4).
+    final media = ref.read(mediaControlsProvider);
+    final listener = media.works ? null : AppLifecycleListener(onHide: pause);
     ref.listen(speedProvider, (_, _) => _speedChanged());
     ref.onDispose(() {
       sub.cancel();
-      listener.dispose();
+      listener?.dispose();
       _speedTimer?.cancel();
       if (_busy) unawaited(engine.stop());
       _busy = false;

@@ -19,7 +19,7 @@ a call, or a judgement call.
 
 ## A. Setup (plan 3.5, 3.6)
 
-- [ ] **A1. Packages and native setup:** add `audio_service` and
+- [x] **A1. Packages and native setup:** add `audio_service` and
   `audio_session`; `MainActivity` extends `AudioServiceActivity`; the
   manifest gets the service (`mediaPlayback`), the media button receiver
   and the three permissions; `Info.plist` gets the `audio` background mode.
@@ -27,6 +27,13 @@ a call, or a judgement call.
   handler given through a provider.
   - **Check:** `flutter analyze` clean; all tests pass; the release APK
     builds.
+  - 2026-12-05: done. `MainActivity` is now an `AudioServiceActivity`.
+    Learned: with `androidStopForegroundOnPause` on (the plan's choice),
+    Android 12 and later may refuse to restart the foreground service from
+    the background, for example to resume on its own after a call. Kept as
+    planned; D2 checks it on the Nord. If resuming fails, the fix is to
+    stay a foreground service while paused (the paused notification then
+    can't be swiped away, but Stop removes it).
 - [ ] **A2. The app still starts as before on the Nord:** install the
   release APK; run the ST-13 and ST-14 phone tests
   (`nord_reading_test.sh`, `nord_player_test.sh`).
@@ -35,7 +42,7 @@ a call, or a judgement call.
 
 ## B. The phone side (plan 3.1)
 
-- [ ] **B1. `MediaControls`:** the interface, `MediaInfo`, `MediaCommand`;
+- [x] **B1. `MediaControls`:** the interface, `MediaInfo`, `MediaCommand`;
   the `audio_service` handler: show (title, line, playing or paused;
   Back 15, Play or Pause, Forward 15, Stop; compact view the first three;
   15-second intervals; no duration), clear, and the commands (rewind and
@@ -44,15 +51,22 @@ a call, or a judgement call.
   - **Check:** unit tests on the handler: each phone call becomes the
     right command; `show` gives the right controls and state; `clear`
     leaves nothing playing.
-- [ ] **B2. `AudioFocus`:** the interface and the `audio_session` wrapper
+  - 2026-12-05: done (`lib/src/background/media_controls.dart`, 6 tests).
+    A headset's one, two and three presses come through `audio_service`'s
+    own `click`: play or pause, forward, back.
+- [x] **B2. `AudioFocus`:** the interface and the `audio_session` wrapper
   (`speech()` set-up, pause when ducked): `take`, `release`, and events
   begin (short / for good), end (resume or not), noisy. A fake for tests.
   - **Check:** unit tests on the event mapping from `audio_session`'s
     events.
+  - 2026-12-05: done (`audio_focus.dart`, 5 tests). Learned: iOS always
+    starts an interruption as "unknown" and only says at the end whether to
+    resume, so on iOS a start counts as short and the end decides. Android
+    says at the start (a lasting loss has no end).
 
 ## C. The rules (plan 3.2, 3.3, 3.4)
 
-- [ ] **C1. The media bridge:** `mediaBridgeProvider`, listened to from
+- [x] **C1. The media bridge:** `mediaBridgeProvider`, listened to from
   `ShravyaApp`: show and clear by reading state; the line ("2. Market ·
   Page 3 of 12", or "Page 3 of 12") from the strings file without a
   context; sent only on a page or section change; commands to
@@ -62,17 +76,29 @@ a call, or a judgement call.
     (starting, playing, paused, failed → shown; idle, finished → cleared);
     the line with and without sections; no new `show` on a word inside the
     same page; each command; leaving the preview clears.
-- [ ] **C2. The interruption policy:** every row of plan 3.3; focus taken
+  - 2026-12-05: done (`media_bridge.dart`, 17 tests with C2). Small
+    changes from the plan: "starting" shows as playing (the button shows
+    Pause at once, and Android's foreground service starts at once); the
+    sound is asked for on every start, since after a lasting loss the phone
+    has taken it back.
+- [x] **C2. The interruption policy:** every row of plan 3.3; focus taken
   before reading starts and released on stop and finish; the count for two
   in a row; nothing resumes after a finish or a user action.
   - **Check:** unit tests with the fake focus, one per row; two in a row;
     finished meanwhile; paused by the user during a call.
-- [ ] **C3. Reading in the background:** remove the ST-13 "pause on hide";
+  - 2026-12-05: done (`interruptions.dart`, 13 tests; the end-to-end
+    cases in `media_bridge_test.dart`). A user action is a press on the
+    media controls, or any change of reading state the rules did not make
+    (Play, Pause, Stop in the app, the end). A jump in the app while paused
+    by a call keeps "resume after": reading goes on from the new place.
+- [x] **C3. Reading in the background:** remove the ST-13 "pause on hide";
   the voice sample still stops on hide; with the do-nothing fallback,
   reading still pauses when hidden.
   - **Check:** the ST-13 test changes to "hiding the app keeps reading";
     a sample test "hiding stops the sample"; a fallback test; the full
     suite passes.
+  - 2026-12-05: done. The sample already stopped on hide (ST-12 test).
+    Full suite: 547 pass, 22 skipped.
 
 ## D. On the phones
 

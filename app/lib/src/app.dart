@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/app_localizations.dart';
+import 'background/media_bridge.dart';
 import 'router.dart';
 import 'theme/app_theme.dart';
 import 'theme/theme_choice.dart';
@@ -29,6 +30,8 @@ class _ShravyaAppState extends ConsumerState<ShravyaApp> {
   @override
   Widget build(BuildContext context) {
     final choice = ref.watch(themeChoiceProvider);
+    // The lock screen, notification and interruptions (ST-15).
+    ref.watch(mediaBridgeProvider);
     final reduceMotion = WidgetsBinding
         .instance
         .platformDispatcher

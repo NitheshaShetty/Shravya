@@ -198,6 +198,11 @@ class FlutterTtsEngine implements VoiceEngine {
   FlutterTtsEngine([FlutterTts? tts, TargetPlatform? platform])
     : _tts = tts ?? FlutterTts(),
       _android = (platform ?? defaultTargetPlatform) == TargetPlatform.android {
+    if ((platform ?? defaultTargetPlatform) == TargetPlatform.iOS) {
+      // Speech uses the app's audio session, set for spoken audio, so it
+      // goes on in the background and calls interrupt it (ST-15 plan 3.6).
+      unawaited(_iosSession());
+    }
     _tts.setStartHandler(() {
       _events.add(const SampleStarted());
       _speech.add(const SpeechStarted());
@@ -222,6 +227,20 @@ class FlutterTtsEngine implements VoiceEngine {
 
   final FlutterTts _tts;
   final bool _android;
+
+  Future<void> _iosSession() async {
+    try {
+      await _tts.setSharedInstance(true);
+      await _tts.setIosAudioCategory(
+        IosTextToSpeechAudioCategory.playback,
+        const [],
+        IosTextToSpeechAudioMode.spokenAudio,
+      );
+    } on Object {
+      // The engine's own default still speaks.
+    }
+  }
+
   final _events = StreamController<SampleEvent>.broadcast();
   final _speech = StreamController<SpeechEvent>.broadcast();
 

@@ -88,9 +88,7 @@ void main() {
   });
 
   test('show paused: Play in place of Pause', () {
-    h.show(
-      const MediaInfo(title: 'T', line: 'Page 1 of 2', playing: false),
-    );
+    h.show(const MediaInfo(title: 'T', line: 'Page 1 of 2', playing: false));
     final s = h.playbackState.value;
     expect(s.playing, isFalse);
     expect(s.controls[1].action, MediaAction.play);

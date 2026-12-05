@@ -1,0 +1,179 @@
+// Joins reading to the phone (ST-15 plan 3.2, 3.3): what the lock screen
+// and notification show, what their buttons do, and what happens when a
+// call or another app needs the sound. It adds no second way of speaking:
+// every press is the same call the player makes.
+import 'dart:async';
+import 'dart:ui' show PlatformDispatcher;
+
+import 'package:flutter/widgets.dart' show basicLocaleListResolution;
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../l10n/app_localizations.dart';
+import '../player/player_actions.dart';
+import '../player/player_screen.dart' show sectionIndex;
+import '../preview/preview_controller.dart';
+import '../reading/reading_controller.dart';
+import '../voices/sample.dart';
+import 'audio_focus.dart';
+import 'interruptions.dart';
+import 'media_controls.dart';
+
+/// The strings for the media lines, without a `BuildContext`.
+final mediaStringsProvider = Provider<AppLocalizations>(
+  (ref) => lookupAppLocalizations(
+    basicLocaleListResolution(
+      PlatformDispatcher.instance.locales,
+      AppLocalizations.supportedLocales,
+    ),
+  ),
+);
+
+final mediaBridgeProvider = Provider<MediaBridge>((ref) {
+  final b = MediaBridge(ref);
+  ref.onDispose(b._dispose);
+  return b;
+});
+
+class MediaBridge {
+  MediaBridge(this._ref) {
+    _controls = _ref.watch(mediaControlsProvider);
+    // Without the phone side there is nothing to join (plan 3.5).
+    if (!_controls.works) return;
+    _focus = _ref.watch(audioFocusProvider);
+    _subs
+      ..add(_controls.commands.listen(_command))
+      ..add(_focus.events.listen(_interruption));
+    _ref.listen(readingProvider, _readingChanged, fireImmediately: true);
+    _ref.listen(previewDocumentProvider, (_, _) => _update());
+  }
+
+  final Ref _ref;
+  late final MediaControls _controls;
+  late final AudioFocus _focus;
+  final _subs = <StreamSubscription<Object?>>[];
+  final rules = InterruptionRules();
+
+  /// What the controls show now; null when cleared.
+  MediaInfo? _shown;
+
+  /// The rules paused or played: that change is not the user's.
+  bool _ours = false;
+
+  bool _holding = false;
+
+  void _dispose() {
+    for (final s in _subs) {
+      unawaited(s.cancel());
+    }
+    if (_shown != null) _controls.clear();
+  }
+
+  ReadingController get _reading => _ref.read(readingProvider.notifier);
+
+  void _readingChanged(ReadingState? before, ReadingState now) {
+    final was = before?.status;
+    if (was != now.status) {
+      final ours = _ours;
+      _ours = false;
+      if (!ours) rules.userActed();
+      if (now.status == ReadingStatus.starting) {
+        // Asked for on every start: after a lasting loss the phone has
+        // taken it back.
+        if (!ours) rules.reset();
+        _holding = true;
+        unawaited(_take());
+      } else if ((now.status == ReadingStatus.idle ||
+              now.status == ReadingStatus.finished) &&
+          _holding) {
+        _holding = false;
+        unawaited(_focus.release());
+      }
+    }
+    _update();
+  }
+
+  Future<void> _take() async {
+    final ok = await _focus.take();
+    // A call is on: wait, paused, as after any short interruption.
+    if (!ok && _ref.read(readingProvider).active) {
+      _ours = true;
+      await _reading.pause();
+    }
+  }
+
+  void _update() {
+    final s = _ref.read(readingProvider);
+    final doc = _ref.read(previewDocumentProvider).value;
+    final show = switch (s.status) {
+      ReadingStatus.starting ||
+      ReadingStatus.playing ||
+      ReadingStatus.paused ||
+      ReadingStatus.failed => doc != null,
+      ReadingStatus.idle || ReadingStatus.finished => false,
+    };
+    if (!show) {
+      if (_shown != null) {
+        _shown = null;
+        _controls.clear();
+      }
+      return;
+    }
+    final l = _ref.read(mediaStringsProvider);
+    final map = doc!.map;
+    final at =
+        s.position ?? _ref.read(previewControllerProvider).resolved?.start;
+    var line = '';
+    if (at != null) {
+      final i = sectionIndex(map.sections, at);
+      line = i >= 0
+          ? l.mediaLine(map.sections[i].title, at.page, doc.pageCount)
+          : l.mediaLinePage(at.page, doc.pageCount);
+    }
+    final info = MediaInfo(title: map.title, line: line, playing: s.active);
+    // Word by word the info stays the same: only a new page or section, or
+    // play and pause, reach the phone.
+    if (info == _shown) return;
+    _shown = info;
+    _controls.show(info);
+  }
+
+  void _command(MediaCommand c) {
+    if (_ref.read(previewDocumentProvider).value == null) return;
+    rules.userActed();
+    switch (c) {
+      case MediaCommand.play:
+        unawaited(_reading.play());
+      case MediaCommand.pause:
+        unawaited(_reading.pause());
+      case MediaCommand.back:
+        _ref.read(playerActionsProvider.notifier).tap(Jump.back);
+      case MediaCommand.forward:
+        _ref.read(playerActionsProvider.notifier).tap(Jump.forward);
+      case MediaCommand.stop:
+        unawaited(_reading.stop());
+    }
+  }
+
+  void _interruption(Interruption e) {
+    // A voice sample is short: any interruption just stops it (spec 4.5.5).
+    if (e is! InterruptionEnded) {
+      unawaited(_ref.read(sampleProvider.notifier).stop());
+    }
+    final s = _ref.read(readingProvider);
+    final action = rules.on(
+      e,
+      playing: s.active,
+      paused: s.status == ReadingStatus.paused,
+    );
+    switch (action) {
+      case InterruptionAction.none:
+        break;
+      case InterruptionAction.pause:
+        _ours = true;
+        unawaited(_reading.pause());
+      case InterruptionAction.play:
+        _ours = true;
+        unawaited(_reading.play());
+    }
+  }
+}
