@@ -145,9 +145,15 @@ run. Document-only pushes start nothing.
 
 ## E. CI and phone
 
-- [ ] **E1. (you) Push, asked first;** goldens made by a hand-started run,
+- [x] **E1. (you) Push, asked first;** goldens made by a hand-started run,
   checked and committed.
   - **Check:** the `app` run is green.
+  - 2026-12-05: pushed through `8822023`; golden run 47533538639 made the
+    four player images (Wave and Text, the app light and dark: all dark)
+    and updated `reading_*` (the bar's "where" line now has an arrow that
+    opens the player). Checked by eye, committed in `1a8e16e`; check run
+    47534514333 green. E2 then changed the Text panel's edge, so the
+    `player_text_*` images are made again before the next push.
 - [x] **E2. The player on the Nord:** an integration test opens the player
   while reading, times frames in profile mode with the wave moving and with
   the text following, and logs where Back 15 and Forward 15 land (in
