@@ -4,13 +4,14 @@ The Flutter app for Android and iOS. ST-08 built the frame: 4 tabs (Home,
 Library, Voices, Settings), the design tokens, and the Light / Dark / System
 theme choice. ST-09 added document import: pick a PDF, Word or text file (or
 paste text), check it, and read it into a document map. ST-10 added the text
-preview, and ST-11 the "Start from" card. Later stories fill in the other
-tabs.
+preview, ST-11 the "Start from" card, and ST-12 the Voices tab and a
+voice for each document. Later stories fill in the other tabs.
 
 Spec, plan and tasks: [ST-08](../specs/ST-08-app-shell/spec.md),
 [ST-09](../specs/ST-09-document-import/spec.md),
 [ST-10](../specs/ST-10-text-preview/spec.md),
-[ST-11](../specs/ST-11-start-scope/spec.md).
+[ST-11](../specs/ST-11-start-scope/spec.md),
+[ST-12](../specs/ST-12-voice-selection/spec.md).
 
 ## Run and test
 
@@ -107,6 +108,43 @@ starts and, if wanted, where it stops.
 Code: `lib/src/start_from/` (page input checks, section facts, the scope
 file, the card's state and view, the full list).
 
+## Voices (ST-12)
+
+The voices are the phone's own text-to-speech voices (`flutter_tts`).
+
+- **List:** `VoiceEngine` gets the raw list; `rawVoicesFrom` keeps installed
+  voices only, drops a `-network` voice when its `-local` twin is there, and
+  drops the old "language" voices when a real voice has that locale.
+  `nameVoices` gives each voice a name: its own readable name, or
+  "English (India) voice 1" for code names (numbered per language, by id).
+  The list reloads when the app comes back, so voices added in the phone's
+  settings show up.
+- **Voices tab:** language chips with counts (starting on the phone's
+  language), a lazy list, a play button per row. Tapping a row makes it the
+  default voice, saved with `shared_preferences` (key `default_voice`).
+- **Sample:** an English or Hindi sentence ("Hello. This is how your
+  documents will sound."). Other languages say the open document's first
+  sentence when it is in that language, or else the English one. One at
+  a time; stops on leaving the screen or the tab, or when the app is hidden.
+  A sample that has not started after 5 s, or fails, says so; a network
+  error says "Needs internet".
+- **Automatic choice** (`chooseVoice`): the default voice if it speaks the
+  document's language; otherwise the best voice for that language (same
+  region as the phone, offline, high quality, the phone's default; ties by
+  id); otherwise the default, with "No Tamil voice on this phone."
+- **Per document:** the preview shows the voice and "Change". The choice is
+  kept in `voice.json` in the import folder; the default is not changed.
+- **Missing voice:** a saved voice that is no longer on the phone is named,
+  with the voice used instead and "Choose another".
+- **No voices:** Android opens the phone's speech settings; iOS gives
+  directions.
+
+On a phone: `tool/nord_voices_test.sh <device>` lists the real voices and
+times the list and the samples. The Nord's list is kept as
+`test/voices/fixtures/nord_voices.json`. The first sample of a voice is
+slower (the phone loads the voice: 3.2 s for Hindi on the Nord); later
+samples start in under 1 s.
+
 ## Where things are
 
 | Path | What |
@@ -117,6 +155,7 @@ file, the card's state and view, the full list).
 | `lib/src/router.dart`, `lib/src/shell/` | Tabs (go_router), bottom bar, back button. |
 | `lib/src/preview/` | The preview (ST-10): document and chunk cache, start point, screen. |
 | `lib/src/start_from/` | The "Start from" card (ST-11): state, view, full section list, `scope.json`. |
+| `lib/src/voices/` | Voices (ST-12): engine, names, choice, saved voices, sample, Voices tab, document voice. |
 | `lib/l10n/app_en.arb` | All text the user sees. Run `flutter gen-l10n` after changing it. |
 | `assets/fonts/` | Manrope, Inter, Noto Sans Devanagari (variable fonts, OFL). |
 | `assets/icons/` | Bottom bar and Home card icons, from the mockups. |

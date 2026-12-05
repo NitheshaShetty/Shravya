@@ -4,7 +4,7 @@
 |---|---|
 | **Spec** | [spec.md](spec.md) (approved 2026-12-05) |
 | **Plan** | [plan.md](plan.md) (approved 2026-12-05) |
-| **Status** | Tasks approved, 2026-12-05. In progress. |
+| **Status** | Tasks approved, 2026-12-05. Done, 2026-12-05. |
 
 Work top to bottom. Each task ends with a **Check** that must pass before
 ticking it. Commit after each group with the message prefix `ST-12:`.
@@ -165,18 +165,26 @@ run. Document-only pushes start nothing.
     The list is saved as `app/test/voices/fixtures/nord_voices.json`;
     `nord_voices_test.dart` gets the same 18 voices and the same English
     and Hindi choices as the phone.
-- [ ] **F3. (you) On the Nord by hand:** samples (English, Hindi), choosing
+- [x] **F3. (you) On the Nord by hand:** samples (English, Hindi), choosing
   the default, a document voice, a voice removed in the phone's settings,
   no internet, dark theme, largest text, TalkBack.
   - **Check:** as the spec says. Screenshots sent to you.
-- [ ] **F4. (you) iOS build:** `app.yml` started by hand with `ios: true`,
+  - *2026-12-05:* all checks passed on the Nord, TalkBack included
+    (reported by you).
+- [x] **F4. (you) iOS build:** `app.yml` started by hand with `ios: true`,
   asked first.
   - **Check:** green.
+  - *2026-12-05:* run 47515406717 on `8e070a4`: Android and iOS green. It
+    cancelled the push run on the same commit (same checks).
 
 ## G. Close
 
-- [ ] **G1. README** for `app/` (voices); `CLAUDE.md` status.
+- [x] **G1. README** for `app/` (voices); `CLAUDE.md` status.
   - **Check:** read through.
-- [ ] **G2. Verification** against spec section 8 in `verification.md`;
+  - *2026-12-05:* a Voices section in `app/README.md`, with the first-sample
+    time on the Nord.
+- [x] **G2. Verification** against spec section 8 in `verification.md`;
   story table updated.
   - **Check:** every criterion met.
+  - *2026-12-05:* all 6 met. The first sample of a voice is slower (the
+    phone loads it); noted in `verification.md`.
