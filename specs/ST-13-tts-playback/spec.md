@@ -7,8 +7,8 @@
 | **Design** | [design/README.md](../../design/README.md): `Preview` (the play button, the "1.25x" in the voice row). The full player (`Player`) is ST-14. |
 | **Depends on** | [ST-01](../ST-01-document-map-contract/spec.md) (positions, scopes, `resolveScope`), [ST-10](../ST-10-text-preview/spec.md) (the text chunks, the preview), [ST-11](../ST-11-start-scope/spec.md) (the kept scope), [ST-12](../ST-12-voice-selection/spec.md) (the document voice) |
 | **Used by** | ST-14 (the player screen and its controls), ST-15 (background, lock screen), ST-16 (go to page or section), ST-17 (saving the position) |
-| **Status** | Spec draft, 2026-12-05 |
-| **Next** | Approval, then plan.md |
+| **Status** | Spec approved, 2026-12-05 |
+| **Next** | plan.md (drafted) |
 
 ## 1. Why
 

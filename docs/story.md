@@ -34,7 +34,7 @@ A story does not start until the one before it is Done, unless it is marked as a
 | ST-10 | Extracted text preview | 1 | Must | ST-09 | #9 | Done ([spec](../specs/ST-10-text-preview/spec.md), [plan](../specs/ST-10-text-preview/plan.md), [tasks](../specs/ST-10-text-preview/tasks.md), [verification](../specs/ST-10-text-preview/verification.md)) |
 | ST-11 | Start from section, page or range | 1 | Must | ST-05, ST-10 | #9 | Done ([spec](../specs/ST-11-start-scope/spec.md), [plan](../specs/ST-11-start-scope/plan.md), [tasks](../specs/ST-11-start-scope/tasks.md), [verification](../specs/ST-11-start-scope/verification.md)) |
 | ST-12 | Voice selection and preview | 1 | Must | ST-08 | #10 | Done ([spec](../specs/ST-12-voice-selection/spec.md), [plan](../specs/ST-12-voice-selection/plan.md), [tasks](../specs/ST-12-voice-selection/tasks.md), [verification](../specs/ST-12-voice-selection/verification.md)) |
-| ST-13 | Native TTS engine with chunking and position tracking | 1 | Must | ST-01, ST-12 | #11 | In progress ([spec](../specs/ST-13-tts-playback/spec.md)) |
+| ST-13 | Native TTS engine with chunking and position tracking | 1 | Must | ST-01, ST-12 | #11 | In progress ([spec](../specs/ST-13-tts-playback/spec.md), [plan](../specs/ST-13-tts-playback/plan.md)) |
 | ST-14 | Audio player screen | 1 | Must | ST-13 | #12 | Not started |
 | ST-15 | Background playback, lock screen and interruptions | 1 | Must | ST-13 | #12 | Not started |
 | ST-16 | Go to page or section during playback | 1 | Should | ST-11, ST-14 | #16 | Not started |
