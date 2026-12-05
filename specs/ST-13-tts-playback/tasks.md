@@ -1,0 +1,122 @@
+# ST-13 · Native TTS engine with chunking and position tracking: Tasks
+
+| | |
+|---|---|
+| **Spec** | [spec.md](spec.md) (approved 2026-12-05) |
+| **Plan** | [plan.md](plan.md) (approved 2026-12-05) |
+| **Status** | Tasks draft, 2026-12-05 |
+
+Work top to bottom. Each task ends with a **Check** that must pass before
+ticking it. Commit after each group with the message prefix `ST-13:`.
+
+**Pushing:** ST-13 pushes are asked first. App pushes start the Linux `app`
+run. Document-only pushes start nothing.
+
+**(you)** marks steps that need you: a phone or a judgement call.
+
+---
+
+## A. Chunks (plan 3.1, 3.2)
+
+- [ ] **A1. The chunker:** `SpeechChunk`, `ChunkPart`, `chunkBlocks`:
+  sentence ends from `sentenceEnds`, short sentences of one block joined up
+  to 400 characters, long sentences cut at `, ; :` then at a space, a
+  sentence over a page break (`continues`) as one chunk with two parts, a
+  start offset and an end block.
+  - **Check:** unit tests for each rule, `।` and abbreviations; every chunk
+    ≤ 400 characters; the chunks of each block put back together equal its
+    text, over every body block of the corpus documents used by the app
+    tests.
+- [ ] **A2. The chunk feed:** `ChunkFeed` over `PreviewChunkSource`: body
+  blocks only, one page ahead, runs of pages with no spoken text attached
+  to the next chunk, stop after the end block.
+  - **Check:** unit tests: reads only the pages it needs (a counting
+    source); an image-only page, a header-only page, a run of them, at the
+    start and in the middle; each ST-11 scope kind stops in the right
+    place; an empty scope gives nothing.
+
+## B. Engine and speed (plan 3.3, 3.4)
+
+- [ ] **B1. The engine, extended:** `SpeechEngine` (`prepare`, `enqueue`,
+  `speech` events) on `FlutterTtsEngine`; queue mode per use; the speech
+  owner; the fake engine replays Started, Word, Done and Failed, also late.
+  - **Check:** unit tests of the event mapping from `flutter_tts` handler
+    calls; ST-12 tests still pass; a sample still flushes the queue.
+- [ ] **B2. Speed:** the 7 steps; the Android and iOS rate tables; the kept
+  speed in `shared_preferences`.
+  - **Check:** unit tests: each step's rate on both platforms; kept after a
+    restart (fake preferences); first use is 1.0x.
+- [ ] **B3. (you) Early phone probe:** a small integration test queues 20
+  real chunks on the Nord and logs the gap between each Done and the next
+  Started, and the word events.
+  - **Check:** gaps ≤ 150 ms and word events arrive. If not, decide the
+    change (join more sentences) before C.
+
+## C. Reading controller (plan 3.4)
+
+- [ ] **C1. Play, position, end:** `readingProvider`: play a resolved
+  scope, keep 3 chunks queued, the position from Started and Word, the
+  finished state, the generation number.
+  - **Check:** controller tests with the fake engine: the position after
+    each event (block, offset, page, section); never more than 3 chunks
+    queued; each ST-11 scope kind and a tapped block finish in the right
+    place; late events after a stop are ignored.
+- [ ] **C2. Pause, resume, start from, speed, errors:** pause at the
+  sentence start; resume; start from a mid-sentence position; a speed
+  change restarts at the sentence, a burst restarts once; failures and
+  network failures; the skipped-pages note; pause on going to the
+  background; one speaker (a sample stops reading, reading stops a sample).
+  - **Check:** controller tests for each; pause then resume repeats at most
+    one sentence.
+
+## D. Screens (plan 3.5)
+
+- [ ] **D1. Strings and the listening bar:** the strings; the bar in every
+  state (idle with "Play" or the scope label, playing, paused, finished,
+  failed); the speed menu; "Page X of N" with about and virtual pages and
+  the section; the note as a live region; ST-10's "Listening comes in a
+  later version" line removed.
+  - **Check:** widget tests for each state and button; the speed menu
+    changes the speed; the scope label matches ST-11's.
+- [ ] **D2. The voice row, following, leaving:** the speed in the voice row;
+  the text follows the block being read; "Back to where it's reading" after
+  the user scrolls; leaving the preview (Back, a tab) stops playback.
+  - **Check:** widget tests for each; ST-10 to ST-12 tests still pass.
+
+## E. Accessibility and goldens
+
+- [ ] **E1. Accessibility and large text:** the bar in every state and the
+  voice row with the speed.
+  - **Check:** accessibility tests (ST-08 set), both themes; 200% text on
+    360 x 640 with no overflow; screen reader labels for each button
+    ("Pause reading", "Speed, 1.25x").
+- [ ] **E2. Goldens:** preview goldens updated for the bar and the speed;
+  new cases for the bar while playing, in both themes.
+  - **Check:** made by CI in F1, checked by eye.
+
+## F. CI and phone
+
+- [ ] **F1. (you) Push, asked first;** goldens made by a hand-started run,
+  checked and committed.
+  - **Check:** the `app` run is green.
+- [ ] **F2. Reading on the Nord:** an integration test reads a 10-page
+  document with the real engine (gap log, time to first word) and starts a
+  1,000-page one; a profile-mode scroll of the preview while reading.
+  - **Check:** gaps ≤ 150 ms; first word < 1 s (voice loaded); the
+    1,000-page start within 20% of the 10-page start; no dropped frames.
+- [ ] **F3. (you) On the Nord by hand:** play, pause, resume, stop, every
+  speed, a section only and a page range, a page with no text, a Hindi
+  document, a sample while reading, going to the background, dark theme,
+  largest text, TalkBack.
+  - **Check:** as the spec says, and no audible gaps.
+- [ ] **F4. (you) iOS build:** `app.yml` started by hand with `ios: true`,
+  asked first.
+  - **Check:** green.
+
+## G. Close
+
+- [ ] **G1. README** for `app/` (reading); `CLAUDE.md` status.
+  - **Check:** read through.
+- [ ] **G2. Verification** against spec section 8 in `verification.md`;
+  story table updated.
+  - **Check:** every criterion met.
