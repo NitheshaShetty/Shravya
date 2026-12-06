@@ -8,7 +8,7 @@
 | **Depends on** | [ST-13](../ST-13-tts-playback/spec.md) (reading, the position), [ST-16](../ST-16-go-to/spec.md) (the resume position), [ST-11](../ST-11-start-scope/spec.md) (the kept scope, `scope.json`), [ST-12](../ST-12-voice-selection/spec.md) (the document's voice) |
 | **Used by** | ST-18 (the library: many documents, each with its saved place; "Resume from…") |
 | **Status** | Spec approved, 2026-12-06 |
-| **Next** | plan.md (approved), tasks.md |
+| **Next** | plan.md and tasks.md (approved) |
 
 ## 1. Why
 

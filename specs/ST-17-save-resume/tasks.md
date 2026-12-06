@@ -1,0 +1,107 @@
+# ST-17 · Save and resume listening position: Tasks
+
+| | |
+|---|---|
+| **Spec** | [spec.md](spec.md) (approved 2026-12-06) |
+| **Plan** | [plan.md](plan.md) (approved 2026-12-06) |
+| **Status** | Tasks approved, 2026-12-06. In progress. |
+
+Work top to bottom. Each task ends with a **Check** that must pass before
+ticking it. Commit after each group with the message prefix `ST-17:`.
+
+**Pushing:** ST-17 pushes are asked first. App pushes start the Linux `app`
+run. Document-only pushes start nothing.
+
+**(you)** marks steps that need you: a phone or a judgement call.
+
+---
+
+## A. Keeping the document (plan 3.1)
+
+- [ ] **A1. The files:** `kept_document.dart`: `kept.json`, `ready.json`
+  (ImportReady with ST-07's note), `place.json` (position, scope,
+  finished); written to a temporary file, then renamed; bad or missing
+  files read as nothing.
+  - **Check:** unit tests: each file's round trip; a bad file; a missing
+    file; a write leaves no temporary file behind.
+- [ ] **A2. Ready keeps it, drop removes it:** `ImportController` writes
+  `ready.json` and `kept.json` at Ready (both ways to Ready: readable, and
+  "Listen to the N pages with text"); a new import and Done remove
+  `kept.json` and the folder, as today.
+  - **Check:** unit tests for each way in and out.
+- [ ] **A3. Start:** `main` reads the kept document before the first frame;
+  `cleanUp(keep:)`; `ImportController.build` returns the kept Ready;
+  `PreviewController.build` starts with the kept scope (resolved once the
+  document opens); the voice comes from `voice.json` as now. Missing files:
+  clean start, `kept.json` removed.
+  - **Check:** unit tests: a start with a kept document (Ready, scope,
+    voice); missing `manifest.json`; a bad `ready.json`; left-over imports
+    still removed.
+
+## B. Saving (plan 3.2)
+
+- [ ] **B1. The place saver:** what (ST-16's resume position at the
+  sentence's start, and the scope being read); while playing, a write
+  when the sentence changes, at most once per 2 s, the newest; at once on
+  paused, idle, finished (`finished`), failed, ST-16's window closing or
+  Return, the app hiding or detaching; one write at a time; a failure
+  tried at the next trigger.
+  - **Check:** unit tests with a fake clock and a memory store, each case
+    in plan 4 row 1.
+
+## C. Resuming (plan 3.3)
+
+- [ ] **C1. Idle with a place:** `ReadingController` starts idle with the
+  kept place, scope and `finished`; Stop keeps the place; a new "Start
+  from" choice clears it (and `place.json`); the ST-13 Stop tests changed
+  to the new rule.
+  - **Check:** unit tests; ST-13 to ST-16 tests pass.
+- [ ] **C2. Play from a place:** the saved scope resolved (whole document
+  if it no longer fits); the place restored with ST-01's rules, with the
+  note "Your place moved to page N." when it moved; starts at the
+  sentence's start; finished starts the scope from its start. The bar's
+  and player's lines show the place before Play.
+  - **Check:** unit tests for each case in plan 4 row 2 (reading part).
+
+## D. Home (plan 3.4 to 3.6)
+
+- [ ] **D1. The "Continue listening" card:** heading, title, place line
+  (sections or none; PDF, DOCX approx., TXT virtual; Finished; before any
+  Play), Play and Pause (Play opens the player), progress bar, voice line;
+  tapping opens the preview; strings.
+  - **Check:** widget tests, each case in plan 4 row 3.
+- [ ] **D2. Accessibility:** the ST-08 set on Home with the card, both app
+  themes, 200% text on 360 x 640; the card as one screen-reader item and
+  the Play button on its own; the card's colour pairs.
+  - **Check:** all pass.
+- [ ] **D3. Goldens:** Home with the card (light and dark).
+  - **Check:** golden cases written; images made in E1.
+
+## E. CI and phone
+
+- [ ] **E1. (you) Push, asked first;** goldens made by a hand-started run,
+  checked and committed.
+  - **Check:** the `app` run is green.
+- [ ] **E2. The kill test on the Nord:** `integration_test/resume_test.dart`
+  parts A and B and `tool/nord_resume_test.sh`; first find out whether
+  `flutter drive` can start the app without reinstalling. Kill while
+  playing (`am force-stop`, and `am kill` after Home), reopen, Play; 10
+  times. If drive can't, the by-hand fallback (plan 4), with **(you)**.
+  - **Check:** 10 of 10 resume in the sentence that was being read.
+- [ ] **E3. (you) On the Nord by hand:** swipe the app away while
+  playing, reopen: the card, then Play; Stop, close, reopen; finished;
+  a new "Start from"; a new import removes the card's document; large
+  text; TalkBack on the card.
+  - **Check:** as the spec says.
+- [ ] **E4. (you) iOS build:** `app.yml` started by hand with `ios: true`,
+  asked first.
+  - **Check:** green.
+
+## F. Close
+
+- [ ] **F1. README** for `app/` (keeping the document, saving, resuming,
+  the card); `CLAUDE.md` status.
+  - **Check:** read through.
+- [ ] **F2. Verification** against spec section 8 in `verification.md`;
+  story table updated.
+  - **Check:** every criterion met.
