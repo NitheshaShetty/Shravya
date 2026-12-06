@@ -247,9 +247,11 @@ run. Document-only pushes start nothing.
   - **Check:** as the spec says.
   - *2026-12-06: done by you on the Nord with the release build: all as
     the spec says. The Pixel not checked.*
-- [ ] **F4. (you) iOS build:** `app.yml` started by hand with `ios: true`,
+- [x] **F4. (you) iOS build:** `app.yml` started by hand with `ios: true`,
   asked first.
   - **Check:** green.
+  - *2026-12-06: run 47678932309 green (iOS and Android), after the Linux
+    run on the same commit. Not tried on an iPhone.*
 
 ## G. Close
 
