@@ -217,9 +217,15 @@ run. Document-only pushes start nothing.
 
 ## F. CI and phone
 
-- [ ] **F1. (you) Push, asked first;** goldens made by a hand-started run,
+- [x] **F1. (you) Push, asked first;** goldens made by a hand-started run,
   checked and committed.
   - **Check:** the `app` run is green.
+  - *2026-12-06: pushed with your yes. The first run failed only on the six
+    missing images. The goldens run made them (no other image changed);
+    they were checked and committed. The next run failed once on "Enter
+    saves" in the rename tests: the save had not reached the card yet on
+    the slower runner. The rename tests now wait for the new title (up to
+    about 2 s). Run 47669464549 is green (885 tests).*
 - [ ] **F2. The 200-item start on the Nord:** a profile build with the
   library filled with 200 copies of one document (the test hook, or adb);
   time the Library's first frame.
