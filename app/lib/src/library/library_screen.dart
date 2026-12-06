@@ -116,6 +116,16 @@ Future<void> openItem(
     context.go(Routes.preview);
     return;
   }
+  await cantOpen(context, ref, item);
+}
+
+/// "This document can't be opened. Delete it?" (spec 7), for an item whose
+/// files are gone since the start.
+Future<void> cantOpen(
+  BuildContext context,
+  WidgetRef ref,
+  LibraryItem item,
+) async {
   final l10n = AppLocalizations.of(context);
   final delete = await showDialog<bool>(
     context: context,
@@ -133,7 +143,9 @@ Future<void> openItem(
       ],
     ),
   );
-  if (delete ?? false) await library.delete(item.id);
+  if (delete ?? false) {
+    await ref.read(libraryProvider.notifier).delete(item.id);
+  }
 }
 
 /// "Library", and the sort button showing the sort in use.

@@ -216,6 +216,73 @@ class GoToController extends Notifier<GoToState> {
     }
   }
 
+  /// Starts reading at [target] from the Library's "Resume from…" (ST-18
+  /// plan 3.6). Playing or paused, it is a jump as above (paused then
+  /// plays). Idle with a saved place, the saved place (and its scope) is
+  /// "where you were": Return is offered, and the saved place moves only
+  /// once the window closes. Finished or never played: reading starts at
+  /// the target, with nothing to return to.
+  Future<void> startAt(GoToTarget target) async {
+    final reading = ref.read(readingProvider.notifier);
+    final now = ref.read(readingProvider);
+    if (now.active || now.status == ReadingStatus.paused) {
+      await go(target);
+      if (ref.mounted &&
+          ref.read(readingProvider).status == ReadingStatus.paused) {
+        await reading.play();
+      }
+      return;
+    }
+    final doc = ref.read(previewDocumentProvider).value;
+    final walker = ref.read(textWalkerProvider);
+    if (doc == null || walker == null) return;
+    final map = doc.map;
+    final text = PreviewChunkSource(doc);
+
+    final Position position;
+    final Scope newScope;
+    switch (target) {
+      case SectionGoTo(:final sectionId):
+        final section = map.sections
+            .where((s) => s.id == sectionId)
+            .firstOrNull;
+        if (section == null) return;
+        final stop = await walker.firstStopFrom(section.startBlock);
+        if (stop == null) return;
+        position = _at(map, stop.block, stop.offset, stop.page, stop.section);
+        newScope = StartFromScope(SectionTarget(sectionId));
+      case PageGoTo(:final page):
+        if (page < 1 || page > doc.pageCount) return;
+        final blocks = await text.blocksForPage(page);
+        final first = blocks.firstOrNull?.id ?? 'p$page-b1';
+        position = _at(map, first, 0, page, sectionAt(map, page)?.id);
+        newScope = StartFromScope(PageTarget(page));
+    }
+    final resolved = await resolveScope(map, text, newScope);
+    if (!ref.mounted) return;
+
+    // Where you were: the saved place, with its scope.
+    final from = now.status == ReadingStatus.idle ? now.position : null;
+    if (from != null) {
+      final fromScope = now.scope ?? const WholeScope();
+      ResolvedScope? fromResolved;
+      try {
+        fromResolved = await resolveScope(map, text, fromScope);
+      } on Object {
+        fromResolved = null; // Return keeps the scope being read.
+      }
+      if (!ref.mounted) return;
+      _close();
+      state = GoToState(
+        from: from,
+        fromScope: fromScope,
+        fromResolved: fromResolved,
+      );
+    }
+    reading.useScope(newScope, resolved);
+    await reading.startFrom(position);
+  }
+
   /// Goes back to where you were, with its scope (spec 4.4.2).
   Future<void> returnTo() async {
     final s = state;

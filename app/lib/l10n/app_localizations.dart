@@ -2055,6 +2055,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Its text, its place and its settings are removed from this phone.'**
   String get libraryDeleteBody;
+
+  /// Library: the item menu: choose where to start reading.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume from…'**
+  String get libraryMenuResumeFrom;
+
+  /// Library: the "Resume from…" sheet title.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume from'**
+  String get libraryResumeTitle;
+
+  /// Library: the sheet's first row: the saved place, in a section.
+  ///
+  /// In en, this message translates to:
+  /// **'Last position: {section}, page {page}'**
+  String libraryResumeLastSection(String section, int page);
+
+  /// Library: the sheet's first row: the saved place.
+  ///
+  /// In en, this message translates to:
+  /// **'Last position: page {page}'**
+  String libraryResumeLastPage(int page);
+
+  /// Library: the sheet's first row, for a document never played.
+  ///
+  /// In en, this message translates to:
+  /// **'Start: page {page}'**
+  String libraryResumeStart(int page);
+
+  /// Library: the sheet's first row, for a document listened to the end.
+  ///
+  /// In en, this message translates to:
+  /// **'From the start'**
+  String get libraryResumeAgain;
 }
 
 class _AppLocalizationsDelegate

@@ -1329,4 +1329,28 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get libraryDeleteBody =>
       'Its text, its place and its settings are removed from this phone.';
+
+  @override
+  String get libraryMenuResumeFrom => 'Resume from…';
+
+  @override
+  String get libraryResumeTitle => 'Resume from';
+
+  @override
+  String libraryResumeLastSection(String section, int page) {
+    return 'Last position: $section, page $page';
+  }
+
+  @override
+  String libraryResumeLastPage(int page) {
+    return 'Last position: page $page';
+  }
+
+  @override
+  String libraryResumeStart(int page) {
+    return 'Start: page $page';
+  }
+
+  @override
+  String get libraryResumeAgain => 'From the start';
 }

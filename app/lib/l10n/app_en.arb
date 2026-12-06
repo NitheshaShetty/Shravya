@@ -1533,5 +1533,47 @@
   "libraryDeleteBody": "Its text, its place and its settings are removed from this phone.",
   "@libraryDeleteBody": {
     "description": "Library: the delete confirmation text."
+  },
+  "libraryMenuResumeFrom": "Resume from…",
+  "@libraryMenuResumeFrom": {
+    "description": "Library: the item menu: choose where to start reading."
+  },
+  "libraryResumeTitle": "Resume from",
+  "@libraryResumeTitle": {
+    "description": "Library: the \"Resume from…\" sheet title."
+  },
+  "libraryResumeLastSection": "Last position: {section}, page {page}",
+  "@libraryResumeLastSection": {
+    "description": "Library: the sheet's first row: the saved place, in a section.",
+    "placeholders": {
+      "section": {
+        "type": "String"
+      },
+      "page": {
+        "type": "int"
+      }
+    }
+  },
+  "libraryResumeLastPage": "Last position: page {page}",
+  "@libraryResumeLastPage": {
+    "description": "Library: the sheet's first row: the saved place.",
+    "placeholders": {
+      "page": {
+        "type": "int"
+      }
+    }
+  },
+  "libraryResumeStart": "Start: page {page}",
+  "@libraryResumeStart": {
+    "description": "Library: the sheet's first row, for a document never played.",
+    "placeholders": {
+      "page": {
+        "type": "int"
+      }
+    }
+  },
+  "libraryResumeAgain": "From the start",
+  "@libraryResumeAgain": {
+    "description": "Library: the sheet's first row, for a document listened to the end."
   }
 }

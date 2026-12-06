@@ -32,9 +32,25 @@ Future<void> showGoToSheet(BuildContext context, Manifest map) =>
     );
 
 class GoToSheet extends ConsumerStatefulWidget {
-  const GoToSheet({required this.map, super.key});
+  const GoToSheet({
+    required this.map,
+    this.title,
+    this.top,
+    this.current,
+    this.onChoose,
+    super.key,
+  });
 
   final Manifest map;
+
+  /// The heading; "Go to" by default. The Library's "Resume from…" sheet
+  /// (ST-18) sets it, puts a "Last position" row on [top], marks the saved
+  /// place's section as [current] and chooses with [onChoose] (the sheet
+  /// is closed first). By default a choice is a Go to.
+  final String? title;
+  final Widget? top;
+  final String? current;
+  final void Function(GoToTarget target)? onChoose;
 
   @override
   ConsumerState<GoToSheet> createState() => _GoToSheetState();
@@ -57,8 +73,13 @@ class _GoToSheetState extends ConsumerState<GoToSheet> {
   /// Closes the sheet, then jumps.
   void _go(GoToTarget target) {
     final goTo = ref.read(goToProvider.notifier);
+    final choose = widget.onChoose;
     Navigator.of(context).pop();
-    goTo.go(target);
+    if (choose != null) {
+      choose(target);
+    } else {
+      goTo.go(target);
+    }
   }
 
   @override
@@ -89,9 +110,16 @@ class _GoToSheetState extends ConsumerState<GoToSheet> {
             children: [
               Semantics(
                 header: true,
-                child: Text(l10n.goToTitle, style: text.titleLarge),
+                child: Text(
+                  widget.title ?? l10n.goToTitle,
+                  style: text.titleLarge,
+                ),
               ),
               const SizedBox(height: ShravyaSpace.m),
+              if (widget.top case final top?) ...[
+                top,
+                const SizedBox(height: ShravyaSpace.m),
+              ],
               if (hasSections)
                 SegmentedButton<GoToTab>(
                   showSelectedIcon: false,
@@ -139,6 +167,7 @@ class _GoToSheetState extends ConsumerState<GoToSheet> {
 
   /// The section being read, from where reading is now.
   String? _nowSection() {
+    if (widget.onChoose != null) return widget.current;
     final reading = ref.read(readingProvider);
     final at = reading.position;
     if (at == null) return null;

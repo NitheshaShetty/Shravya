@@ -7,11 +7,12 @@ import 'package:material_ui/material_ui.dart';
 import '../../l10n/app_localizations.dart';
 import 'library.dart';
 import 'library_store.dart';
+import 'resume_from_sheet.dart';
 
 /// The longest name a rename keeps (spec 4.5.2).
 const maxTitleLength = 120;
 
-enum _Action { rename, favourite, delete }
+enum _Action { resume, rename, favourite, delete }
 
 Future<void> showItemMenu(
   BuildContext context,
@@ -29,6 +30,11 @@ Future<void> showItemMenu(
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
+          ListTile(
+            leading: const Icon(Icons.play_circle_outline),
+            title: Text(l10n.libraryMenuResumeFrom),
+            onTap: () => Navigator.of(context).pop(_Action.resume),
+          ),
           ListTile(
             leading: const Icon(Icons.edit_outlined),
             title: Text(l10n.libraryMenuRename),
@@ -56,6 +62,8 @@ Future<void> showItemMenu(
   );
   if (!context.mounted) return;
   switch (action) {
+    case _Action.resume:
+      await resumeFrom(context, ref, now);
     case _Action.rename:
       await renameItem(context, ref, now);
     case _Action.favourite:

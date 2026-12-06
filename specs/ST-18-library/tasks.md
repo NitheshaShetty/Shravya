@@ -168,11 +168,23 @@ run. Document-only pushes start nothing.
     facts. 6 tests in `test/library/favourite_delete_test.dart`
     (reading while deleting the open one, a held file). Full suite: 800
     pass.*
-- [ ] **D3. Resume from…:** the sheet with "Last position"; `goTo.startAt`
+- [x] **D3. Resume from…:** the sheet with "Last position"; `goTo.startAt`
   for a section or a page from an idle document with a saved place.
   - **Check:** unit and widget tests: last position (open or not,
     finished, never played); a section and a page with Return offered and
     the saved place unchanged until the window closes.
+  - *2026-12-06: done. `goTo.startAt(target)` in `go_to.dart`: idle with
+    a saved place, that place and its scope become "where you were"
+    (Return offered, the saved place kept until the window closes);
+    finished or never played, it just reads there; playing or paused, it
+    is a normal jump (paused then plays). The sheet is ST-16's Go to sheet
+    with a title, a "Last position" row on top and its own choose action
+    (`resume_from_sheet.dart`), in the app's theme. It reads the item's
+    map without opening it, so closing the sheet changes nothing; a
+    choice opens the item, then reads, then shows the player. Back from
+    the player returns to the Library. A map that can't be read gives
+    "can't be opened". 8 tests in `test/go_to/start_at_test.dart`, 10 in
+    `test/library/resume_from_test.dart`. Full suite: 818 pass.*
 
 ## E. Look and accessibility
 
