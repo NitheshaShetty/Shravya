@@ -11,6 +11,7 @@ import 'package:shravya/src/import/import_message.dart';
 import 'package:shravya/src/import/import_state.dart';
 import 'package:shravya/src/import/import_store.dart';
 import 'package:shravya/src/import/quick_check.dart';
+import 'package:shravya/src/library/library_store.dart';
 import 'package:shravya/src/resume/kept_document.dart';
 import 'package:shravya_extract/shravya_extract.dart';
 
@@ -291,6 +292,16 @@ void main() {
       expect(back.pages, 3);
       expect(back.info.name, 'Book.txt');
       expect(back.spokenWords, 6);
+    });
+
+    test('Ready writes item.json (ST-18 B1)', () async {
+      final s = await pick(corpusTxt);
+      reader.next = const FakeRead(pages: 3);
+      await ctrl().read();
+      final info = (await store.folder(s.info.id!).readItem())!;
+      expect(info.added.difference(DateTime.now()).inMinutes.abs(), 0);
+      expect(info.title, isNull);
+      expect(info.favourite, isFalse);
     });
 
     test('Ready with the picture pages note keeps the note', () async {

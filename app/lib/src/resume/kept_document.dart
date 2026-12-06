@@ -15,7 +15,6 @@ import '../import/import_message.dart';
 import '../import/import_state.dart';
 import '../import/import_store.dart';
 import '../import/quick_check.dart';
-import '../start_from/scope_file.dart';
 
 /// Writes [text] to [file] whole: a temporary file, then a rename.
 Future<void> writeWhole(File file, String text) async {
@@ -202,30 +201,5 @@ extension KeptStore on ImportStore {
     } on Object {
       return null;
     }
-  }
-
-  /// The kept document, if its files are all there and readable (spec
-  /// 4.1.4); else null.
-  Future<KeptDocument?> openKept() async {
-    final id = await keptId();
-    if (id == null) return null;
-    final f = folder(id);
-    if (!await f.manifest.exists()) return null;
-    final ready = await f.readReady();
-    if (ready == null) return null;
-    return KeptDocument(
-      ready,
-      scope: await f.readScope(),
-      place: await f.readPlace(),
-    );
-  }
-
-  /// At start (plan 3.1): the kept document, with every other folder
-  /// removed; or null, with everything removed (as ST-09 did).
-  Future<KeptDocument?> startUp() async {
-    final kept = await openKept();
-    await cleanUp(keep: kept?.id);
-    if (kept == null) await forget();
-    return kept;
   }
 }

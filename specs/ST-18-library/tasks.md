@@ -54,12 +54,20 @@ run. Document-only pushes start nothing.
 
 ## B. The library (plan 3.1, 3.4)
 
-- [ ] **B1. `item.json` and the listing at start:** `library_store.dart`:
+- [x] **B1. `item.json` and the listing at start:** `library_store.dart`:
   `item.json` (title, favourite, added, lastPlayed, pageKind, pages,
   language) written whole; `load()` lists items, gives ST-17's kept
   document an `item.json`, removes unfinished and broken folders, adds
   up sizes; Ready writes `item.json`.
   - **Check:** unit tests for each case in plan 4 row 1 (listing part).
+  - *2026-12-06: done, `lib/src/library/library_store.dart` (`ItemInfo`,
+    `LibraryItem`, `load()`); `main` uses `load()`, and ST-17's
+    `startUp()` and `openKept()` are gone (their tests moved to `load()`).
+    `item.json` also keeps the map's title, so the list needs no map for
+    the title. A map that can't be read still lists, with Ready's pages
+    and a page kind from the file type. 15 tests in
+    `test/library/library_store_test.dart`, one more in the import tests.
+    Full suite: 694 pass.*
 - [ ] **B2. `libraryProvider` and opening:** add, rename, favourite,
   delete, touch; changes saved before the list changes; `open(id)` (stops
   reading, saves its place, opens the item, writes `kept.json`); closing

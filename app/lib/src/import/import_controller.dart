@@ -13,6 +13,7 @@ import 'import_message.dart';
 import 'import_state.dart';
 import 'import_store.dart';
 import 'quick_check.dart';
+import '../library/library_store.dart';
 import '../resume/kept_document.dart';
 
 /// The store; set in `main` (and in tests) with an override.
@@ -164,7 +165,10 @@ class ImportController extends Notifier<ImportState> {
     if (id == null) return;
     ref.read(openDocumentProvider.notifier).open(KeptDocument(ready));
     try {
-      await _store.folder(id).writeReady(ready);
+      final folder = _store.folder(id);
+      await folder.writeReady(ready);
+      // A library item (ST-18 plan 3.1).
+      await folder.writeItem(await folder.newItem(ready, DateTime.now()));
       await _store.keep(id);
     } on Object {
       // Nothing to tell the user: the next start opens on Home.

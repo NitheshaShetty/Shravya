@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shravya/src/import/import_controller.dart';
 import 'package:shravya/src/import/import_state.dart';
 import 'package:shravya/src/import/import_store.dart';
+import 'package:shravya/src/library/library_store.dart';
 import 'package:shravya/src/preview/preview_controller.dart';
 import 'package:shravya/src/resume/kept_document.dart';
 import 'package:shravya/src/start_from/scope_file.dart';
@@ -38,7 +39,7 @@ void main() {
   tearDown(() => tmp.delete(recursive: true));
 
   Future<ProviderContainer> start() async {
-    final kept = await store.startUp();
+    final kept = (await store.load()).open;
     final c = ProviderContainer.test(
       overrides: [
         importStoreProvider.overrideWithValue(store),

@@ -6,6 +6,7 @@ import 'package:shravya/src/import/import_message.dart';
 import 'package:shravya/src/import/import_state.dart';
 import 'package:shravya/src/import/import_store.dart';
 import 'package:shravya/src/import/quick_check.dart';
+import 'package:shravya/src/library/library_store.dart';
 import 'package:shravya/src/resume/kept_document.dart';
 import 'package:shravya/src/start_from/scope_file.dart';
 import 'package:shravya_contracts/shravya_contracts.dart';
@@ -147,55 +148,39 @@ void main() {
       expect(await store.keptId(), isNull);
     });
 
-    test('openKept: ready, scope and place', () async {
+    test('start (ST-18 load): the open one, with scope and place', () async {
       await manifest();
       await folder.writeReady(ready());
       await folder.writeScope(const StartFromScope(PageTarget(4)));
       final place = SavedPlace(at('p6-b3', 33), const WholeScope());
       await folder.writePlace(place);
       await store.keep(id);
-      final kept = (await store.openKept())!;
+      final kept = (await store.load()).open!;
       expect(kept.id, id);
       expect(kept.ready.pages, 12);
       expect(kept.scope.toJson(), const StartFromScope(PageTarget(4)).toJson());
       expect(kept.place, place);
     });
 
-    test('openKept: nothing played yet', () async {
+    test('start: nothing played yet', () async {
       await manifest();
       await folder.writeReady(ready());
       await store.keep(id);
-      final kept = (await store.openKept())!;
+      final kept = (await store.load()).open!;
       expect(kept.place, isNull);
       expect(kept.scope, isA<WholeScope>());
     });
 
-    test('openKept: no manifest, or no ready.json, or no folder', () async {
+    test('start: no manifest, or no ready.json, or no folder', () async {
       await store.keep(id);
       await folder.writeReady(ready());
-      expect(await store.openKept(), isNull); // No manifest.
-      await folder.readyFile.delete();
+      expect((await store.load()).open, isNull); // No manifest.
+      folder = await store.create(id);
       await manifest();
-      expect(await store.openKept(), isNull); // No ready.json.
+      expect((await store.load()).open, isNull); // No ready.json.
       await store.keep('gone');
-      expect(await store.openKept(), isNull);
-    });
-
-    test('startUp keeps the kept folder and removes the rest', () async {
-      await manifest();
-      await folder.writeReady(ready());
-      await store.keep(id);
-      await store.create('left-over');
-      final kept = await store.startUp();
-      expect(kept?.id, id);
-      expect(names(tmp), [id, 'kept.json']);
-    });
-
-    test('startUp with a broken kept document: everything removed', () async {
-      await store.keep(id); // No manifest.
-      await store.create('left-over');
-      expect(await store.startUp(), isNull);
-      expect(names(tmp), isEmpty);
+      expect((await store.load()).open, isNull);
+      expect(await store.keptId(), isNull);
     });
   });
 }
