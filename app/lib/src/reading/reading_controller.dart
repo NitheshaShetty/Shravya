@@ -190,7 +190,7 @@ class ReadingController extends Notifier<ReadingState> {
 
   /// Moves the place without speaking (ST-14 spec 4.7): reading is left
   /// paused there, and Play goes on from it.
-  Future<void> moveTo(Position position) async {
+  Future<void> moveTo(Position position, {SkippedPages? skipped}) async {
     if (!ref.mounted) return;
     if (state.active) {
       _halt();
@@ -207,6 +207,7 @@ class ReadingController extends Notifier<ReadingState> {
       status: ReadingStatus.paused,
       position: position,
       scope: scope,
+      skipped: skipped,
     );
   }
 

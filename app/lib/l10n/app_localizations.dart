@@ -1593,6 +1593,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Page {page} of {count}'**
   String mediaLinePage(int page, int count);
+
+  /// The player's button that opens the Go to sheet (ST-16).
+  ///
+  /// In en, this message translates to:
+  /// **'Go to'**
+  String get goToButton;
+
+  /// No description provided for @goToTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to'**
+  String get goToTitle;
+
+  /// No description provided for @goToPageLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to page'**
+  String get goToPageLabel;
+
+  /// No description provided for @goToPageButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to page {page}'**
+  String goToPageButton(int page);
+
+  /// Marks the section being read in the Go to list.
+  ///
+  /// In en, this message translates to:
+  /// **'Now'**
+  String get goToNow;
+
+  /// Screen reader text for the section being read.
+  ///
+  /// In en, this message translates to:
+  /// **'{row}, now playing'**
+  String goToSectionRowNow(String row);
+
+  /// No description provided for @goToJumpedFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Jumped from page {page}'**
+  String goToJumpedFrom(int page);
+
+  /// No description provided for @goToReturn.
+  ///
+  /// In en, this message translates to:
+  /// **'Return to where you were'**
+  String get goToReturn;
 }
 
 class _AppLocalizationsDelegate

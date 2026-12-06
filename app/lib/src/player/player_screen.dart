@@ -9,6 +9,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shravya_contracts/shravya_contracts.dart';
 
 import '../../l10n/app_localizations.dart';
+import '../go_to/go_to_sheet.dart';
 import '../preview/preview_controller.dart';
 import '../preview/preview_document.dart';
 import '../reading/listening_bar.dart';
@@ -118,7 +119,7 @@ class _Body extends ConsumerWidget {
       const SizedBox(height: ShravyaSpace.xl),
       _Progress(map: map),
       const _Controls(),
-      const _Options(),
+      _Options(map: map),
       _Note(map: map),
       const SizedBox(height: ShravyaSpace.l),
     ];
@@ -602,10 +603,13 @@ class _Controls extends ConsumerWidget {
 }
 
 class _Options extends ConsumerWidget {
-  const _Options();
+  const _Options({required this.map});
+
+  final Manifest map;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
     final speed = ref.watch(speedProvider);
     return Padding(
       padding: const EdgeInsets.fromLTRB(
@@ -614,19 +618,36 @@ class _Options extends ConsumerWidget {
         ShravyaSpace.screen,
         0,
       ),
-      child: Align(
-        alignment: AlignmentDirectional.centerStart,
-        child: Theme(
-          data: Theme.of(context).copyWith(
-            outlinedButtonTheme: OutlinedButtonThemeData(
-              style: OutlinedButton.styleFrom(
-                foregroundColor: PlayerColors.text,
-                side: const BorderSide(color: PlayerColors.line),
+      // Side by side, as the mockup; on two lines with large text.
+      child: Wrap(
+        spacing: ShravyaSpace.m,
+        runSpacing: ShravyaSpace.m,
+        children: [
+          Theme(
+            data: Theme.of(context).copyWith(
+              outlinedButtonTheme: OutlinedButtonThemeData(
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: PlayerColors.text,
+                  side: const BorderSide(color: PlayerColors.line),
+                ),
               ),
             ),
+            child: SpeedMenu(speed: speed, outlined: true),
           ),
-          child: SpeedMenu(speed: speed, outlined: true),
-        ),
+          FilledButton.icon(
+            style: FilledButton.styleFrom(
+              backgroundColor: PlayerColors.accent,
+              foregroundColor: PlayerColors.text,
+              minimumSize: const Size(96, PlayerSize.optionHeight),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(ShravyaRadii.small),
+              ),
+            ),
+            onPressed: () => showGoToSheet(context, map),
+            icon: const Icon(Icons.list),
+            label: Text(l10n.goToButton),
+          ),
+        ],
       ),
     );
   }

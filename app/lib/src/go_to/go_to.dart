@@ -11,6 +11,7 @@ import '../player/text_walker.dart';
 import '../preview/preview_controller.dart';
 import '../preview/preview_document.dart';
 import '../reading/reading_controller.dart';
+import '../reading/speech_chunk.dart' show SkippedPages;
 import '../start_from/section_facts.dart';
 
 /// Where a Go to goes.
@@ -133,6 +134,9 @@ class GoToController extends Notifier<GoToState> {
     // The target: a position to start from, and its first stop.
     final Position position;
     final Stop? stop;
+    // Paused at a page: its first spoken text, and the pages passed.
+    Position? pausedAt;
+    SkippedPages? skipped;
     final Scope newScope;
     switch (target) {
       case SectionGoTo(:final sectionId):
@@ -146,12 +150,17 @@ class GoToController extends Notifier<GoToState> {
         newScope = StartFromScope(SectionTarget(sectionId));
       case PageGoTo(:final page):
         if (page < 1 || page > doc.pageCount) return;
-        // The page's first block, whatever it is: reading passes what is
-        // not spoken, and pages with nothing to speak, with its note.
+        // Playing starts on the page's first block, whatever it is:
+        // reading passes what is not spoken, and pages with nothing to
+        // speak, with its note. Paused moves to the first spoken text.
         final blocks = await PreviewChunkSource(doc).blocksForPage(page);
         final first = blocks.firstOrNull?.id ?? 'p$page-b1';
         stop = await walker.firstStopFrom(first);
         position = _at(map, first, 0, page, sectionAt(map, page)?.id);
+        if (stop != null) {
+          pausedAt = _at(map, stop.block, stop.offset, stop.page, stop.section);
+          if (stop.page > page) skipped = SkippedPages(page, stop.page - 1);
+        }
         newScope = StartFromScope(PageTarget(page));
     }
     if (!ref.mounted) return;
@@ -193,7 +202,7 @@ class GoToController extends Notifier<GoToState> {
     if (ref.read(readingProvider).active) {
       await reading.startFrom(position);
     } else {
-      await reading.moveTo(position);
+      await reading.moveTo(pausedAt ?? position, skipped: skipped);
     }
   }
 

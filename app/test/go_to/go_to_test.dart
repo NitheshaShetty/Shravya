@@ -9,6 +9,7 @@ import 'package:shravya/src/player/player_actions.dart';
 import 'package:shravya/src/preview/preview_controller.dart';
 import 'package:shravya/src/preview/preview_document.dart';
 import 'package:shravya/src/reading/reading_controller.dart';
+import 'package:shravya/src/reading/speech_chunk.dart';
 import 'package:shravya/src/reading/speed.dart';
 import 'package:shravya/src/voices/voice_engine.dart';
 import 'package:shravya/src/voices/voice_info.dart';
@@ -138,6 +139,29 @@ void main() {
       expect(b.state.status, ReadingStatus.paused);
       expect(b.state.position!.block, 'p9-b2');
     });
+
+    test('paused at a page: its first spoken text, not its header', () async {
+      await b.play();
+      await b.ctl.pause();
+      await settle();
+      await b.go(const PageGoTo(9));
+      expect(b.state.position!.block, 'p9-b2');
+      expect(b.state.position!.section, 's4');
+      expect(b.state.skipped, isNull);
+    });
+
+    test(
+      'paused at a page with no text: the next page, with the note',
+      () async {
+        await b.play(const StartFromScope(PageTarget(5)));
+        await b.ctl.pause();
+        await settle();
+        await b.go(const PageGoTo(2));
+        expect(b.state.status, ReadingStatus.paused);
+        expect(b.state.position!.block, 'p3-b2');
+        expect(b.state.skipped, const SkippedPages(2, 2));
+      },
+    );
 
     test('not started: paused at the target, no window', () async {
       await b.go(const PageGoTo(8));

@@ -1011,4 +1011,34 @@ class AppLocalizationsEn extends AppLocalizations {
   String mediaLinePage(int page, int count) {
     return 'Page $page of $count';
   }
+
+  @override
+  String get goToButton => 'Go to';
+
+  @override
+  String get goToTitle => 'Go to';
+
+  @override
+  String get goToPageLabel => 'Go to page';
+
+  @override
+  String goToPageButton(int page) {
+    return 'Go to page $page';
+  }
+
+  @override
+  String get goToNow => 'Now';
+
+  @override
+  String goToSectionRowNow(String row) {
+    return '$row, now playing';
+  }
+
+  @override
+  String goToJumpedFrom(int page) {
+    return 'Jumped from page $page';
+  }
+
+  @override
+  String get goToReturn => 'Return to where you were';
 }

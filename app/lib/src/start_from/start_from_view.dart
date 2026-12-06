@@ -227,7 +227,7 @@ class _StartFromViewState extends ConsumerState<StartFromView> {
         ? hintPage(l10n, map, startPage)
         : l10n.startFromHintIn(section.title, hintPage(l10n, map, startPage));
     return [
-      _PageField(
+      PageField(
         controller: _start,
         label: l10n.startFromStartAtPage,
         helper: pageRange(l10n, map),
@@ -252,7 +252,7 @@ class _StartFromViewState extends ConsumerState<StartFromView> {
         onChanged: (on) => card.setStop(on ?? false),
       ),
       if (state.stop)
-        _PageField(
+        PageField(
           controller: _end,
           label: l10n.startFromEndPage,
           error: check is EndInvalid
@@ -308,12 +308,16 @@ class SectionRow extends StatelessWidget {
     required this.section,
     required this.selected,
     required this.onTap,
+    this.now = false,
     super.key,
   });
 
   final Section section;
   final bool selected;
   final VoidCallback onTap;
+
+  /// The section being read (ST-16's Go to list): marked "Now".
+  final bool now;
 
   @override
   Widget build(BuildContext context) {
@@ -324,7 +328,11 @@ class SectionRow extends StatelessWidget {
       container: true,
       selected: selected,
       button: true,
-      label: l10n.startFromSectionRowLabel(section.title, section.startPage),
+      label: now
+          ? l10n.goToSectionRowNow(
+              l10n.startFromSectionRowLabel(section.title, section.startPage),
+            )
+          : l10n.startFromSectionRowLabel(section.title, section.startPage),
       excludeSemantics: true,
       onTap: onTap,
       child: InkWell(
@@ -352,6 +360,13 @@ class SectionRow extends StatelessWidget {
                       : text.bodyLarge,
                 ),
               ),
+              if (now) ...[
+                const SizedBox(width: ShravyaSpace.s),
+                Text(
+                  l10n.goToNow,
+                  style: text.labelLarge!.copyWith(color: colors.highlight),
+                ),
+              ],
               const SizedBox(width: ShravyaSpace.s),
               Text(
                 l10n.startFromSectionPage(section.startPage),
@@ -365,14 +380,16 @@ class SectionRow extends StatelessWidget {
   }
 }
 
-/// A page number field: digits only on the keyboard, the range under it.
-class _PageField extends StatelessWidget {
-  const _PageField({
+/// A page number field (also in ST-16's Go to sheet): digits only on the keyboard, the range under it.
+class PageField extends StatelessWidget {
+  const PageField({
     required this.controller,
     required this.label,
     required this.onChanged,
     this.helper,
     this.error,
+    this.onSubmitted,
+    super.key,
   });
 
   final TextEditingController controller;
@@ -380,6 +397,9 @@ class _PageField extends StatelessWidget {
   final String? helper;
   final String? error;
   final ValueChanged<String> onChanged;
+
+  /// The keyboard's Done key.
+  final ValueChanged<String>? onSubmitted;
 
   @override
   Widget build(BuildContext context) => TextField(
@@ -411,5 +431,6 @@ class _PageField extends StatelessWidget {
       ),
     ),
     onChanged: onChanged,
+    onSubmitted: onSubmitted,
   );
 }

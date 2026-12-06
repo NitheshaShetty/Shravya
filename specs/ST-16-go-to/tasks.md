@@ -61,11 +61,19 @@ run. Document-only pushes start nothing.
 
 ## C. The screen (plan 3.4 to 3.6)
 
-- [ ] **C1. The Go to button and the sheet:** the button beside the speed;
+- [x] **C1. The Go to button and the sheet:** the button beside the speed;
   the sheet (title, tabs, `SectionRow` with "Now", `PageField` made public,
   range, hint, check, button, Done; no sections). Strings and tokens.
   - **Check:** widget tests, each case in plan 4 row 1; ST-11 tests still
     pass.
+  - *2026-12-06:* `go_to_sheet.dart`, 11 widget tests. Found while testing:
+    a page jump while paused left the place on the page's first block (a
+    header), so the player named the section before, and a page with no
+    text stayed on that page. Now a paused page jump moves to the first
+    spoken text and gives the "skipped" note itself (`moveTo` takes
+    `skipped`); 2 more unit tests. The "Now" row also says "now playing"
+    to a screen reader. The player's goldens change (the new button):
+    made again in E1. Full suite: 593 pass.
 - [ ] **C2. The banner:** under the header after a jump; Return; goes when
   the window closes; live region.
   - **Check:** widget tests (plan 4 row 3, screen part).

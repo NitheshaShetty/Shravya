@@ -182,6 +182,10 @@ abstract final class PlayerColors {
 
   /// Links and text buttons.
   static const link = Color(0xFFC9C7FF);
+
+  /// The "Jumped from page 57" banner (ST-16), and its text.
+  static const banner = Color(0xFF2E2C4A);
+  static const bannerText = Color(0xFFE4E2F2);
 }
 
 /// Sizes in the player (ST-14), from the `Player` mockup.

@@ -1024,5 +1024,41 @@
         "type": "int"
       }
     }
-  }
+  },
+  "goToButton": "Go to",
+  "@goToButton": {
+    "description": "The player's button that opens the Go to sheet (ST-16)."
+  },
+  "goToTitle": "Go to",
+  "goToPageLabel": "Go to page",
+  "goToPageButton": "Go to page {page}",
+  "@goToPageButton": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      }
+    }
+  },
+  "goToNow": "Now",
+  "@goToNow": {
+    "description": "Marks the section being read in the Go to list."
+  },
+  "goToSectionRowNow": "{row}, now playing",
+  "@goToSectionRowNow": {
+    "description": "Screen reader text for the section being read.",
+    "placeholders": {
+      "row": {
+        "type": "String"
+      }
+    }
+  },
+  "goToJumpedFrom": "Jumped from page {page}",
+  "@goToJumpedFrom": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      }
+    }
+  },
+  "goToReturn": "Return to where you were"
 }
