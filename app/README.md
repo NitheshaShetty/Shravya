@@ -393,6 +393,7 @@ of them is open: the one the preview, reading, the player, Home's
 | `lib/l10n/app_en.arb` | All text the user sees. Run `flutter gen-l10n` after changing it. |
 | `assets/fonts/` | Manrope, Inter, Noto Sans Devanagari (variable fonts, OFL). |
 | `assets/icons/` | Bottom bar and Home card icons, from the mockups. |
+| `assets/icon/` | The app icon (a page in headphones): SVG sources and the 1024 px PNGs made from them. After a change, render the PNGs (for example with Chrome's `--headless --screenshot`) and run `dart run flutter_launcher_icons`. That tool also changes an iOS build setting in `project.pbxproj`; undo that part. |
 | `lib/src/import/` | Import: picker, quick checks, store, reader, controller, screens. |
 | `test/import/fixtures/` | A 1 KB locked PDF (password "secret") and the script that makes it. |
 

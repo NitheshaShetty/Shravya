@@ -1,0 +1,13 @@
+# The app icon (G2: a page in headphones). The sources are in assets/icon/:
+# edit the SVGs, render them to 1024 px PNGs, then run
+# `dart run flutter_launcher_icons` from app/.
+flutter_launcher_icons:
+  image_path: "assets/icon/icon.png"
+  android: "ic_launcher"
+  adaptive_icon_background: "#3D3BB8"
+  adaptive_icon_foreground: "assets/icon/icon_foreground.png"
+  # The foreground already keeps inside the safe circle: no extra inset.
+  adaptive_icon_foreground_inset: 0
+  min_sdk_android: 21
+  ios: true
+  remove_alpha_ios: true
