@@ -105,6 +105,21 @@ void main() {
       }
     }
 
+    /// Waits (up to about 2 s) for the card to show [title]: the save
+    /// writes item.json first, which can be slow on a CI runner.
+    Future<void> shows(WidgetTester tester, String title) async {
+      for (var i = 0; i < 100; i++) {
+        final card = tester.widget<LibraryItemCard>(
+          find.byType(LibraryItemCard),
+        );
+        if (card.item.title == title) return;
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 20)),
+        );
+        await tester.pump();
+      }
+    }
+
     Future<void> pumpLibrary(WidgetTester tester) async {
       setPhone(tester);
       await pumpApp(
@@ -152,7 +167,7 @@ void main() {
       await tester.enterText(find.byType(TextField).last, '  My spec  ');
       await tester.tap(find.text('Save'));
       await tester.pumpAndSettle();
-      await files(tester);
+      await shows(tester, 'My spec');
       await tester.pumpAndSettle();
       expect(find.byType(AlertDialog), findsNothing);
       // The Library, saved in item.json.
@@ -217,7 +232,7 @@ void main() {
       await tester.enterText(find.byType(TextField).last, 'By key');
       await tester.testTextInput.receiveAction(TextInputAction.done);
       await tester.pumpAndSettle();
-      await files(tester);
+      await shows(tester, 'By key');
       await tester.pumpAndSettle();
       expect(find.byType(AlertDialog), findsNothing);
       final card = tester.widget<LibraryItemCard>(find.byType(LibraryItemCard));
