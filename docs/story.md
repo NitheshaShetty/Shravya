@@ -38,7 +38,7 @@ A story does not start until the one before it is Done, unless it is marked as a
 | ST-14 | Audio player screen | 1 | Must | ST-13 | #12 | Done ([spec](../specs/ST-14-player-screen/spec.md), [plan](../specs/ST-14-player-screen/plan.md), [tasks](../specs/ST-14-player-screen/tasks.md), [verification](../specs/ST-14-player-screen/verification.md)) |
 | ST-15 | Background playback, lock screen and interruptions | 1 | Must | ST-13 | #12 | Done ([spec](../specs/ST-15-background-playback/spec.md), [plan](../specs/ST-15-background-playback/plan.md), [tasks](../specs/ST-15-background-playback/tasks.md), [verification](../specs/ST-15-background-playback/verification.md)) |
 | ST-16 | Go to page or section during playback | 1 | Should | ST-11, ST-14 | #16 | Done ([spec](../specs/ST-16-go-to/spec.md), [plan](../specs/ST-16-go-to/plan.md), [tasks](../specs/ST-16-go-to/tasks.md), [verification](../specs/ST-16-go-to/verification.md)) |
-| ST-17 | Save and resume listening position | 1 | Must | ST-13 | #13 | In progress ([spec](../specs/ST-17-save-resume/spec.md)) |
+| ST-17 | Save and resume listening position | 1 | Must | ST-13 | #13 | In progress ([spec](../specs/ST-17-save-resume/spec.md), [plan](../specs/ST-17-save-resume/plan.md), [tasks](../specs/ST-17-save-resume/tasks.md), [verification](../specs/ST-17-save-resume/verification.md)) |
 | ST-18 | Local library | 1 | Must | ST-17 | #13 | Not started |
 | ST-19 | Sleep timer | 2 | Should | ST-14 | #16 | Not started |
 | ST-20 | Processing status and errors | 1 | Must | ST-09 | #14 | Not started |

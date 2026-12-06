@@ -149,3 +149,7 @@ run. Document-only pushes start nothing.
 - [ ] **F2. Verification** against spec section 8 in `verification.md`;
   story table updated.
   - **Check:** every criterion met.
+  - *2026-12-06: `verification.md` written with what the tests show
+    (criteria 1 and 3 pass in tests); criteria 2 to 4 wait for E1 to E4.
+    Story table links added, still "In progress". Ticked when E1 to E4
+    are done.*
