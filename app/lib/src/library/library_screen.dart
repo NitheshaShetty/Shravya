@@ -180,9 +180,9 @@ class _Header extends ConsumerWidget {
         label: l10n.librarySortLabel(name(sort)),
         excludeSemantics: true,
         child: Container(
+          // No alignment: it would stretch the button across the row.
           constraints: const BoxConstraints(minHeight: ShravyaSize.minTouch),
           padding: const EdgeInsets.symmetric(horizontal: ShravyaSpace.m),
-          alignment: Alignment.center,
           decoration: BoxDecoration(
             color: colors.card,
             border: Border.all(color: colors.border),

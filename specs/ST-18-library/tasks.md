@@ -204,9 +204,16 @@ run. Document-only pushes start nothing.
     rename field now has ST-11's outline (3:1) and wraps to 3 lines, so a
     long name shows whole; Enter still saves (a new test). Full suite:
     849 pass.*
-- [ ] **E2. Goldens:** the Library with items, the empty Library, the
+- [x] **E2. Goldens:** the Library with items, the empty Library, the
   Resume from… sheet; light and dark.
   - **Check:** golden cases written; images made in F1.
+  - *2026-12-06: six cases in `golden_test.dart`, with a fixed clock and
+    four items (open and starred, a page range, never played, finished).
+    A local render (not kept: Windows) showed the sort button on its own
+    line under the title; its box was stretched by `alignment`. Now the
+    title and the button share one row, as in the mockup, and still wrap
+    for large text. The real images come from Linux CI in F1. Full suite:
+    849 pass.*
 
 ## F. CI and phone
 

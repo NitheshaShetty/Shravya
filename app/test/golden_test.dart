@@ -3,7 +3,8 @@
 // "Start from" card (ST-11 E2), the Voices tab (ST-12 E2), the
 // listening bar while reading (ST-13 E2), the player (ST-14 D2), and the
 // player's banner and the Go to sheet (ST-16 D2), and Home with the
-// "Continue listening" card (ST-17 D3).
+// "Continue listening" card (ST-17 D3), and the Library: with items,
+// empty, and the "Resume from…" sheet (ST-18 E2).
 // Linux only: font drawing differs a little between systems. CI makes and
 // checks them; locally they are skipped.
 @Tags(['golden'])
@@ -18,7 +19,12 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shravya/src/import/import_message.dart';
 import 'package:shravya/src/import/import_state.dart';
 import 'package:shravya/src/import/quick_check.dart';
+import 'package:shravya/src/library/library.dart';
+import 'package:shravya/src/library/library_lines.dart';
+import 'package:shravya/src/library/library_store.dart';
 import 'package:shravya/src/player/player_view.dart';
+import 'package:shravya/src/resume/kept_document.dart';
+import 'package:shravya_contracts/shravya_contracts.dart';
 import 'package:shravya/src/preview/preview_controller.dart';
 import 'package:shravya/src/preview/preview_screen.dart';
 import 'package:shravya/src/preview/start_point.dart';
@@ -263,6 +269,23 @@ void main() {
       );
     }, skip: !Platform.isLinux);
 
+    // ST-18 task E2: the Library with four items in different states, the
+    // empty Library, and the "Resume from…" sheet for the open item.
+    for (final shot in ['items', 'empty', 'resume_from']) {
+      testWidgets('library_${shot}_${choice.name}', (tester) async {
+        await libraryShot(
+          tester,
+          choice,
+          empty: shot == 'empty',
+          sheet: shot == 'resume_from',
+        );
+        await expectLater(
+          find.byType(MaterialApp),
+          matchesGoldenFile('goldens/library_${shot}_${choice.name}.png'),
+        );
+      }, skip: !Platform.isLinux);
+    }
+
     for (final tab in ['section', 'page']) {
       testWidgets('go_to_${tab}_${choice.name}', (tester) async {
         await goToSheetShot(tester, choice, page: tab == 'page');
@@ -294,6 +317,141 @@ Future<void> continueShot(WidgetTester tester, ThemeChoice choice) async {
     engine: FakeEngine(_voices),
     overrides: keptSample(tmp!, place: placeOn(9)),
   );
+  for (var i = 0; i < 6; i++) {
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 20)),
+    );
+    await tester.pump();
+  }
+  await tester.pumpAndSettle();
+}
+
+/// The Library tab on 6 December 2026: the sample (open, starred, on page
+/// 9), a page range part read, a DOCX never played, a TXT listened to the
+/// end; or no items. [sheet]: "Resume from…" for the sample.
+Future<void> libraryShot(
+  WidgetTester tester,
+  ThemeChoice choice, {
+  bool empty = false,
+  bool sheet = false,
+}) async {
+  setPhone(tester, size: const Size(390, 844));
+  final tmp = await tester.runAsync(
+    () => Directory.systemTemp.createTemp('library_shot_'),
+  );
+  addTearDown(() async {
+    try {
+      await tmp!.delete(recursive: true);
+    } on FileSystemException {
+      // Windows: a write started in fake time may still hold a file.
+    }
+  });
+  final now = DateTime(2026, 12, 6, 9);
+  LibraryItem item(
+    String id,
+    String title,
+    DocType type,
+    PageKind kind, {
+    required DateTime added,
+    DateTime? played,
+    SavedPlace? place,
+    Scope scope = const WholeScope(),
+    bool favourite = false,
+    int pages = 12,
+  }) => LibraryItem(
+    ready: ImportReady(
+      ImportInfo(name: '$id.pdf', sizeBytes: 1, type: type, id: id),
+      pages,
+      5,
+      null,
+      100,
+    ),
+    info: ItemInfo(
+      added: added,
+      pages: pages,
+      pageKind: kind,
+      language: 'en',
+      title: title,
+      favourite: favourite,
+      lastPlayed: played,
+    ),
+    place: place,
+    scope: scope,
+    sizeBytes: 9 << 20,
+  );
+
+  final items = empty
+      ? <LibraryItem>[]
+      : [
+          item(
+            sampleInfo.id!,
+            'Q3 Product Spec',
+            DocType.pdf,
+            PageKind.pdf,
+            added: DateTime(2026, 12, 5),
+            played: DateTime(2026, 12, 6, 8),
+            place: placeOn(9),
+            favourite: true,
+          ),
+          item(
+            'paper',
+            'Research Paper: Speech Models',
+            DocType.pdf,
+            PageKind.pdf,
+            added: DateTime(2026, 11, 20),
+            played: DateTime(2026, 12, 4),
+            place: placeOn(6, scope: const PageRangeScope(4, 8)),
+            scope: const PageRangeScope(4, 8),
+          ),
+          item(
+            'handbook',
+            'Onboarding Handbook',
+            DocType.docx,
+            PageKind.approximate,
+            added: DateTime(2026, 12, 6, 7),
+            pages: 48,
+          ),
+          item(
+            'proposal',
+            'Client Proposal Draft',
+            DocType.txt,
+            PageKind.virtual,
+            added: DateTime(2025, 10, 2),
+            played: DateTime(2026, 11, 1),
+            place: placeOn(12, finished: true),
+            favourite: true,
+          ),
+        ];
+  await pumpApp(
+    tester,
+    store: MemoryThemeChoiceStore(choice),
+    engine: FakeEngine(_voices),
+    overrides: [
+      ...keptSample(
+        tmp!,
+        place: placeOn(9),
+        import: empty ? const ImportIdle() : null,
+      ),
+      startLibraryProvider.overrideWithValue(items),
+      libraryClockProvider.overrideWithValue(() => now),
+      libraryFactsProvider.overrideWith(
+        (ref, id) async => LibraryFacts(sections: sampleDoc().map.sections),
+      ),
+    ],
+  );
+  for (var i = 0; i < 6; i++) {
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 20)),
+    );
+    await tester.pump();
+  }
+  await tester.pumpAndSettle();
+  await tapTab(tester, 'Library');
+  if (!sheet) return;
+  await tester.tap(find.byTooltip('More options for Q3 Product Spec'));
+  await tester.pumpAndSettle();
+  await tester.tap(find.text('Resume from…'));
+  await tester.pump();
   for (var i = 0; i < 6; i++) {
     await tester.runAsync(
       () => Future<void>.delayed(const Duration(milliseconds: 20)),
