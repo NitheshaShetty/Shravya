@@ -237,7 +237,7 @@ run. Document-only pushes start nothing.
     tab 43 ms; the 4 visible rows' lines 57 ms. Scrolled to the end: build
     p95 8 ms, raster p95 12 ms; 226 of 1,624 frames over 16 ms, during fast
     flings (not a spec check). Two runs before failed: one lost the app
-    connection, the next found files left by it. The third, on a clean
+    connection, the next did not find Home's "Choose a file" (probably files left by the first; not confirmed). The third, on a clean
     install, passed.*
 - [ ] **F3. (you) On the Nord by hand:** import three documents, switch
   between them and resume each where it was; Done and preview Back keep
