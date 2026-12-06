@@ -1,7 +1,8 @@
 // Screenshots of Home and Settings in Light and Dark (ST-08 task G4, spec
 // Q7), of the import screen (ST-09 task G2), the preview (ST-10 E2), the
 // "Start from" card (ST-11 E2), the Voices tab (ST-12 E2), the
-// listening bar while reading (ST-13 E2) and the player (ST-14 D2).
+// listening bar while reading (ST-13 E2), the player (ST-14 D2), and the
+// player's banner and the Go to sheet (ST-16 D2).
 // Linux only: font drawing differs a little between systems. CI makes and
 // checks them; locally they are skipped.
 @Tags(['golden'])
@@ -23,6 +24,7 @@ import 'package:shravya/src/preview/preview_screen.dart';
 import 'package:shravya/src/preview/start_point.dart';
 import 'package:shravya/src/reading/speed.dart';
 import 'package:shravya/src/start_from/start_from_card.dart';
+import 'package:shravya/src/start_from/start_from_view.dart' show PageField;
 import 'package:shravya/src/theme/theme_choice.dart';
 import 'package:shravya/src/voices/voice_engine.dart';
 import 'package:shravya/src/voices/saved_voice.dart';
@@ -250,11 +252,66 @@ void main() {
         );
       }, skip: !Platform.isLinux);
     }
+
+    // ST-16 task D2: after a Go to from page 3 to "4. Roadmap", the banner;
+    // the Go to sheet's two tabs (the page tab with page 7 typed).
+    testWidgets('player_banner_${choice.name}', (tester) async {
+      await bannerShot(tester, choice);
+      await expectLater(
+        find.byType(MaterialApp),
+        matchesGoldenFile('goldens/player_banner_${choice.name}.png'),
+      );
+    }, skip: !Platform.isLinux);
+
+    for (final tab in ['section', 'page']) {
+      testWidgets('go_to_${tab}_${choice.name}', (tester) async {
+        await goToSheetShot(tester, choice, page: tab == 'page');
+        await expectLater(
+          find.byType(MaterialApp),
+          matchesGoldenFile('goldens/go_to_${tab}_${choice.name}.png'),
+        );
+      }, skip: !Platform.isLinux);
+    }
   }
 }
 
-/// The player while reading page 3, in [view].
-Future<void> playerShot(
+Future<void> _frames(WidgetTester tester, [int n = 12]) async {
+  for (var i = 0; i < n; i++) {
+    await tester.pump(const Duration(milliseconds: 50));
+  }
+}
+
+/// The Go to sheet over the player reading page 3: the Section tab, or the
+/// Page tab with page 7 typed.
+Future<FakeEngine> goToSheetShot(
+  WidgetTester tester,
+  ThemeChoice choice, {
+  required bool page,
+}) async {
+  final engine = await playerShot(tester, choice, PlayerView.wave);
+  await tester.tap(find.widgetWithText(FilledButton, 'Go to'));
+  await _frames(tester, 20);
+  if (!page) return engine;
+  await tester.tap(find.text('Page').last);
+  await _frames(tester);
+  await tester.enterText(find.byType(PageField), '7');
+  // No cursor in the picture: it blinks.
+  FocusManager.instance.primaryFocus?.unfocus();
+  await _frames(tester, 20);
+  return engine;
+}
+
+/// The player after a Go to from page 3 to "4. Roadmap": the banner.
+Future<void> bannerShot(WidgetTester tester, ThemeChoice choice) async {
+  final engine = await goToSheetShot(tester, choice, page: false);
+  await tester.tap(find.text('4. Roadmap'));
+  await _frames(tester, 20);
+  engine.say(const SpeechStarted());
+  await _frames(tester, 20);
+}
+
+/// The player while reading page 3, in [view]. Gives the fake engine.
+Future<FakeEngine> playerShot(
   WidgetTester tester,
   ThemeChoice choice,
   PlayerView view,
@@ -295,4 +352,5 @@ Future<void> playerShot(
   }
   engine.say(const SpeechStarted());
   await frames(20);
+  return engine;
 }

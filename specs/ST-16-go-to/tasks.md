@@ -97,9 +97,14 @@ run. Document-only pushes start nothing.
     messages. With the field focused the range still read 3.67, so the
     Page tab is checked with the field unfocused; the colour pairs are
     checked one by one. Full suite: 608 pass.
-- [ ] **D2. Goldens:** the player with the banner; the sheet, Section and
+- [x] **D2. Goldens:** the player with the banner; the sheet, Section and
   Page tabs (the app light and dark).
   - **Check:** golden cases written; images made in E1.
+  - *2026-12-06:* 6 cases in `golden_test.dart`: `player_banner_*`,
+    `go_to_section_*`, `go_to_page_*` (light, dark). Goldens run on Linux
+    only, so each setup was checked here by a throwaway test (the banner
+    reads "Jumped from page 3"; the sheet has "Now"; page 7 typed). The 4
+    `player_*` images change too (the Go to button); all made in E1.
 
 ## E. CI and phone
 
