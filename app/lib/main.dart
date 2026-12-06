@@ -14,6 +14,7 @@ import 'src/app_info.dart';
 import 'src/import/import_controller.dart';
 import 'src/import/import_store.dart';
 import 'src/library/library.dart';
+import 'src/library/library_view.dart';
 import 'src/library/library_store.dart';
 import 'src/resume/kept_document.dart';
 import 'src/theme/app_theme.dart';
@@ -33,6 +34,7 @@ Future<void> main() async {
   final voiceStore = await PrefsDefaultVoiceStore.open();
   final speedStore = await PrefsSpeedStore.open();
   final viewStore = await PrefsPlayerViewStore.open();
+  final sortStore = await PrefsLibrarySortStore.open();
   final version = await _version();
   final media = await _mediaControls();
 
@@ -66,6 +68,7 @@ Future<void> main() async {
         defaultVoiceStoreProvider.overrideWithValue(voiceStore),
         speedStoreProvider.overrideWithValue(speedStore),
         playerViewStoreProvider.overrideWithValue(viewStore),
+        librarySortStoreProvider.overrideWithValue(sortStore),
         mediaControlsProvider.overrideWithValue(media),
         if (media.works) ...[
           audioFocusProvider.overrideWithValue(SessionAudioFocus()),

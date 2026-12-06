@@ -86,10 +86,19 @@ run. Document-only pushes start nothing.
     `test/library/library_test.dart`; the ones that read real files wait
     for them (one failed once under load before that). Full suite: 709
     pass.*
-- [ ] **B3. Filter, sort, search:** `library_view.dart`; the sort kept
+- [x] **B3. Filter, sort, search:** `library_view.dart`; the sort kept
   with `shared_preferences`; the accent table.
   - **Check:** unit tests: each filter; both sorts, never played last;
     search by part, case, accents; all together; the sort kept.
+  - *2026-12-06: done, `lib/src/library/library_view.dart`. The shown
+    list is `libraryShownProvider`; the import being read is its own
+    value (`libraryProcessingProvider`), shown under All and Processing
+    and matched by its file name, so the Processing filter lists no
+    library item. Search trims spaces and also drops accent marks typed
+    on their own; "ß", "æ" and "œ" fold to "ss", "ae" and "oe". Ties keep
+    a fixed order (by id). The sort store opens in `main` with the
+    others. 25 tests in `test/library/library_view_test.dart`. Full
+    suite: 734 pass.*
 
 ## C. The Library tab (plan 3.5)
 
