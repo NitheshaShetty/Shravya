@@ -99,9 +99,7 @@ void main() {
       engine: FakeEngine(all),
       voiceStore: MemoryDefaultVoiceStore(gone),
       overrides: [
-        importControllerProvider.overrideWith(
-          () => FixedController(sampleReady(), []),
-        ),
+        ...fixedImport(sampleReady(), []),
         importStoreProvider.overrideWithValue(ImportStore(tmp)),
         previewDocumentProvider.overrideWith(
           (ref) => sampleDoc(language: language),

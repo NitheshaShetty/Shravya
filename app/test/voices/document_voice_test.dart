@@ -64,9 +64,7 @@ void main() {
       engine: engine,
       voiceStore: store,
       overrides: [
-        importControllerProvider.overrideWith(
-          () => FixedController(sampleReady(), []),
-        ),
+        ...fixedImport(sampleReady(), []),
         importStoreProvider.overrideWithValue(ImportStore(tmp)),
         previewDocumentProvider.overrideWith(
           (ref) => sampleDoc(language: language),

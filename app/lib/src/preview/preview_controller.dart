@@ -7,17 +7,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shravya_contracts/shravya_contracts.dart';
 
 import '../import/import_controller.dart';
-import '../import/import_state.dart';
 import '../start_from/scope_file.dart';
 import '../resume/kept_document.dart';
 import 'preview_document.dart';
 import 'start_point.dart';
 
-/// The ready import's folder id, or null when there is no ready import.
+/// The open document's folder id, or null when none is open (ST-18 plan
+/// 3.2). Every screen that shows the document follows this id.
 final readyImportIdProvider = Provider<String?>(
-  (ref) => ref.watch(
-    importControllerProvider.select((s) => s is ImportReady ? s.info.id : null),
-  ),
+  (ref) => ref.watch(openDocumentProvider.select((d) => d?.id)),
 );
 
 /// The ready import's text. Tests override this with a document in memory.
@@ -79,7 +77,7 @@ class PreviewController extends Notifier<PreviewSettings> {
     final id = ref.watch(readyImportIdProvider);
     // The document kept from the last run comes back with its "Start from"
     // choice (ST-17 plan 3.1), once its text is open.
-    final kept = ref.read(keptDocumentProvider);
+    final kept = ref.read(openDocumentProvider);
     if (id != null && kept?.id == id && kept!.scope is! WholeScope) {
       unawaited(_restore(id, kept.scope));
     }

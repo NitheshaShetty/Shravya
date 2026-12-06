@@ -7,7 +7,6 @@ import 'package:shravya/src/background/audio_focus.dart';
 import 'package:shravya/src/background/media_bridge.dart';
 import 'package:shravya/src/background/media_controls.dart';
 import 'package:shravya/src/background/silence.dart';
-import 'package:shravya/src/import/import_controller.dart';
 import 'package:shravya/src/player/text_walker.dart' show compareAt;
 import 'package:shravya/src/preview/preview_controller.dart';
 import 'package:shravya/src/preview/preview_document.dart';
@@ -40,9 +39,7 @@ class Bench {
     c = ProviderContainer(
       overrides: [
         voiceEngineProvider.overrideWithValue(engine),
-        importControllerProvider.overrideWith(
-          () => FixedController(sampleReady(), []),
-        ),
+        ...fixedImport(sampleReady(), []),
         previewDocumentProvider.overrideWith((ref) => doc),
         documentVoiceProvider.overrideWith(
           (ref) => DocumentVoice(voice: voice, language: 'en'),

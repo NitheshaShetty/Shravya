@@ -41,9 +41,7 @@ void main() {
       tester,
       store: MemoryThemeChoiceStore(choice),
       overrides: [
-        importControllerProvider.overrideWith(
-          () => FixedController(sampleReady(), []),
-        ),
+        ...fixedImport(sampleReady(), []),
         importStoreProvider.overrideWithValue(ImportStore(tmp)),
         previewDocumentProvider.overrideWith((ref) => doc ?? sampleDoc()),
         cardPauseProvider.overrideWithValue(Duration.zero),

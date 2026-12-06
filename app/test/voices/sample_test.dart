@@ -2,7 +2,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:shravya/src/import/import_controller.dart';
 import 'package:shravya/src/preview/preview_controller.dart';
 import 'package:shravya/src/preview/preview_document.dart';
 import 'package:shravya/src/voices/sample.dart';
@@ -41,9 +40,7 @@ void main() {
         sampleTimeoutProvider.overrideWithValue(
           const Duration(milliseconds: 50),
         ),
-        importControllerProvider.overrideWith(
-          () => FixedController(sampleReady(), []),
-        ),
+        ...fixedImport(sampleReady(), []),
         previewDocumentProvider.overrideWith((ref) => doc),
       ],
     );

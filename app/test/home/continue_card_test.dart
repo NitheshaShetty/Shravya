@@ -45,9 +45,10 @@ List<Override> keptSample(
     ),
     importStoreProvider.overrideWithValue(ImportStore(tmp)),
     previewDocumentProvider.overrideWith((ref) => d),
-    keptDocumentProvider.overrideWithValue(
-      KeptDocument(sampleReady(), scope: scope, place: place),
-    ),
+    if (import == null || import is ImportReady)
+      keptDocumentProvider.overrideWithValue(
+        KeptDocument(sampleReady(), scope: scope, place: place),
+      ),
     cardPauseProvider.overrideWithValue(Duration.zero),
     speedStoreProvider.overrideWithValue(MemorySpeedStore()),
     speedPauseProvider.overrideWithValue(const Duration(milliseconds: 20)),

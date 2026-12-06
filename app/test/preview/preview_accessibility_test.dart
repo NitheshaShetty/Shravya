@@ -4,7 +4,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:shravya/src/import/import_controller.dart';
 import 'package:shravya/src/preview/preview_controller.dart';
 import 'package:shravya/src/preview/preview_screen.dart';
 import 'package:shravya/src/preview/start_point.dart';
@@ -24,9 +23,7 @@ void main() {
       tester,
       store: MemoryThemeChoiceStore(choice),
       overrides: [
-        importControllerProvider.overrideWith(
-          () => FixedController(sampleReady(), []),
-        ),
+        ...fixedImport(sampleReady(), []),
         previewDocumentProvider.overrideWith((ref) => doc),
       ],
     );

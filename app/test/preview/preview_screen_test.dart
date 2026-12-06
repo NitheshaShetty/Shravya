@@ -15,6 +15,7 @@ import 'package:shravya/src/import/import_store.dart';
 import 'package:shravya/src/preview/preview_controller.dart';
 import 'package:shravya/src/preview/preview_document.dart';
 import 'package:shravya/src/preview/preview_screen.dart';
+import 'package:shravya/src/resume/kept_document.dart';
 import 'package:shravya_contracts/shravya_contracts.dart';
 import 'package:super_sliver_list/super_sliver_list.dart';
 
@@ -52,12 +53,15 @@ void main() {
     Size size = const Size(390, 1400),
   }) async {
     setPhone(tester, size: size);
-    ctrl = FixedController(state ?? sampleReady(), calls);
+    final start = state ?? sampleReady();
+    ctrl = FixedController(start, calls);
     final d = doc ?? sampleDoc();
     await pumpApp(
       tester,
       overrides: [
         importControllerProvider.overrideWith(() => ctrl),
+        if (start is ImportReady)
+          keptDocumentProvider.overrideWithValue(KeptDocument(start)),
         importStoreProvider.overrideWithValue(ImportStore(tmp)),
         previewDocumentProvider.overrideWith((ref) => d),
       ],

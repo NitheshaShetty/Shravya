@@ -26,11 +26,8 @@ Position at(String block, int offset, {int? page}) => Position(
 );
 
 /// A bench started as after a restart with [place].
-Bench restarted(SavedPlace? place) => Bench([
-  keptDocumentProvider.overrideWithValue(
-    KeptDocument(sampleReady(), place: place),
-  ),
-]);
+Bench restarted(SavedPlace? place) =>
+    Bench(const [], KeptDocument(sampleReady(), place: place));
 
 void main() {
   (String, int) where(Position? p) => (p!.block, p.offset);

@@ -161,6 +161,7 @@ class ImportController extends Notifier<ImportState> {
   Future<void> _keep(ImportReady ready) async {
     final id = ready.info.id;
     if (id == null) return;
+    ref.read(openDocumentProvider.notifier).open(KeptDocument(ready));
     try {
       await _store.folder(id).writeReady(ready);
       await _store.keep(id);
@@ -243,6 +244,9 @@ class ImportController extends Notifier<ImportState> {
     };
     if (id != null) {
       // The kept document goes with its folder (ST-17 spec 4.1.2).
+      if (ref.read(openDocumentProvider)?.id == id) {
+        ref.read(openDocumentProvider.notifier).close();
+      }
       if (await _store.keptId() == id) await _store.forget();
       await _store.delete(id);
     }

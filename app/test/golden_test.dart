@@ -15,7 +15,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:shravya/src/import/import_controller.dart';
 import 'package:shravya/src/import/import_message.dart';
 import 'package:shravya/src/import/import_state.dart';
 import 'package:shravya/src/import/quick_check.dart';
@@ -82,11 +81,7 @@ void main() {
         await pumpApp(
           tester,
           store: MemoryThemeChoiceStore(choice),
-          overrides: [
-            importControllerProvider.overrideWith(
-              () => FixedController(state, []),
-            ),
-          ],
+          overrides: [...fixedImport(state, [])],
         );
         GoRouterHelper(tester.element(find.byType(NavigationBar)))
             .go('/home/import');
@@ -126,9 +121,7 @@ void main() {
         tester,
         store: MemoryThemeChoiceStore(choice),
         overrides: [
-          importControllerProvider.overrideWith(
-            () => FixedController(sampleReady(), []),
-          ),
+          ...fixedImport(sampleReady(), []),
           previewDocumentProvider.overrideWith((ref) => doc),
           cardPauseProvider.overrideWithValue(Duration.zero),
         ],
@@ -170,9 +163,7 @@ void main() {
           tester,
           store: MemoryThemeChoiceStore(choice),
           overrides: [
-            importControllerProvider.overrideWith(
-              () => FixedController(sampleReady(), []),
-            ),
+            ...fixedImport(sampleReady(), []),
             previewDocumentProvider.overrideWith((ref) => sampleDoc()),
             cardPauseProvider.overrideWithValue(Duration.zero),
           ],
@@ -216,9 +207,7 @@ void main() {
         store: MemoryThemeChoiceStore(choice),
         engine: engine,
         overrides: [
-          importControllerProvider.overrideWith(
-            () => FixedController(sampleReady(), []),
-          ),
+          ...fixedImport(sampleReady(), []),
           previewDocumentProvider.overrideWith((ref) => sampleDoc()),
           cardPauseProvider.overrideWithValue(Duration.zero),
           speedStoreProvider.overrideWithValue(MemorySpeedStore(1.25)),
@@ -362,9 +351,7 @@ Future<FakeEngine> playerShot(
     store: MemoryThemeChoiceStore(choice),
     engine: engine,
     overrides: [
-      importControllerProvider.overrideWith(
-        () => FixedController(sampleReady(), []),
-      ),
+      ...fixedImport(sampleReady(), []),
       previewDocumentProvider.overrideWith((ref) => sampleDoc()),
       cardPauseProvider.overrideWithValue(Duration.zero),
       speedStoreProvider.overrideWithValue(MemorySpeedStore(1.25)),

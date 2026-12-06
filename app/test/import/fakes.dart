@@ -1,12 +1,15 @@
 // Stand-ins for the picker and the reader (plan 4.6).
 import 'dart:collection';
 
+import 'package:flutter_riverpod/misc.dart' show Override;
+
 import 'package:shravya/src/import/document_picker.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shravya/src/import/document_reader.dart';
 import 'package:shravya/src/import/import_controller.dart';
 import 'package:shravya/src/import/import_state.dart';
 import 'package:shravya/src/import/quick_check.dart';
+import 'package:shravya/src/resume/kept_document.dart';
 import 'package:shravya_extract/shravya_extract.dart';
 import 'package:shravya_extract_core/testing.dart';
 
@@ -105,7 +108,14 @@ class FixedController extends ImportController {
   @override
   ImportState build() => start;
 
-  void set(ImportState s) => state = s;
+  /// Sets the state; Ready also opens the document, as the real
+  /// controller does (ST-18 plan 3.2).
+  void set(ImportState s) {
+    state = s;
+    if (s is ImportReady) {
+      ref.read(openDocumentProvider.notifier).open(KeptDocument(s));
+    }
+  }
 
   @override
   Future<void> pickFile() async => calls.add('pickFile');
@@ -127,6 +137,7 @@ class FixedController extends ImportController {
   Future<void> remove() async {
     calls.add('remove');
     state = const ImportIdle();
+    ref.read(openDocumentProvider.notifier).close();
   }
 }
 
@@ -135,3 +146,13 @@ Future<void> settle(WidgetTester tester) async {
   await tester.pump();
   await tester.pump(const Duration(seconds: 1));
 }
+
+/// The fixed import controller in [state]; when it is Ready, its document
+/// is the open one too (ST-18 plan 3.2).
+List<Override> fixedImport(ImportState state, [List<String>? calls]) => [
+  importControllerProvider.overrideWith(
+    () => FixedController(state, calls ?? []),
+  ),
+  if (state is ImportReady)
+    keptDocumentProvider.overrideWithValue(KeptDocument(state)),
+];

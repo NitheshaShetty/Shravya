@@ -9,7 +9,6 @@ import 'package:go_router/go_router.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shravya/src/app.dart';
-import 'package:shravya/src/import/import_controller.dart';
 import 'package:shravya/src/player/jumps.dart';
 import 'package:shravya/src/player/player_actions.dart';
 import 'package:shravya/src/player/player_view.dart';
@@ -40,9 +39,7 @@ void main() {
           ),
           speedStoreProvider.overrideWithValue(MemorySpeedStore()),
           playerViewStoreProvider.overrideWithValue(MemoryPlayerViewStore()),
-          importControllerProvider.overrideWith(
-            () => FixedController(sampleReady(), []),
-          ),
+          ...fixedImport(sampleReady(), []),
           previewDocumentProvider.overrideWith((ref) => doc),
         ],
         child: const ShravyaApp(),

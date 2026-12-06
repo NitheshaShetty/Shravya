@@ -24,9 +24,7 @@ void main() {
     await folder.dir.create();
     c = ProviderContainer(
       overrides: [
-        importControllerProvider.overrideWith(
-          () => FixedController(sampleReady(), []),
-        ),
+        ...fixedImport(sampleReady(), []),
         importStoreProvider.overrideWithValue(ImportStore(tmp)),
       ],
     );

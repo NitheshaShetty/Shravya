@@ -12,6 +12,7 @@ import '../import/import_controller.dart';
 import '../import/import_state.dart';
 import '../import/message_text.dart';
 import '../reading/listening_bar.dart';
+import '../resume/kept_document.dart';
 import '../reading/reading_controller.dart';
 import '../router.dart';
 import '../theme/app_theme.dart';
@@ -72,7 +73,7 @@ class _PreviewScreenState extends ConsumerState<PreviewScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final ready = ref.watch(importControllerProvider);
+    final ready = ref.watch(openDocumentProvider)?.ready;
     final doc = ref.watch(previewDocumentProvider);
 
     // Dropped (Back): Home, as Done did in ST-09 (spec 4.1).

@@ -63,8 +63,27 @@ class SavedPlace {
       'SavedPlace($position, ${scope.toJson()['kind']}, finished $finished)';
 }
 
-/// The document kept from the last run; set in `main` with an override.
+/// The document open when the app started (kept from the last run); set in
+/// `main` with an override. After that, [openDocumentProvider] holds the
+/// open document.
 final keptDocumentProvider = Provider<KeptDocument?>((ref) => null);
+
+/// The open document (ST-18 plan 3.2): the one the preview, reading, the
+/// player, Home's card and the lock screen follow. Null when none is open.
+final openDocumentProvider = NotifierProvider<OpenDocument, KeptDocument?>(
+  OpenDocument.new,
+);
+
+class OpenDocument extends Notifier<KeptDocument?> {
+  @override
+  KeptDocument? build() => ref.read(keptDocumentProvider);
+
+  /// Makes [doc] the open document.
+  void open(KeptDocument doc) => state = doc;
+
+  /// Nothing open.
+  void close() => state = null;
+}
 
 /// What a restart brings back (plan 3.1).
 @immutable

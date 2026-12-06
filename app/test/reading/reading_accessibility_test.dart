@@ -70,9 +70,7 @@ void main() {
       store: MemoryThemeChoiceStore(choice),
       engine: engine,
       overrides: [
-        importControllerProvider.overrideWith(
-          () => FixedController(sampleReady(), []),
-        ),
+        ...fixedImport(sampleReady(), []),
         importStoreProvider.overrideWithValue(ImportStore(tmp)),
         previewDocumentProvider.overrideWith((ref) => sampleDoc()),
         cardPauseProvider.overrideWithValue(Duration.zero),

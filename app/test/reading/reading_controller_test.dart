@@ -4,7 +4,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shravya/src/background/media_controls.dart';
-import 'package:shravya/src/import/import_controller.dart';
 import 'package:shravya/src/preview/preview_controller.dart';
 import 'package:shravya/src/preview/preview_document.dart';
 import 'package:shravya/src/reading/reading_controller.dart';
@@ -82,9 +81,7 @@ void main() {
     final c = ProviderContainer(
       overrides: [
         voiceEngineProvider.overrideWithValue(engine),
-        importControllerProvider.overrideWith(
-          () => FixedController(sampleReady(), []),
-        ),
+        ...fixedImport(sampleReady(), []),
         previewDocumentProvider.overrideWith((ref) => doc),
         documentVoiceProvider.overrideWith(
           (ref) => DocumentVoice(voice: voice ?? voices[0], language: 'en'),

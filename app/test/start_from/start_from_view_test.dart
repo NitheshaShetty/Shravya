@@ -67,9 +67,7 @@ void main() {
     await pumpApp(
       tester,
       overrides: [
-        importControllerProvider.overrideWith(
-          () => FixedController(sampleReady(), []),
-        ),
+        ...fixedImport(sampleReady(), []),
         importStoreProvider.overrideWithValue(ImportStore(tmp)),
         previewDocumentProvider.overrideWith((ref) => d),
         cardPauseProvider.overrideWithValue(Duration.zero),

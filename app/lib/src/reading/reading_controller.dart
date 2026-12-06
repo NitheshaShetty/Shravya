@@ -140,7 +140,7 @@ class ReadingController extends Notifier<ReadingState> {
     });
     // After a restart: idle (or finished) with the saved place (ST-17
     // plan 3.3).
-    final kept = ref.read(keptDocumentProvider);
+    final kept = ref.read(openDocumentProvider);
     final place = kept?.place;
     if (id != null && kept?.id == id && place != null) {
       return ReadingState(

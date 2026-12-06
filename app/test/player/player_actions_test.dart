@@ -2,7 +2,6 @@
 // the kept switch (ST-14 tasks B1 to B3).
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:shravya/src/import/import_controller.dart';
 import 'package:shravya/src/player/jumps.dart';
 import 'package:shravya/src/player/player_actions.dart';
 import 'package:shravya/src/player/player_view.dart';
@@ -100,9 +99,7 @@ void main() {
     final c = ProviderContainer(
       overrides: [
         voiceEngineProvider.overrideWithValue(engine),
-        importControllerProvider.overrideWith(
-          () => FixedController(sampleReady(), []),
-        ),
+        ...fixedImport(sampleReady(), []),
         previewDocumentProvider.overrideWith((ref) => doc),
         documentVoiceProvider.overrideWith(
           (ref) => DocumentVoice(voice: voices[0], language: 'en'),

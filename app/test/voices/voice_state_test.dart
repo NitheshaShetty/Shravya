@@ -45,9 +45,7 @@ void main() {
         defaultVoiceStoreProvider.overrideWithValue(
           MemoryDefaultVoiceStore(defaultVoice),
         ),
-        importControllerProvider.overrideWith(
-          () => FixedController(sampleReady(), []),
-        ),
+        ...fixedImport(sampleReady(), []),
         importStoreProvider.overrideWithValue(ImportStore(tmp)),
         previewDocumentProvider.overrideWith(
           (ref) => sampleDoc(language: language),
@@ -141,9 +139,7 @@ void main() {
           voiceEngineProvider.overrideWithValue(FakeEngine([enIn, enUs])),
           phoneLocaleProvider.overrideWithValue('en-IN'),
           defaultVoiceStoreProvider.overrideWithValue(store),
-          importControllerProvider.overrideWith(
-            () => FixedController(sampleReady(), []),
-          ),
+          ...fixedImport(sampleReady(), []),
           importStoreProvider.overrideWithValue(ImportStore(tmp)),
           previewDocumentProvider.overrideWith((ref) => sampleDoc()),
         ],
@@ -164,9 +160,7 @@ void main() {
         overrides: [
           voiceEngineProvider.overrideWithValue(FakeEngine([enIn])),
           phoneLocaleProvider.overrideWithValue('en-IN'),
-          importControllerProvider.overrideWith(
-            () => FixedController(sampleReady(), []),
-          ),
+          ...fixedImport(sampleReady(), []),
           previewDocumentProvider.overrideWith((ref) => sampleDoc()),
         ],
       );

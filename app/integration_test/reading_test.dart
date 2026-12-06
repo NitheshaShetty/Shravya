@@ -10,7 +10,6 @@ import 'package:go_router/go_router.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shravya/src/app.dart';
-import 'package:shravya/src/import/import_controller.dart';
 import 'package:shravya/src/preview/preview_controller.dart';
 import 'package:shravya/src/preview/preview_document.dart';
 import 'package:shravya/src/reading/reading_controller.dart';
@@ -38,9 +37,7 @@ void main() {
             MemoryDefaultVoiceStore(),
           ),
           speedStoreProvider.overrideWithValue(MemorySpeedStore()),
-          importControllerProvider.overrideWith(
-            () => FixedController(sampleReady(), []),
-          ),
+          ...fixedImport(sampleReady(), []),
           previewDocumentProvider.overrideWith((ref) => doc),
         ],
         child: const ShravyaApp(),

@@ -4,8 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shravya/src/go_to/go_to.dart';
+import 'package:shravya/src/resume/kept_document.dart';
 import 'package:shravya/src/import/import_controller.dart';
-import 'package:shravya/src/import/import_state.dart';
 import 'package:shravya/src/player/player_actions.dart';
 import 'package:shravya/src/preview/preview_controller.dart';
 import 'package:shravya/src/preview/preview_document.dart';
@@ -38,8 +38,9 @@ Future<void> wait(Duration d) async {
 }
 
 class Bench {
-  /// [extra]: more overrides (ST-17's place saver tests).
-  Bench([List<Override> extra = const []]) {
+  /// [extra]: more overrides (ST-17's place saver tests). [open]: the open
+  /// document at start (ST-17's restart tests); the sample by default.
+  Bench([List<Override> extra = const [], KeptDocument? open]) {
     doc = sampleDoc();
     engine = FakeEngine([voice.raw]);
     c = ProviderContainer(
@@ -47,6 +48,9 @@ class Bench {
         voiceEngineProvider.overrideWithValue(engine),
         importControllerProvider.overrideWith(
           () => FixedController(sampleReady(), []),
+        ),
+        keptDocumentProvider.overrideWithValue(
+          open ?? KeptDocument(sampleReady()),
         ),
         previewDocumentProvider.overrideWith((ref) => doc),
         documentVoiceProvider.overrideWith(
@@ -292,9 +296,7 @@ void main() {
     test('a new document closes it', () async {
       await b.play();
       await b.go(const SectionGoTo('s4'));
-      (b.c.read(importControllerProvider.notifier) as FixedController).set(
-        const ImportIdle(),
-      );
+      b.c.read(openDocumentProvider.notifier).close();
       await settle();
       expect(b.c.read(goToProvider).open, isFalse);
     });

@@ -29,9 +29,7 @@ void main() {
   }) async {
     final c = ProviderContainer(
       overrides: [
-        importControllerProvider.overrideWith(
-          () => FixedController(sampleReady(), []),
-        ),
+        ...fixedImport(sampleReady(), []),
         importStoreProvider.overrideWithValue(ImportStore(tmp)),
         previewDocumentProvider.overrideWith((ref) => doc),
         cardPauseProvider.overrideWithValue(pause),

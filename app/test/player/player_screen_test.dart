@@ -77,9 +77,7 @@ void main() {
       tester,
       engine: engine,
       overrides: [
-        importControllerProvider.overrideWith(
-          () => FixedController(sampleReady(), []),
-        ),
+        ...fixedImport(sampleReady(), []),
         importStoreProvider.overrideWithValue(ImportStore(tmp)),
         previewDocumentProvider.overrideWith((ref) => doc ?? sampleDoc()),
         cardPauseProvider.overrideWithValue(Duration.zero),

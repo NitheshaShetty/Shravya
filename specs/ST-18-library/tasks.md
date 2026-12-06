@@ -18,13 +18,21 @@ run. Document-only pushes start nothing.
 
 ## A. The open document (plan 3.2, 3.3)
 
-- [ ] **A1. The open document holder:** `openDocumentProvider` (a
+- [x] **A1. The open document holder:** `openDocumentProvider` (a
   Notifier holding `KeptDocument`) replaces the `keptDocumentProvider`
   override; `main` sets its first value; `readyImportIdProvider` comes
   from it; reading and the preview read the place and scope from it.
   A test helper sets the open document for tests that used
   `FixedController(ImportReady)`.
   - **Check:** the full suite passes with no change in behaviour.
+  - *2026-12-06: done. `openDocumentProvider` in `kept_document.dart`
+    starts from `keptDocumentProvider` (still set in `main`, now only the
+    start value). Ready opens the document, and dropping it closes it.
+    The preview screen reads Ready from the open document. Tests use
+    `fixedImport(state)` (in `test/import/fakes.dart`), which also opens a
+    Ready document; the Go to bench takes the open document as a
+    parameter. One Go to test now closes the document directly. Full
+    suite: 679 pass.*
 - [ ] **A2. Import adds, never drops a library item:** Ready writes
   `ready.json` and opens the document; the import screen's `build`
   starts Idle; `_startOver` deletes only a folder that is not Ready yet;
