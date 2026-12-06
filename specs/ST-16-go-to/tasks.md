@@ -18,35 +18,46 @@ run. Document-only pushes start nothing.
 
 ## A. Jumps (plan 3.1, 3.2)
 
-- [ ] **A1. Starting on a page's first block:** check that ST-13's feed,
+- [x] **A1. Starting on a page's first block:** check that ST-13's feed,
   started on a block that is not spoken (a header) or on a page with
   nothing to speak, starts at the first spoken text after it and gives the
   "skipped" note. Fix the feed if not.
   - **Check:** unit tests in `chunk_feed_test.dart`: a page starting with a
     header; a page with no text (note for that page); the last page with
     no text (the end).
-- [ ] **A2. `ReadingController`:** `useScope(Scope, ResolvedScope)` and a
+  - *2026-12-06:* the feed found nothing when it started on a block that is
+    not spoken. Fixed in `_readGroup`: it starts at the first spoken text
+    after that block, on the same page or the next.
+- [x] **A2. `ReadingController`:** `useScope(Scope, ResolvedScope)` and a
   public `sentencePosition`.
   - **Check:** unit tests: `useScope` changes the scope being read without
     speaking, and the next Play reads to its end; `sentencePosition` is the
     sentence start while playing, the kept place when paused.
-- [ ] **A3. Targets and the jump:** `GoToTarget` (section, page); the target
+  - *2026-12-06:* done; 2 tests.
+- [x] **A3. Targets and the jump:** `GoToTarget` (section, page); the target
   position; the same sentence does nothing; the scope stays when its edges
   hold the target, else ST-11's "start from" scope; playing starts there,
   paused or not started moves there, finished moves there paused.
   - **Check:** unit tests for each case in plan 4 row 2, with each ST-11
     scope kind.
+  - *2026-12-06:* 11 tests in `test/go_to/go_to_test.dart`. Scopes have no
+    value equality, so tests compare `toJson()`. A "start from" scope
+    resolves with no end block (to the end).
 
 ## B. Return and the resume position (plan 3.3)
 
-- [ ] **B1. The Go to controller:** `goToProvider`: "where you were" and its
+- [x] **B1. The Go to controller:** `goToProvider`: "where you were" and its
   scope at the first jump; listening time (playing only); the window closes
   after `returnWindowProvider` (30 s); a second jump keeps the first place
   and restarts the time; `returnTo()`; closes on idle, finished and a new
   document; no window before anything was played.
   - **Check:** unit tests with a short window, each case in plan 4 row 3.
-- [ ] **B2. The resume position:** `resumePositionProvider`.
+  - *2026-12-06:* 9 tests, window 300 ms.
+- [x] **B2. The resume position:** `resumePositionProvider`.
   - **Check:** unit tests, each case in plan 4 row 4.
+  - *2026-12-06:* 5 tests. Spec 4.5.5 needed one more field: after a Stop
+    during a window, "where you were" is kept (`kept`, no banner) until
+    reading starts again. Full suite: 580 pass.
 
 ## C. The screen (plan 3.4 to 3.6)
 
