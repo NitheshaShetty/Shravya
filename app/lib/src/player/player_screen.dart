@@ -10,6 +10,7 @@ import 'package:shravya_contracts/shravya_contracts.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../go_to/go_to_sheet.dart';
+import '../go_to/jumped_banner.dart';
 import '../preview/preview_controller.dart';
 import '../preview/preview_document.dart';
 import '../reading/listening_bar.dart';
@@ -112,6 +113,7 @@ class _Body extends ConsumerWidget {
         : const WavePanel();
     final top = [
       const _Header(),
+      const JumpedBanner(),
       _Where(map: map),
       const SizedBox(height: ShravyaSpace.xl),
     ];

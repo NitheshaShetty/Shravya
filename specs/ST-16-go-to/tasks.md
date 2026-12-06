@@ -74,9 +74,15 @@ run. Document-only pushes start nothing.
     `skipped`); 2 more unit tests. The "Now" row also says "now playing"
     to a screen reader. The player's goldens change (the new button):
     made again in E1. Full suite: 593 pass.
-- [ ] **C2. The banner:** under the header after a jump; Return; goes when
+- [x] **C2. The banner:** under the header after a jump; Return; goes when
   the window closes; live region.
   - **Check:** widget tests (plan 4 row 3, screen part).
+  - *2026-12-06:* `jumped_banner.dart`, under the header; one merged,
+    live item for a screen reader. 5 widget tests in
+    `go_to_sheet_test.dart`. The listening time is real time (a
+    `Stopwatch`), so a 300 ms window failed once under the full suite's
+    load: the widget tests use the 30 s window, and only the "goes after
+    its time" test uses 300 ms. Full suite: 598 pass.
 
 ## D. Accessibility and look
 

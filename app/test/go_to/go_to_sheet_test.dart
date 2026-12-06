@@ -1,6 +1,9 @@
-// ST-16 C1: the Go to button and the sheet (plan 4 row 1).
+// ST-16 C1 and C2: the Go to button, the sheet (plan 4 row 1) and the
+// banner (row 3, screen part).
+import 'dart:async';
 import 'dart:io';
 
+import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -8,6 +11,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shravya/src/app.dart';
 import 'package:shravya/src/go_to/go_to.dart';
 import 'package:shravya/src/go_to/go_to_sheet.dart';
+import 'package:shravya/src/go_to/jumped_banner.dart';
 import 'package:shravya/src/import/import_controller.dart';
 import 'package:shravya/src/import/import_store.dart';
 import 'package:shravya/src/player/player_view.dart';
@@ -18,6 +22,7 @@ import 'package:shravya/src/reading/speed.dart';
 import 'package:shravya/src/router.dart';
 import 'package:shravya/src/start_from/start_from_card.dart';
 import 'package:shravya/src/start_from/start_from_view.dart';
+import 'package:shravya/src/voices/voice_engine.dart';
 import 'package:shravya_contracts/shravya_contracts.dart';
 
 import '../helpers.dart';
@@ -25,6 +30,8 @@ import '../import/fakes.dart';
 import '../preview/maps.dart';
 import '../preview/sample.dart';
 import '../voices/fake_engine.dart';
+
+const span = Duration(milliseconds: 300);
 
 final aditi = voice('Aditi', 'en-IN', name: 'Aditi', quality: 'very high');
 
@@ -65,7 +72,13 @@ void main() {
 
   /// The player, opened before anything was played (Text view: no wave
   /// moving, so frames settle).
-  Future<FakeEngine> open(WidgetTester tester, {PreviewDocument? doc}) async {
+  /// [window]: the Return window; long, so a slow machine cannot use it up
+  /// (its listening time is measured in real time).
+  Future<FakeEngine> open(
+    WidgetTester tester, {
+    PreviewDocument? doc,
+    Duration window = const Duration(seconds: 30),
+  }) async {
     final engine = FakeEngine([aditi]);
     setPhone(tester);
     await pumpApp(
@@ -83,6 +96,7 @@ void main() {
         playerViewStoreProvider.overrideWithValue(
           MemoryPlayerViewStore(PlayerView.text),
         ),
+        returnWindowProvider.overrideWithValue(window),
       ],
     );
     GoRouterHelper(tester.element(find.byType(NavigationBar)))
@@ -292,6 +306,96 @@ void main() {
     expect(find.byType(GoToSheet), findsNothing);
     expect(reading(tester).position, before);
     expect(find.byType(GoToSheet), findsNothing);
+  });
+
+  group('C2 the banner', () {
+    /// Plays from page 3; the engine starts speaking.
+    Future<void> play(WidgetTester tester, FakeEngine e) async {
+      // Started as a tap would, in the test's time.
+      unawaited(container(tester).read(readingProvider.notifier).play());
+      await frames(tester, 12);
+      await files(tester);
+      e.say(const SpeechStarted());
+      await files(tester);
+      await frames(tester);
+    }
+
+    Future<void> goToSection(WidgetTester tester, String title) async {
+      await openSheet(tester);
+      await tester.tap(find.text(title));
+      await frames(tester, 12);
+      await jumped(tester);
+    }
+
+    testWidgets('after a jump: "Jumped from page 1" and Return', (
+      tester,
+    ) async {
+      final e = await open(tester);
+      await play(tester, e);
+      expect(find.byType(JumpedBanner), findsOneWidget);
+      expect(find.text('Return to where you were'), findsNothing);
+      final from = reading(tester).position!.page;
+      await goToSection(tester, '4. Roadmap');
+      e.say(const SpeechStarted());
+      await jumped(tester);
+      expect(find.text('Jumped from page $from'), findsOneWidget);
+      expect(find.text('Return to where you were'), findsOneWidget);
+    });
+
+    testWidgets('one live item for a screen reader', (tester) async {
+      final handle = tester.ensureSemantics();
+      final e = await open(tester);
+      await play(tester, e);
+      final from = reading(tester).position!.page;
+      await goToSection(tester, '4. Roadmap');
+      final node = tester.getSemantics(find.text('Return to where you were'));
+      final data = node.getSemanticsData();
+      expect(data.label, contains('Jumped from page $from'));
+      expect(data.label, contains('Return to where you were'));
+      expect(data.flagsCollection.isLiveRegion, isTrue);
+      expect(data.flagsCollection.isButton, isTrue);
+      expect(data.hasAction(SemanticsAction.tap), isTrue);
+      handle.dispose();
+    });
+
+    testWidgets('Return goes back; the banner goes', (tester) async {
+      final e = await open(tester);
+      await play(tester, e);
+      final first = container(tester)
+          .read(readingProvider.notifier)
+          .sentencePosition!;
+      await goToSection(tester, '4. Roadmap');
+      e.say(const SpeechStarted());
+      await jumped(tester);
+      await tester.tap(find.text('Return to where you were'));
+      await jumped(tester);
+      e.say(const SpeechStarted());
+      await jumped(tester);
+      expect(find.text('Return to where you were'), findsNothing);
+      expect(reading(tester).position!.block, first.block);
+      expect(reading(tester).status, ReadingStatus.playing);
+    });
+
+    testWidgets('the banner goes after its time of listening', (tester) async {
+      final e = await open(tester, window: span);
+      await play(tester, e);
+      await goToSection(tester, '4. Roadmap');
+      e.say(const SpeechStarted());
+      await jumped(tester);
+      expect(find.text('Return to where you were'), findsOneWidget);
+      // The listening time is measured in real time; its timer in the
+      // test's time.
+      await tester.runAsync(() => Future<void>.delayed(span * 1.5));
+      await tester.pump(span * 2);
+      await frames(tester);
+      expect(find.text('Return to where you were'), findsNothing);
+    });
+
+    testWidgets('no banner before anything was played', (tester) async {
+      await open(tester);
+      await goToSection(tester, '4. Roadmap');
+      expect(find.text('Return to where you were'), findsNothing);
+    });
   });
 }
 
