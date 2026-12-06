@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart' show AppLifecycleListener;
 
 import '../go_to/go_to.dart';
 import '../import/import_controller.dart';
+import '../library/library.dart';
 import '../preview/preview_controller.dart';
 import '../reading/reading_controller.dart';
 import 'kept_document.dart';
@@ -73,7 +74,8 @@ class PlaceSaver {
           case ReadingStatus.playing:
             _whilePlaying();
           case ReadingStatus.starting:
-            break;
+            // "Recently played" (ST-18 plan 3.4).
+            unawaited(ref.read(libraryProvider.notifier).touch(id));
         }
       } else if (next.status == ReadingStatus.playing) {
         _whilePlaying();
@@ -162,10 +164,16 @@ class PlaceSaver {
     _waiting = null;
     if (place == null || place == _written) return;
     _lastWrite = _now();
+    // Taken now: opening another document disposes this saver while its
+    // last write (the one Stop made) is still going.
+    final store = ref.read(placeStoreProvider);
+    final library = ref.read(libraryProvider.notifier);
     _writing = () async {
       try {
-        await ref.read(placeStoreProvider).write(id, place);
+        await store.write(id, place);
         _written = place;
+        // The Library's line follows (ST-18 plan 3.4).
+        library.placeSaved(id, place);
       } on Object {
         // Tried again at the next trigger (spec 4.2.5).
       } finally {
@@ -179,10 +187,13 @@ class PlaceSaver {
     _timer?.cancel();
     _timer = null;
     _waiting = null;
+    final store = ref.read(placeStoreProvider);
+    final library = ref.read(libraryProvider.notifier);
     await idle();
     try {
-      await ref.read(placeStoreProvider).clear(id);
+      await store.clear(id);
       _written = null;
+      library.placeSaved(id, null);
     } on Object {
       // Left as it is: the next save replaces it.
     }

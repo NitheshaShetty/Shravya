@@ -11,6 +11,7 @@ import 'package:shravya/src/import/import_message.dart';
 import 'package:shravya/src/import/import_state.dart';
 import 'package:shravya/src/import/import_store.dart';
 import 'package:shravya/src/import/quick_check.dart';
+import 'package:shravya/src/library/library.dart';
 import 'package:shravya/src/library/library_store.dart';
 import 'package:shravya/src/resume/kept_document.dart';
 import 'package:shravya_extract/shravya_extract.dart';
@@ -267,6 +268,10 @@ void main() {
     final second = (state() as ImportReady).info.id;
     expect(folders(), unorderedEquals([first, second]));
     expect(c.read(openDocumentProvider)?.id, second);
+    expect(
+      c.read(libraryProvider).map((i) => i.id),
+      unorderedEquals([first, second]),
+    );
   });
 
   test('a cancelled second import leaves the first open (ST-18)', () async {

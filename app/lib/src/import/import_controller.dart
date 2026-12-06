@@ -13,6 +13,7 @@ import 'import_message.dart';
 import 'import_state.dart';
 import 'import_store.dart';
 import 'quick_check.dart';
+import '../library/library.dart';
 import '../library/library_store.dart';
 import '../resume/kept_document.dart';
 
@@ -163,16 +164,18 @@ class ImportController extends Notifier<ImportState> {
   Future<void> _keep(ImportReady ready) async {
     final id = ready.info.id;
     if (id == null) return;
-    ref.read(openDocumentProvider.notifier).open(KeptDocument(ready));
+    final folder = _store.folder(id);
+    final info = await folder.newItem(ready, ref.read(libraryClockProvider)());
     try {
-      final folder = _store.folder(id);
       await folder.writeReady(ready);
-      // A library item (ST-18 plan 3.1).
-      await folder.writeItem(await folder.newItem(ready, DateTime.now()));
-      await _store.keep(id);
+      await folder.writeItem(info);
     } on Object {
-      // Nothing to tell the user: the next start opens on Home.
+      // Listed and open for this run; the next start leaves it out.
     }
+    // A library item, and the open document (ST-18 plan 3.3).
+    await ref
+        .read(libraryProvider.notifier)
+        .addAndOpen(LibraryItem(ready: ready, info: info));
   }
 
   ImportState _afterReading(

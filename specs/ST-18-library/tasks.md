@@ -68,7 +68,7 @@ run. Document-only pushes start nothing.
     and a page kind from the file type. 15 tests in
     `test/library/library_store_test.dart`, one more in the import tests.
     Full suite: 694 pass.*
-- [ ] **B2. `libraryProvider` and opening:** add, rename, favourite,
+- [x] **B2. `libraryProvider` and opening:** add, rename, favourite,
   delete, touch; changes saved before the list changes; `open(id)` (stops
   reading, saves its place, opens the item, writes `kept.json`); closing
   after deleting the open item; the place saver updates the open item's
@@ -76,6 +76,16 @@ run. Document-only pushes start nothing.
   - **Check:** unit tests: each action, a failed write leaves the list as
     it was; opening another while reading; delete of the open item; a
     restart opens the last one.
+  - *2026-12-06: done, `lib/src/library/library.dart`. A new import goes
+    through `addAndOpen`, so it also stops what was being read first.
+    Opening stops reading only when playing or paused (Stop on an idle
+    document would drop its place in memory). The place saver takes the
+    store and the library before each write: opening another document
+    disposes the saver while Stop's write is still going. "Last played"
+    is set when reading starts. 15 tests in
+    `test/library/library_test.dart`; the ones that read real files wait
+    for them (one failed once under load before that). Full suite: 709
+    pass.*
 - [ ] **B3. Filter, sort, search:** `library_view.dart`; the sort kept
   with `shared_preferences`; the accent table.
   - **Check:** unit tests: each filter; both sorts, never played last;

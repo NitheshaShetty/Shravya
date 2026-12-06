@@ -13,6 +13,7 @@ import 'src/app.dart';
 import 'src/app_info.dart';
 import 'src/import/import_controller.dart';
 import 'src/import/import_store.dart';
+import 'src/library/library.dart';
 import 'src/library/library_store.dart';
 import 'src/resume/kept_document.dart';
 import 'src/theme/app_theme.dart';
@@ -61,6 +62,7 @@ Future<void> main() async {
         themeChoiceStoreProvider.overrideWithValue(store),
         importStoreProvider.overrideWithValue(imports),
         keptDocumentProvider.overrideWithValue(kept),
+        startLibraryProvider.overrideWithValue(library.items),
         defaultVoiceStoreProvider.overrideWithValue(voiceStore),
         speedStoreProvider.overrideWithValue(speedStore),
         playerViewStoreProvider.overrideWithValue(viewStore),
