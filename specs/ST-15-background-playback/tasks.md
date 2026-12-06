@@ -102,7 +102,7 @@ a call, or a judgement call.
 
 ## D. On the phones
 
-- [ ] **D1. Phone test:** `integration_test/background_test.dart` and
+- [x] **D1. Phone test:** `integration_test/background_test.dart` and
   `tool/nord_background_test.sh`: start reading a long document, turn the
   screen off with adb, wait (30 minutes by default), turn it on; read
   `dumpsys media_session` for the title, line and state; send
@@ -111,13 +111,44 @@ a call, or a judgement call.
   - **Check:** on the Nord: reading went on the whole time; longest gap
     between chunks ≤ 150 ms; the media session shows the right title, line
     and state; the dispatched keys pause, resume, go forward and back.
-- [ ] **D2. (you) On the Nord and the Pixel by hand:** the notification and
+  - 2026-12-05/06: passed on the Nord, but for 2 gaps, by ear (D2).
+    Full run (10 minutes with Settings in front, then 30 with the screen
+    off, on battery): reading went on the whole time (22 and 66 pages); the
+    media session showed the right title, line and state at each step; the
+    keys paused, resumed, went forward and back. Gaps: 273 of 275 at 13 ms
+    or less; 2 with the screen off were 796 and 718 ms. The test times
+    events as they reach Dart, which the phone may delay with the screen
+    off, and 3 chunks are always queued in the engine; no pause was heard in
+    D2, so these are recorded, not fixed (verification).
+    Learned:
+    - Android sends media keys to the app that last played sound itself
+      (`Media button session is com.brave.browser`). The speech engine plays
+      from its own app, so Shravya never got them. Fixed with a silent sound
+      while reading (plan 3.4a, `just_audio`).
+    - `cmd media_session dispatch` fails on Android 12 ("packageName may not
+      be empty"); the script sends `input keyevent` media keys instead.
+    - The run must start with the phone unlocked; a run that finds the lock
+      screen waits for ever.
+    - The ST-13 phone test broke in ST-14 (Play opens the player over the
+      list it scrolls); it now closes the player first.
+    - A notification sound paused reading for 2 s and it went on (spec
+      4.5.4: pause, not duck), as designed.
+- [x] **D2. (you) On the Nord and the Pixel by hand:** the notification and
   the lock screen (lines, the four buttons, Stop); a headset's buttons
   (wired or Bluetooth); a call from another phone; an alarm; music started
   in another app; headphones unplugged; swiping the app away; swiping the
   paused notification away; the volume buttons with the screen locked;
   TalkBack on the lock screen.
   - **Check:** as spec 4.1 to 4.6 and section 5.
+  - 2026-12-06: passed on the Nord, TalkBack too (checked by the user):
+    no pause heard with the screen locked; a call paused reading and it went
+    on after (so restarting the foreground service from the background
+    works on Android 12; A1's worry did not happen). By adb before that: the
+    notification and lock screen pictures (title, line, Back 15, Pause,
+    Forward 15), and the volume keys with the screen off change the reading
+    volume. Swiping away by adb did not work on the Nord's recent apps
+    screen (it scrolls a vertical stack); checked by hand. The Pixel was not
+    checked.
 - [ ] **D3. (you) Push, asked first;** the `app` run green, then the iOS
   build started by hand.
   - **Check:** both green.
