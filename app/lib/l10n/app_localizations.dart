@@ -2013,6 +2013,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn\'t save the change.'**
   String get librarySaveFailed;
+
+  /// Library: the item menu: star the document.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to favourites'**
+  String get libraryMenuFavouriteAdd;
+
+  /// Library: the item menu: unstar the document.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from favourites'**
+  String get libraryMenuFavouriteRemove;
+
+  /// Library: the item menu: delete the document.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get libraryMenuDelete;
+
+  /// Library: the message after starring.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to favourites'**
+  String get libraryFavouriteAdded;
+
+  /// Library: the message after unstarring.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed from favourites'**
+  String get libraryFavouriteRemoved;
+
+  /// Library: the delete confirmation title.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete \"{title}\"?'**
+  String libraryDeleteTitle(String title);
+
+  /// Library: the delete confirmation text.
+  ///
+  /// In en, this message translates to:
+  /// **'Its text, its place and its settings are removed from this phone.'**
+  String get libraryDeleteBody;
 }
 
 class _AppLocalizationsDelegate

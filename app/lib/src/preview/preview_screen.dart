@@ -2,11 +2,13 @@
 // text page by page, built only near the screen.
 import 'package:flutter/rendering.dart' show ScrollDirection;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart' show GoRouterHelper;
+import 'package:go_router/go_router.dart'
+    show GoRouterHelper, StatefulNavigationShell;
 import 'package:material_ui/material_ui.dart';
 import 'package:shravya_contracts/shravya_contracts.dart';
 import 'package:super_sliver_list/super_sliver_list.dart';
 
+import '../shell/tab_scroll.dart';
 import '../library/library.dart';
 import '../library/library_store.dart' show shownTitle;
 import '../../l10n/app_localizations.dart';
@@ -77,9 +79,17 @@ class _PreviewScreenState extends ConsumerState<PreviewScreen> {
     final ready = ref.watch(openDocumentProvider)?.ready;
     final doc = ref.watch(previewDocumentProvider);
 
-    // The document closed (deleted from the library, ST-18): Home.
+    // The document closed (deleted from the library, ST-18): back to Home.
+    // When the Library tab is in front, the Home tab is reset quietly and
+    // the user stays where they are.
     ref.listen(openDocumentProvider, (_, next) {
-      if (next == null) context.go(Routes.home);
+      if (next != null) return;
+      final shell = StatefulNavigationShell.maybeOf(context);
+      if (shell == null || shell.widget.currentIndex == AppTab.home.index) {
+        context.go(Routes.home);
+      } else {
+        Navigator.of(context).popUntil((r) => r.isFirst);
+      }
     });
 
     // Show skipped text (spec 4.4): the old layout is still on screen here,

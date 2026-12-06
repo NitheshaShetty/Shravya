@@ -1305,4 +1305,28 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get librarySaveFailed => 'Couldn\'t save the change.';
+
+  @override
+  String get libraryMenuFavouriteAdd => 'Add to favourites';
+
+  @override
+  String get libraryMenuFavouriteRemove => 'Remove from favourites';
+
+  @override
+  String get libraryMenuDelete => 'Delete';
+
+  @override
+  String get libraryFavouriteAdded => 'Added to favourites';
+
+  @override
+  String get libraryFavouriteRemoved => 'Removed from favourites';
+
+  @override
+  String libraryDeleteTitle(String title) {
+    return 'Delete \"$title\"?';
+  }
+
+  @override
+  String get libraryDeleteBody =>
+      'Its text, its place and its settings are removed from this phone.';
 }

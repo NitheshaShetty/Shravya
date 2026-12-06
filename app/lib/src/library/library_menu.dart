@@ -11,7 +11,7 @@ import 'library_store.dart';
 /// The longest name a rename keeps (spec 4.5.2).
 const maxTitleLength = 120;
 
-enum _Action { rename }
+enum _Action { rename, favourite, delete }
 
 Future<void> showItemMenu(
   BuildContext context,
@@ -19,6 +19,9 @@ Future<void> showItemMenu(
   LibraryItem item,
 ) async {
   final l10n = AppLocalizations.of(context);
+  // The list may have changed since the card was built.
+  final now = ref.read(libraryProvider.notifier).item(item.id) ?? item;
+  final starred = now.info.favourite;
   final action = await showModalBottomSheet<_Action>(
     context: context,
     showDragHandle: true,
@@ -31,6 +34,22 @@ Future<void> showItemMenu(
             title: Text(l10n.libraryMenuRename),
             onTap: () => Navigator.of(context).pop(_Action.rename),
           ),
+          ListTile(
+            leading: Icon(
+              starred ? Icons.star_rounded : Icons.star_outline_rounded,
+            ),
+            title: Text(
+              starred
+                  ? l10n.libraryMenuFavouriteRemove
+                  : l10n.libraryMenuFavouriteAdd,
+            ),
+            onTap: () => Navigator.of(context).pop(_Action.favourite),
+          ),
+          ListTile(
+            leading: const Icon(Icons.delete_outline),
+            title: Text(l10n.libraryMenuDelete),
+            onTap: () => Navigator.of(context).pop(_Action.delete),
+          ),
         ],
       ),
     ),
@@ -38,7 +57,11 @@ Future<void> showItemMenu(
   if (!context.mounted) return;
   switch (action) {
     case _Action.rename:
-      await renameItem(context, ref, item);
+      await renameItem(context, ref, now);
+    case _Action.favourite:
+      await toggleFavourite(context, ref, now);
+    case _Action.delete:
+      await deleteItem(context, ref, now);
     case null:
       break;
   }
@@ -130,4 +153,59 @@ class _RenameDialogState extends State<_RenameDialog> {
       ],
     );
   }
+}
+
+/// Stars or unstars [item] at once, with a short message and no undo:
+/// doing it again undoes it (spec 4.5.3).
+Future<void> toggleFavourite(
+  BuildContext context,
+  WidgetRef ref,
+  LibraryItem item,
+) async {
+  final on = !item.info.favourite;
+  final saved = await ref
+      .read(libraryProvider.notifier)
+      .setFavourite(item.id, on);
+  if (!context.mounted) return;
+  final l10n = AppLocalizations.of(context);
+  final messenger = ScaffoldMessenger.of(context)..hideCurrentSnackBar();
+  messenger.showSnackBar(
+    SnackBar(
+      content: Text(
+        !saved
+            ? l10n.librarySaveFailed
+            : on
+            ? l10n.libraryFavouriteAdded
+            : l10n.libraryFavouriteRemoved,
+      ),
+    ),
+  );
+}
+
+/// Asks first, then removes [item] and all its files (spec 4.5.4). The
+/// open document closes and its reading stops.
+Future<void> deleteItem(
+  BuildContext context,
+  WidgetRef ref,
+  LibraryItem item,
+) async {
+  final l10n = AppLocalizations.of(context);
+  final yes = await showDialog<bool>(
+    context: context,
+    builder: (context) => AlertDialog(
+      title: Text(l10n.libraryDeleteTitle(item.title)),
+      content: Text(l10n.libraryDeleteBody),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(false),
+          child: Text(l10n.cancelButton),
+        ),
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(true),
+          child: Text(l10n.libraryDeleteButton),
+        ),
+      ],
+    ),
+  );
+  if (yes ?? false) await ref.read(libraryProvider.notifier).delete(item.id);
 }

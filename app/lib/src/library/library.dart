@@ -11,6 +11,7 @@ import '../preview/preview_controller.dart';
 import '../reading/reading_controller.dart';
 import '../resume/kept_document.dart';
 import '../start_from/scope_file.dart';
+import 'library_lines.dart';
 import 'library_store.dart';
 
 /// The items found at start; set in `main` with an override.
@@ -146,6 +147,7 @@ class Library extends Notifier<List<LibraryItem>> {
       }
     }
     state = [...state.where((i) => i.id != id)];
+    ref.invalidate(libraryFactsProvider(id));
     final f = _store.folder(id);
     try {
       if (await f.itemFile.exists()) await f.itemFile.delete();

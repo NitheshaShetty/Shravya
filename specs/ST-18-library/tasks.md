@@ -155,9 +155,19 @@ run. Document-only pushes start nothing.
     characters (a longer file name starts cut to 120). 9 tests in
     `test/library/rename_test.dart`, one more in the media bridge tests.
     Full suite: 794 pass.*
-- [ ] **D2. Favourite and Delete:** the toggle and its snack bar; the
+- [x] **D2. Favourite and Delete:** the toggle and its snack bar; the
   delete confirmation; the open item; a delete that fails part-way.
   - **Check:** widget tests for each.
+  - *2026-12-06: done, in the item menu. Favourite says "Added to
+    favourites" or "Removed from favourites" (or "Couldn't save the
+    change."); the menu reads the item fresh, so its words match the star.
+    Found while testing: deleting the open document from the Library made
+    the preview (still open on the Home tab) jump to Home. Now, when the
+    Library is in front, the Home tab goes back to its first screen
+    without coming to the front. A delete also forgets the card's cached
+    facts. 6 tests in `test/library/favourite_delete_test.dart`
+    (reading while deleting the open one, a held file). Full suite: 800
+    pass.*
 - [ ] **D3. Resume from…:** the sheet with "Last position"; `goTo.startAt`
   for a section or a page from an idle document with a saved place.
   - **Check:** unit and widget tests: last position (open or not,

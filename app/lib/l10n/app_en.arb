@@ -1500,5 +1500,38 @@
   "librarySaveFailed": "Couldn't save the change.",
   "@librarySaveFailed": {
     "description": "Library: a rename or favourite that could not be saved."
+  },
+  "libraryMenuFavouriteAdd": "Add to favourites",
+  "@libraryMenuFavouriteAdd": {
+    "description": "Library: the item menu: star the document."
+  },
+  "libraryMenuFavouriteRemove": "Remove from favourites",
+  "@libraryMenuFavouriteRemove": {
+    "description": "Library: the item menu: unstar the document."
+  },
+  "libraryMenuDelete": "Delete",
+  "@libraryMenuDelete": {
+    "description": "Library: the item menu: delete the document."
+  },
+  "libraryFavouriteAdded": "Added to favourites",
+  "@libraryFavouriteAdded": {
+    "description": "Library: the message after starring."
+  },
+  "libraryFavouriteRemoved": "Removed from favourites",
+  "@libraryFavouriteRemoved": {
+    "description": "Library: the message after unstarring."
+  },
+  "libraryDeleteTitle": "Delete \"{title}\"?",
+  "@libraryDeleteTitle": {
+    "description": "Library: the delete confirmation title.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "libraryDeleteBody": "Its text, its place and its settings are removed from this phone.",
+  "@libraryDeleteBody": {
+    "description": "Library: the delete confirmation text."
   }
 }
