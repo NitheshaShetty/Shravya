@@ -36,7 +36,7 @@ A story does not start until the one before it is Done, unless it is marked as a
 | ST-12 | Voice selection and preview | 1 | Must | ST-08 | #10 | Done ([spec](../specs/ST-12-voice-selection/spec.md), [plan](../specs/ST-12-voice-selection/plan.md), [tasks](../specs/ST-12-voice-selection/tasks.md), [verification](../specs/ST-12-voice-selection/verification.md)) |
 | ST-13 | Native TTS engine with chunking and position tracking | 1 | Must | ST-01, ST-12 | #11 | Done ([spec](../specs/ST-13-tts-playback/spec.md), [plan](../specs/ST-13-tts-playback/plan.md), [tasks](../specs/ST-13-tts-playback/tasks.md), [verification](../specs/ST-13-tts-playback/verification.md)) |
 | ST-14 | Audio player screen | 1 | Must | ST-13 | #12 | Done ([spec](../specs/ST-14-player-screen/spec.md), [plan](../specs/ST-14-player-screen/plan.md), [tasks](../specs/ST-14-player-screen/tasks.md), [verification](../specs/ST-14-player-screen/verification.md)) |
-| ST-15 | Background playback, lock screen and interruptions | 1 | Must | ST-13 | #12 | In progress ([spec](../specs/ST-15-background-playback/spec.md), [plan](../specs/ST-15-background-playback/plan.md), [tasks](../specs/ST-15-background-playback/tasks.md)) |
+| ST-15 | Background playback, lock screen and interruptions | 1 | Must | ST-13 | #12 | Done ([spec](../specs/ST-15-background-playback/spec.md), [plan](../specs/ST-15-background-playback/plan.md), [tasks](../specs/ST-15-background-playback/tasks.md), [verification](../specs/ST-15-background-playback/verification.md)) |
 | ST-16 | Go to page or section during playback | 1 | Should | ST-11, ST-14 | #16 | Not started |
 | ST-17 | Save and resume listening position | 1 | Must | ST-13 | #13 | Not started |
 | ST-18 | Local library | 1 | Must | ST-17 | #13 | Not started |

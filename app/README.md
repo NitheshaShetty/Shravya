@@ -221,6 +221,41 @@ Forward 15 land in seconds of speech. On the Nord: frames 13.4 ms build and
 7.7 ms raster at most (95th percentile); the voice reads 15.7 characters a
 second, so a 15-second jump moves about 17 seconds of speech.
 
+## Background and lock screen (ST-15)
+
+Reading goes on when the app is hidden or the screen is locked. The lock
+screen, the notification and headset buttons control it. Reading itself is
+still ST-13's; this part only joins it to the phone.
+
+- **Media controls** (`background/media_controls.dart`): an `audio_service`
+  handler. It shows the document title and "2. Market · Page 3 of 12", with
+  Back 15, Play or Pause, Forward 15 and Stop. Next and previous (the
+  headset's two and three presses) are 15 seconds too. On Android it runs a
+  media playback service while reading, which keeps the app alive. If the
+  service can't start, the app runs without it and reading pauses when
+  hidden, as before.
+- **The bridge** (`background/media_bridge.dart`): watches reading and tells
+  the phone what to show, only when the page, section or play state changes.
+  Each button makes the same call as the player.
+- **Interruptions** (`background/audio_focus.dart`, `interruptions.dart`):
+  `audio_session` asks for the sound before reading. A call or an alarm
+  pauses reading, and it goes on after. Another app's music, or unplugged
+  headphones, pause it for good. Pausing or stopping by hand during a call
+  wins. Short sounds pause reading rather than play under it.
+- **The silent sound** (`background/silence.dart`): while reading plays,
+  `just_audio` plays one second of silence on repeat. Android sends headset
+  keys to the app that last played sound itself, and the speech engine plays
+  from its own app; without this, the keys went to another app.
+- **iOS:** the `audio` background mode, and speech set to the app's audio
+  session. Not tried on an iPhone (no Mac or iPhone here).
+
+On a phone: `tool/nord_background_test.sh <device> [other] [locked]` reads a
+long document with Settings in front (10 minutes) and the screen off (30
+minutes), checks the media session with `dumpsys`, and presses the media
+keys. Start it with the phone unlocked. On the Nord: reading went on the
+whole time; gaps between chunks 13 ms or less, but for two of about 0.75 s
+with the screen off (not heard by ear).
+
 ## Where things are
 
 | Path | What |
@@ -234,6 +269,7 @@ second, so a 15-second jump moves about 17 seconds of speech.
 | `lib/src/voices/` | Voices (ST-12): engine, names, choice, saved voices, sample, Voices tab, document voice. |
 | `lib/src/reading/` | Reading (ST-13): chunks, feed, controller, speed, listening bar. |
 | `lib/src/player/` | The player (ST-14): screen, jumps, Text and Wave views, the view choice. |
+| `lib/src/background/` | Background and lock screen (ST-15): media controls, bridge, interruptions, the silent sound. |
 | `lib/l10n/app_en.arb` | All text the user sees. Run `flutter gen-l10n` after changing it. |
 | `assets/fonts/` | Manrope, Inter, Noto Sans Devanagari (variable fonts, OFL). |
 | `assets/icons/` | Bottom bar and Home card icons, from the mockups. |

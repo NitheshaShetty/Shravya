@@ -4,7 +4,7 @@
 |---|---|
 | **Spec** | [spec.md](spec.md) (approved 2026-12-05) |
 | **Plan** | [plan.md](plan.md) (approved 2026-12-05) |
-| **Status** | Tasks approved, 2026-12-05. In progress. |
+| **Status** | Tasks approved, 2026-12-05. Done, 2026-12-06. |
 
 Work top to bottom. Each task ends with a **Check** that must pass before
 ticking it. Commit after each group with the message prefix `ST-15:`.
@@ -149,16 +149,25 @@ a call, or a judgement call.
     volume. Swiping away by adb did not work on the Nord's recent apps
     screen (it scrolls a vertical stack); checked by hand. The Pixel was not
     checked.
-- [ ] **D3. (you) Push, asked first;** the `app` run green, then the iOS
+- [x] **D3. (you) Push, asked first;** the `app` run green, then the iOS
   build started by hand.
   - **Check:** both green.
+  - 2026-12-06: pushed through `2d6b56a`; check run 47615277047 green;
+    iOS run 47616020319 green (Linux and the iOS simulator build).
 
 ## E. Close
 
-- [ ] **E1. README** for `app/` (background, the media bridge, the
+- [x] **E1. README** for `app/` (background, the media bridge, the
   interruption rules, the phone test); `CLAUDE.md` status.
   - **Check:** read through.
-- [ ] **E2. Verification** against spec section 8 in `verification.md`,
+  - 2026-12-06: "Background and lock screen (ST-15)" in `app/README.md`,
+    and `lib/src/background/` in its table; `CLAUDE.md` has ST-15 Done, the
+    folder, the packages, `tool/nord_background_test.sh`, and how to find
+    the Nord's new address.
+- [x] **E2. Verification** against spec section 8 in `verification.md`,
   saying plainly what could not be tried on an iPhone (spec Q5); story
   table updated.
   - **Check:** every criterion met.
+  - 2026-12-06: all 6 met on the Nord ([verification.md](verification.md)).
+    Closed without the Pixel, by the user's choice; iOS built only. The
+    story table shows ST-15 Done.
