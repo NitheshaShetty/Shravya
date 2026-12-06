@@ -4,7 +4,7 @@
 |---|---|
 | **Spec** | [spec.md](spec.md) (approved 2026-12-06) |
 | **Plan** | [plan.md](plan.md) (approved 2026-12-06) |
-| **Status** | Tasks approved, 2026-12-06. In progress. |
+| **Status** | Done, 2026-12-06 ([verification](verification.md)) |
 
 Work top to bottom. Each task ends with a **Check** that must pass before
 ticking it. Commit after each group with the message prefix `ST-16:`.
@@ -122,9 +122,10 @@ run. Document-only pushes start nothing.
   staying while paused; large text; TalkBack.
   - **Check:** as the spec says.
   - *2026-12-06:* passed on the Nord, TalkBack too (checked by the user).
-- [ ] **E3. (you) iOS build:** `app.yml` started by hand with `ios: true`,
+- [x] **E3. (you) iOS build:** `app.yml` started by hand with `ios: true`,
   asked first.
   - **Check:** green.
+  - *2026-12-06:* run 47624103075 green (iOS and Linux).
 
 ## F. Close
 
@@ -133,6 +134,8 @@ run. Document-only pushes start nothing.
   - *2026-12-06:* a "Go to (ST-16)" section and the folder row in the
     README. CLAUDE.md says "in progress" until E2 and E3; F2 sets it to
     Done.
-- [ ] **F2. Verification** against spec section 8 in `verification.md`;
+- [x] **F2. Verification** against spec section 8 in `verification.md`;
   story table updated.
   - **Check:** every criterion met.
+  - *2026-12-06:* `verification.md`: all five pass. Story table and
+    CLAUDE.md say Done.
