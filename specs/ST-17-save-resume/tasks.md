@@ -139,9 +139,13 @@ run. Document-only pushes start nothing.
 
 ## F. Close
 
-- [ ] **F1. README** for `app/` (keeping the document, saving, resuming,
+- [x] **F1. README** for `app/` (keeping the document, saving, resuming,
   the card); `CLAUDE.md` status.
   - **Check:** read through.
+  - *2026-12-06: the "Save and resume (ST-17)" section, two rows in "Where
+    things are", the intro and links up to ST-17; the Reading section's
+    Stop line changed to the new rule. `CLAUDE.md`: ST-17 in progress;
+    finished in F2.*
 - [ ] **F2. Verification** against spec section 8 in `verification.md`;
   story table updated.
   - **Check:** every criterion met.

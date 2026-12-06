@@ -5,15 +5,20 @@ Library, Voices, Settings), the design tokens, and the Light / Dark / System
 theme choice. ST-09 added document import: pick a PDF, Word or text file (or
 paste text), check it, and read it into a document map. ST-10 added the text
 preview, ST-11 the "Start from" card, ST-12 the Voices tab and a
-voice for each document, and ST-13 reading aloud from the preview. Later
-stories fill in the other tabs.
+voice for each document, ST-13 reading aloud from the preview, ST-14 the
+player, ST-15 the background and lock screen, ST-16 Go to, and ST-17
+saving and resuming the place. Later stories fill in the other tabs.
 
 Spec, plan and tasks: [ST-08](../specs/ST-08-app-shell/spec.md),
 [ST-09](../specs/ST-09-document-import/spec.md),
 [ST-10](../specs/ST-10-text-preview/spec.md),
 [ST-11](../specs/ST-11-start-scope/spec.md),
 [ST-12](../specs/ST-12-voice-selection/spec.md),
-[ST-13](../specs/ST-13-tts-playback/spec.md).
+[ST-13](../specs/ST-13-tts-playback/spec.md),
+[ST-14](../specs/ST-14-player-screen/spec.md),
+[ST-15](../specs/ST-15-background-playback/spec.md),
+[ST-16](../specs/ST-16-go-to/spec.md),
+[ST-17](../specs/ST-17-save-resume/spec.md).
 
 ## Run and test
 
@@ -166,7 +171,8 @@ document voice from ST-12.
   queues), so there are no gaps. The position moves at each chunk, each
   sentence and each word the engine reports. Play starts at the kept scope
   (ST-11); Pause keeps the start of the sentence, and Resume says it again;
-  Stop goes back to the scope's start. `startFrom(Position)` is for later
+  Stop keeps the place, and the next Play goes on from there (changed in
+  ST-17). `startFrom(Position)` is for later
   stories. A sample pauses reading, and reading stops a sample. Going to the
   background pauses.
 - **Speed** (`speed.dart`): 0.5x to 2x in 7 steps, one for the whole app,
@@ -281,7 +287,43 @@ back for a short time.
   Back and Forward 15 and the section buttons don't offer Return.
 - **The resume position** (`resumePositionProvider`): where you were while
   Return is offered, otherwise the reading position. After a Stop during
-  that time, it stays where you were. ST-17 will save it.
+  that time, it stays where you were. ST-17 saves it.
+
+## Save and resume (ST-17)
+
+The document and the place in it are kept when the app closes, even when
+the phone kills it. After a restart, Play goes on from the saved sentence.
+
+- **Keeping the document** (`resume/kept_document.dart`): when a document
+  becomes Ready, `ready.json` (what Ready showed) goes in its import
+  folder, and `kept.json` in the imports folder names it. At start,
+  `main` opens it (`startUp()`), removes every other folder, and passes
+  it in with `keptDocumentProvider`. The preview, the "Start from"
+  choice and the voice come back as before. A missing or bad file means
+  no kept document, and the app starts empty, as before ST-17. A new
+  import replaces it.
+- **Saving the place** (`resume/place_saver.dart`): `place.json` holds
+  ST-16's resume position, at the start of the sentence, with the scope
+  being read, and whether reading had finished. It is written on Pause,
+  Stop, the end, a failure, the Return time ending, Return, and the app
+  being hidden or closed. While playing, it is written when the sentence
+  changes, at most once every 2 seconds. Each file is written to a
+  temporary file, then renamed, so a kill never leaves half a file. A
+  failed write is tried again at the next save.
+- **Resuming** (`reading_controller.dart`): after a restart, reading is
+  idle with the saved place, so the bar, the player and Home show it
+  before Play. Play resolves the saved scope (the whole document if it no
+  longer fits), finds the place with the ST-01 rules, and starts at the
+  sentence. If the place had to move, the note says "Your place moved to
+  page N." After the end, Play starts the scope again. Stop keeps the
+  place too. A new "Start from" choice clears it.
+- **Continue listening** (`home/continue_card.dart`): on Home, above
+  "Turn a document into audio", while a document is kept. It shows the
+  title, the place ("3. Pricing · Page 42 of 120", or "Finished"), a
+  progress bar (page out of pages), and the voice and speed. Play resumes
+  and opens the player; while reading it is Pause. Tapping the card opens
+  the preview. To a screen reader the card is one item and Play is
+  another ("Resume playback").
 
 ## Where things are
 
@@ -298,6 +340,8 @@ back for a short time.
 | `lib/src/player/` | The player (ST-14): screen, jumps, Text and Wave views, the view choice. |
 | `lib/src/background/` | Background and lock screen (ST-15): media controls, bridge, interruptions, the silent sound. |
 | `lib/src/go_to/` | Go to (ST-16): jumps, Return, the resume position, the sheet, the banner. |
+| `lib/src/resume/` | Save and resume (ST-17): `kept.json`, `ready.json`, `place.json`, the place saver. |
+| `lib/src/home/` | Home: the import card, and the "Continue listening" card (ST-17). |
 | `lib/l10n/app_en.arb` | All text the user sees. Run `flutter gen-l10n` after changing it. |
 | `assets/fonts/` | Manrope, Inter, Noto Sans Devanagari (variable fonts, OFL). |
 | `assets/icons/` | Bottom bar and Home card icons, from the mockups. |
