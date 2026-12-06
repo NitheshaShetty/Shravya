@@ -77,6 +77,13 @@ void main() {
         ('on accent on accent', c.onAccent, c.accent, 4.5),
         ('secondary on accent', c.onAccentSecondary, c.accent, 4.5),
         ('selected outline on card', c.selectedOutline, c.card, 3),
+        // The Library (ST-18).
+        ('done on card', c.done, c.card, 4.5),
+        ('busy text on card', c.busyText, c.card, 4.5),
+        ('secondary on border (type badge)', c.textSecondary, c.border, 4.5),
+        ('accent text on chip (Open)', c.accentText, c.chip, 4.5),
+        ('background on text (chosen chip)', c.background, c.text, 4.5),
+        ('selected outline on border (bar)', c.selectedOutline, c.border, 3),
       ];
       for (final (label, fg, bg, min) in pairs) {
         test('$name: $label', () {

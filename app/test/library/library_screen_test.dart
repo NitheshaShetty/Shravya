@@ -66,6 +66,12 @@ void main() {
     return sorts;
   }
 
+  /// A filter chip (a card may say "Completed" too).
+  Finder chip(String name) => find.descendant(
+    of: find.byType(SingleChildScrollView),
+    matching: find.text(name),
+  );
+
   List<String> shownIds(WidgetTester tester) => [
     for (final c in tester.widgetList<LibraryItemCard>(
       find.byType(LibraryItemCard),
@@ -80,8 +86,8 @@ void main() {
     await pumpLibrary(tester);
     expect(find.text('Recently played'), findsOneWidget);
     expect(find.text('Search your documents'), findsOneWidget);
-    for (final chip in ['All', 'Processing', 'Completed', 'Favorites']) {
-      expect(find.text(chip), findsOneWidget);
+    for (final name in ['All', 'Processing', 'Completed', 'Favorites']) {
+      expect(chip(name), findsOneWidget);
     }
     expect(shownIds(tester), ['c', 'a', 'e', 'd', 'b']);
     // "Open" on the open one only.
@@ -134,12 +140,12 @@ void main() {
         .isSelected
         .toBoolOrNull()!;
     expect(chosen('All'), isTrue);
-    await tester.tap(find.text('Favorites'));
+    await tester.tap(chip('Favorites'));
     await tester.pump();
     expect(shownIds(tester), ['c', 'b']);
     expect(chosen('Favorites'), isTrue);
     expect(chosen('All'), isFalse);
-    await tester.tap(find.text('Completed'));
+    await tester.tap(chip('Completed'));
     await tester.pump();
     expect(shownIds(tester), ['a', 'e']);
   });
@@ -149,7 +155,7 @@ void main() {
   ) async {
     setPhone(tester, size: const Size(390, 2000));
     await pumpLibrary(tester);
-    await tester.tap(find.text('Favorites'));
+    await tester.tap(chip('Favorites'));
     await tester.enterText(find.byType(TextField), 'notes');
     await tester.pump();
     expect(shownIds(tester), isEmpty);
@@ -170,7 +176,7 @@ void main() {
     final calls = <String>[];
     await pumpLibrary(tester, list: const [], open: null, calls: calls);
     expect(find.text('Your documents will appear here'), findsOneWidget);
-    expect(find.text('All'), findsNothing);
+    expect(chip('All'), findsNothing);
     expect(find.byType(TextField), findsNothing);
     expect(find.textContaining('on this phone'), findsNothing);
     await tester.tap(find.text('Choose a file'));
@@ -207,10 +213,10 @@ void main() {
       await pumpLibrary(tester, import: reading);
       expect(find.byType(ProcessingCard), findsOneWidget);
       expect(find.text('Reading the document… page 12 of 120'), findsOneWidget);
-      await tester.tap(find.text('Favorites'));
+      await tester.tap(chip('Favorites'));
       await tester.pump();
       expect(find.byType(ProcessingCard), findsNothing);
-      await tester.tap(find.text('Processing'));
+      await tester.tap(chip('Processing'));
       await tester.pump();
       expect(find.byType(ProcessingCard), findsOneWidget);
       expect(shownIds(tester), isEmpty);

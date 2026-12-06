@@ -1821,6 +1821,162 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delete'**
   String get libraryDeleteButton;
+
+  /// Library: a document's page count (PDF).
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 page} other{{count} pages}}'**
+  String libraryPagesPdf(int count);
+
+  /// Library: a document's page count (DOCX, approximate).
+  ///
+  /// In en, this message translates to:
+  /// **'about {count, plural, =1{1 page} other{{count} pages}}'**
+  String libraryPagesApprox(int count);
+
+  /// Library: a document's page count (TXT).
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 virtual page} other{{count} virtual pages}}'**
+  String libraryPagesVirtual(int count);
+
+  /// Library: the line of a document never played.
+  ///
+  /// In en, this message translates to:
+  /// **'Not started · {pages}'**
+  String libraryNotStartedLine(String pages);
+
+  /// Library: the saved place, in a section (PDF).
+  ///
+  /// In en, this message translates to:
+  /// **'{section}, page {page} of {count}'**
+  String libraryPlacePdf(String section, int page, int count);
+
+  /// Library: the saved place, in a section (DOCX).
+  ///
+  /// In en, this message translates to:
+  /// **'{section}, page {page} of about {count}'**
+  String libraryPlaceApprox(String section, int page, int count);
+
+  /// Library: the saved place, in a section (TXT).
+  ///
+  /// In en, this message translates to:
+  /// **'{section}, virtual page {page} of {count}'**
+  String libraryPlaceVirtual(String section, int page, int count);
+
+  /// Library: the "Start from" choice: one section.
+  ///
+  /// In en, this message translates to:
+  /// **'{section} only'**
+  String libraryScopeSection(String section);
+
+  /// Library: the "Start from" choice: a page range.
+  ///
+  /// In en, this message translates to:
+  /// **'Pages {start} to {end} only'**
+  String libraryScopePages(int start, int end);
+
+  /// Library: the "Start from" choice: one page.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {page} only'**
+  String libraryScopePage(int page);
+
+  /// Library: the place line and the voice.
+  ///
+  /// In en, this message translates to:
+  /// **'{line} · {voice}'**
+  String libraryWithVoice(String line, String voice);
+
+  /// Library: the status of a document never played.
+  ///
+  /// In en, this message translates to:
+  /// **'Not started'**
+  String get libraryNotStarted;
+
+  /// Library: the status of a document listened to the end.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get libraryCompleted;
+
+  /// Library: the status: where reading goes on.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume from {section}'**
+  String libraryResumeFrom(String section);
+
+  /// Library: the status, with no sections.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume from page {page}'**
+  String libraryResumeFromPage(int page);
+
+  /// Library: the date added ("5 Dec").
+  ///
+  /// In en, this message translates to:
+  /// **'Added {date}'**
+  String libraryAdded(String date);
+
+  /// Library: the date added.
+  ///
+  /// In en, this message translates to:
+  /// **'Added today'**
+  String get libraryAddedToday;
+
+  /// Library: the date added.
+  ///
+  /// In en, this message translates to:
+  /// **'Added yesterday'**
+  String get libraryAddedYesterday;
+
+  /// Library: the date added, to a screen reader ("5 December").
+  ///
+  /// In en, this message translates to:
+  /// **'added {date}'**
+  String libraryAddedSpoken(String date);
+
+  /// Library: the date added, to a screen reader.
+  ///
+  /// In en, this message translates to:
+  /// **'added today'**
+  String get libraryAddedTodaySpoken;
+
+  /// Library: the date added, to a screen reader.
+  ///
+  /// In en, this message translates to:
+  /// **'added yesterday'**
+  String get libraryAddedYesterdaySpoken;
+
+  /// Library: the voice, to a screen reader.
+  ///
+  /// In en, this message translates to:
+  /// **'voice {voice}'**
+  String libraryVoiceSpoken(String voice);
+
+  /// Library: a favourite, to a screen reader.
+  ///
+  /// In en, this message translates to:
+  /// **'favourite'**
+  String get libraryFavouriteSpoken;
+
+  /// Library: the open document, to a screen reader.
+  ///
+  /// In en, this message translates to:
+  /// **'open'**
+  String get libraryOpenSpoken;
+
+  /// Library: what tapping an item does, to a screen reader.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens the text.'**
+  String get libraryCardHint;
+
+  /// Library: the More button, to a screen reader.
+  ///
+  /// In en, this message translates to:
+  /// **'More options for {title}'**
+  String libraryMore(String title);
 }
 
 class _AppLocalizationsDelegate

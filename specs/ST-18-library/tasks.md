@@ -116,12 +116,25 @@ run. Document-only pushes start nothing.
     string is gone, and the ST-08 tab test now checks the empty message.
     12 tests in `test/library/library_screen_test.dart`. Full suite: 746
     pass.*
-- [ ] **C2. The item card:** badge, title, "Open", star, place and voice
+- [x] **C2. The item card:** badge, title, "Open", star, place and voice
   (each state, sections or none, DOCX, TXT, a scope choice), progress
   bar, status, date added; section titles read per row and cached; one
   screen-reader item with More on its own; strings.
   - **Check:** widget tests for each case in spec 6 row 3, dates with a
     fixed clock.
+  - *2026-12-06: done. The lines are worked out in
+    `lib/src/library/library_lines.dart` (unit tested); each card reads
+    its own map's sections and `voice.json` once, when first built
+    (`libraryFactsProvider`, kept; a voice change refreshes it). A
+    section choice's last page comes from the map alone (the page before
+    the next section at its level), close enough for a progress bar. Two
+    new colour tokens from the mockups, `done` (Completed) and
+    `busyText`, with contrast checks, and checks for the badge, the
+    "Open" label and the chosen chip. The More button and long press are
+    ready but hidden until D adds the menu. Dates are shown in local time.
+    15 unit tests in `library_lines_test.dart`, 11 widget tests in
+    `library_item_card_test.dart` (200% text on 360 x 640 included).
+    Full suite: 784 pass.*
 
 ## D. The item menu (plan 3.6)
 

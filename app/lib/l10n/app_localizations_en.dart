@@ -1157,4 +1157,134 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get libraryDeleteButton => 'Delete';
+
+  @override
+  String libraryPagesPdf(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pages',
+      one: '1 page',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String libraryPagesApprox(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pages',
+      one: '1 page',
+    );
+    return 'about $_temp0';
+  }
+
+  @override
+  String libraryPagesVirtual(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count virtual pages',
+      one: '1 virtual page',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String libraryNotStartedLine(String pages) {
+    return 'Not started · $pages';
+  }
+
+  @override
+  String libraryPlacePdf(String section, int page, int count) {
+    return '$section, page $page of $count';
+  }
+
+  @override
+  String libraryPlaceApprox(String section, int page, int count) {
+    return '$section, page $page of about $count';
+  }
+
+  @override
+  String libraryPlaceVirtual(String section, int page, int count) {
+    return '$section, virtual page $page of $count';
+  }
+
+  @override
+  String libraryScopeSection(String section) {
+    return '$section only';
+  }
+
+  @override
+  String libraryScopePages(int start, int end) {
+    return 'Pages $start to $end only';
+  }
+
+  @override
+  String libraryScopePage(int page) {
+    return 'Page $page only';
+  }
+
+  @override
+  String libraryWithVoice(String line, String voice) {
+    return '$line · $voice';
+  }
+
+  @override
+  String get libraryNotStarted => 'Not started';
+
+  @override
+  String get libraryCompleted => 'Completed';
+
+  @override
+  String libraryResumeFrom(String section) {
+    return 'Resume from $section';
+  }
+
+  @override
+  String libraryResumeFromPage(int page) {
+    return 'Resume from page $page';
+  }
+
+  @override
+  String libraryAdded(String date) {
+    return 'Added $date';
+  }
+
+  @override
+  String get libraryAddedToday => 'Added today';
+
+  @override
+  String get libraryAddedYesterday => 'Added yesterday';
+
+  @override
+  String libraryAddedSpoken(String date) {
+    return 'added $date';
+  }
+
+  @override
+  String get libraryAddedTodaySpoken => 'added today';
+
+  @override
+  String get libraryAddedYesterdaySpoken => 'added yesterday';
+
+  @override
+  String libraryVoiceSpoken(String voice) {
+    return 'voice $voice';
+  }
+
+  @override
+  String get libraryFavouriteSpoken => 'favourite';
+
+  @override
+  String get libraryOpenSpoken => 'open';
+
+  @override
+  String get libraryCardHint => 'Opens the text.';
+
+  @override
+  String libraryMore(String title) {
+    return 'More options for $title';
+  }
 }

@@ -5,6 +5,7 @@ import 'dart:ui' show PlatformDispatcher;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart' show AppLifecycleListener;
 
+import '../library/library_lines.dart';
 import '../import/import_controller.dart';
 import '../preview/preview_controller.dart';
 import 'choose_voice.dart';
@@ -105,6 +106,8 @@ class OwnVoice extends AsyncNotifier<SavedVoice?> {
     } on Object {
       // Kept for this session only.
     }
+    // The Library's line for it reads the voice again (ST-18).
+    ref.invalidate(libraryFactsProvider(id));
   }
 }
 

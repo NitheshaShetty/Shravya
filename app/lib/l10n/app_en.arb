@@ -1263,5 +1263,218 @@
   "libraryDeleteButton": "Delete",
   "@libraryDeleteButton": {
     "description": "Library: the Delete button in a dialog."
+  },
+  "libraryPagesPdf": "{count, plural, =1{1 page} other{{count} pages}}",
+  "@libraryPagesPdf": {
+    "description": "Library: a document's page count (PDF).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "libraryPagesApprox": "about {count, plural, =1{1 page} other{{count} pages}}",
+  "@libraryPagesApprox": {
+    "description": "Library: a document's page count (DOCX, approximate).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "libraryPagesVirtual": "{count, plural, =1{1 virtual page} other{{count} virtual pages}}",
+  "@libraryPagesVirtual": {
+    "description": "Library: a document's page count (TXT).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "libraryNotStartedLine": "Not started · {pages}",
+  "@libraryNotStartedLine": {
+    "description": "Library: the line of a document never played.",
+    "placeholders": {
+      "pages": {
+        "type": "String"
+      }
+    }
+  },
+  "libraryPlacePdf": "{section}, page {page} of {count}",
+  "@libraryPlacePdf": {
+    "description": "Library: the saved place, in a section (PDF).",
+    "placeholders": {
+      "section": {
+        "type": "String"
+      },
+      "page": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "libraryPlaceApprox": "{section}, page {page} of about {count}",
+  "@libraryPlaceApprox": {
+    "description": "Library: the saved place, in a section (DOCX).",
+    "placeholders": {
+      "section": {
+        "type": "String"
+      },
+      "page": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "libraryPlaceVirtual": "{section}, virtual page {page} of {count}",
+  "@libraryPlaceVirtual": {
+    "description": "Library: the saved place, in a section (TXT).",
+    "placeholders": {
+      "section": {
+        "type": "String"
+      },
+      "page": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "libraryScopeSection": "{section} only",
+  "@libraryScopeSection": {
+    "description": "Library: the \"Start from\" choice: one section.",
+    "placeholders": {
+      "section": {
+        "type": "String"
+      }
+    }
+  },
+  "libraryScopePages": "Pages {start} to {end} only",
+  "@libraryScopePages": {
+    "description": "Library: the \"Start from\" choice: a page range.",
+    "placeholders": {
+      "start": {
+        "type": "int"
+      },
+      "end": {
+        "type": "int"
+      }
+    }
+  },
+  "libraryScopePage": "Page {page} only",
+  "@libraryScopePage": {
+    "description": "Library: the \"Start from\" choice: one page.",
+    "placeholders": {
+      "page": {
+        "type": "int"
+      }
+    }
+  },
+  "libraryWithVoice": "{line} · {voice}",
+  "@libraryWithVoice": {
+    "description": "Library: the place line and the voice.",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      },
+      "voice": {
+        "type": "String"
+      }
+    }
+  },
+  "libraryNotStarted": "Not started",
+  "@libraryNotStarted": {
+    "description": "Library: the status of a document never played."
+  },
+  "libraryCompleted": "Completed",
+  "@libraryCompleted": {
+    "description": "Library: the status of a document listened to the end."
+  },
+  "libraryResumeFrom": "Resume from {section}",
+  "@libraryResumeFrom": {
+    "description": "Library: the status: where reading goes on.",
+    "placeholders": {
+      "section": {
+        "type": "String"
+      }
+    }
+  },
+  "libraryResumeFromPage": "Resume from page {page}",
+  "@libraryResumeFromPage": {
+    "description": "Library: the status, with no sections.",
+    "placeholders": {
+      "page": {
+        "type": "int"
+      }
+    }
+  },
+  "libraryAdded": "Added {date}",
+  "@libraryAdded": {
+    "description": "Library: the date added (\"5 Dec\").",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "libraryAddedToday": "Added today",
+  "@libraryAddedToday": {
+    "description": "Library: the date added."
+  },
+  "libraryAddedYesterday": "Added yesterday",
+  "@libraryAddedYesterday": {
+    "description": "Library: the date added."
+  },
+  "libraryAddedSpoken": "added {date}",
+  "@libraryAddedSpoken": {
+    "description": "Library: the date added, to a screen reader (\"5 December\").",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "libraryAddedTodaySpoken": "added today",
+  "@libraryAddedTodaySpoken": {
+    "description": "Library: the date added, to a screen reader."
+  },
+  "libraryAddedYesterdaySpoken": "added yesterday",
+  "@libraryAddedYesterdaySpoken": {
+    "description": "Library: the date added, to a screen reader."
+  },
+  "libraryVoiceSpoken": "voice {voice}",
+  "@libraryVoiceSpoken": {
+    "description": "Library: the voice, to a screen reader.",
+    "placeholders": {
+      "voice": {
+        "type": "String"
+      }
+    }
+  },
+  "libraryFavouriteSpoken": "favourite",
+  "@libraryFavouriteSpoken": {
+    "description": "Library: a favourite, to a screen reader."
+  },
+  "libraryOpenSpoken": "open",
+  "@libraryOpenSpoken": {
+    "description": "Library: the open document, to a screen reader."
+  },
+  "libraryCardHint": "Opens the text.",
+  "@libraryCardHint": {
+    "description": "Library: what tapping an item does, to a screen reader."
+  },
+  "libraryMore": "More options for {title}",
+  "@libraryMore": {
+    "description": "Library: the More button, to a screen reader.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
   }
 }

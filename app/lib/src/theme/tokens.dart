@@ -24,6 +24,8 @@ class ShravyaColors extends ThemeExtension<ShravyaColors> {
     required this.onAccentChip,
     required this.onAccentOutline,
     required this.onAccentButtonText,
+    required this.done,
+    required this.busyText,
   });
 
   final Color background;
@@ -66,6 +68,12 @@ class ShravyaColors extends ThemeExtension<ShravyaColors> {
   /// Text on the white button of the accent card.
   final Color onAccentButtonText;
 
+  /// "Completed" in the Library, and its full progress bar (ST-18).
+  final Color done;
+
+  /// The import being read, in the Library (ST-18).
+  final Color busyText;
+
   static const light = ShravyaColors(
     background: Color(0xFFF7F5F0),
     card: Color(0xFFFFFFFF),
@@ -84,6 +92,8 @@ class ShravyaColors extends ThemeExtension<ShravyaColors> {
     onAccentChip: Color(0x29FFFFFF),
     onAccentOutline: Color(0x80FFFFFF),
     onAccentButtonText: Color(0xFF1B1A2E),
+    done: Color(0xFF2E7D4F),
+    busyText: Color(0xFF8A5A00),
   );
 
   static const dark = ShravyaColors(
@@ -104,6 +114,8 @@ class ShravyaColors extends ThemeExtension<ShravyaColors> {
     onAccentChip: Color(0x29FFFFFF),
     onAccentOutline: Color(0x80FFFFFF),
     onAccentButtonText: Color(0xFF1B1A2E),
+    done: Color(0xFF5CC08A),
+    busyText: Color(0xFFF0B860),
   );
 
   /// The player (ST-14): dark in both app themes, from the `Player`
@@ -126,6 +138,8 @@ class ShravyaColors extends ThemeExtension<ShravyaColors> {
     onAccentChip: Color(0x29FFFFFF),
     onAccentOutline: Color(0x80FFFFFF),
     onAccentButtonText: PlayerColors.background,
+    done: Color(0xFF5CC08A),
+    busyText: Color(0xFFF0B860),
   );
 
   @override
@@ -153,6 +167,8 @@ class ShravyaColors extends ThemeExtension<ShravyaColors> {
       onAccentChip: l(onAccentChip, other.onAccentChip),
       onAccentOutline: l(onAccentOutline, other.onAccentOutline),
       onAccentButtonText: l(onAccentButtonText, other.onAccentButtonText),
+      done: l(done, other.done),
+      busyText: l(busyText, other.busyText),
     );
   }
 }
