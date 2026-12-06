@@ -1,6 +1,7 @@
 // ST-16 A3, B1, B2: jumps, the Return window and the resume position, with
 // the fake engine and a short window.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shravya/src/go_to/go_to.dart';
 import 'package:shravya/src/import/import_controller.dart';
@@ -37,7 +38,8 @@ Future<void> wait(Duration d) async {
 }
 
 class Bench {
-  Bench() {
+  /// [extra]: more overrides (ST-17's place saver tests).
+  Bench([List<Override> extra = const []]) {
     doc = sampleDoc();
     engine = FakeEngine([voice.raw]);
     c = ProviderContainer(
@@ -53,6 +55,7 @@ class Bench {
         speedStoreProvider.overrideWithValue(MemorySpeedStore()),
         speedPauseProvider.overrideWithValue(const Duration(milliseconds: 20)),
         returnWindowProvider.overrideWithValue(span),
+        ...extra,
       ],
     );
     c.listen(readingProvider, (_, _) {});

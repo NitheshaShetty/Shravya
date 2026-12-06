@@ -37,7 +37,13 @@ final returnWindowProvider = Provider<Duration>(
 /// The Return window: open while [from] is set.
 @immutable
 class GoToState {
-  const GoToState({this.from, this.fromScope, this.fromResolved, this.kept});
+  const GoToState({
+    this.from,
+    this.fromScope,
+    this.fromResolved,
+    this.kept,
+    this.keptScope,
+  });
 
   /// Where you were before the first jump.
   final Position? from;
@@ -49,6 +55,9 @@ class GoToState {
   /// Where you were, kept after a Stop or leaving during a window (spec
   /// 4.5.5) until reading starts again. No banner.
   final Position? kept;
+
+  /// The scope being read at [kept] (ST-17 saves it with the place).
+  final Scope? keptScope;
 
   bool get open => from != null;
 }
@@ -86,8 +95,9 @@ class GoToController extends Notifier<GoToState> {
       case ReadingStatus.idle:
         // Stopped or left: where you were stays the resume position.
         final from = state.from;
+        final fromScope = state.fromScope;
         _close();
-        state = GoToState(kept: from);
+        state = GoToState(kept: from, keptScope: fromScope);
       case ReadingStatus.finished:
         _close();
       case ReadingStatus.playing:
@@ -211,7 +221,6 @@ class GoToController extends Notifier<GoToState> {
     final s = state;
     final from = s.from;
     if (from == null) return;
-    _close();
     final reading = ref.read(readingProvider.notifier);
     if (s.fromScope != null && s.fromResolved != null) {
       reading.useScope(s.fromScope!, s.fromResolved!);
@@ -221,6 +230,9 @@ class GoToController extends Notifier<GoToState> {
     } else {
       await reading.moveTo(from);
     }
+    // Closed once reading is back there, so the place saved on closing is
+    // where you were (ST-17 plan 3.2).
+    if (ref.mounted) _close();
   }
 
   Position _at(

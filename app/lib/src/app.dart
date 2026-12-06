@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../l10n/app_localizations.dart';
 import 'background/media_bridge.dart';
+import 'resume/place_saver.dart';
 import 'router.dart';
 import 'theme/app_theme.dart';
 import 'theme/theme_choice.dart';
@@ -32,6 +33,8 @@ class _ShravyaAppState extends ConsumerState<ShravyaApp> {
     final choice = ref.watch(themeChoiceProvider);
     // The lock screen, notification and interruptions (ST-15).
     ref.watch(mediaBridgeProvider);
+    // Saves the place while listening (ST-17).
+    ref.watch(placeSaverProvider);
     final reduceMotion = WidgetsBinding
         .instance
         .platformDispatcher

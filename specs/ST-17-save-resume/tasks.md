@@ -50,7 +50,7 @@ run. Document-only pushes start nothing.
 
 ## B. Saving (plan 3.2)
 
-- [ ] **B1. The place saver:** what (ST-16's resume position at the
+- [x] **B1. The place saver:** what (ST-16's resume position at the
   sentence's start, and the scope being read); while playing, a write
   when the sentence changes, at most once per 2 s, the newest; at once on
   paused, idle, finished (`finished`), failed, ST-16's window closing or
@@ -58,6 +58,13 @@ run. Document-only pushes start nothing.
   tried at the next trigger.
   - **Check:** unit tests with a fake clock and a memory store, each case
     in plan 4 row 1.
+  - *2026-12-06:* `lib/src/resume/place_saver.dart`, kept on by
+    `ShravyaApp`; 14 tests in `test/resume/place_saver_test.dart` (fake
+    clock and timers, the app-hiding signal injected). Two changes to
+    ST-16: its kept place (after a Stop in the window) now keeps its scope
+    too, and Return closes the window after moving back, so the place
+    saved at that moment is where you were. The "window closing by time"
+    test uses ST-16's 300 ms real-time window. Full suite: 647 pass.
 
 ## C. Resuming (plan 3.3)
 
