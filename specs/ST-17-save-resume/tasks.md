@@ -144,11 +144,13 @@ run. Document-only pushes start nothing.
     the first tries killed the app after it had read on; saving the
     picture on the phone fixed that. No `integration_test` or Nord
     script was written.*
-- [ ] **E3. (you) On the Nord by hand:** swipe the app away while
+- [x] **E3. (you) On the Nord by hand:** swipe the app away while
   playing, reopen: the card, then Play; Stop, close, reopen; finished;
   a new "Start from"; a new import removes the card's document; large
   text; TalkBack on the card.
   - **Check:** as the spec says.
+  - *2026-12-06: passed on the Nord (release build), TalkBack too, by
+    the user.*
 - [x] **E4. (you) iOS build:** `app.yml` started by hand with `ios: true`,
   asked first.
   - **Check:** green.
@@ -164,10 +166,11 @@ run. Document-only pushes start nothing.
     things are", the intro and links up to ST-17; the Reading section's
     Stop line changed to the new rule. `CLAUDE.md`: ST-17 in progress;
     finished in F2.*
-- [ ] **F2. Verification** against spec section 8 in `verification.md`;
+- [x] **F2. Verification** against spec section 8 in `verification.md`;
   story table updated.
   - **Check:** every criterion met.
   - *2026-12-06: `verification.md` written with what the tests show
     (criteria 1 and 3 pass in tests); criteria 2 to 4 wait for E1 to E4.
     Story table links added, still "In progress". Ticked when E1 to E4
     are done.*
+  - *2026-12-06: E1 to E4 done; every criterion met. ST-17 is Done.*
