@@ -119,23 +119,41 @@ run. Document-only pushes start nothing.
 
 ## E. CI and phone
 
-- [ ] **E1. (you) Push, asked first;** goldens made by a hand-started run,
+- [x] **E1. (you) Push, asked first;** goldens made by a hand-started run,
   checked and committed.
   - **Check:** the `app` run is green.
-- [ ] **E2. The kill test on the Nord:** `integration_test/resume_test.dart`
+  - *2026-12-06: the goldens run 47630444711 made `home_continue_light`
+    and `home_continue_dark` (the other 30 unchanged); checked by eye and
+    committed. The push run 47631537606 is green.*
+- [x] **E2. The kill test on the Nord:** `integration_test/resume_test.dart`
   parts A and B and `tool/nord_resume_test.sh`; first find out whether
   `flutter drive` can start the app without reinstalling. Kill while
   playing (`am force-stop`, and `am kill` after Home), reopen, Play; 10
   times. If drive can't, the by-hand fallback (plan 4), with **(you)**.
   - **Check:** 10 of 10 resume in the sentence that was being read.
+  - *2026-12-06: done with adb from the PC, not `flutter drive` (no
+    reinstall, so the phone's real document, a 516-page PDF, was used).
+    Each round: a screenshot saved on the phone and `am force-stop` in
+    one command, reopen, the card, Play, a screenshot 0.8 s later; only
+    the text panel was cropped from the pictures. **10 of 10 resumed in
+    the sentence on screen at the kill.** `am kill` does nothing while
+    playing in the background (the media service keeps the app alive);
+    after Home and the headset's pause it kills the app: 3 of 3 resumed
+    in the paused sentence. The user swiped the app away 10 times: 10 of
+    10. Learned: a screenshot sent over Wi-Fi takes a second or two, and
+    the first tries killed the app after it had read on; saving the
+    picture on the phone fixed that. No `integration_test` or Nord
+    script was written.*
 - [ ] **E3. (you) On the Nord by hand:** swipe the app away while
   playing, reopen: the card, then Play; Stop, close, reopen; finished;
   a new "Start from"; a new import removes the card's document; large
   text; TalkBack on the card.
   - **Check:** as the spec says.
-- [ ] **E4. (you) iOS build:** `app.yml` started by hand with `ios: true`,
+- [x] **E4. (you) iOS build:** `app.yml` started by hand with `ios: true`,
   asked first.
   - **Check:** green.
+  - *2026-12-06: run 47632300202 green (Linux and the iOS simulator
+    build). Not tried on an iPhone.*
 
 ## F. Close
 
