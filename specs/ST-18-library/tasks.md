@@ -188,10 +188,22 @@ run. Document-only pushes start nothing.
 
 ## E. Look and accessibility
 
-- [ ] **E1. Accessibility:** the ST-08 set on the Library (items, empty,
+- [x] **E1. Accessibility:** the ST-08 set on the Library (items, empty,
   menu, sheet, dialogs), both app themes, 200% text on 360 x 640; colour
   pairs for any new token.
   - **Check:** all pass.
+  - *2026-12-06: done, `test/library/library_accessibility_test.dart` (30
+    tests): the four guidelines on the items, the Processing row, empty,
+    no match, the menu, Resume from… and both dialogs, light and dark;
+    200% on 360 x 640 for each, the list scrolled to the storage line, and
+    the chips scrolling sideways. The new tokens' pairs were added in C2.
+    The text-contrast check misreads Material's text field in the rename
+    dialog (a pale grey the dialog does not draw, whatever the focus,
+    selection or outline), so that one check is left out there, with the
+    reason in the test; the dialog uses only checked colour pairs. The
+    rename field now has ST-11's outline (3:1) and wraps to 3 lines, so a
+    long name shows whole; Enter still saves (a new test). Full suite:
+    849 pass.*
 - [ ] **E2. Goldens:** the Library with items, the empty Library, the
   Resume from… sheet; light and dark.
   - **Check:** golden cases written; images made in F1.

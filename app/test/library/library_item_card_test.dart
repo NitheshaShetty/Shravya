@@ -189,7 +189,9 @@ void main() {
     tester.semantics.tap(more);
     expect((taps, mores), (1, 1));
     // A long press opens the menu too.
-    await tester.longPress(find.textContaining('Q3 Product Spec', findRichText: true).last);
+    await tester.longPress(
+      find.textContaining('Q3 Product Spec', findRichText: true).last,
+    );
     expect(mores, 2);
     semantics.dispose();
   });

@@ -211,6 +211,19 @@ void main() {
       expect(find.text('Enter a name'), findsNothing);
     });
 
+    testWidgets('Enter saves, as Save does', (tester) async {
+      await pumpLibrary(tester);
+      await openRename(tester);
+      await tester.enterText(find.byType(TextField).last, 'By key');
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+      await tester.pumpAndSettle();
+      await files(tester);
+      await tester.pumpAndSettle();
+      expect(find.byType(AlertDialog), findsNothing);
+      final card = tester.widget<LibraryItemCard>(find.byType(LibraryItemCard));
+      expect(card.item.title, 'By key');
+    });
+
     testWidgets('up to 120 characters', (tester) async {
       await pumpLibrary(tester);
       await openRename(tester);

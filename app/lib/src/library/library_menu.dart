@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/app_localizations.dart';
+import '../theme/tokens.dart';
 import 'library.dart';
 import 'library_store.dart';
 import 'resume_from_sheet.dart';
@@ -140,6 +141,11 @@ class _RenameDialogState extends State<_RenameDialog> {
       content: TextField(
         controller: _text,
         autofocus: true,
+        // A long name wraps, so all of it shows.
+        minLines: 1,
+        maxLines: 3,
+        // One line of text: Enter saves rather than adding a line.
+        keyboardType: TextInputType.text,
         maxLength: maxTitleLength,
         maxLengthEnforcement: MaxLengthEnforcement.enforced,
         textInputAction: TextInputAction.done,
@@ -149,7 +155,14 @@ class _RenameDialogState extends State<_RenameDialog> {
         },
         decoration: InputDecoration(
           labelText: l10n.libraryRenameField,
+          floatingLabelStyle: Theme.of(context).textTheme.labelLarge,
           errorText: _empty ? l10n.libraryRenameEmpty : null,
+          // As ST-11's page field: the outline needs 3:1 against the
+          // dialog (WCAG 1.4.11).
+          border: const OutlineInputBorder(),
+          enabledBorder: OutlineInputBorder(
+            borderSide: BorderSide(color: context.colors.textSecondary),
+          ),
         ),
       ),
       actions: [
