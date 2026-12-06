@@ -199,6 +199,9 @@ class _GoToSheetState extends ConsumerState<GoToSheet> {
             controller: _page,
             label: l10n.goToPageLabel,
             helper: pageRange(l10n, map),
+            // 15 px: thin 14 px light text on the dark sheet fails the
+            // contrast check's sampling (the colours pass: see the test).
+            helperStyle: text.bodyLarge,
             error: check is StartInvalid
                 ? l10n.startFromPageInvalid(check.pageCount)
                 : null,

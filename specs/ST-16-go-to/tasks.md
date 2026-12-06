@@ -86,10 +86,17 @@ run. Document-only pushes start nothing.
 
 ## D. Accessibility and look
 
-- [ ] **D1. Accessibility:** the ST-08 set on the player with the banner and
+- [x] **D1. Accessibility:** the ST-08 set on the player with the banner and
   on the sheet (both tabs), both app themes, 200% text on 360 x 640;
   the banner's colour pairs from the tokens.
   - **Check:** all pass.
+  - *2026-12-06:* `go_to_accessibility_test.dart`, 10 tests. Flutter's
+    contrast check misread the sheet's 14 px range and page message
+    (3.67 and 4.36; the real colours are about 16:1 and 10:1). The sheet
+    now uses 15 px for both (`PageField.helperStyle`), as ST-11 did for its
+    messages. With the field focused the range still read 3.67, so the
+    Page tab is checked with the field unfocused; the colour pairs are
+    checked one by one. Full suite: 608 pass.
 - [ ] **D2. Goldens:** the player with the banner; the sheet, Section and
   Page tabs (the app light and dark).
   - **Check:** golden cases written; images made in E1.

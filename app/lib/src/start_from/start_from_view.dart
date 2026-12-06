@@ -389,6 +389,7 @@ class PageField extends StatelessWidget {
     this.helper,
     this.error,
     this.onSubmitted,
+    this.helperStyle,
     super.key,
   });
 
@@ -400,6 +401,10 @@ class PageField extends StatelessWidget {
 
   /// The keyboard's Done key.
   final ValueChanged<String>? onSubmitted;
+
+  /// The style of the range and the message (in the error colour); 14 px
+  /// unless given.
+  final TextStyle? helperStyle;
 
   @override
   Widget build(BuildContext context) => TextField(
@@ -417,8 +422,8 @@ class PageField extends StatelessWidget {
       helperText: helper,
       // 14 px in the main colour: thin 13 px digits fail the contrast check
       // (as in ST-09's notes).
-      helperStyle: Theme.of(context).textTheme.bodyMedium,
-      errorStyle: Theme.of(context).textTheme.bodyMedium!
+      helperStyle: helperStyle ?? Theme.of(context).textTheme.bodyMedium,
+      errorStyle: (helperStyle ?? Theme.of(context).textTheme.bodyMedium!)
           .copyWith(color: Theme.of(context).colorScheme.error),
       errorText: error,
       errorMaxLines: 3,
