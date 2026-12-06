@@ -6,8 +6,9 @@ theme choice. ST-09 added document import: pick a PDF, Word or text file (or
 paste text), check it, and read it into a document map. ST-10 added the text
 preview, ST-11 the "Start from" card, ST-12 the Voices tab and a
 voice for each document, ST-13 reading aloud from the preview, ST-14 the
-player, ST-15 the background and lock screen, ST-16 Go to, and ST-17
-saving and resuming the place. Later stories fill in the other tabs.
+player, ST-15 the background and lock screen, ST-16 Go to, ST-17
+saving and resuming the place, and ST-18 the Library. Later stories fill
+in the other tabs.
 
 Spec, plan and tasks: [ST-08](../specs/ST-08-app-shell/spec.md),
 [ST-09](../specs/ST-09-document-import/spec.md),
@@ -18,7 +19,8 @@ Spec, plan and tasks: [ST-08](../specs/ST-08-app-shell/spec.md),
 [ST-14](../specs/ST-14-player-screen/spec.md),
 [ST-15](../specs/ST-15-background-playback/spec.md),
 [ST-16](../specs/ST-16-go-to/spec.md),
-[ST-17](../specs/ST-17-save-resume/spec.md).
+[ST-17](../specs/ST-17-save-resume/spec.md),
+[ST-18](../specs/ST-18-library/spec.md).
 
 ## Run and test
 
@@ -41,6 +43,10 @@ the phone when it ends.
 tool/nord_import_test.sh <device>     # from app/, in Git Bash; adb devices gives the name
 ```
 
+The 200-item start (ST-18 F2) imports one PDF, copies its folder 199
+times, and times a start: `tool/nord_library_speed.sh <device>` (profile
+mode; it also removes the app).
+
 ## Import (ST-09)
 
 1. **Choose a file** opens the phone's picker (PDF, DOCX, TXT). The app asks
@@ -56,10 +62,10 @@ tool/nord_import_test.sh <device>     # from app/, in Git Bash; adb devices give
 5. When reading ends, the **preview** opens (ST-10), or the ST-07 message
    is shown.
 
-The import folder is deleted on Remove, Back (on the import screen or the
-preview) and Choose another file.
-Cancel deletes only what reading wrote. Leftover folders are deleted when the
-app starts. Until the library (ST-18), nothing is kept after Back.
+A folder that is not Ready yet is deleted on Remove, Back on the import
+screen, and Choose another file. Cancel deletes only what reading wrote.
+A Ready folder is a library item (ST-18): a new import, Remove or Back
+never deletes it. Unfinished folders are deleted when the app starts.
 
 Messages come from `messageText()` (`lib/src/import/message_text.dart`). The
 ST-07 messages are copied into the string file, and a test fails if they no
@@ -84,7 +90,8 @@ The preview shows the text found, page by page, before listening.
   in place.
 - **Start listening from here:** tap a body block, then choose. Since ST-11
   this is kept as a scope (below).
-- **Back** drops the import and goes Home (until the library, ST-18).
+- **Back** just goes back. The document stays in the Library and stays
+  open (ST-18).
 
 Speed on a phone: `tool/nord_preview_speed.sh <device>` (profile mode).
 
@@ -297,11 +304,10 @@ the phone kills it. After a restart, Play goes on from the saved sentence.
 - **Keeping the document** (`resume/kept_document.dart`): when a document
   becomes Ready, `ready.json` (what Ready showed) goes in its import
   folder, and `kept.json` in the imports folder names it. At start,
-  `main` opens it (`startUp()`), removes every other folder, and passes
-  it in with `keptDocumentProvider`. The preview, the "Start from"
-  choice and the voice come back as before. A missing or bad file means
-  no kept document, and the app starts empty, as before ST-17. A new
-  import replaces it.
+  `main` reads the library (ST-18, `load()`) and opens the document
+  `kept.json` names. The preview, the "Start from" choice and the voice
+  come back as before. A missing or bad file means no open document.
+  Since ST-18, other documents stay in the Library.
 - **Saving the place** (`resume/place_saver.dart`): `place.json` holds
   ST-16's resume position, at the start of the sentence, with the scope
   being read, and whether reading had finished. It is written on Pause,
@@ -325,6 +331,47 @@ the phone kills it. After a restart, Play goes on from the saved sentence.
   the preview. To a screen reader the card is one item and Play is
   another ("Resume playback").
 
+## Library (ST-18)
+
+Every document read to the end is kept, until the user deletes it. One
+of them is open: the one the preview, reading, the player, Home's
+"Continue listening" card and the lock screen use.
+
+- **Keeping** (`library/library_store.dart`): each document is a folder
+  in `<app support>/imports/`. Besides ST-09 to ST-17's files it has
+  `item.json`: the title (if renamed), the map's title, favourite, date
+  added, last played, pages and page kind. At start, `load()` lists every
+  folder with a map and `ready.json`, gives ST-17's kept document an
+  `item.json`, and removes unfinished or broken folders. Files are
+  written whole (a temporary file, then renamed).
+- **The open document** (`resume/kept_document.dart`,
+  `openDocumentProvider`): Ready opens the new document; tapping an item
+  opens it. Opening another stops reading and saves its place first.
+  `kept.json` names the open one, so a restart opens it again. The
+  preview's Back keeps it.
+- **The list** (`library/library.dart`, `libraryProvider`): add, open,
+  rename, favourite, delete. Each change is saved before the list
+  changes; if the write fails, the list stays as it was.
+- **Finding** (`library/library_view.dart`): filters All, Processing (the
+  import being read), Completed and Favorites; sort by recently played
+  (never played last) or recently added, kept with `shared_preferences`;
+  search by title, ignoring case and accents.
+- **The screen** (`library/library_screen.dart`): header and sort menu,
+  search, filter chips, a lazy list (200 items start in about 0.5 s on
+  the Nord), the empty library, "No documents match", and the storage
+  line. Each card (`library_item_card.dart`, lines in
+  `library_lines.dart`) shows the type, title, an "Open" label, the
+  place and voice, a progress bar, the status and the date added. A card
+  reads its own map's sections and voice once, when first shown.
+- **The item menu** (`library/library_menu.dart`, from More or a long
+  press): Resume from… (`resume_from_sheet.dart`: ST-16's Go to sheet
+  with a "Last position" row; a section or page uses `goTo.startAt`, so
+  Return is offered), Rename (1 to 120 characters; the new title shows
+  on Home, in the preview, the player and on the lock screen, through
+  `documentTitleProvider`), Add to or Remove from favourites, and Delete
+  (asks first; deleting the open one stops reading and closes it).
+- An item whose files can't be read offers Delete.
+
 ## Where things are
 
 | Path | What |
@@ -340,7 +387,8 @@ the phone kills it. After a restart, Play goes on from the saved sentence.
 | `lib/src/player/` | The player (ST-14): screen, jumps, Text and Wave views, the view choice. |
 | `lib/src/background/` | Background and lock screen (ST-15): media controls, bridge, interruptions, the silent sound. |
 | `lib/src/go_to/` | Go to (ST-16): jumps, Return, the resume position, the sheet, the banner. |
-| `lib/src/resume/` | Save and resume (ST-17): `kept.json`, `ready.json`, `place.json`, the place saver. |
+| `lib/src/resume/` | Save and resume (ST-17): `kept.json`, `ready.json`, `place.json`, the place saver; the open document (ST-18). |
+| `lib/src/library/` | The Library (ST-18): `item.json` and the start listing, the list, filter, sort and search, the screen, cards, the item menu, Resume from…. |
 | `lib/src/home/` | Home: the import card, and the "Continue listening" card (ST-17). |
 | `lib/l10n/app_en.arb` | All text the user sees. Run `flutter gen-l10n` after changing it. |
 | `assets/fonts/` | Manrope, Inter, Noto Sans Devanagari (variable fonts, OFL). |

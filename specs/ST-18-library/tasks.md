@@ -255,9 +255,14 @@ run. Document-only pushes start nothing.
 
 ## G. Close
 
-- [ ] **G1. README** for `app/` (the library, the open document, Done and
+- [x] **G1. README** for `app/` (the library, the open document, Done and
   preview Back keep the document); `CLAUDE.md` status.
   - **Check:** read through.
+  - *2026-12-06: a "Library (ST-18)" section in `app/README.md`; the
+    lines that said nothing is kept after Back, and ST-17's `startUp()`,
+    now say what happens; the 200-item phone test and `lib/src/library/`
+    added. `CLAUDE.md`: ST-18 Done, where the Library is, the new phone
+    test.*
 - [ ] **G2. Verification** against spec section 8 in `verification.md`;
   story table updated.
   - **Check:** every criterion met.
