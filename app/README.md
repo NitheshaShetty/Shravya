@@ -256,6 +256,33 @@ keys. Start it with the phone unlocked. On the Nord: reading went on the
 whole time; gaps between chunks 13 ms or less, but for two of about 0.75 s
 with the screen off (not heard by ear).
 
+## Go to (ST-16)
+
+**Go to**, beside the speed in the player, opens a sheet to jump to a
+section or a page while listening. After a jump, the player offers a way
+back for a short time.
+
+- **The sheet** (`go_to/go_to_sheet.dart`): ST-11's Section and Page tabs,
+  without the stop option. The section being read is marked "Now", and
+  the list opens with it in view. The Page tab uses ST-11's page field
+  and checks; "Go to page 7" or the keyboard's Done jumps. With no
+  sections, only the Page tab shows.
+- **A jump** (`go_to/go_to.dart`): playing, reading starts at the target;
+  paused or not started, the place moves there and stays paused. A page
+  with no text goes to the next page with text, with the "skipped" note.
+  A target outside the kept scope (say "Section only") reads from the
+  target to the end of the document. Going to the sentence being read
+  does nothing.
+- **Return** (`go_to/jumped_banner.dart`): "Jumped from page 57" and
+  "Return to where you were", under the header. It stays for 30 seconds
+  of listening at the new place; paused time doesn't count. A second jump
+  keeps the first place and starts the 30 seconds again. Return brings
+  back the place and its scope. Stop, the end or a new document close it.
+  Back and Forward 15 and the section buttons don't offer Return.
+- **The resume position** (`resumePositionProvider`): where you were while
+  Return is offered, otherwise the reading position. After a Stop during
+  that time, it stays where you were. ST-17 will save it.
+
 ## Where things are
 
 | Path | What |
@@ -270,6 +297,7 @@ with the screen off (not heard by ear).
 | `lib/src/reading/` | Reading (ST-13): chunks, feed, controller, speed, listening bar. |
 | `lib/src/player/` | The player (ST-14): screen, jumps, Text and Wave views, the view choice. |
 | `lib/src/background/` | Background and lock screen (ST-15): media controls, bridge, interruptions, the silent sound. |
+| `lib/src/go_to/` | Go to (ST-16): jumps, Return, the resume position, the sheet, the banner. |
 | `lib/l10n/app_en.arb` | All text the user sees. Run `flutter gen-l10n` after changing it. |
 | `assets/fonts/` | Manrope, Inter, Noto Sans Devanagari (variable fonts, OFL). |
 | `assets/icons/` | Bottom bar and Home card icons, from the mockups. |

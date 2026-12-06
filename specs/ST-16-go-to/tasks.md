@@ -122,8 +122,11 @@ run. Document-only pushes start nothing.
 
 ## F. Close
 
-- [ ] **F1. README** for `app/` (Go to); `CLAUDE.md` status.
+- [x] **F1. README** for `app/` (Go to); `CLAUDE.md` status.
   - **Check:** read through.
+  - *2026-12-06:* a "Go to (ST-16)" section and the folder row in the
+    README. CLAUDE.md says "in progress" until E2 and E3; F2 sets it to
+    Done.
 - [ ] **F2. Verification** against spec section 8 in `verification.md`;
   story table updated.
   - **Check:** every criterion met.
