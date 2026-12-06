@@ -239,12 +239,14 @@ run. Document-only pushes start nothing.
     flings (not a spec check). Two runs before failed: one lost the app
     connection, the next did not find Home's "Choose a file" (probably files left by the first; not confirmed). The third, on a clean
     install, passed.*
-- [ ] **F3. (you) On the Nord by hand:** import three documents, switch
+- [x] **F3. (you) On the Nord by hand:** import three documents, switch
   between them and resume each where it was; Done and preview Back keep
   the document; filters, sort, search; rename (Home, player, lock
   screen); favourite; delete (the open one too); Resume from… a section;
   restart; large text; TalkBack.
   - **Check:** as the spec says.
+  - *2026-12-06: done by you on the Nord with the release build: all as
+    the spec says. The Pixel not checked.*
 - [ ] **F4. (you) iOS build:** `app.yml` started by hand with `ios: true`,
   asked first.
   - **Check:** green.
