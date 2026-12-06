@@ -12,7 +12,6 @@
   "homeCardTitle": "Turn a document into audio",
   "homeCardLine": "Pick a file, choose a voice, listen.",
   "libraryTitle": "Library",
-  "libraryPlaceholder": "Your converted documents will appear here.",
   "voicesTitle": "Voices",
   "settingsTitle": "Settings",
   "appearanceSection": "Appearance",
@@ -1151,5 +1150,118 @@
         "type": "String"
       }
     }
+  },
+  "librarySortPlayed": "Recently played",
+  "@librarySortPlayed": {
+    "description": "Library: a sort, and the sort button when it is in use."
+  },
+  "librarySortAdded": "Recently added",
+  "@librarySortAdded": {
+    "description": "Library: a sort, and the sort button when it is in use."
+  },
+  "librarySortLabel": "Sort: {sort}",
+  "@librarySortLabel": {
+    "description": "Library: the sort button, to a screen reader.",
+    "placeholders": {
+      "sort": {
+        "type": "String"
+      }
+    }
+  },
+  "librarySearchHint": "Search your documents",
+  "@librarySearchHint": {
+    "description": "Library: the search field hint."
+  },
+  "librarySearchLabel": "Search library",
+  "@librarySearchLabel": {
+    "description": "Library: the search field, to a screen reader."
+  },
+  "librarySearchClear": "Clear search",
+  "@librarySearchClear": {
+    "description": "Library: the button that empties the search field."
+  },
+  "libraryFilterAll": "All",
+  "@libraryFilterAll": {
+    "description": "Library: a filter chip."
+  },
+  "libraryFilterProcessing": "Processing",
+  "@libraryFilterProcessing": {
+    "description": "Library: a filter chip: the import being read."
+  },
+  "libraryFilterCompleted": "Completed",
+  "@libraryFilterCompleted": {
+    "description": "Library: a filter chip: listened to the end."
+  },
+  "libraryFilterFavorites": "Favorites",
+  "@libraryFilterFavorites": {
+    "description": "Library: a filter chip."
+  },
+  "libraryEmpty": "Your documents will appear here",
+  "@libraryEmpty": {
+    "description": "Library: shown when there are no documents."
+  },
+  "libraryEmptyButton": "Choose a file",
+  "@libraryEmptyButton": {
+    "description": "Library: starts an import from the empty Library."
+  },
+  "libraryNoMatch": "No documents match",
+  "@libraryNoMatch": {
+    "description": "Library: shown when a filter or search finds nothing."
+  },
+  "libraryShowAll": "Show all",
+  "@libraryShowAll": {
+    "description": "Library: clears the filter and the search."
+  },
+  "libraryOpen": "Open",
+  "@libraryOpen": {
+    "description": "Library: the label on the open document."
+  },
+  "libraryReading": "Reading the document…",
+  "@libraryReading": {
+    "description": "Library: the import being read."
+  },
+  "libraryReadingPage": "Reading the document… page {page} of {pages}",
+  "@libraryReadingPage": {
+    "description": "Library: the import being read, with its progress.",
+    "placeholders": {
+      "page": {
+        "type": "int"
+      },
+      "pages": {
+        "type": "int"
+      }
+    }
+  },
+  "libraryReadingLabel": "{name}, {status} Opens the import.",
+  "@libraryReadingLabel": {
+    "description": "Library: the import being read, to a screen reader.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "libraryStorage": "{count, plural, =1{1 document} other{{count} documents}} · {size} on this phone",
+  "@libraryStorage": {
+    "description": "Library: under the last item: how many documents and the space they use.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libraryCantOpen": "This document can't be opened. Delete it?",
+  "@libraryCantOpen": {
+    "description": "Library: a tapped item whose files are gone."
+  },
+  "libraryDeleteButton": "Delete",
+  "@libraryDeleteButton": {
+    "description": "Library: the Delete button in a dialog."
   }
 }

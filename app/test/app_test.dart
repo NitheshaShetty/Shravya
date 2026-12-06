@@ -46,10 +46,8 @@ void main() {
       setPhone(tester);
       await pumpApp(tester);
       await tapTab(tester, 'Library');
-      expect(
-        find.text('Your converted documents will appear here.'),
-        findsOneWidget,
-      );
+      // The library since ST-18: empty here.
+      expect(find.text('Your documents will appear here'), findsOneWidget);
       await tapTab(tester, 'Voices');
       // The phone's voices since ST-12.
       expect(find.text('All languages'), findsOneWidget);

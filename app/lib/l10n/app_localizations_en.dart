@@ -37,9 +37,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get libraryTitle => 'Library';
 
   @override
-  String get libraryPlaceholder => 'Your converted documents will appear here.';
-
-  @override
   String get voicesTitle => 'Voices';
 
   @override
@@ -1083,4 +1080,81 @@ class AppLocalizationsEn extends AppLocalizations {
   String continueCardLabelNoVoice(String title, String place) {
     return '$title, $place. Opens the text.';
   }
+
+  @override
+  String get librarySortPlayed => 'Recently played';
+
+  @override
+  String get librarySortAdded => 'Recently added';
+
+  @override
+  String librarySortLabel(String sort) {
+    return 'Sort: $sort';
+  }
+
+  @override
+  String get librarySearchHint => 'Search your documents';
+
+  @override
+  String get librarySearchLabel => 'Search library';
+
+  @override
+  String get librarySearchClear => 'Clear search';
+
+  @override
+  String get libraryFilterAll => 'All';
+
+  @override
+  String get libraryFilterProcessing => 'Processing';
+
+  @override
+  String get libraryFilterCompleted => 'Completed';
+
+  @override
+  String get libraryFilterFavorites => 'Favorites';
+
+  @override
+  String get libraryEmpty => 'Your documents will appear here';
+
+  @override
+  String get libraryEmptyButton => 'Choose a file';
+
+  @override
+  String get libraryNoMatch => 'No documents match';
+
+  @override
+  String get libraryShowAll => 'Show all';
+
+  @override
+  String get libraryOpen => 'Open';
+
+  @override
+  String get libraryReading => 'Reading the document…';
+
+  @override
+  String libraryReadingPage(int page, int pages) {
+    return 'Reading the document… page $page of $pages';
+  }
+
+  @override
+  String libraryReadingLabel(String name, String status) {
+    return '$name, $status Opens the import.';
+  }
+
+  @override
+  String libraryStorage(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count documents',
+      one: '1 document',
+    );
+    return '$_temp0 · $size on this phone';
+  }
+
+  @override
+  String get libraryCantOpen => 'This document can\'t be opened. Delete it?';
+
+  @override
+  String get libraryDeleteButton => 'Delete';
 }

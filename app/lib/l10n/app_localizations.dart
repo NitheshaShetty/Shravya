@@ -148,12 +148,6 @@ abstract class AppLocalizations {
   /// **'Library'**
   String get libraryTitle;
 
-  /// No description provided for @libraryPlaceholder.
-  ///
-  /// In en, this message translates to:
-  /// **'Your converted documents will appear here.'**
-  String get libraryPlaceholder;
-
   /// No description provided for @voicesTitle.
   ///
   /// In en, this message translates to:
@@ -1701,6 +1695,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{title}, {place}. Opens the text.'**
   String continueCardLabelNoVoice(String title, String place);
+
+  /// Library: a sort, and the sort button when it is in use.
+  ///
+  /// In en, this message translates to:
+  /// **'Recently played'**
+  String get librarySortPlayed;
+
+  /// Library: a sort, and the sort button when it is in use.
+  ///
+  /// In en, this message translates to:
+  /// **'Recently added'**
+  String get librarySortAdded;
+
+  /// Library: the sort button, to a screen reader.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort: {sort}'**
+  String librarySortLabel(String sort);
+
+  /// Library: the search field hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search your documents'**
+  String get librarySearchHint;
+
+  /// Library: the search field, to a screen reader.
+  ///
+  /// In en, this message translates to:
+  /// **'Search library'**
+  String get librarySearchLabel;
+
+  /// Library: the button that empties the search field.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get librarySearchClear;
+
+  /// Library: a filter chip.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get libraryFilterAll;
+
+  /// Library: a filter chip: the import being read.
+  ///
+  /// In en, this message translates to:
+  /// **'Processing'**
+  String get libraryFilterProcessing;
+
+  /// Library: a filter chip: listened to the end.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get libraryFilterCompleted;
+
+  /// Library: a filter chip.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorites'**
+  String get libraryFilterFavorites;
+
+  /// Library: shown when there are no documents.
+  ///
+  /// In en, this message translates to:
+  /// **'Your documents will appear here'**
+  String get libraryEmpty;
+
+  /// Library: starts an import from the empty Library.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a file'**
+  String get libraryEmptyButton;
+
+  /// Library: shown when a filter or search finds nothing.
+  ///
+  /// In en, this message translates to:
+  /// **'No documents match'**
+  String get libraryNoMatch;
+
+  /// Library: clears the filter and the search.
+  ///
+  /// In en, this message translates to:
+  /// **'Show all'**
+  String get libraryShowAll;
+
+  /// Library: the label on the open document.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get libraryOpen;
+
+  /// Library: the import being read.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading the document…'**
+  String get libraryReading;
+
+  /// Library: the import being read, with its progress.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading the document… page {page} of {pages}'**
+  String libraryReadingPage(int page, int pages);
+
+  /// Library: the import being read, to a screen reader.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, {status} Opens the import.'**
+  String libraryReadingLabel(String name, String status);
+
+  /// Library: under the last item: how many documents and the space they use.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 document} other{{count} documents}} · {size} on this phone'**
+  String libraryStorage(int count, String size);
+
+  /// Library: a tapped item whose files are gone.
+  ///
+  /// In en, this message translates to:
+  /// **'This document can\'t be opened. Delete it?'**
+  String get libraryCantOpen;
+
+  /// Library: the Delete button in a dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get libraryDeleteButton;
 }
 
 class _AppLocalizationsDelegate

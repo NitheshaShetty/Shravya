@@ -102,10 +102,20 @@ run. Document-only pushes start nothing.
 
 ## C. The Library tab (plan 3.5)
 
-- [ ] **C1. The screen:** header and sort menu, search, chips, the lazy
+- [x] **C1. The screen:** header and sort menu, search, chips, the lazy
   list, empty library and empty filter, the storage line, the Processing
   row; tapping an item opens it in the preview.
   - **Check:** widget tests for each.
+  - *2026-12-06: done, `lib/src/library/library_screen.dart` and the first
+    part of `library_item_card.dart` (badge, title, "Open", star; C2 adds
+    the rest). The list is a lazy sliver list: with 200 items fewer than
+    20 cards are built. An empty library with an import being read shows
+    the Processing row, not the empty message. "Choose a file" starts the
+    import; Home's listener opens the import screen, as from Home. An
+    item whose files are gone offers Delete (spec 7). The old placeholder
+    string is gone, and the ST-08 tab test now checks the empty message.
+    12 tests in `test/library/library_screen_test.dart`. Full suite: 746
+    pass.*
 - [ ] **C2. The item card:** badge, title, "Open", star, place and voice
   (each state, sections or none, DOCX, TXT, a scope choice), progress
   bar, status, date added; section titles read per row and cached; one
