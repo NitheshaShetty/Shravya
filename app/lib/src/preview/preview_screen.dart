@@ -8,7 +8,6 @@ import 'package:shravya_contracts/shravya_contracts.dart';
 import 'package:super_sliver_list/super_sliver_list.dart';
 
 import '../../l10n/app_localizations.dart';
-import '../import/import_controller.dart';
 import '../import/import_state.dart';
 import '../import/message_text.dart';
 import '../reading/listening_bar.dart';
@@ -76,9 +75,9 @@ class _PreviewScreenState extends ConsumerState<PreviewScreen> {
     final ready = ref.watch(openDocumentProvider)?.ready;
     final doc = ref.watch(previewDocumentProvider);
 
-    // Dropped (Back): Home, as Done did in ST-09 (spec 4.1).
-    ref.listen(importControllerProvider, (_, next) {
-      if (next is ImportIdle) context.go(Routes.home);
+    // The document closed (deleted from the library, ST-18): Home.
+    ref.listen(openDocumentProvider, (_, next) {
+      if (next == null) context.go(Routes.home);
     });
 
     // Show skipped text (spec 4.4): the old layout is still on screen here,
@@ -112,50 +111,46 @@ class _PreviewScreenState extends ConsumerState<PreviewScreen> {
     });
 
     final reading = ref.watch(readingProvider);
-    return PopScope(
-      canPop: false,
-      onPopInvokedWithResult: (didPop, _) {
-        if (!didPop) ref.read(importControllerProvider.notifier).remove();
-      },
-      child: Scaffold(
-        appBar: AppBar(),
-        body: SafeArea(
-          top: false,
-          bottom: false,
-          child: switch ((ready, doc)) {
-            (ImportReady ready, AsyncData(value: final doc?)) => Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Expanded(
-                  child: NotificationListener<UserScrollNotification>(
-                    onNotification: (n) {
-                      if (n.direction != ScrollDirection.idle &&
-                          _following &&
-                          ref.read(readingProvider).active) {
-                        setState(() => _following = false);
-                      }
-                      return false;
-                    },
-                    child: _text(l10n, ready, doc),
-                  ),
+    // Back closes the preview; the document stays in the library (ST-18
+    // plan 3.3).
+    return Scaffold(
+      appBar: AppBar(),
+      body: SafeArea(
+        top: false,
+        bottom: false,
+        child: switch ((ready, doc)) {
+          (ImportReady ready, AsyncData(value: final doc?)) => Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Expanded(
+                child: NotificationListener<UserScrollNotification>(
+                  onNotification: (n) {
+                    if (n.direction != ScrollDirection.idle &&
+                        _following &&
+                        ref.read(readingProvider).active) {
+                      setState(() => _following = false);
+                    }
+                    return false;
+                  },
+                  child: _text(l10n, ready, doc),
                 ),
-                // Pinned under the text, so Pause is always in reach
-                // (ST-13 spec 4.7).
-                ListeningBar(
-                  map: doc.map,
-                  onBackToText: reading.active && !_following
-                      ? _backToText
-                      : null,
-                ),
-              ],
-            ),
-            (_, AsyncError()) => Padding(
-              padding: const EdgeInsets.all(ShravyaSpace.screen),
-              child: Text(l10n.previewBroken),
-            ),
-            _ => const Center(child: CircularProgressIndicator()),
-          },
-        ),
+              ),
+              // Pinned under the text, so Pause is always in reach
+              // (ST-13 spec 4.7).
+              ListeningBar(
+                map: doc.map,
+                onBackToText: reading.active && !_following
+                    ? _backToText
+                    : null,
+              ),
+            ],
+          ),
+          (_, AsyncError()) => Padding(
+            padding: const EdgeInsets.all(ShravyaSpace.screen),
+            child: Text(l10n.previewBroken),
+          ),
+          _ => const Center(child: CircularProgressIndicator()),
+        },
       ),
     );
   }

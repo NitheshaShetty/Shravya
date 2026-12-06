@@ -136,8 +136,7 @@ class FixedController extends ImportController {
   @override
   Future<void> remove() async {
     calls.add('remove');
-    state = const ImportIdle();
-    ref.read(openDocumentProvider.notifier).close();
+    state = const ImportIdle(); // A Ready document stays open (ST-18).
   }
 }
 

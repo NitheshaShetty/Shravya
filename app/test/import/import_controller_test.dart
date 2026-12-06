@@ -229,12 +229,13 @@ void main() {
     expect(folders(), [first.info.id]);
   });
 
-  test('Done after Ready drops the import', () async {
-    await pick(corpusTxt);
+  test('Back after Ready keeps the document (ST-18)', () async {
+    final s = await pick(corpusTxt);
     await ctrl().read();
     await ctrl().remove();
     expect(state(), isA<ImportIdle>());
-    expect(folders(), isEmpty);
+    expect(folders(), [s.info.id]);
+    expect(c.read(openDocumentProvider)?.id, s.info.id);
   });
 
   test('pasted text is read as text, named from its first line', () async {
@@ -257,12 +258,27 @@ void main() {
     expect(reader.reads.single.$2.fileName, 'Chapter one.txt');
   });
 
-  test('a new import drops the Ready one', () async {
+  test('a new import keeps the Ready one, and opens itself (ST-18)', () async {
     await ctrl().pasteText('One', fallbackTitle: 'Pasted text');
     final first = (state() as ImportReady).info.id;
+    expect(c.read(openDocumentProvider)?.id, first);
     await ctrl().pasteText('Two', fallbackTitle: 'Pasted text');
-    expect(folders(), [(state() as ImportReady).info.id]);
-    expect(folders(), isNot(contains(first)));
+    final second = (state() as ImportReady).info.id;
+    expect(folders(), unorderedEquals([first, second]));
+    expect(c.read(openDocumentProvider)?.id, second);
+  });
+
+  test('a cancelled second import leaves the first open (ST-18)', () async {
+    await ctrl().pasteText('One', fallbackTitle: 'Pasted text');
+    final first = (state() as ImportReady).info.id;
+    await pick(corpusTxt); // Checked, not read yet.
+    await ctrl().remove(); // Back.
+    expect(folders(), [first]);
+    expect(c.read(openDocumentProvider)?.id, first);
+  });
+
+  test('the open document starts Idle on the import screen', () async {
+    expect(state(), isA<ImportIdle>());
   });
 
   group('ST-17 A2: Ready keeps the document', () {
@@ -301,21 +317,23 @@ void main() {
       expect((await store.folder(id).readReady())!.pages, 2);
     });
 
-    test('Done removes it', () async {
-      await pick(corpusTxt);
+    test('Back keeps it (ST-18)', () async {
+      final s = await pick(corpusTxt);
       await ctrl().read();
       await ctrl().remove();
-      expect(await store.keptId(), isNull);
-      expect(folders(), isEmpty);
+      expect(await store.keptId(), s.info.id);
+      expect(folders(), [s.info.id]);
     });
 
-    test('a new import removes it when it starts', () async {
+    test('a new import keeps it until the new one is Ready (ST-18)', () async {
       await ctrl().pasteText('One', fallbackTitle: 'Pasted text');
       final first = (state() as ImportReady).info.id;
       expect(await store.keptId(), first);
-      await pick(corpusTxt); // Checked, not read yet.
-      expect(await store.keptId(), isNull);
-      expect(folders(), isNot(contains(first)));
+      final s = await pick(corpusTxt); // Checked, not read yet.
+      expect(await store.keptId(), first);
+      expect(folders(), contains(first));
+      await ctrl().read();
+      expect(await store.keptId(), s.info.id);
     });
 
     test('a refused file or a closed picker leaves it', () async {

@@ -60,8 +60,9 @@ class ImportController extends Notifier<ImportState> {
   @override
   ImportState build() {
     ref.onDispose(() => _cancel?.cancel());
-    // The document kept from the last run opens as Ready (ST-17 plan 3.1).
-    return ref.read(keptDocumentProvider)?.ready ?? const ImportIdle();
+    // Only the import in progress lives here; the open document is in
+    // openDocumentProvider (ST-18 plan 3.3).
+    return const ImportIdle();
   }
 
   /// Opens the picker. Closing it without a file changes nothing.
@@ -224,13 +225,16 @@ class ImportController extends Notifier<ImportState> {
     await _keep(ready);
   }
 
-  /// Remove, Back, Done: drops the import and its private copy.
+  /// Remove, Back: drops an import that is not Ready yet, with its private
+  /// copy. A Ready document stays in the library (ST-18 plan 3.3).
   Future<void> remove() async {
     await _startOver();
     state = const ImportIdle();
   }
 
-  /// Ends any step and deletes the current folder. Returns the new run.
+  /// Ends any step and deletes the folder of an import that is not Ready
+  /// yet. A Ready folder is a library item and is never deleted here
+  /// (ST-18 plan 3.3). Returns the new run.
   Future<int> _startOver() async {
     final run = ++_run;
     _cancel?.cancel();
@@ -238,18 +242,10 @@ class ImportController extends Notifier<ImportState> {
     final id = switch (state) {
       ImportChecked(:final info) ||
       ImportReading(:final info) ||
-      ImportReady(:final info) ||
       ImportProblem(:final info) => info.id,
       _ => null,
     };
-    if (id != null) {
-      // The kept document goes with its folder (ST-17 spec 4.1.2).
-      if (ref.read(openDocumentProvider)?.id == id) {
-        ref.read(openDocumentProvider.notifier).close();
-      }
-      if (await _store.keptId() == id) await _store.forget();
-      await _store.delete(id);
-    }
+    if (id != null) await _store.delete(id);
     return run;
   }
 

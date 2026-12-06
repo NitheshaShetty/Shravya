@@ -33,7 +33,7 @@ run. Document-only pushes start nothing.
     Ready document; the Go to bench takes the open document as a
     parameter. One Go to test now closes the document directly. Full
     suite: 679 pass.*
-- [ ] **A2. Import adds, never drops a library item:** Ready writes
+- [x] **A2. Import adds, never drops a library item:** Ready writes
   `ready.json` and opens the document; the import screen's `build`
   starts Idle; `_startOver` deletes only a folder that is not Ready yet;
   "Done" and Back from the preview close the screen and keep the
@@ -42,6 +42,15 @@ run. Document-only pushes start nothing.
     keeps the first folder; Cancel and a failed import leave nothing;
     Done and preview Back keep it. The changed ST-09 and ST-10 tests
     follow the new rule.
+  - *2026-12-06: done. The import screen's state starts Idle; a Ready
+    folder is never deleted by a new import, Remove or Back; the open
+    document changes only when the new import is Ready. There is no
+    "Done" button any more (ST-10 replaced it with the preview), so the
+    change is the preview's Back: it now just goes back (no pop handler;
+    one that changed state failed when go_router removed the route during
+    a rebuild). The preview goes Home when the open document closes.
+    Until B1, a restart still removes every folder but the open one.
+    Full suite: 682 pass.*
 
 ## B. The library (plan 3.1, 3.4)
 

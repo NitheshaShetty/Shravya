@@ -91,20 +91,36 @@ void main() {
       expect(find.byType(ImportScreen), findsNothing);
     });
 
-    testWidgets('Back drops the import and goes Home', (tester) async {
+    testWidgets('Back goes Home and keeps the document (ST-18)', (
+      tester,
+    ) async {
       await pump(tester);
       await tester.binding.handlePopRoute();
       await settle(tester);
-      expect(calls, ['remove']);
       expect(find.byType(PreviewScreen), findsNothing);
+      final c = ProviderScope.containerOf(
+        tester.element(find.byType(NavigationBar)),
+      );
+      expect(c.read(openDocumentProvider)?.id, sampleInfo.id);
+      expect(find.text('CONTINUE LISTENING'), findsOneWidget);
     });
 
     testWidgets('the app bar back button does the same', (tester) async {
       await pump(tester);
       await tester.tap(find.byType(BackButton));
       await settle(tester);
-      expect(calls, ['remove']);
       expect(find.byType(PreviewScreen), findsNothing);
+      expect(find.text('CONTINUE LISTENING'), findsOneWidget);
+    });
+
+    testWidgets('the document closing goes Home', (tester) async {
+      await pump(tester);
+      ProviderScope.containerOf(tester.element(find.byType(PreviewScreen)))
+          .read(openDocumentProvider.notifier)
+          .close();
+      await settle(tester);
+      expect(find.byType(PreviewScreen), findsNothing);
+      expect(find.text('CONTINUE LISTENING'), findsNothing);
     });
   });
 

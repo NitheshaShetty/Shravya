@@ -53,8 +53,10 @@ void main() {
 
   test('the kept document opens as Ready', () async {
     final c = await start();
-    final r = c.read(importControllerProvider) as ImportReady;
+    final r = c.read(openDocumentProvider)!.ready;
     expect(r.info.id, id);
+    // The import screen only holds an import in progress (ST-18).
+    expect(c.read(importControllerProvider), isA<ImportIdle>());
     expect(r.pages, 12);
     expect(c.read(readyImportIdProvider), id);
   });
@@ -83,18 +85,25 @@ void main() {
     expect(v?.toJson(), own.toJson());
   });
 
-  test('no kept document: Idle, as before', () async {
+  test('no kept document: nothing open', () async {
     await store.forget();
     final c = await start();
-    expect(c.read(importControllerProvider), isA<ImportIdle>());
+    expect(c.read(openDocumentProvider), isNull);
+    expect(c.read(readyImportIdProvider), isNull);
   });
 
-  test('a new import later starts with the defaults', () async {
+  test('another document opened later starts with its defaults', () async {
     await folder.writeScope(const SectionOnlyScope('s3'));
     final c = await start();
-    await c.read(importControllerProvider.notifier).remove();
+    final other = ImportReady(
+      const ImportInfo(name: 'Other.txt', sizeBytes: 10, id: 'other'),
+      1,
+      0,
+      null,
+    );
+    c.read(openDocumentProvider.notifier).open(KeptDocument(other));
     await settle();
+    expect(c.read(readyImportIdProvider), 'other');
     expect(c.read(previewControllerProvider).resolved, isNull);
-    expect(await store.keptId(), isNull);
   });
 }
