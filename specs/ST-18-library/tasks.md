@@ -230,6 +230,15 @@ run. Document-only pushes start nothing.
   library filled with 200 copies of one document (the test hook, or adb);
   time the Library's first frame.
   - **Check:** under 1 s.
+  - *2026-12-06: no hook in the app: `integration_test/library_speed_test.dart`
+    (run by `tool/nord_library_speed.sh`) imports one PDF (NIST SP 800-63-3),
+    copies its folder 199 times, then times a start. On the Nord: reading
+    200 items 468 ms, first frame 34 ms, so the start is 502 ms; the Library
+    tab 43 ms; the 4 visible rows' lines 57 ms. Scrolled to the end: build
+    p95 8 ms, raster p95 12 ms; 226 of 1,624 frames over 16 ms, during fast
+    flings (not a spec check). Two runs before failed: one lost the app
+    connection, the next found files left by it. The third, on a clean
+    install, passed.*
 - [ ] **F3. (you) On the Nord by hand:** import three documents, switch
   between them and resume each where it was; Done and preview Back keep
   the document; filters, sort, search; rename (Home, player, lock
