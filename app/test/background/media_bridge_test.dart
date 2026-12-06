@@ -1,12 +1,15 @@
 // ST-15 C1 and C2: the media bridge with a fake phone side. What the lock
 // screen shows, what its buttons do, and interruptions end to end.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shravya/l10n/app_localizations_en.dart';
 import 'package:shravya/src/background/audio_focus.dart';
 import 'package:shravya/src/background/media_bridge.dart';
 import 'package:shravya/src/background/media_controls.dart';
 import 'package:shravya/src/background/silence.dart';
+import 'package:shravya/src/library/library.dart';
+import 'package:shravya/src/library/library_store.dart';
 import 'package:shravya/src/player/text_walker.dart' show compareAt;
 import 'package:shravya/src/preview/preview_controller.dart';
 import 'package:shravya/src/preview/preview_document.dart';
@@ -32,7 +35,11 @@ Future<void> settle() async {
 }
 
 class Bench {
-  Bench({bool sections = true, bool granted = true}) {
+  Bench({
+    bool sections = true,
+    bool granted = true,
+    List<Override> extra = const [],
+  }) {
     doc = sampleDoc(sections: sections);
     engine = FakeEngine([voice.raw]);
     focus = FakeAudioFocus(granted: granted);
@@ -50,6 +57,7 @@ class Bench {
         audioFocusProvider.overrideWithValue(focus),
         silenceProvider.overrideWithValue(silence),
         mediaStringsProvider.overrideWithValue(AppLocalizationsEn()),
+        ...extra,
       ],
     );
     c.listen(mediaBridgeProvider, (_, _) {});
@@ -108,6 +116,32 @@ void main() {
           playing: true,
         ),
       );
+    });
+
+    test('a rename shows at once (ST-18)', () async {
+      b.c.dispose();
+      final item = LibraryItem(
+        ready: sampleReady(),
+        info: ItemInfo(
+          added: DateTime(2026, 12, 1),
+          pages: 12,
+          pageKind: PageKind.pdf,
+          mapTitle: 'Q3 Product Spec',
+        ),
+      );
+      b = Bench(
+        extra: [
+          startLibraryProvider.overrideWithValue([item]),
+        ],
+      );
+      await b.playPage3();
+      expect(b.controls.last!.title, 'Q3 Product Spec');
+      b.c.read(libraryProvider.notifier).state = [
+        item.copyWith(info: item.info.copyWith(title: 'My spec')),
+      ];
+      await settle();
+      expect(b.controls.last!.title, 'My spec');
+      expect(b.controls.last!.line, '2. Market · Page 3 of 12');
     });
 
     test('no sections: "Page X of N"', () async {

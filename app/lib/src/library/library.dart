@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../import/import_controller.dart';
 import '../import/import_store.dart';
+import '../preview/preview_controller.dart';
 import '../reading/reading_controller.dart';
 import '../resume/kept_document.dart';
 import '../start_from/scope_file.dart';
@@ -23,6 +24,22 @@ final libraryClockProvider = Provider<DateTime Function()>(
 final libraryProvider = NotifierProvider<Library, List<LibraryItem>>(
   Library.new,
 );
+
+/// The open document's shown title (plan 3.6): its name after a rename,
+/// else the map's title, else the file name. The preview, the player,
+/// Home's card and the lock screen show this.
+final documentTitleProvider = Provider<String?>((ref) {
+  final id = ref.watch(readyImportIdProvider);
+  if (id == null) return null;
+  final listed = ref.watch(
+    libraryProvider.select(
+      (l) => l.where((i) => i.id == id).firstOrNull?.title,
+    ),
+  );
+  if (listed != null) return listed;
+  final map = ref.watch(previewDocumentProvider).value?.map;
+  return map == null ? null : shownTitle(map.title, map.source.fileName);
+});
 
 class Library extends Notifier<List<LibraryItem>> {
   @override

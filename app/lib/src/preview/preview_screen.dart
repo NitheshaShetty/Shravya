@@ -7,6 +7,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shravya_contracts/shravya_contracts.dart';
 import 'package:super_sliver_list/super_sliver_list.dart';
 
+import '../library/library.dart';
+import '../library/library_store.dart' show shownTitle;
 import '../../l10n/app_localizations.dart';
 import '../import/import_state.dart';
 import '../import/message_text.dart';
@@ -305,7 +307,7 @@ class _PreviewScreenState extends ConsumerState<PreviewScreen> {
 }
 
 /// Title, facts, start line, notes and the switch (spec 4.2, plan 3.4).
-class _Header extends StatelessWidget {
+class _Header extends ConsumerWidget {
   const _Header({
     required this.ready,
     required this.map,
@@ -321,11 +323,13 @@ class _Header extends StatelessWidget {
   final VoidCallback onReset;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final text = Theme.of(context).textTheme;
     final colors = context.colors;
-    final title = map.title.trim().isEmpty ? map.source.fileName : map.title;
+    final title =
+        ref.watch(documentTitleProvider) ??
+        shownTitle(map.title, map.source.fileName);
     final start = settings.start;
     final note = ready.note;
     return Column(

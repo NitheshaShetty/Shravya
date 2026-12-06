@@ -9,6 +9,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shravya_contracts/shravya_contracts.dart';
 
 import '../../l10n/app_localizations.dart';
+import '../library/library.dart';
+import '../library/library_store.dart' show shownTitle;
 import '../preview/preview_controller.dart';
 import '../reading/listening_bar.dart';
 import '../reading/reading_controller.dart';
@@ -68,9 +70,9 @@ class ContinueListening extends ConsumerWidget {
         const SizedBox(height: ShravyaSpace.m),
         ContinueCard(
           map: doc.map,
-          title: doc.map.title.trim().isEmpty
-              ? doc.map.source.fileName
-              : doc.map.title,
+          title:
+              ref.watch(documentTitleProvider) ??
+              shownTitle(doc.map.title, doc.map.source.fileName),
         ),
       ],
     );

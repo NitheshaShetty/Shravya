@@ -1977,6 +1977,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'More options for {title}'**
   String libraryMore(String title);
+
+  /// Library: the item menu: rename the document.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename'**
+  String get libraryMenuRename;
+
+  /// Library: the rename dialog title.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename'**
+  String get libraryRenameTitle;
+
+  /// Library: the rename field, to a screen reader.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get libraryRenameField;
+
+  /// Library: saves the new name.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get libraryRenameSave;
+
+  /// Library: the rename field is empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a name'**
+  String get libraryRenameEmpty;
+
+  /// Library: a rename or favourite that could not be saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save the change.'**
+  String get librarySaveFailed;
 }
 
 class _AppLocalizationsDelegate

@@ -1476,5 +1476,29 @@
         "type": "String"
       }
     }
+  },
+  "libraryMenuRename": "Rename",
+  "@libraryMenuRename": {
+    "description": "Library: the item menu: rename the document."
+  },
+  "libraryRenameTitle": "Rename",
+  "@libraryRenameTitle": {
+    "description": "Library: the rename dialog title."
+  },
+  "libraryRenameField": "Name",
+  "@libraryRenameField": {
+    "description": "Library: the rename field, to a screen reader."
+  },
+  "libraryRenameSave": "Save",
+  "@libraryRenameSave": {
+    "description": "Library: saves the new name."
+  },
+  "libraryRenameEmpty": "Enter a name",
+  "@libraryRenameEmpty": {
+    "description": "Library: the rename field is empty."
+  },
+  "librarySaveFailed": "Couldn't save the change.",
+  "@librarySaveFailed": {
+    "description": "Library: a rename or favourite that could not be saved."
   }
 }

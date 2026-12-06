@@ -8,6 +8,7 @@ import 'dart:ui' show PlatformDispatcher;
 import 'package:flutter/widgets.dart' show basicLocaleListResolution;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../library/library.dart';
 import '../../l10n/app_localizations.dart';
 import '../player/player_actions.dart';
 import '../player/player_screen.dart' show sectionIndex;
@@ -47,6 +48,8 @@ class MediaBridge {
       ..add(_focus.events.listen(_interruption));
     _ref.listen(readingProvider, _readingChanged, fireImmediately: true);
     _ref.listen(previewDocumentProvider, (_, _) => _update());
+    // A rename shows on the lock screen at once (ST-18).
+    _ref.listen(documentTitleProvider, (_, _) => _update());
   }
 
   final Ref _ref;
@@ -136,7 +139,8 @@ class MediaBridge {
           ? l.mediaLine(map.sections[i].title, at.page, doc.pageCount)
           : l.mediaLinePage(at.page, doc.pageCount);
     }
-    final info = MediaInfo(title: map.title, line: line, playing: s.active);
+    final title = _ref.read(documentTitleProvider) ?? map.title;
+    final info = MediaInfo(title: title, line: line, playing: s.active);
     // Word by word the info stays the same: only a new page or section, or
     // play and pause, reach the phone.
     if (info == _shown) return;

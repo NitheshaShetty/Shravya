@@ -8,6 +8,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shravya_contracts/shravya_contracts.dart';
 
+import '../library/library.dart';
 import '../../l10n/app_localizations.dart';
 import '../go_to/go_to_sheet.dart';
 import '../go_to/jumped_banner.dart';
@@ -322,6 +323,7 @@ class _Where extends ConsumerWidget {
     final sections = map.sections;
     final i = at == null ? -1 : sectionIndex(sections, at);
     final pending = ref.watch(playerActionsProvider) != null;
+    final title = ref.watch(documentTitleProvider) ?? map.title;
     return AnimatedOpacity(
       opacity: pending ? 0.6 : 1,
       duration: MediaQuery.disableAnimationsOf(context)
@@ -347,7 +349,7 @@ class _Where extends ConsumerWidget {
             Semantics(
               header: true,
               child: Text(
-                i >= 0 ? sections[i].title : map.title,
+                i >= 0 ? sections[i].title : title,
                 style: shravyaStyle(
                   family: ShravyaFonts.heading,
                   size: PlayerSize.heading,
@@ -360,8 +362,8 @@ class _Where extends ConsumerWidget {
             const SizedBox(height: 6),
             Text(
               at == null
-                  ? map.title
-                  : l10n.playerTitleLine(map.title, pageOf(l10n, map, at.page)),
+                  ? title
+                  : l10n.playerTitleLine(title, pageOf(l10n, map, at.page)),
               style: text.bodyLarge!.copyWith(color: PlayerColors.textSoft),
             ),
           ],

@@ -17,6 +17,7 @@ import '../theme/tokens.dart';
 import '../widgets/tab_page.dart';
 import 'library.dart';
 import 'library_item_card.dart';
+import 'library_menu.dart';
 import 'library_store.dart';
 import 'library_view.dart';
 
@@ -71,6 +72,7 @@ class LibraryScreen extends ConsumerWidget {
                 item: item,
                 open: item.id == openId,
                 onTap: () => openItem(context, ref, item),
+                onMore: () => showItemMenu(context, ref, item),
               );
             },
             separatorBuilder: (_, _) =>

@@ -138,11 +138,23 @@ run. Document-only pushes start nothing.
 
 ## D. The item menu (plan 3.6)
 
-- [ ] **D1. Rename and the shown title:** `documentTitleProvider` used by
+- [x] **D1. Rename and the shown title:** `documentTitleProvider` used by
   the preview, the player, Home's card and the lock screen; the rename
   dialog (empty refused, 120 characters).
   - **Check:** widget tests: the new title everywhere; refused and long
     names.
+  - *2026-12-06: done. `documentTitleProvider` (in `library.dart`): the
+    open item's title from the library, else the map's title or file name.
+    The preview, the player, Home's card and the lock screen use it; the
+    lock screen updates on a rename while reading (it now listens to the
+    title too). The player now falls back to the file name when the map
+    has no title, as the others did. The item menu
+    (`library_menu.dart`) opens from More or a long press, with Rename for
+    now; D2 and D3 add the rest. The dialog starts with the title
+    selected, trims spaces, refuses an empty name, and stops at 120
+    characters (a longer file name starts cut to 120). 9 tests in
+    `test/library/rename_test.dart`, one more in the media bridge tests.
+    Full suite: 794 pass.*
 - [ ] **D2. Favourite and Delete:** the toggle and its snack bar; the
   delete confirmation; the open item; a delete that fails part-way.
   - **Check:** widget tests for each.

@@ -1287,4 +1287,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String libraryMore(String title) {
     return 'More options for $title';
   }
+
+  @override
+  String get libraryMenuRename => 'Rename';
+
+  @override
+  String get libraryRenameTitle => 'Rename';
+
+  @override
+  String get libraryRenameField => 'Name';
+
+  @override
+  String get libraryRenameSave => 'Save';
+
+  @override
+  String get libraryRenameEmpty => 'Enter a name';
+
+  @override
+  String get librarySaveFailed => 'Couldn\'t save the change.';
 }
