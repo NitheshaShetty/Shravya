@@ -159,6 +159,35 @@ void main() {
     test('a page range', () async {
       expect(await run(const PageRangeScope(4, 5)), ('p4-b2', 'p5-b4', ''));
     });
+    // ST-16 A1: Go to page starts on the page's first block, which may not
+    // be spoken.
+    Future<(String, String)> from(String block) async {
+      final resolved = await resolveScope(doc.map, source, const WholeScope());
+      final chunks = await all(
+        ChunkFeed.scope(source, doc.map, resolved, startBlock: block),
+      );
+      return (
+        chunks.first.parts.first.block,
+        [
+          for (final c in chunks)
+            if (c.skipped case final s?) '${s.first}-${s.last}',
+        ].join(' '),
+      );
+    }
+
+    test('starting on a header reads the page from its first text', () async {
+      expect(await from('p6-b1'), ('p6-b2', ''));
+    });
+    test('starting on a page with no text moves on, and says so', () async {
+      expect(await from('p2-b1'), ('p3-b2', '2-2'));
+    });
+    test(
+      'starting on a page number at the end goes to the next page',
+      () async {
+        expect((await from('p6-b5')).$1, 'p7-b2');
+      },
+    );
+
     test('a position inside the scope', () async {
       final resolved = await resolveScope(
         doc.map,

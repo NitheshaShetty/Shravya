@@ -169,6 +169,25 @@ class ReadingController extends Notifier<ReadingState> {
   /// The scope being read, resolved; null before the first Play.
   ResolvedScope? get resolved => _resolved;
 
+  /// Sets the scope being read without speaking (ST-16 plan 3.2): the next
+  /// start reads to its end.
+  void useScope(Scope scope, ResolvedScope resolved) {
+    if (!ref.mounted) return;
+    _resolved = resolved;
+    state = ReadingState(
+      status: state.status,
+      position: state.position,
+      skipped: state.skipped,
+      network: state.network,
+      scope: scope,
+    );
+  }
+
+  /// Where reading would go on from: the start of the sentence being read,
+  /// or the kept place when not playing (ST-16 "where you were").
+  Position? get sentencePosition =>
+      state.active ? _sentencePosition() : state.position;
+
   /// Moves the place without speaking (ST-14 spec 4.7): reading is left
   /// paused there, and Play goes on from it.
   Future<void> moveTo(Position position) async {

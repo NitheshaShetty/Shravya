@@ -313,6 +313,36 @@ void main() {
       },
     );
 
+    // ST-16 A2.
+    test('useScope changes the scope without speaking', () async {
+      final r = await onFiller();
+      await r.ctl.pause();
+      await settle();
+      final queued = r.engine.queued.length;
+      final resolved = await resolveScope(
+        r.doc.map,
+        PreviewChunkSource(r.doc),
+        const PageRangeScope(4, 4),
+      );
+      r.ctl.useScope(const PageRangeScope(4, 4), resolved);
+      await settle();
+      expect(r.state.scope, const PageRangeScope(4, 4));
+      expect(r.state.status, ReadingStatus.paused);
+      expect(r.engine.queued.length, queued); // nothing spoken
+      expect(r.ctl.resolved!.endBlock, resolved.endBlock);
+    });
+
+    test('sentencePosition: the sentence start while playing', () async {
+      final r = await onFiller();
+      // In the second sentence of filler(32), which starts at 33.
+      final at = r.ctl.sentencePosition!;
+      expect(at.block, r.at!.block);
+      expect(at.offset, 33);
+      await r.ctl.pause();
+      await settle();
+      expect(r.ctl.sentencePosition, r.state.position);
+    });
+
     void hideAndShow(void Function() whileHidden) {
       final binding = TestWidgetsFlutterBinding.instance;
       binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);

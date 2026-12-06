@@ -70,9 +70,30 @@ class ChunkFeed {
       return;
     }
     final page = _page++;
-    final first = (await source.blocksForPage(page))
-        .where((b) => b.isSpoken)
-        .toList();
+    final blocks = await source.blocksForPage(page);
+    final first = blocks.where((b) => b.isSpoken).toList();
+    // A start block that is not spoken (a header, a page number: ST-16's Go
+    // to page starts on a page's first block) starts at the next spoken
+    // text after it.
+    final start = _startBlock;
+    if (start != null && !first.any((b) => b.id == start)) {
+      final at = blocks.indexWhere((b) => b.id == start);
+      final after = at < 0
+          ? null
+          : blocks
+                .skip(at + 1)
+                .where((b) => b.isSpoken && b.text.trim().isNotEmpty)
+                .firstOrNull;
+      _startOffset = 0;
+      _startBlock = after?.id;
+      // Text only before the start: go on to the next page, with no note.
+      if (after == null &&
+          at >= 0 &&
+          first.any((b) => b.text.trim().isNotEmpty)) {
+        if (first.any((b) => b.id == endBlock)) _done = true;
+        return;
+      }
+    }
     if (_startBlock != null) {
       final i = first.indexWhere((b) => b.id == _startBlock);
       if (i > 0) first.removeRange(0, i);
