@@ -1641,6 +1641,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Return to where you were'**
   String get goToReturn;
+
+  /// The saved place no longer fitted the document (ST-17).
+  ///
+  /// In en, this message translates to:
+  /// **'Your place moved to page {page}.'**
+  String resumePlaceMoved(int page);
 }
 
 class _AppLocalizationsDelegate

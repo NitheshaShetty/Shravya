@@ -37,6 +37,7 @@ class PreviewSettings {
     this.scope = const WholeScope(),
     this.resolved,
     this.jumps = 0,
+    this.choices = 0,
   });
 
   /// Show excluded blocks, muted and labelled (spec 4.4, Q3: on by default).
@@ -52,6 +53,10 @@ class PreviewSettings {
   /// "Start from" card; a tapped paragraph is already on screen).
   final int jumps;
 
+  /// Counts the user's choices (a scope, a paragraph, "from the
+  /// beginning"): a new one replaces the saved place (ST-17 spec 4.3.5).
+  final int choices;
+
   /// The chosen start, or null for the beginning.
   Position? get start => resolved?.start;
 
@@ -60,6 +65,7 @@ class PreviewSettings {
     scope: scope,
     resolved: resolved,
     jumps: jumps,
+    choices: choices,
   );
 }
 
@@ -97,6 +103,7 @@ class PreviewController extends Notifier<PreviewSettings> {
         scope: scope,
         resolved: resolved,
         jumps: state.jumps,
+        choices: state.choices,
       );
     } on Object {
       // The choice no longer fits the document: the whole document.
@@ -124,13 +131,18 @@ class PreviewController extends Notifier<PreviewSettings> {
       scope: scope,
       resolved: resolved,
       jumps: state.jumps + (jump ? 1 : 0),
+      choices: state.choices + 1,
     );
     await _keep(scope);
   }
 
   /// "Start from the beginning": the whole document again.
   Future<void> reset() async {
-    state = PreviewSettings(showSkipped: state.showSkipped, jumps: state.jumps);
+    state = PreviewSettings(
+      showSkipped: state.showSkipped,
+      jumps: state.jumps,
+      choices: state.choices + 1,
+    );
     await _keep(const WholeScope());
   }
 

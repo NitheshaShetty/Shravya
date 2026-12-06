@@ -73,6 +73,7 @@ String? noteLine(AppLocalizations l, Manifest map, ReadingState s) {
     case ReadingStatus.failed:
       return s.network ? l.voicesSampleNetwork : l.readingFailed;
     case ReadingStatus.playing || ReadingStatus.paused:
+      if (s.movedTo case final page?) return l.resumePlaceMoved(page);
       final k = s.skipped;
       if (k == null) return null;
       return k.first == k.last

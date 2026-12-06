@@ -12,6 +12,7 @@ import 'package:shravya_contracts/shravya_contracts.dart';
 import '../background/media_controls.dart';
 import '../preview/preview_controller.dart';
 import '../preview/preview_document.dart';
+import '../resume/kept_document.dart';
 import '../voices/sample.dart';
 import '../voices/voice_engine.dart';
 import '../voices/voice_info.dart';
@@ -30,6 +31,7 @@ class ReadingState {
     this.skipped,
     this.network = false,
     this.scope,
+    this.movedTo,
   });
 
   final ReadingStatus status;
@@ -45,6 +47,10 @@ class ReadingState {
 
   /// What is being read, for the finished message.
   final Scope? scope;
+
+  /// The saved place no longer fitted and moved to this page (ST-17 spec
+  /// 4.3.4): "Your place moved to page N."
+  final int? movedTo;
 
   /// Playing, or about to.
   bool get active =>
@@ -62,6 +68,7 @@ class ReadingState {
     skipped: clearSkipped ? null : skipped ?? this.skipped,
     network: network ?? this.network,
     scope: scope,
+    movedTo: movedTo,
   );
 }
 
@@ -107,7 +114,7 @@ class ReadingController extends Notifier<ReadingState> {
 
   @override
   ReadingState build() {
-    ref.watch(readyImportIdProvider); // A new import starts afresh.
+    final id = ref.watch(readyImportIdProvider); // A new import: afresh.
     final engine = ref.read(voiceEngineProvider);
     final sub = engine.speech.listen(_onEvent);
     // Reading goes on in the background (ST-15 plan 3.4), unless the media
@@ -115,6 +122,14 @@ class ReadingController extends Notifier<ReadingState> {
     final media = ref.read(mediaControlsProvider);
     final listener = media.works ? null : AppLifecycleListener(onHide: pause);
     ref.listen(speedProvider, (_, _) => _speedChanged());
+    // A new "Start from" choice replaces the place kept after Stop or a
+    // restart (ST-17 spec 4.3.5).
+    ref.listen(previewControllerProvider.select((p) => p.choices), (_, _) {
+      if (!state.active && state.status != ReadingStatus.paused) {
+        _resolved = null;
+        state = const ReadingState();
+      }
+    });
     ref.onDispose(() {
       sub.cancel();
       listener?.dispose();
@@ -123,6 +138,17 @@ class ReadingController extends Notifier<ReadingState> {
       _busy = false;
       _run++;
     });
+    // After a restart: idle (or finished) with the saved place (ST-17
+    // plan 3.3).
+    final kept = ref.read(keptDocumentProvider);
+    final place = kept?.place;
+    if (id != null && kept?.id == id && place != null) {
+      return ReadingState(
+        status: place.finished ? ReadingStatus.finished : ReadingStatus.idle,
+        position: place.position,
+        scope: place.scope,
+      );
+    }
     return const ReadingState();
   }
 
@@ -138,12 +164,76 @@ class ReadingController extends Notifier<ReadingState> {
         s.position != null) {
       return startFrom(s.position!);
     }
+    // Idle with a place (after Stop or a restart): go on from it, with its
+    // scope (ST-17 plan 3.3).
+    if (s.status == ReadingStatus.idle && s.position != null) {
+      return _resume(s.position!, s.scope);
+    }
+    // Finished: the scope that was read, again from its start (Q5).
+    if (s.status == ReadingStatus.finished && s.scope != null) {
+      final r = await _resolve(s.scope!);
+      if (r == null || !ref.mounted) return;
+      _resolved = r.$2;
+      state = ReadingState(status: ReadingStatus.starting, scope: r.$1);
+      return _start(r.$2.start.block, r.$2.start.offset, fromScope: true);
+    }
     final kept = await _keptScope();
     if (kept == null) return;
     final (scope, resolved) = kept;
     _resolved = resolved;
     state = ReadingState(status: ReadingStatus.starting, scope: scope);
     await _start(resolved.start.block, resolved.start.offset, fromScope: true);
+  }
+
+  /// [scope] resolved, or the whole document when it no longer fits (ST-17
+  /// spec 5); null with no document.
+  Future<(Scope, ResolvedScope)?> _resolve(Scope scope) async {
+    final doc = _doc;
+    if (doc == null) return null;
+    final text = PreviewChunkSource(doc);
+    try {
+      return (scope, await resolveScope(doc.map, text, scope));
+    } on Object {
+      try {
+        const whole = WholeScope();
+        return (whole, await resolveScope(doc.map, text, whole));
+      } on Object {
+        state = ReadingState(status: ReadingStatus.failed, scope: scope);
+        return null;
+      }
+    }
+  }
+
+  /// Reads from a kept [place] with its [scope] (ST-17 spec 4.3): the
+  /// place is checked against the document with ST-01's rules; when it
+  /// moved, the note says where to.
+  Future<void> _resume(Position place, Scope? scope) async {
+    final doc = _doc;
+    if (doc == null) return;
+    final r = await _resolve(scope ?? const WholeScope());
+    if (r == null || !ref.mounted) return;
+    var at = place;
+    int? moved;
+    try {
+      final restored = await restorePosition(
+        doc.map,
+        PreviewChunkSource(doc),
+        place,
+      );
+      at = restored.position;
+      if (restored.step > 1) moved = at.page;
+    } on Object {
+      at = r.$2.start;
+    }
+    if (!ref.mounted) return;
+    _resolved = r.$2;
+    state = ReadingState(
+      status: ReadingStatus.starting,
+      position: at,
+      scope: r.$1,
+      movedTo: moved,
+    );
+    await _start(at.block, at.offset);
   }
 
   /// The kept scope (ST-11) and where it resolves, or null with no
@@ -394,13 +484,19 @@ class ReadingController extends Notifier<ReadingState> {
     await ref.read(voiceEngineProvider).stop();
   }
 
-  /// Ends reading; the next Play starts the scope again.
+  /// Ends reading, keeping the place: the next Play goes on from it, as
+  /// after a restart (ST-17 plan 3.3).
   Future<void> stop() async {
-    if (!ref.mounted) return;
+    // Finished stays finished: Home says so, and Play starts again (Q5).
+    if (!ref.mounted || state.status == ReadingStatus.finished) return;
     final was = state.active;
+    final at = _sentencePosition();
+    final scope = state.scope;
     _halt();
     _resolved = null;
-    if (state.status != ReadingStatus.idle) state = const ReadingState();
+    if (state.status != ReadingStatus.idle || state.position != at) {
+      state = ReadingState(position: at, scope: at == null ? null : scope);
+    }
     if (was) await ref.read(voiceEngineProvider).stop();
   }
 

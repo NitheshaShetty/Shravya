@@ -68,17 +68,28 @@ run. Document-only pushes start nothing.
 
 ## C. Resuming (plan 3.3)
 
-- [ ] **C1. Idle with a place:** `ReadingController` starts idle with the
+- [x] **C1. Idle with a place:** `ReadingController` starts idle with the
   kept place, scope and `finished`; Stop keeps the place; a new "Start
   from" choice clears it (and `place.json`); the ST-13 Stop tests changed
   to the new rule.
   - **Check:** unit tests; ST-13 to ST-16 tests pass.
-- [ ] **C2. Play from a place:** the saved scope resolved (whole document
+  - *2026-12-06:* 9 tests in `test/resume/resume_test.dart`. No ST-13
+    test needed changing: none relied on Stop forgetting the place. Also:
+    Stop leaves a finished reading finished (leaving the preview calls
+    Stop, and Home must still say "Finished"); a choice while paused
+    leaves the paused place (as ST-11); `PreviewSettings.choices` counts
+    the user's choices, so the kept scope coming back at start (A3) does
+    not count as one.
+- [x] **C2. Play from a place:** the saved scope resolved (whole document
   if it no longer fits); the place restored with ST-01's rules, with the
   note "Your place moved to page N." when it moved; starts at the
   sentence's start; finished starts the scope from its start. The bar's
   and player's lines show the place before Play.
   - **Check:** unit tests for each case in plan 4 row 2 (reading part).
+  - *2026-12-06:* 6 tests. Finished starts the scope being read again,
+    with or without a restart. The bar and the player already show any
+    place reading has, so idle with a place shows there with no change.
+    Full suite: 662 pass.
 
 ## D. Home (plan 3.4 to 3.6)
 

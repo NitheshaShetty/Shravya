@@ -1060,5 +1060,14 @@
       }
     }
   },
-  "goToReturn": "Return to where you were"
+  "goToReturn": "Return to where you were",
+  "resumePlaceMoved": "Your place moved to page {page}.",
+  "@resumePlaceMoved": {
+    "description": "The saved place no longer fitted the document (ST-17).",
+    "placeholders": {
+      "page": {
+        "type": "int"
+      }
+    }
+  }
 }

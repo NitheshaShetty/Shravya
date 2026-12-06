@@ -1041,4 +1041,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get goToReturn => 'Return to where you were';
+
+  @override
+  String resumePlaceMoved(int page) {
+    return 'Your place moved to page $page.';
+  }
 }

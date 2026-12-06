@@ -24,6 +24,11 @@ class MemoryPlaceStore implements PlaceStore {
   }
 
   SavedPlace get last => writes.last.$2;
+
+  int clears = 0;
+
+  @override
+  Future<void> clear(String id) async => clears++;
 }
 
 class FakeTimer implements Timer {

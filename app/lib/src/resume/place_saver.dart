@@ -15,6 +15,7 @@ import 'kept_document.dart';
 /// Where the place is written. Tests use one in memory.
 abstract interface class PlaceStore {
   Future<void> write(String id, SavedPlace place);
+  Future<void> clear(String id);
 }
 
 class FolderPlaceStore implements PlaceStore {
@@ -24,6 +25,10 @@ class FolderPlaceStore implements PlaceStore {
   @override
   Future<void> write(String id, SavedPlace place) =>
       ref.read(importStoreProvider).folder(id).writePlace(place);
+
+  @override
+  Future<void> clear(String id) =>
+      ref.read(importStoreProvider).folder(id).clearPlace();
 }
 
 final placeStoreProvider = Provider<PlaceStore>(FolderPlaceStore.new);
@@ -77,6 +82,12 @@ class PlaceSaver {
     // ST-16's window closing, by time or by Return (spec 4.2.2).
     ref.listen(goToProvider.select((s) => s.open), (was, open) {
       if (was == true && !open) saveNow();
+    });
+    // A new "Start from" choice replaces the saved place (spec 4.3.5).
+    ref.listen(previewControllerProvider.select((p) => p.choices), (_, _) {
+      // As reading does: not while playing or paused.
+      final r = ref.read(readingProvider);
+      if (!r.active && r.status != ReadingStatus.paused) _clear();
     });
     _stopHiding = ref.read(appHidingProvider)(saveNow);
   }
@@ -162,6 +173,19 @@ class PlaceSaver {
       }
       if (_waiting != null) _flush();
     }();
+  }
+
+  Future<void> _clear() async {
+    _timer?.cancel();
+    _timer = null;
+    _waiting = null;
+    await idle();
+    try {
+      await ref.read(placeStoreProvider).clear(id);
+      _written = null;
+    } on Object {
+      // Left as it is: the next save replaces it.
+    }
   }
 
   /// Waits for the write in progress (tests).
