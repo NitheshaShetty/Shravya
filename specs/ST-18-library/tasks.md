@@ -1,0 +1,124 @@
+# ST-18 · Local library: Tasks
+
+| | |
+|---|---|
+| **Spec** | [spec.md](spec.md) (approved 2026-12-06) |
+| **Plan** | [plan.md](plan.md) (approved 2026-12-06) |
+| **Status** | Tasks approved, 2026-12-06. In progress. |
+
+Work top to bottom. Each task ends with a **Check** that must pass before
+ticking it. Commit after each group with the message prefix `ST-18:`.
+
+**Pushing:** ST-18 pushes are asked first. App pushes start the Linux `app`
+run. Document-only pushes start nothing.
+
+**(you)** marks steps that need you: a phone or a judgement call.
+
+---
+
+## A. The open document (plan 3.2, 3.3)
+
+- [ ] **A1. The open document holder:** `openDocumentProvider` (a
+  Notifier holding `KeptDocument`) replaces the `keptDocumentProvider`
+  override; `main` sets its first value; `readyImportIdProvider` comes
+  from it; reading and the preview read the place and scope from it.
+  A test helper sets the open document for tests that used
+  `FixedController(ImportReady)`.
+  - **Check:** the full suite passes with no change in behaviour.
+- [ ] **A2. Import adds, never drops a library item:** Ready writes
+  `ready.json` and opens the document; the import screen's `build`
+  starts Idle; `_startOver` deletes only a folder that is not Ready yet;
+  "Done" and Back from the preview close the screen and keep the
+  document.
+  - **Check:** unit and widget tests: Ready opens it; a second import
+    keeps the first folder; Cancel and a failed import leave nothing;
+    Done and preview Back keep it. The changed ST-09 and ST-10 tests
+    follow the new rule.
+
+## B. The library (plan 3.1, 3.4)
+
+- [ ] **B1. `item.json` and the listing at start:** `library_store.dart`:
+  `item.json` (title, favourite, added, lastPlayed, pageKind, pages,
+  language) written whole; `load()` lists items, gives ST-17's kept
+  document an `item.json`, removes unfinished and broken folders, adds
+  up sizes; Ready writes `item.json`.
+  - **Check:** unit tests for each case in plan 4 row 1 (listing part).
+- [ ] **B2. `libraryProvider` and opening:** add, rename, favourite,
+  delete, touch; changes saved before the list changes; `open(id)` (stops
+  reading, saves its place, opens the item, writes `kept.json`); closing
+  after deleting the open item; the place saver updates the open item's
+  place and `lastPlayed`.
+  - **Check:** unit tests: each action, a failed write leaves the list as
+    it was; opening another while reading; delete of the open item; a
+    restart opens the last one.
+- [ ] **B3. Filter, sort, search:** `library_view.dart`; the sort kept
+  with `shared_preferences`; the accent table.
+  - **Check:** unit tests: each filter; both sorts, never played last;
+    search by part, case, accents; all together; the sort kept.
+
+## C. The Library tab (plan 3.5)
+
+- [ ] **C1. The screen:** header and sort menu, search, chips, the lazy
+  list, empty library and empty filter, the storage line, the Processing
+  row; tapping an item opens it in the preview.
+  - **Check:** widget tests for each.
+- [ ] **C2. The item card:** badge, title, "Open", star, place and voice
+  (each state, sections or none, DOCX, TXT, a scope choice), progress
+  bar, status, date added; section titles read per row and cached; one
+  screen-reader item with More on its own; strings.
+  - **Check:** widget tests for each case in spec 6 row 3, dates with a
+    fixed clock.
+
+## D. The item menu (plan 3.6)
+
+- [ ] **D1. Rename and the shown title:** `documentTitleProvider` used by
+  the preview, the player, Home's card and the lock screen; the rename
+  dialog (empty refused, 120 characters).
+  - **Check:** widget tests: the new title everywhere; refused and long
+    names.
+- [ ] **D2. Favourite and Delete:** the toggle and its snack bar; the
+  delete confirmation; the open item; a delete that fails part-way.
+  - **Check:** widget tests for each.
+- [ ] **D3. Resume from…:** the sheet with "Last position"; `goTo.startAt`
+  for a section or a page from an idle document with a saved place.
+  - **Check:** unit and widget tests: last position (open or not,
+    finished, never played); a section and a page with Return offered and
+    the saved place unchanged until the window closes.
+
+## E. Look and accessibility
+
+- [ ] **E1. Accessibility:** the ST-08 set on the Library (items, empty,
+  menu, sheet, dialogs), both app themes, 200% text on 360 x 640; colour
+  pairs for any new token.
+  - **Check:** all pass.
+- [ ] **E2. Goldens:** the Library with items, the empty Library, the
+  Resume from… sheet; light and dark.
+  - **Check:** golden cases written; images made in F1.
+
+## F. CI and phone
+
+- [ ] **F1. (you) Push, asked first;** goldens made by a hand-started run,
+  checked and committed.
+  - **Check:** the `app` run is green.
+- [ ] **F2. The 200-item start on the Nord:** a profile build with the
+  library filled with 200 copies of one document (the test hook, or adb);
+  time the Library's first frame.
+  - **Check:** under 1 s.
+- [ ] **F3. (you) On the Nord by hand:** import three documents, switch
+  between them and resume each where it was; Done and preview Back keep
+  the document; filters, sort, search; rename (Home, player, lock
+  screen); favourite; delete (the open one too); Resume from… a section;
+  restart; large text; TalkBack.
+  - **Check:** as the spec says.
+- [ ] **F4. (you) iOS build:** `app.yml` started by hand with `ios: true`,
+  asked first.
+  - **Check:** green.
+
+## G. Close
+
+- [ ] **G1. README** for `app/` (the library, the open document, Done and
+  preview Back keep the document); `CLAUDE.md` status.
+  - **Check:** read through.
+- [ ] **G2. Verification** against spec section 8 in `verification.md`;
+  story table updated.
+  - **Check:** every criterion met.
