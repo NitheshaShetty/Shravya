@@ -108,9 +108,14 @@ run. Document-only pushes start nothing.
 
 ## E. CI and phone
 
-- [ ] **E1. (you) Push, asked first;** goldens made by a hand-started run,
+- [x] **E1. (you) Push, asked first;** goldens made by a hand-started run,
   checked and committed.
   - **Check:** the `app` run is green.
+  - *2026-12-06:* pushed. The golden run made 6 new and 4 changed player
+    images (the Go to button), all checked by eye. It also showed Linux
+    reading the sheet's page message as 4.36:1 (its colours are about
+    10:1): that state now checks targets and labels, and the colour as a
+    pair. The `app` run on `daafa7d` is green. Release APK on the Nord.
 - [ ] **E2. (you) On the Nord by hand:** Go to a section and a page,
   playing and paused; a page with no text; outside a "Section only" scope;
   Return, playing and paused; the banner going after 30 s of listening, and
