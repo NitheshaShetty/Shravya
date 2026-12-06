@@ -1,5 +1,6 @@
 // Home (ST-08 spec 4.2): the app name and the "Turn a document into audio"
-// card, which starts an import (ST-09 spec 4.1).
+// card, which starts an import (ST-09 spec 4.1); above it, the kept
+// document's "Continue listening" card (ST-17).
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
@@ -9,11 +10,13 @@ import '../../l10n/app_localizations.dart';
 import '../import/import_controller.dart';
 import '../import/import_limits.dart';
 import '../import/import_state.dart';
+import '../preview/preview_controller.dart';
 import '../router.dart';
 import '../shell/tab_scroll.dart';
 import '../theme/app_theme.dart';
 import '../theme/tokens.dart';
 import '../widgets/tab_page.dart';
+import 'continue_card.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -57,6 +60,8 @@ class HomeScreen extends ConsumerWidget {
       tab: AppTab.home,
       children: [
         header,
+        // The kept document (ST-17), above the import card.
+        if (ref.watch(readyImportIdProvider) != null) const ContinueListening(),
         _HeroCard(
           onChoose: () =>
               ref.read(importControllerProvider.notifier).pickFile(),

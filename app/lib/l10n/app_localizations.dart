@@ -1647,6 +1647,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your place moved to page {page}.'**
   String resumePlaceMoved(int page);
+
+  /// Home: the heading above the kept document's card (ST-17).
+  ///
+  /// In en, this message translates to:
+  /// **'Continue listening'**
+  String get continueTitle;
+
+  /// Home card: the saved place, the section then the page words.
+  ///
+  /// In en, this message translates to:
+  /// **'{section} · {page}'**
+  String continuePlace(String section, String page);
+
+  /// Home card: reading reached the end.
+  ///
+  /// In en, this message translates to:
+  /// **'Finished'**
+  String get continueFinished;
+
+  /// Home card: the voice and the speed.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice: {voice} · {language} · {speed}'**
+  String continueVoice(String voice, String language, String speed);
+
+  /// Home card: a voice without a readable name (its label has the language).
+  ///
+  /// In en, this message translates to:
+  /// **'Voice: {voice} · {speed}'**
+  String continueVoiceShort(String voice, String speed);
+
+  /// Home card: the Play button, to a screen reader.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume playback'**
+  String get continueResume;
+
+  /// Home card: the Pause button, to a screen reader.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause playback'**
+  String get continuePause;
+
+  /// Home card, to a screen reader.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}, {place}, voice {voice}. Opens the text.'**
+  String continueCardLabel(String title, String place, String voice);
+
+  /// Home card, to a screen reader, before the voice is known.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}, {place}. Opens the text.'**
+  String continueCardLabelNoVoice(String title, String place);
 }
 
 class _AppLocalizationsDelegate

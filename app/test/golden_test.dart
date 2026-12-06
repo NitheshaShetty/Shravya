@@ -2,7 +2,8 @@
 // Q7), of the import screen (ST-09 task G2), the preview (ST-10 E2), the
 // "Start from" card (ST-11 E2), the Voices tab (ST-12 E2), the
 // listening bar while reading (ST-13 E2), the player (ST-14 D2), and the
-// player's banner and the Go to sheet (ST-16 D2).
+// player's banner and the Go to sheet (ST-16 D2), and Home with the
+// "Continue listening" card (ST-17 D3).
 // Linux only: font drawing differs a little between systems. CI makes and
 // checks them; locally they are skipped.
 @Tags(['golden'])
@@ -31,6 +32,7 @@ import 'package:shravya/src/voices/saved_voice.dart';
 import 'package:shravya_extract/shravya_extract.dart';
 
 import 'helpers.dart';
+import 'home/continue_card_test.dart' show keptSample, placeOn;
 import 'import/fakes.dart';
 import 'preview/sample.dart';
 import 'voices/fake_engine.dart';
@@ -253,6 +255,15 @@ void main() {
       }, skip: !Platform.isLinux);
     }
 
+    // ST-17 task D3: Home with the kept document, its place on page 9.
+    testWidgets('home_continue_${choice.name}', (tester) async {
+      await continueShot(tester, choice);
+      await expectLater(
+        find.byType(MaterialApp),
+        matchesGoldenFile('goldens/home_continue_${choice.name}.png'),
+      );
+    }, skip: !Platform.isLinux);
+
     // ST-16 task D2: after a Go to from page 3 to "4. Roadmap", the banner;
     // the Go to sheet's two tabs (the page tab with page 7 typed).
     testWidgets('player_banner_${choice.name}', (tester) async {
@@ -273,6 +284,34 @@ void main() {
       }, skip: !Platform.isLinux);
     }
   }
+}
+
+/// Home with the sample kept, its place on page 9 ("4. Roadmap").
+Future<void> continueShot(WidgetTester tester, ThemeChoice choice) async {
+  setPhone(tester, size: const Size(390, 844));
+  final tmp = await tester.runAsync(
+    () => Directory.systemTemp.createTemp('continue_shot_'),
+  );
+  addTearDown(() async {
+    try {
+      await tmp!.delete(recursive: true);
+    } on FileSystemException {
+      // Windows: a write started in fake time may still hold a file.
+    }
+  });
+  await pumpApp(
+    tester,
+    store: MemoryThemeChoiceStore(choice),
+    engine: FakeEngine(_voices),
+    overrides: keptSample(tmp!, place: placeOn(9)),
+  );
+  for (var i = 0; i < 6; i++) {
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 20)),
+    );
+    await tester.pump();
+  }
+  await tester.pumpAndSettle();
 }
 
 Future<void> _frames(WidgetTester tester, [int n = 12]) async {

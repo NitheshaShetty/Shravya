@@ -93,17 +93,29 @@ run. Document-only pushes start nothing.
 
 ## D. Home (plan 3.4 to 3.6)
 
-- [ ] **D1. The "Continue listening" card:** heading, title, place line
+- [x] **D1. The "Continue listening" card:** heading, title, place line
   (sections or none; PDF, DOCX approx., TXT virtual; Finished; before any
   Play), Play and Pause (Play opens the player), progress bar, voice line;
   tapping opens the preview; strings.
   - **Check:** widget tests, each case in plan 4 row 3.
-- [ ] **D2. Accessibility:** the ST-08 set on Home with the card, both app
+  - *2026-12-06: done, `lib/src/home/continue_card.dart`; 12 tests in
+    `test/home/continue_card_test.dart`. Before any Play the card shows the
+    start of the "Start from" choice (or page 1). Learned: the Play button
+    needs `container: true`, or it merges with the heading into one
+    screen-reader item. With `excludeSemantics`, the tap has to be given to
+    `Semantics` too, or the screen reader cannot press it.*
+- [x] **D2. Accessibility:** the ST-08 set on Home with the card, both app
   themes, 200% text on 360 x 640; the card as one screen-reader item and
   the Play button on its own; the card's colour pairs.
   - **Check:** all pass.
-- [ ] **D3. Goldens:** Home with the card (light and dark).
+  - *2026-12-06: done, `test/home/continue_accessibility_test.dart` (5
+    tests), all pass.*
+- [x] **D3. Goldens:** Home with the card (light and dark).
   - **Check:** golden cases written; images made in E1.
+  - *2026-12-06: `home_continue_light` and `home_continue_dark` written;
+    looked at locally with a throwaway test (removed). Full suite: 678
+    pass; one ST-16 real-time banner test failed under load and passes on
+    its own (the known timing flake).*
 
 ## E. CI and phone
 

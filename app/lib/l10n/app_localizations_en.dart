@@ -1046,4 +1046,41 @@ class AppLocalizationsEn extends AppLocalizations {
   String resumePlaceMoved(int page) {
     return 'Your place moved to page $page.';
   }
+
+  @override
+  String get continueTitle => 'Continue listening';
+
+  @override
+  String continuePlace(String section, String page) {
+    return '$section · $page';
+  }
+
+  @override
+  String get continueFinished => 'Finished';
+
+  @override
+  String continueVoice(String voice, String language, String speed) {
+    return 'Voice: $voice · $language · $speed';
+  }
+
+  @override
+  String continueVoiceShort(String voice, String speed) {
+    return 'Voice: $voice · $speed';
+  }
+
+  @override
+  String get continueResume => 'Resume playback';
+
+  @override
+  String get continuePause => 'Pause playback';
+
+  @override
+  String continueCardLabel(String title, String place, String voice) {
+    return '$title, $place, voice $voice. Opens the text.';
+  }
+
+  @override
+  String continueCardLabelNoVoice(String title, String place) {
+    return '$title, $place. Opens the text.';
+  }
 }

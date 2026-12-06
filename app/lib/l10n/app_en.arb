@@ -1069,5 +1069,87 @@
         "type": "int"
       }
     }
+  },
+  "continueTitle": "Continue listening",
+  "@continueTitle": {
+    "description": "Home: the heading above the kept document's card (ST-17)."
+  },
+  "continuePlace": "{section} · {page}",
+  "@continuePlace": {
+    "description": "Home card: the saved place, the section then the page words.",
+    "placeholders": {
+      "section": {
+        "type": "String"
+      },
+      "page": {
+        "type": "String"
+      }
+    }
+  },
+  "continueFinished": "Finished",
+  "@continueFinished": {
+    "description": "Home card: reading reached the end."
+  },
+  "continueVoice": "Voice: {voice} · {language} · {speed}",
+  "@continueVoice": {
+    "description": "Home card: the voice and the speed.",
+    "placeholders": {
+      "voice": {
+        "type": "String"
+      },
+      "language": {
+        "type": "String"
+      },
+      "speed": {
+        "type": "String"
+      }
+    }
+  },
+  "continueVoiceShort": "Voice: {voice} · {speed}",
+  "@continueVoiceShort": {
+    "description": "Home card: a voice without a readable name (its label has the language).",
+    "placeholders": {
+      "voice": {
+        "type": "String"
+      },
+      "speed": {
+        "type": "String"
+      }
+    }
+  },
+  "continueResume": "Resume playback",
+  "@continueResume": {
+    "description": "Home card: the Play button, to a screen reader."
+  },
+  "continuePause": "Pause playback",
+  "@continuePause": {
+    "description": "Home card: the Pause button, to a screen reader."
+  },
+  "continueCardLabel": "{title}, {place}, voice {voice}. Opens the text.",
+  "@continueCardLabel": {
+    "description": "Home card, to a screen reader.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      },
+      "voice": {
+        "type": "String"
+      }
+    }
+  },
+  "continueCardLabelNoVoice": "{title}, {place}. Opens the text.",
+  "@continueCardLabelNoVoice": {
+    "description": "Home card, to a screen reader, before the voice is known.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
   }
 }
