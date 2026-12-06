@@ -116,11 +116,12 @@ run. Document-only pushes start nothing.
     reading the sheet's page message as 4.36:1 (its colours are about
     10:1): that state now checks targets and labels, and the colour as a
     pair. The `app` run on `daafa7d` is green. Release APK on the Nord.
-- [ ] **E2. (you) On the Nord by hand:** Go to a section and a page,
+- [x] **E2. (you) On the Nord by hand:** Go to a section and a page,
   playing and paused; a page with no text; outside a "Section only" scope;
   Return, playing and paused; the banner going after 30 s of listening, and
   staying while paused; large text; TalkBack.
   - **Check:** as the spec says.
+  - *2026-12-06:* passed on the Nord, TalkBack too (checked by the user).
 - [ ] **E3. (you) iOS build:** `app.yml` started by hand with `ios: true`,
   asked first.
   - **Check:** green.
