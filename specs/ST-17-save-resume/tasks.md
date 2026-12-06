@@ -18,18 +18,24 @@ run. Document-only pushes start nothing.
 
 ## A. Keeping the document (plan 3.1)
 
-- [ ] **A1. The files:** `kept_document.dart`: `kept.json`, `ready.json`
+- [x] **A1. The files:** `kept_document.dart`: `kept.json`, `ready.json`
   (ImportReady with ST-07's note), `place.json` (position, scope,
   finished); written to a temporary file, then renamed; bad or missing
   files read as nothing.
   - **Check:** unit tests: each file's round trip; a bad file; a missing
     file; a write leaves no temporary file behind.
-- [ ] **A2. Ready keeps it, drop removes it:** `ImportController` writes
+  - *2026-12-06:* `lib/src/resume/kept_document.dart`; 13 tests in
+    `test/resume/kept_document_test.dart`.
+- [x] **A2. Ready keeps it, drop removes it:** `ImportController` writes
   `ready.json` and `kept.json` at Ready (both ways to Ready: readable, and
   "Listen to the N pages with text"); a new import and Done remove
   `kept.json` and the folder, as today.
   - **Check:** unit tests for each way in and out.
-- [ ] **A3. Start:** `main` reads the kept document before the first frame;
+  - *2026-12-06:* 6 tests in `import_controller_test.dart`. A new import
+    removes the kept document when it starts (as ST-09 drops the old one).
+    `listenToTextPages` now returns its future, so the write can be
+    awaited. The tests' folder list skips `kept.json`.
+- [x] **A3. Start:** `main` reads the kept document before the first frame;
   `cleanUp(keep:)`; `ImportController.build` returns the kept Ready;
   `PreviewController.build` starts with the kept scope (resolved once the
   document opens); the voice comes from `voice.json` as now. Missing files:
@@ -37,6 +43,10 @@ run. Document-only pushes start nothing.
   - **Check:** unit tests: a start with a kept document (Ready, scope,
     voice); missing `manifest.json`; a bad `ready.json`; left-over imports
     still removed.
+  - *2026-12-06:* `ImportStore.startUp`, `keptDocumentProvider`; 6 tests in
+    `test/resume/start_test.dart` (left-over imports: A1's tests). A kept
+    "Start from" choice that no longer fits gives the whole document.
+    Full suite: 633 pass.
 
 ## B. Saving (plan 3.2)
 

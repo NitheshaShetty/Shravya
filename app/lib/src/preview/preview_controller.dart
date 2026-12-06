@@ -1,12 +1,15 @@
 // The preview's state (ST-10 plan 3.5, ST-11 plan 3.6): the document,
 // show-skipped and the chosen scope. ST-09's ImportController still owns the
 // import folder.
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shravya_contracts/shravya_contracts.dart';
 
 import '../import/import_controller.dart';
 import '../import/import_state.dart';
 import '../start_from/scope_file.dart';
+import '../resume/kept_document.dart';
 import 'preview_document.dart';
 import 'start_point.dart';
 
@@ -67,8 +70,37 @@ class PreviewController extends Notifier<PreviewSettings> {
   @override
   PreviewSettings build() {
     // A new import starts with the defaults.
-    ref.watch(readyImportIdProvider);
+    final id = ref.watch(readyImportIdProvider);
+    // The document kept from the last run comes back with its "Start from"
+    // choice (ST-17 plan 3.1), once its text is open.
+    final kept = ref.read(keptDocumentProvider);
+    if (id != null && kept?.id == id && kept!.scope is! WholeScope) {
+      unawaited(_restore(id, kept.scope));
+    }
     return const PreviewSettings();
+  }
+
+  Future<void> _restore(String id, Scope scope) async {
+    try {
+      final doc = await ref.read(previewDocumentProvider.future);
+      if (doc == null || !ref.mounted) return;
+      final resolved = await resolveScope(
+        doc.map,
+        PreviewChunkSource(doc),
+        scope,
+      );
+      if (!ref.mounted || ref.read(readyImportIdProvider) != id) return;
+      // Only if nothing was chosen meanwhile.
+      if (state.resolved != null) return;
+      state = PreviewSettings(
+        showSkipped: state.showSkipped,
+        scope: scope,
+        resolved: resolved,
+        jumps: state.jumps,
+      );
+    } on Object {
+      // The choice no longer fits the document: the whole document.
+    }
   }
 
   void showSkipped(bool on) => state = state.withSkipped(on);

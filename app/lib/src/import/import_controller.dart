@@ -13,6 +13,7 @@ import 'import_message.dart';
 import 'import_state.dart';
 import 'import_store.dart';
 import 'quick_check.dart';
+import '../resume/kept_document.dart';
 
 /// The store; set in `main` (and in tests) with an override.
 final importStoreProvider = Provider<ImportStore>(
@@ -59,7 +60,8 @@ class ImportController extends Notifier<ImportState> {
   @override
   ImportState build() {
     ref.onDispose(() => _cancel?.cancel());
-    return const ImportIdle();
+    // The document kept from the last run opens as Ready (ST-17 plan 3.1).
+    return ref.read(keptDocumentProvider)?.ready ?? const ImportIdle();
   }
 
   /// Opens the picker. Closing it without a file changes nothing.
@@ -149,7 +151,22 @@ class ImportController extends Notifier<ImportState> {
     } finally {
       if (identical(_cancel, cancel)) _cancel = null;
     }
-    if (run == _run) state = next;
+    if (run != _run) return;
+    state = next;
+    if (next is ImportReady) await _keep(next);
+  }
+
+  /// Ready: kept for the next start (ST-17 plan 3.1). A failure keeps it
+  /// for this session only.
+  Future<void> _keep(ImportReady ready) async {
+    final id = ready.info.id;
+    if (id == null) return;
+    try {
+      await _store.folder(id).writeReady(ready);
+      await _store.keep(id);
+    } on Object {
+      // Nothing to tell the user: the next start opens on Home.
+    }
   }
 
   ImportState _afterReading(
@@ -191,11 +208,19 @@ class ImportController extends Notifier<ImportState> {
   }
 
   /// "Listen to the N pages with text" on a scanned document (ST-07 Q1).
-  void listenToTextPages() {
+  Future<void> listenToTextPages() async {
     final s = state;
     if (s is! ImportProblem || s.textPages == 0) return;
     // The map and chunks are already written; the picture pages have no text.
-    state = ImportReady(s.info, s.textPages, s.sections, null, s.spokenWords);
+    final ready = ImportReady(
+      s.info,
+      s.textPages,
+      s.sections,
+      null,
+      s.spokenWords,
+    );
+    state = ready;
+    await _keep(ready);
   }
 
   /// Remove, Back, Done: drops the import and its private copy.
@@ -216,7 +241,11 @@ class ImportController extends Notifier<ImportState> {
       ImportProblem(:final info) => info.id,
       _ => null,
     };
-    if (id != null) await _store.delete(id);
+    if (id != null) {
+      // The kept document goes with its folder (ST-17 spec 4.1.2).
+      if (await _store.keptId() == id) await _store.forget();
+      await _store.delete(id);
+    }
     return run;
   }
 

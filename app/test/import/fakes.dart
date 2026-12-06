@@ -122,7 +122,7 @@ class FixedController extends ImportController {
   @override
   Future<void> cancel() async => calls.add('cancel');
   @override
-  void listenToTextPages() => calls.add('listen');
+  Future<void> listenToTextPages() async => calls.add('listen');
   @override
   Future<void> remove() async {
     calls.add('remove');

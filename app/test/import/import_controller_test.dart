@@ -11,6 +11,7 @@ import 'package:shravya/src/import/import_message.dart';
 import 'package:shravya/src/import/import_state.dart';
 import 'package:shravya/src/import/import_store.dart';
 import 'package:shravya/src/import/quick_check.dart';
+import 'package:shravya/src/resume/kept_document.dart';
 import 'package:shravya_extract/shravya_extract.dart';
 
 import 'fakes.dart';
@@ -40,7 +41,10 @@ void main() {
   ImportController ctrl() => c.read(importControllerProvider.notifier);
   ImportState state() => c.read(importControllerProvider);
   List<String> folders() => store.root.existsSync()
-      ? [for (final d in store.root.listSync()) p.basename(d.path)]
+      ? [
+          for (final d in store.root.listSync())
+            if (d is Directory) p.basename(d.path),
+        ]
       : [];
 
   /// Picks a copy of [from] named [name].
@@ -187,7 +191,7 @@ void main() {
       final pr = state() as ImportProblem;
       expect(pr.message, ImportMessage.verdict(v));
       expect(pr.textPages, 0);
-      ctrl().listenToTextPages();
+      await ctrl().listenToTextPages();
       expect(state(), same(pr));
     });
   }
@@ -200,7 +204,7 @@ void main() {
     final pr = state() as ImportProblem;
     expect(pr.message, ImportMessage.verdict(v));
     expect(pr.textPages, 2);
-    ctrl().listenToTextPages();
+    await ctrl().listenToTextPages();
     expect((state() as ImportReady).pages, 2);
   });
 
@@ -259,6 +263,67 @@ void main() {
     await ctrl().pasteText('Two', fallbackTitle: 'Pasted text');
     expect(folders(), [(state() as ImportReady).info.id]);
     expect(folders(), isNot(contains(first)));
+  });
+
+  group('ST-17 A2: Ready keeps the document', () {
+    test('Ready writes ready.json and kept.json', () async {
+      final s = await pick(corpusTxt);
+      reader.next = const FakeRead(pages: 3);
+      await ctrl().read();
+      expect(await store.keptId(), s.info.id);
+      final back = (await store.folder(s.info.id!).readReady())!;
+      expect(back.pages, 3);
+      expect(back.info.name, 'Book.txt');
+      expect(back.spokenWords, 6);
+    });
+
+    test('Ready with the picture pages note keeps the note', () async {
+      await pick(corpusTxt);
+      const v = ExtractionVerdict(VerdictKind.readable, pictureOnlyPages: [2]);
+      reader.next = const FakeRead(pages: 3, verdict: v);
+      await ctrl().read();
+      final id = (state() as ImportReady).info.id!;
+      expect(
+        (await store.folder(id).readReady())!.note,
+        ImportMessage.verdict(v),
+      );
+    });
+
+    test('"Listen to the N pages with text" keeps it too', () async {
+      await pick(corpusTxt);
+      const v = ExtractionVerdict(VerdictKind.scanned, textPages: 2);
+      reader.next = const FakeRead(pages: 12, verdict: v);
+      await ctrl().read();
+      expect(await store.keptId(), isNull); // A problem is not kept.
+      await ctrl().listenToTextPages();
+      final id = (state() as ImportReady).info.id!;
+      expect(await store.keptId(), id);
+      expect((await store.folder(id).readReady())!.pages, 2);
+    });
+
+    test('Done removes it', () async {
+      await pick(corpusTxt);
+      await ctrl().read();
+      await ctrl().remove();
+      expect(await store.keptId(), isNull);
+      expect(folders(), isEmpty);
+    });
+
+    test('a new import removes it when it starts', () async {
+      await ctrl().pasteText('One', fallbackTitle: 'Pasted text');
+      final first = (state() as ImportReady).info.id;
+      expect(await store.keptId(), first);
+      await pick(corpusTxt); // Checked, not read yet.
+      expect(await store.keptId(), isNull);
+      expect(folders(), isNot(contains(first)));
+    });
+
+    test('a refused file or a closed picker leaves it', () async {
+      await ctrl().pasteText('One', fallbackTitle: 'Pasted text');
+      final first = (state() as ImportReady).info.id;
+      await ctrl().pickFile(); // Closed.
+      expect(await store.keptId(), first);
+    });
   });
 
   group('pastedTitle', () {

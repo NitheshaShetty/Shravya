@@ -13,6 +13,7 @@ import 'src/app.dart';
 import 'src/app_info.dart';
 import 'src/import/import_controller.dart';
 import 'src/import/import_store.dart';
+import 'src/resume/kept_document.dart';
 import 'src/theme/app_theme.dart';
 import 'src/theme/fonts.dart';
 import 'src/reading/speed.dart';
@@ -33,9 +34,10 @@ Future<void> main() async {
   final version = await _version();
   final media = await _mediaControls();
 
-  // Imports left over from a closed app are dropped (ST-09 spec 4.7).
+  // The document kept from the last run opens again (ST-17 plan 3.1);
+  // other imports left over from a closed app are dropped (ST-09 4.7).
   final imports = await ImportStore.open();
-  await imports.cleanUp();
+  final kept = await imports.startUp();
 
   // Status bar icons match the saved theme from the first frame, before
   // the shell sets them (seen on the Nord, H3).
@@ -54,6 +56,7 @@ Future<void> main() async {
       overrides: [
         themeChoiceStoreProvider.overrideWithValue(store),
         importStoreProvider.overrideWithValue(imports),
+        keptDocumentProvider.overrideWithValue(kept),
         defaultVoiceStoreProvider.overrideWithValue(voiceStore),
         speedStoreProvider.overrideWithValue(speedStore),
         playerViewStoreProvider.overrideWithValue(viewStore),
