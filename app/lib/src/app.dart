@@ -7,6 +7,7 @@ import '../l10n/app_localizations.dart';
 import 'background/media_bridge.dart';
 import 'resume/place_saver.dart';
 import 'router.dart';
+import 'sleep/sleep_timer.dart';
 import 'theme/app_theme.dart';
 import 'theme/theme_choice.dart';
 
@@ -35,6 +36,8 @@ class _ShravyaAppState extends ConsumerState<ShravyaApp> {
     ref.watch(mediaBridgeProvider);
     // Saves the place while listening (ST-17).
     ref.watch(placeSaverProvider);
+    // Counts with the player closed (ST-19); no rebuild each second.
+    ref.listen(sleepTimerProvider, (_, _) {});
     final reduceMotion = WidgetsBinding
         .instance
         .platformDispatcher

@@ -1353,4 +1353,85 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get libraryResumeAgain => 'From the start';
+
+  @override
+  String get sleepButton => 'Sleep';
+
+  @override
+  String get sleepSectionShort => 'Section';
+
+  @override
+  String get sleepTitle => 'Sleep timer';
+
+  @override
+  String sleepMinutes(int n) {
+    return '$n minutes';
+  }
+
+  @override
+  String get sleepEndOfSection => 'End of section';
+
+  @override
+  String get sleepCustom => 'Custom';
+
+  @override
+  String sleepCustomMinutes(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Custom: $n minutes',
+      one: 'Custom: 1 minute',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sleepTurnOff => 'Turn off';
+
+  @override
+  String sleepTurnOffLeft(String left) {
+    return 'Turn off ($left left)';
+  }
+
+  @override
+  String get sleepCustomField => 'Minutes';
+
+  @override
+  String sleepInvalid(int min, int max) {
+    return 'Enter $min to $max minutes';
+  }
+
+  @override
+  String get sleepSet => 'Set timer';
+
+  @override
+  String sleepSetMinutes(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Set $n minutes',
+      one: 'Set 1 minute',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sleepOffLabel => 'Sleep timer, off';
+
+  @override
+  String get sleepSectionLabel => 'Sleep timer, end of section';
+
+  @override
+  String sleepLeftLabel(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Sleep timer, $n minutes left',
+      one: 'Sleep timer, 1 minute left',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sleepLastMinuteLabel => 'Sleep timer, less than a minute left';
 }

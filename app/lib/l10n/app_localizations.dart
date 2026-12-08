@@ -2091,6 +2091,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'From the start'**
   String get libraryResumeAgain;
+
+  /// Player: the sleep timer button, with no timer set.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep'**
+  String get sleepButton;
+
+  /// Player: the sleep timer button, set to the end of the section.
+  ///
+  /// In en, this message translates to:
+  /// **'Section'**
+  String get sleepSectionShort;
+
+  /// The sleep timer sheet's heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep timer'**
+  String get sleepTitle;
+
+  /// Sleep timer: a fixed time.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} minutes'**
+  String sleepMinutes(int n);
+
+  /// Sleep timer: stop when the section ends.
+  ///
+  /// In en, this message translates to:
+  /// **'End of section'**
+  String get sleepEndOfSection;
+
+  /// Sleep timer: type the minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom'**
+  String get sleepCustom;
+
+  /// Sleep timer: the Custom row when a typed time is in use.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{Custom: 1 minute} other{Custom: {n} minutes}}'**
+  String sleepCustomMinutes(int n);
+
+  /// Sleep timer: turn it off.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off'**
+  String get sleepTurnOff;
+
+  /// Sleep timer: turn it off, with the time left, such as 14:32.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off ({left} left)'**
+  String sleepTurnOffLeft(String left);
+
+  /// Sleep timer: the field for a typed time.
+  ///
+  /// In en, this message translates to:
+  /// **'Minutes'**
+  String get sleepCustomField;
+
+  /// Sleep timer: the limits of a typed time, also the message for a wrong one.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter {min} to {max} minutes'**
+  String sleepInvalid(int min, int max);
+
+  /// Sleep timer: the button under the field, before a valid time.
+  ///
+  /// In en, this message translates to:
+  /// **'Set timer'**
+  String get sleepSet;
+
+  /// Sleep timer: the button under the field.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{Set 1 minute} other{Set {n} minutes}}'**
+  String sleepSetMinutes(int n);
+
+  /// Screen reader: the button with no timer.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep timer, off'**
+  String get sleepOffLabel;
+
+  /// Screen reader: the button, set to the end of the section.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep timer, end of section'**
+  String get sleepSectionLabel;
+
+  /// Screen reader: the button with the time left.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{Sleep timer, 1 minute left} other{Sleep timer, {n} minutes left}}'**
+  String sleepLeftLabel(int n);
+
+  /// Screen reader: the button in the last minute.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep timer, less than a minute left'**
+  String get sleepLastMinuteLabel;
 }
 
 class _AppLocalizationsDelegate

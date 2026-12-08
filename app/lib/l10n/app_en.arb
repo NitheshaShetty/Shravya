@@ -1575,5 +1575,106 @@
   "libraryResumeAgain": "From the start",
   "@libraryResumeAgain": {
     "description": "Library: the sheet's first row, for a document listened to the end."
+  },
+  "sleepButton": "Sleep",
+  "@sleepButton": {
+    "description": "Player: the sleep timer button, with no timer set."
+  },
+  "sleepSectionShort": "Section",
+  "@sleepSectionShort": {
+    "description": "Player: the sleep timer button, set to the end of the section."
+  },
+  "sleepTitle": "Sleep timer",
+  "@sleepTitle": {
+    "description": "The sleep timer sheet's heading."
+  },
+  "sleepMinutes": "{n} minutes",
+  "@sleepMinutes": {
+    "description": "Sleep timer: a fixed time.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "sleepEndOfSection": "End of section",
+  "@sleepEndOfSection": {
+    "description": "Sleep timer: stop when the section ends."
+  },
+  "sleepCustom": "Custom",
+  "@sleepCustom": {
+    "description": "Sleep timer: type the minutes."
+  },
+  "sleepCustomMinutes": "{n, plural, =1{Custom: 1 minute} other{Custom: {n} minutes}}",
+  "@sleepCustomMinutes": {
+    "description": "Sleep timer: the Custom row when a typed time is in use.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "sleepTurnOff": "Turn off",
+  "@sleepTurnOff": {
+    "description": "Sleep timer: turn it off."
+  },
+  "sleepTurnOffLeft": "Turn off ({left} left)",
+  "@sleepTurnOffLeft": {
+    "description": "Sleep timer: turn it off, with the time left, such as 14:32.",
+    "placeholders": {
+      "left": {
+        "type": "String"
+      }
+    }
+  },
+  "sleepCustomField": "Minutes",
+  "@sleepCustomField": {
+    "description": "Sleep timer: the field for a typed time."
+  },
+  "sleepInvalid": "Enter {min} to {max} minutes",
+  "@sleepInvalid": {
+    "description": "Sleep timer: the limits of a typed time, also the message for a wrong one.",
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "sleepSet": "Set timer",
+  "@sleepSet": {
+    "description": "Sleep timer: the button under the field, before a valid time."
+  },
+  "sleepSetMinutes": "{n, plural, =1{Set 1 minute} other{Set {n} minutes}}",
+  "@sleepSetMinutes": {
+    "description": "Sleep timer: the button under the field.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "sleepOffLabel": "Sleep timer, off",
+  "@sleepOffLabel": {
+    "description": "Screen reader: the button with no timer."
+  },
+  "sleepSectionLabel": "Sleep timer, end of section",
+  "@sleepSectionLabel": {
+    "description": "Screen reader: the button, set to the end of the section."
+  },
+  "sleepLeftLabel": "{n, plural, =1{Sleep timer, 1 minute left} other{Sleep timer, {n} minutes left}}",
+  "@sleepLeftLabel": {
+    "description": "Screen reader: the button with the time left.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "sleepLastMinuteLabel": "Sleep timer, less than a minute left",
+  "@sleepLastMinuteLabel": {
+    "description": "Screen reader: the button in the last minute."
   }
 }

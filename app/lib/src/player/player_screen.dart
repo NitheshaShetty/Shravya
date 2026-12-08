@@ -17,6 +17,7 @@ import '../preview/preview_document.dart';
 import '../reading/listening_bar.dart';
 import '../reading/reading_controller.dart';
 import '../reading/speed.dart';
+import '../sleep/sleep_sheet.dart';
 import '../start_from/section_facts.dart';
 import '../theme/app_theme.dart';
 import '../theme/tokens.dart';
@@ -624,7 +625,7 @@ class _Options extends ConsumerWidget {
       ),
       // Side by side, as the mockup; on two lines with large text.
       child: Wrap(
-        spacing: ShravyaSpace.m,
+        spacing: ShravyaSpace.s,
         runSpacing: ShravyaSpace.m,
         children: [
           Theme(
@@ -638,11 +639,13 @@ class _Options extends ConsumerWidget {
             ),
             child: SpeedMenu(speed: speed, outlined: true),
           ),
+          SleepButton(hasSections: map.sections.isNotEmpty),
           FilledButton.icon(
             style: FilledButton.styleFrom(
               backgroundColor: PlayerColors.accent,
               foregroundColor: PlayerColors.text,
               minimumSize: const Size(96, PlayerSize.optionHeight),
+              padding: const EdgeInsets.symmetric(horizontal: ShravyaSpace.m),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(ShravyaRadii.small),
               ),

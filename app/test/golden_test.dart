@@ -29,6 +29,7 @@ import 'package:shravya/src/preview/preview_controller.dart';
 import 'package:shravya/src/preview/preview_screen.dart';
 import 'package:shravya/src/preview/start_point.dart';
 import 'package:shravya/src/reading/speed.dart';
+import 'package:shravya/src/sleep/sleep_sheet.dart';
 import 'package:shravya/src/start_from/start_from_card.dart';
 import 'package:shravya/src/start_from/start_from_view.dart' show PageField;
 import 'package:shravya/src/theme/theme_choice.dart';
@@ -269,6 +270,18 @@ void main() {
       );
     }, skip: !Platform.isLinux);
 
+    // ST-19 task C2: the player with a timer, the sheet with it, Custom
+    // with 20 typed.
+    for (final shot in ['player', 'sheet', 'custom']) {
+      testWidgets('sleep_${shot}_${choice.name}', (tester) async {
+        await sleepShot(tester, choice, shot);
+        await expectLater(
+          find.byType(MaterialApp),
+          matchesGoldenFile('goldens/sleep_${shot}_${choice.name}.png'),
+        );
+      }, skip: !Platform.isLinux);
+    }
+
     // ST-18 task E2: the Library with four items in different states, the
     // empty Library, and the "Resume from…" sheet for the open item.
     for (final shot in ['items', 'empty', 'resume_from']) {
@@ -485,6 +498,30 @@ Future<FakeEngine> goToSheetShot(
   FocusManager.instance.primaryFocus?.unfocus();
   await _frames(tester, 20);
   return engine;
+}
+
+/// The sleep timer set to 15 minutes while reading page 3: the [shot] is
+/// the player, the sheet, or its Custom field.
+Future<void> sleepShot(
+  WidgetTester tester,
+  ThemeChoice choice,
+  String shot,
+) async {
+  await playerShot(tester, choice, PlayerView.wave);
+  await tester.tap(find.text('Sleep'));
+  await _frames(tester, 20);
+  await tester.tap(find.text('15 minutes'));
+  await _frames(tester, 30);
+  if (shot == 'player') return;
+  await tester.tap(find.byType(SleepButton));
+  await _frames(tester, 20);
+  if (shot == 'sheet') return;
+  await tester.tap(find.text('Custom'));
+  await _frames(tester);
+  await tester.enterText(find.byType(PageField), '20');
+  // No cursor in the picture: it blinks.
+  FocusManager.instance.primaryFocus?.unfocus();
+  await _frames(tester, 20);
 }
 
 /// The player after a Go to from page 3 to "4. Roadmap": the banner.

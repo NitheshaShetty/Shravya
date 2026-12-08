@@ -10,22 +10,26 @@ Pushes are asked first. **(you)** marks steps that need you.
 
 ## A. Reading
 
-- [ ] **A1. Volume and the fade:** plan 3.1, 3.2.
+- [x] **A1. Volume and the fade:** plan 3.1, 3.2.
   - **Check:** unit tests for spec 4.4.
-- [ ] **A2. Stop at the end of the section:** plan 3.3.
+- [x] **A2. Stop at the end of the section:** plan 3.3.
   - **Check:** unit tests for spec 4.5.
+  - 2026-12-08: A1 and A2 done. The engine takes a new volume only with the
+    next text, so the fade goes sentence by sentence.
 
 ## B. The timer
 
-- [ ] **B1. The controller:** plan 3.4.
+- [x] **B1. The controller:** plan 3.4.
   - **Check:** unit tests for spec 4.3 to 4.6, with fake time.
 
 ## C. The screen
 
-- [ ] **C1. The button and the sheet:** plan 3.5, strings.
+- [x] **C1. The button and the sheet:** plan 3.5, strings.
   - **Check:** widget tests for spec 4.1, 4.2.
-- [ ] **C2. Accessibility and golden cases.**
+- [x] **C2. Accessibility and golden cases.**
   - **Check:** the ST-08 set; 200% on 360 x 640.
+  - 2026-12-08: B1, C1 and C2 done. The full suite passes on the PC (887
+    tests; goldens wait for Linux). Three buttons fit one row at 390 wide.
 
 ## D. CI and phone
 
