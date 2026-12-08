@@ -36,8 +36,10 @@ Pushes are asked first. **(you)** marks steps that need you.
 - [x] **D1. (you) Push, asked first;** goldens made, checked, committed.
   - **Check:** the `app` run is green.
   - 2026-12-08: green (run 48101760702).
-- [ ] **D2. On the Nord, screen locked:** a 2-minute timer, 5 times.
+- [x] **D2. On the Nord, screen locked:** a 2-minute timer, 5 times.
   - **Check:** stops within 15 s of its time, 5 of 5.
+  - 2026-12-08: 5 of 5, 0.1 to 4.6 s after the time
+    (`app/tool/nord_sleep_test.sh`).
 - [ ] **D3. (you) On the Nord by hand:** the fade, End of section, Play
   after, TalkBack.
 - [x] **D4. (you) iOS build,** asked first.
