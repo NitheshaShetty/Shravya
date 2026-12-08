@@ -6,7 +6,7 @@
 | **PRD** | 8.7 (Sleep timer) |
 | **Design** | [design/README.md](../../design/README.md): `Player` (the `Sleep` button in the bottom row, between the speed and `Go to`). The sheet has no mockup |
 | **Depends on** | [ST-14](../ST-14-player-screen/spec.md) (the player), [ST-15](../ST-15-background-playback/spec.md) (reading with the screen locked), [ST-16](../ST-16-go-to/spec.md) (Go to, the sheet style), [ST-17](../ST-17-save-resume/spec.md) (the saved place) |
-| **Status** | Draft, 2026-12-08. Waiting for approval |
+| **Status** | Spec approved, 2026-12-08 |
 | **Next** | plan.md |
 
 ## 1. Why
