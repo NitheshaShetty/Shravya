@@ -4,7 +4,7 @@
 |---|---|
 | **Spec** | [spec.md](spec.md) |
 | **Plan** | [plan.md](plan.md) |
-| **Status** | Approved, 2026-12-08. In progress. |
+| **Status** | Approved, 2026-12-08. Done, 2026-12-08. |
 
 Pushes are asked first. **(you)** marks steps that need you.
 
@@ -40,11 +40,12 @@ Pushes are asked first. **(you)** marks steps that need you.
   - **Check:** stops within 15 s of its time, 5 of 5.
   - 2026-12-08: 5 of 5, 0.1 to 4.6 s after the time
     (`app/tool/nord_sleep_test.sh`).
-- [ ] **D3. (you) On the Nord by hand:** the fade, End of section, Play
+- [x] **D3. (you) On the Nord by hand:** the fade, End of section, Play
   after, TalkBack.
+  - 2026-12-08: the user checked it: ok.
 - [x] **D4. (you) iOS build,** asked first.
   - 2026-12-08: passed (run 48103592473), with the new app icon too.
 
 ## E. Close
 
-- [ ] **E1. README, `CLAUDE.md`, `verification.md`, story table.**
+- [x] **E1. README, `CLAUDE.md`, `verification.md`, story table.**

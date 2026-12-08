@@ -7,8 +7,8 @@ paste text), check it, and read it into a document map. ST-10 added the text
 preview, ST-11 the "Start from" card, ST-12 the Voices tab and a
 voice for each document, ST-13 reading aloud from the preview, ST-14 the
 player, ST-15 the background and lock screen, ST-16 Go to, ST-17
-saving and resuming the place, and ST-18 the Library. Later stories fill
-in the other tabs.
+saving and resuming the place, ST-18 the Library, and ST-19 the sleep
+timer. Later stories fill in the other tabs.
 
 Spec, plan and tasks: [ST-08](../specs/ST-08-app-shell/spec.md),
 [ST-09](../specs/ST-09-document-import/spec.md),
@@ -20,7 +20,8 @@ Spec, plan and tasks: [ST-08](../specs/ST-08-app-shell/spec.md),
 [ST-15](../specs/ST-15-background-playback/spec.md),
 [ST-16](../specs/ST-16-go-to/spec.md),
 [ST-17](../specs/ST-17-save-resume/spec.md),
-[ST-18](../specs/ST-18-library/spec.md).
+[ST-18](../specs/ST-18-library/spec.md),
+[ST-19](../specs/ST-19-sleep-timer/spec.md).
 
 ## Run and test
 
@@ -46,6 +47,9 @@ tool/nord_import_test.sh <device>     # from app/, in Git Bash; adb devices give
 The 200-item start (ST-18 F2) imports one PDF, copies its folder 199
 times, and times a start: `tool/nord_library_speed.sh <device>` (profile
 mode; it also removes the app).
+
+The sleep timer with the screen locked (ST-19 D2), 5 times 2 minutes:
+`tool/nord_sleep_test.sh <device>` (profile mode; it also removes the app).
 
 ## Import (ST-09)
 
@@ -372,6 +376,19 @@ of them is open: the one the preview, reading, the player, Home's
   (asks first; deleting the open one stops reading and closes it).
 - An item whose files can't be read offers Delete.
 
+## Sleep timer (ST-19)
+
+- **Sleep** in the player opens a sheet: 15, 30, 45 or 60 minutes, End of
+  section, or Custom (1 to 180). The button shows the time left.
+- **The timer** (`sleep/sleep_timer.dart`) counts only while reading.
+  `ShravyaApp` keeps it, so it runs with the player closed.
+- **The fade:** in the last 30 seconds reading gives the engine one
+  sentence at a time, each quieter (a new volume counts only for the next
+  text). It stops at a sentence end, or 15 seconds after the time. The
+  place kept is where the fade began.
+- **End of section:** reading keeps the next section's first chunk back
+  and pauses there, with no fade.
+
 ## Where things are
 
 | Path | What |
@@ -389,6 +406,7 @@ of them is open: the one the preview, reading, the player, Home's
 | `lib/src/go_to/` | Go to (ST-16): jumps, Return, the resume position, the sheet, the banner. |
 | `lib/src/resume/` | Save and resume (ST-17): `kept.json`, `ready.json`, `place.json`, the place saver; the open document (ST-18). |
 | `lib/src/library/` | The Library (ST-18): `item.json` and the start listing, the list, filter, sort and search, the screen, cards, the item menu, Resume from…. |
+| `lib/src/sleep/` | The sleep timer (ST-19): the timer, the button and the sheet. |
 | `lib/src/home/` | Home: the import card, and the "Continue listening" card (ST-17). |
 | `lib/l10n/app_en.arb` | All text the user sees. Run `flutter gen-l10n` after changing it. |
 | `assets/fonts/` | Manrope, Inter, Noto Sans Devanagari (variable fonts, OFL). |
