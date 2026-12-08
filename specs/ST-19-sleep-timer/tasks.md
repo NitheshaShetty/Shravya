@@ -33,13 +33,15 @@ Pushes are asked first. **(you)** marks steps that need you.
 
 ## D. CI and phone
 
-- [ ] **D1. (you) Push, asked first;** goldens made, checked, committed.
+- [x] **D1. (you) Push, asked first;** goldens made, checked, committed.
   - **Check:** the `app` run is green.
+  - 2026-12-08: green (run 48101760702).
 - [ ] **D2. On the Nord, screen locked:** a 2-minute timer, 5 times.
   - **Check:** stops within 15 s of its time, 5 of 5.
 - [ ] **D3. (you) On the Nord by hand:** the fade, End of section, Play
   after, TalkBack.
-- [ ] **D4. (you) iOS build,** asked first.
+- [x] **D4. (you) iOS build,** asked first.
+  - 2026-12-08: passed (run 48103592473), with the new app icon too.
 
 ## E. Close
 
