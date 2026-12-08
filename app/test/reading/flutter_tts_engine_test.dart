@@ -36,6 +36,8 @@ class FakeTts extends Fake implements FlutterTts {
   @override
   Future<dynamic> setSpeechRate(double rate) async => calls.add('rate $rate');
   @override
+  Future<dynamic> setVolume(double volume) async => calls.add('volume $volume');
+  @override
   Future<dynamic> speak(String text, {bool focus = false}) async =>
       calls.add('speak $text');
 }
@@ -104,6 +106,36 @@ void main() {
     await engine.prepare(aditi, 0.5);
     await engine.speak(aditi, 'Hello.');
     expect(tts.calls.where((c) => c.startsWith('queue')), isEmpty);
+    expect(tts.calls.last, 'speak Hello.');
+  });
+
+  test('ST-19: the volume is set only when it changes', () async {
+    final tts = FakeTts();
+    final engine = FlutterTtsEngine(tts, TargetPlatform.android);
+    await engine.prepare(aditi, 0.5);
+    tts.calls.clear();
+    await engine.enqueue('One.');
+    await engine.enqueue('Two.', volume: 0.5);
+    await engine.enqueue('Three.', volume: 0.5);
+    await engine.enqueue('Four.');
+    expect(tts.calls, [
+      'speak One.',
+      'volume 0.5',
+      'speak Two.',
+      'speak Three.',
+      'volume 1.0',
+      'speak Four.',
+    ]);
+  });
+
+  test('ST-19: a sample after a fade has the normal volume', () async {
+    final tts = FakeTts();
+    final engine = FlutterTtsEngine(tts, TargetPlatform.android);
+    await engine.prepare(aditi, 0.5);
+    await engine.enqueue('One.', volume: 0.2);
+    tts.calls.clear();
+    await engine.speak(aditi, 'Hello.');
+    expect(tts.calls, contains('volume 1.0'));
     expect(tts.calls.last, 'speak Hello.');
   });
 }

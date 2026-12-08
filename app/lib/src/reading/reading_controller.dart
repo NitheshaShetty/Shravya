@@ -17,6 +17,7 @@ import '../voices/sample.dart';
 import '../voices/voice_engine.dart';
 import '../voices/voice_info.dart';
 import '../voices/voice_state.dart';
+import '../player/player_screen.dart' show sectionIndex;
 import 'chunk_feed.dart';
 import 'speech_chunk.dart';
 import 'speed.dart';
@@ -108,6 +109,30 @@ class ReadingController extends Notifier<ReadingState> {
   final _clock = Stopwatch()..start();
   int? _doneAt;
 
+  // The sleep timer's fade (ST-19 plan 3.2).
+
+  /// The volume of the next sentence, or null when it is time to stop.
+  double? Function()? _level;
+
+  /// The fade has begun: the engine gets one sentence at a time.
+  bool _fading = false;
+
+  /// Where the fade began: the place kept when it ends.
+  Position? _fadeFrom;
+  final _sentences = Queue<SpeechChunk>();
+
+  // The sleep timer's "End of section" (ST-19 plan 3.3).
+  bool _stopAtSectionEnd = false;
+
+  /// The section of the last chunk spoken (an index, -1 before the first).
+  int? _section;
+
+  /// A later section's first chunk, kept back from the engine.
+  SpeechChunk? _held;
+
+  /// Called when the sleep timer's fade or section end paused reading.
+  void Function()? onSlept;
+
   /// The time between each chunk's end and the next one's start, in ms
   /// (debug and profile builds, for the phone test).
   final gaps = <int>[];
@@ -115,6 +140,8 @@ class ReadingController extends Notifier<ReadingState> {
   @override
   ReadingState build() {
     final id = ref.watch(readyImportIdProvider); // A new import: afresh.
+    _endFade();
+    _stopAtSectionEnd = false;
     final engine = ref.read(voiceEngineProvider);
     final sub = engine.speech.listen(_onEvent);
     // Reading goes on in the background (ST-15 plan 3.4), unless the media
@@ -314,6 +341,7 @@ class ReadingController extends Notifier<ReadingState> {
   Future<void> startFrom(Position position) async {
     final doc = _doc;
     if (doc == null) return;
+    _endFade();
     _resolved ??= await resolveScope(
       doc.map,
       PreviewChunkSource(doc),
@@ -343,6 +371,9 @@ class ReadingController extends Notifier<ReadingState> {
     }
     await ref.read(sampleProvider.notifier).stop();
     _queue.clear();
+    _sentences.clear();
+    _held = null;
+    _section = null;
     _headStarted = false;
     _feedDone = false;
     _doneAt = null;
@@ -378,10 +409,12 @@ class ReadingController extends Notifier<ReadingState> {
     if (_filling) return;
     _filling = true;
     try {
-      while (run == _run && !_feedDone && _queue.length < queuedChunks) {
+      while (run == _run &&
+          !_feedDone &&
+          _queue.length < (_fading ? 1 : queuedChunks)) {
         final SpeechChunk? c;
         try {
-          c = await _feed!.next();
+          c = await _next();
         } on Object {
           if (run == _run) _fail(false);
           return;
@@ -391,13 +424,103 @@ class ReadingController extends Notifier<ReadingState> {
           _feedDone = true;
           break;
         }
+        if (_stopAtSectionEnd && _startsLaterSection(c)) {
+          _held = c;
+          if (_queue.isEmpty) _sleepAt(_position(c, 0));
+          return;
+        }
+        final volume = _fading ? _level?.call() : 1.0;
+        if (volume == null) {
+          _sleepAt(_fadeFrom ?? _position(c, 0));
+          return;
+        }
         _queue.add(c);
-        await ref.read(voiceEngineProvider).enqueue(c.text);
+        await ref.read(voiceEngineProvider).enqueue(c.text, volume: volume);
       }
       if (run == _run && _feedDone && _queue.isEmpty) _finish();
     } finally {
       _filling = false;
     }
+  }
+
+  /// The next chunk for the engine: one sentence during a fade.
+  Future<SpeechChunk?> _next() async {
+    if (_held case final held?) {
+      _held = null;
+      return held;
+    }
+    if (!_fading) return _feed!.next();
+    if (_sentences.isEmpty) {
+      final c = await _feed?.next();
+      if (c == null) return null;
+      _sentences.addAll(c.sentences);
+    }
+    return _sentences.removeFirst();
+  }
+
+  int _sectionOf(SpeechChunk c) =>
+      sectionIndex(_doc!.map.sections, _position(c, 0));
+
+  bool _startsLaterSection(SpeechChunk c) {
+    final now = _queue.isEmpty ? _section : _sectionOf(_queue.last);
+    return now != null && _sectionOf(c) > now;
+  }
+
+  /// "End of section" (ST-19 spec 4.5): reading pauses at the start of the
+  /// section after the one being read.
+  void setStopAtSectionEnd(bool on) {
+    if (_stopAtSectionEnd == on) return;
+    _stopAtSectionEnd = on;
+    // A chunk kept back goes to the engine after all.
+    if (!on && _held != null && state.active) unawaited(_fill(_run));
+  }
+
+  /// Whether a fade was asked for and has not ended.
+  bool get fading => _level != null;
+
+  /// Reads on from the next sentence with the volume [level] gives for each
+  /// one; null pauses reading (ST-19 spec 4.4).
+  void fadeOut(double? Function() level) {
+    if (state.status == ReadingStatus.playing) _level = level;
+  }
+
+  /// The normal volume again, from the sentence being read.
+  Future<void> stopFade() async {
+    final at = _fading && state.active ? sentencePosition : null;
+    _endFade();
+    if (at != null) await startFrom(at);
+  }
+
+  /// Pauses now: the sentence at the end of a fade is too long.
+  void sleepNow() {
+    final at = _fadeFrom ?? sentencePosition;
+    if (state.active && at != null) _sleepAt(at);
+  }
+
+  void _endFade() {
+    _level = null;
+    _fading = false;
+    _fadeFrom = null;
+    _sentences.clear();
+  }
+
+  /// The fade begins at [offset] (a sentence start) of the chunk being
+  /// spoken. The status stays as it is.
+  void _beginFade(int offset) {
+    final at = _position(_queue.first, offset);
+    _fading = true;
+    _fadeFrom = at;
+    _queue.clear(); // The old speech's last events are not for us.
+    _headStarted = false;
+    state = state.copyWith(position: at);
+    unawaited(_start(at.block, at.offset));
+  }
+
+  void _sleepAt(Position at) {
+    _halt();
+    state = state.copyWith(status: ReadingStatus.paused, position: at);
+    unawaited(ref.read(voiceEngineProvider).stop());
+    onSlept?.call();
   }
 
   void _onEvent(SpeechEvent e) {
@@ -418,6 +541,8 @@ class ReadingController extends Notifier<ReadingState> {
           clearSkipped: head.skipped == null,
           network: false,
         );
+        _section = _sectionOf(head);
+        if (_level != null && !_fading) _beginFade(0);
       case SpeechWord(:final text, :final start):
         // Re-sync if the engine is on a later chunk than expected.
         if (text != _queue.first.text) {
@@ -427,17 +552,30 @@ class ReadingController extends Notifier<ReadingState> {
             _queue.removeFirst();
           }
         }
+        final head = _queue.first;
+        final sentence = head.sentenceAt(start);
+        final next = !_headStarted || sentence > head.sentenceAt(_word);
         _headStarted = true;
         _word = start;
+        _section = _sectionOf(head);
         state = state.copyWith(
           status: ReadingStatus.playing,
-          position: _position(_queue.first, start),
+          position: _position(head, start),
         );
+        if (_level != null && !_fading && next) _beginFade(sentence);
       case SpeechDone():
         if (!_headStarted) return;
         _queue.removeFirst();
         _headStarted = false;
         _doneAt = _clock.elapsedMilliseconds;
+        // Already with the engine when "End of section" was chosen.
+        if (_stopAtSectionEnd &&
+            _queue.isNotEmpty &&
+            _section != null &&
+            _sectionOf(_queue.first) > _section!) {
+          _sleepAt(_position(_queue.first, 0));
+          return;
+        }
         unawaited(_fill(_run));
       case SpeechCancelled():
         break;
@@ -507,6 +645,8 @@ class ReadingController extends Notifier<ReadingState> {
     _queue.clear();
     _headStarted = false;
     _feed = null;
+    _held = null;
+    _endFade();
   }
 
   void _finish() {

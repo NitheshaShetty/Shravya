@@ -120,6 +120,23 @@ class SpeechChunk {
     return found;
   }
 
+  /// This chunk as one chunk for each sentence (ST-19's fade).
+  List<SpeechChunk> get sentences => [
+    for (final (i, a) in sentenceStarts.indexed)
+      _sentence(
+        a,
+        i + 1 < sentenceStarts.length ? sentenceStarts[i + 1] : text.length,
+        i == 0 ? skipped : null,
+      ),
+  ];
+
+  SpeechChunk _sentence(int a, int b, SkippedPages? skipped) => SpeechChunk(
+    text: text.substring(a, b),
+    parts: List.unmodifiable(_slice(parts, a, b)),
+    sentenceStarts: const [0],
+    skipped: skipped,
+  );
+
   @override
   String toString() => 'SpeechChunk(${parts.join(', ')}: "$text")';
 }

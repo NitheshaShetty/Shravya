@@ -120,8 +120,9 @@ abstract class VoiceEngine {
   /// [enqueue] calls queue up instead of replacing each other.
   Future<void> prepare(RawVoice voice, double rate);
 
-  /// Queues [text] after the requests already queued.
-  Future<void> enqueue(String text);
+  /// Queues [text] after the requests already queued, at [volume] (0 to 1,
+  /// of the phone's own volume; ST-19's fade).
+  Future<void> enqueue(String text, {double volume = 1});
 
   Stream<SpeechEvent> get speech;
 }
@@ -241,6 +242,15 @@ class FlutterTtsEngine implements VoiceEngine {
     }
   }
 
+  /// The last volume given to the engine. It is kept between requests.
+  double _volume = 1;
+
+  Future<void> _setVolume(double volume) async {
+    if (volume == _volume) return;
+    _volume = volume;
+    await _tts.setVolume(volume);
+  }
+
   final _events = StreamController<SampleEvent>.broadcast();
   final _speech = StreamController<SpeechEvent>.broadcast();
 
@@ -278,6 +288,7 @@ class FlutterTtsEngine implements VoiceEngine {
     await _queueMode(0);
     await _tts.setVoice(voice.selector);
     if (rate != null) await _tts.setSpeechRate(rate);
+    await _setVolume(1);
     await _tts.speak(text);
   }
 
@@ -290,7 +301,8 @@ class FlutterTtsEngine implements VoiceEngine {
   }
 
   @override
-  Future<void> enqueue(String text) async {
+  Future<void> enqueue(String text, {double volume = 1}) async {
+    await _setVolume(volume);
     await _tts.speak(text);
   }
 

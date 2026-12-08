@@ -41,6 +41,9 @@ class FakeEngine implements VoiceEngine {
   final prepared = <(RawVoice, double)>[];
   final queued = <String>[];
 
+  /// The volume of each text in [queued].
+  final volumes = <double>[];
+
   @override
   Stream<SampleEvent> get events => _events.stream;
 
@@ -79,10 +82,12 @@ class FakeEngine implements VoiceEngine {
   Future<void> prepare(RawVoice voice, double rate) async {
     prepared.add((voice, rate));
     queued.clear();
+    volumes.clear();
   }
 
   @override
-  Future<void> enqueue(String text) async {
+  Future<void> enqueue(String text, {double volume = 1}) async {
     queued.add(text);
+    volumes.add(volume);
   }
 }
