@@ -39,9 +39,34 @@ class SampleTexts {
   final String hindi;
 }
 
-/// What a voice says (spec Q2): the English or Hindi sentence; for other
-/// languages the open document's first sentence when it is in the voice's
-/// language; otherwise the English sentence.
+/// The sample sentence ("Hello. This is how your documents will sound.")
+/// in more Indian languages (ST-12 Q2, changed 2026-12-12). English and
+/// Hindi come from the string file.
+const nativeSamples = {
+  'bn': 'নমস্কার। আপনার নথিগুলি এভাবে শোনা যাবে।',
+  'gu': 'નમસ્તે. તમારા દસ્તાવેજો આ રીતે સંભળાશે.',
+  'kn': 'ನಮಸ್ಕಾರ. ನಿಮ್ಮ ದಾಖಲೆಗಳು ಹೀಗೆ ಕೇಳಿಸುತ್ತವೆ.',
+  'ml': 'നമസ്കാരം. നിങ്ങളുടെ രേഖകൾ ഇങ്ങനെയാണ് കേൾക്കുക.',
+  'mr': 'नमस्कार. तुमचे दस्तऐवज असे ऐकू येतील.',
+  'or': 'ନମସ୍କାର। ଆପଣଙ୍କ ଦଲିଲଗୁଡ଼ିକ ଏମିତି ଶୁଣାଯିବ।',
+  'pa': 'ਸਤ ਸ੍ਰੀ ਅਕਾਲ। ਤੁਹਾਡੇ ਦਸਤਾਵੇਜ਼ ਇਸ ਤਰ੍ਹਾਂ ਸੁਣਾਈ ਦੇਣਗੇ।',
+  'ta': 'வணக்கம். உங்கள் ஆவணங்கள் இப்படித்தான் ஒலிக்கும்.',
+  'te': 'నమస్కారం. మీ పత్రాలు ఇలా వినిపిస్తాయి.',
+  'ur': 'السلام علیکم۔ آپ کی دستاویزات ایسی سنائی دیں گی۔',
+};
+
+/// Whether a voice's sample is a fixed sentence (no document needed).
+bool hasFixedSample(String voiceLanguage) {
+  final language = languageOf(voiceLanguage);
+  return language == 'en' ||
+      language == 'hi' ||
+      nativeSamples.containsKey(language);
+}
+
+/// What a voice says (spec Q2): the fixed sentence in the voice's language
+/// (English, Hindi and [nativeSamples]); for other languages the open
+/// document's first sentence when it is in the voice's language; otherwise
+/// the English sentence.
 String sampleText(
   String voiceLanguage,
   SampleTexts texts, {
@@ -51,6 +76,7 @@ String sampleText(
   final language = languageOf(voiceLanguage);
   if (language == 'en') return texts.english;
   if (language == 'hi') return texts.hindi;
+  if (nativeSamples[language] case final text?) return text;
   if (documentSentence != null &&
       documentLanguage != null &&
       languageOf(documentLanguage) == language) {
@@ -121,8 +147,7 @@ class SampleController extends Notifier<SampleState> {
     _timer?.cancel();
     state = SampleState(voice.id, voice.locale, SampleStatus.starting);
     final doc = ref.read(previewDocumentProvider).value;
-    final needsDocument =
-        voice.languageCode != 'en' && voice.languageCode != 'hi';
+    final needsDocument = !hasFixedSample(voice.locale);
     final text = sampleText(
       voice.locale,
       texts,

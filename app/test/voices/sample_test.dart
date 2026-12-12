@@ -53,14 +53,30 @@ void main() {
     expect(sampleText('en-IN', texts), 'Hello.');
     expect(sampleText('hi-IN', texts), 'नमस्ते।');
     expect(
-      sampleText('ta-IN', texts, documentLanguage: 'ta', documentSentence: 'x'),
+      sampleText('sw-KE', texts, documentLanguage: 'sw', documentSentence: 'x'),
       'x',
     );
     expect(
-      sampleText('ta-IN', texts, documentLanguage: 'en', documentSentence: 'x'),
+      sampleText('sw-KE', texts, documentLanguage: 'en', documentSentence: 'x'),
       'Hello.',
     );
-    expect(sampleText('ta-IN', texts), 'Hello.');
+    expect(sampleText('sw-KE', texts), 'Hello.');
+  });
+
+  test('Indian languages have their own sentence (2026-12-12)', () {
+    expect(sampleText('ta-IN', texts), startsWith('வணக்கம்.'));
+    expect(
+      sampleText('ta-IN', texts, documentLanguage: 'ta', documentSentence: 'x'),
+      startsWith('வணக்கம்.'),
+    );
+    expect(sampleText('kn-IN', texts), startsWith('ನಮಸ್ಕಾರ.'));
+    for (final language in nativeSamples.keys) {
+      final text = sampleText('$language-IN', texts);
+      expect(text, isNot('Hello.'), reason: language);
+      // No Latin letters: the sentence is in the language's own script.
+      expect(text, isNot(matches(RegExp('[A-Za-z]'))), reason: language);
+      expect(hasFixedSample('$language-IN'), isTrue);
+    }
   });
 
   test("the document's first sentence", () async {
@@ -84,10 +100,10 @@ void main() {
     },
   );
 
-  test('a Tamil voice reads the Tamil document', () async {
+  test('a Tamil voice speaks Tamil, with or without a document', () async {
     final (c, engine) = setUpWith(doc: sampleDoc(language: 'ta'));
     await c.read(sampleProvider.notifier).play(ta, texts);
-    expect(engine.spoken.single.$2, startsWith('This spec covers'));
+    expect(engine.spoken.single.$2, nativeSamples['ta']);
   });
 
   test(
