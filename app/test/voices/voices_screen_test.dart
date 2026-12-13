@@ -2,7 +2,9 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shravya/src/voices/get_voices.dart';
 import 'package:shravya/src/voices/saved_voice.dart';
 import 'package:shravya/src/voices/voice_engine.dart';
 import 'package:shravya/src/voices/voice_list.dart';
@@ -232,5 +234,104 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 500));
     expect(find.text('Loading voices…'), findsOneWidget);
+  });
+
+  group('ST-26: Get more voices', () {
+    Future<void> toEnd(WidgetTester tester) => tester.scrollUntilVisible(
+      find.byType(MoreVoices),
+      300,
+      scrollable: find.byType(Scrollable).last,
+    );
+
+    testWidgets('the line ends the list, and the button opens the screen', (
+      tester,
+    ) async {
+      var opened = 0;
+      await open(
+        tester,
+        overrides: [getVoicesProvider.overrideWithValue(() async => opened++)],
+      );
+      await toEnd(tester);
+      expect(find.text("Don't see your language?"), findsOneWidget);
+      // Below the last voice row.
+      expect(
+        tester.getTopLeft(find.byType(MoreVoices)).dy,
+        greaterThan(tester.getBottomLeft(find.byType(VoiceRow).last).dy),
+      );
+      await tester.tap(find.text('Get more voices'));
+      expect(opened, 1);
+    });
+
+    testWidgets('it shows with "All languages" and with another filter', (
+      tester,
+    ) async {
+      await open(tester);
+      for (final chip in ['All languages', 'Hindi (India) · 1']) {
+        await tester.scrollUntilVisible(
+          find.text(chip),
+          100,
+          scrollable: filter(),
+        );
+        await tester.tap(find.text(chip));
+        await tester.pumpAndSettle();
+        await toEnd(tester);
+        expect(find.text('Get more voices'), findsOneWidget, reason: chip);
+        await tester.scrollUntilVisible(
+          find.byType(ChoiceChip).first,
+          -300,
+          scrollable: find.byType(Scrollable).last,
+        );
+      }
+    });
+
+    testWidgets('the screen reader hears where it goes', (tester) async {
+      final handle = tester.ensureSemantics();
+      await open(tester);
+      await toEnd(tester);
+      expect(
+        find.bySemanticsLabel(
+          "Get more voices, opens your phone's speech settings",
+        ),
+        findsOneWidget,
+      );
+      handle.dispose();
+    });
+
+    testWidgets('iPhone: directions, no button', (tester) async {
+      debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+      try {
+        await open(tester);
+        await toEnd(tester);
+        expect(
+          find.text(
+            "Don't see your language? Add voices in Settings, "
+            'Accessibility, Spoken Content, Voices.',
+          ),
+          findsOneWidget,
+        );
+        expect(find.text('Get more voices'), findsNothing);
+      } finally {
+        debugDefaultTargetPlatformOverride = null;
+      }
+    });
+
+    testWidgets('not while loading, and not with no voices', (tester) async {
+      setPhone(tester);
+      await pumpApp(tester, engine: _SlowEngine());
+      await tester.tap(
+        find.descendant(
+          of: find.byType(NavigationBar),
+          matching: find.text('Voices'),
+        ),
+      );
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(find.byType(MoreVoices), findsNothing);
+    });
+
+    testWidgets('no voices: no extra line', (tester) async {
+      await open(tester, engine: FakeEngine([]));
+      expect(find.byType(MoreVoices), findsNothing);
+    });
   });
 }

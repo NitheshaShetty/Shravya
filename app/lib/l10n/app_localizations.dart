@@ -1252,6 +1252,30 @@ abstract class AppLocalizations {
   /// **'Add voices in Settings, Accessibility, Spoken Content, Voices.'**
   String get voicesIosDirections;
 
+  /// No description provided for @voicesMoreQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t see your language?'**
+  String get voicesMoreQuestion;
+
+  /// No description provided for @voicesGetMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Get more voices'**
+  String get voicesGetMore;
+
+  /// No description provided for @voicesGetMoreHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Get more voices, opens your phone\'s speech settings'**
+  String get voicesGetMoreHint;
+
+  /// No description provided for @voicesMoreIos.
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t see your language? Add voices in Settings, Accessibility, Spoken Content, Voices.'**
+  String get voicesMoreIos;
+
   /// No description provided for @voicesMissing.
   ///
   /// In en, this message translates to:

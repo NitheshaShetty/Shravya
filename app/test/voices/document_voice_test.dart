@@ -8,6 +8,7 @@ import 'package:shravya/src/import/import_controller.dart';
 import 'package:shravya/src/import/import_store.dart';
 import 'package:shravya/src/preview/preview_controller.dart';
 import 'package:shravya/src/start_from/start_from_card.dart';
+import 'package:shravya/src/voices/get_voices.dart';
 import 'package:shravya/src/voices/saved_voice.dart';
 import 'package:shravya/src/voices/voice_list.dart';
 
@@ -114,6 +115,24 @@ void main() {
     final kept = await tester.runAsync(() => folder().readVoice());
     expect(kept!.id, 'en-in-x-ena-local');
     expect(kept.name, 'English (India) voice 1');
+  });
+
+  testWidgets('ST-26: Change ends with Get more voices', (tester) async {
+    var opened = 0;
+    await open(
+      tester,
+      overrides: [getVoicesProvider.overrideWithValue(() async => opened++)],
+    );
+    await tester.tap(find.text('Change'));
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.text('Get more voices'),
+      300,
+      scrollable: find.byType(Scrollable).last,
+    );
+    expect(find.text("Don't see your language?"), findsOneWidget);
+    await tester.tap(find.text('Get more voices'));
+    expect(opened, 1);
   });
 
   testWidgets('leaving Change stops the sample', (tester) async {

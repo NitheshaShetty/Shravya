@@ -24,10 +24,12 @@ Pushes are asked first. **(you)** marks steps that need you.
 
 ## B. The screens
 
-- [ ] **B1. The line at the end of the list:** `MoreVoices` in
+- [x] **B1. The line at the end of the list:** `MoreVoices` in
   `VoicePicker`; the iPhone wording; strings (plan 3.3, 3.6).
   - **Check:** widget tests for spec 4.1, 4.2: each filter, "Change",
     iPhone, not while loading, a tap calls the opener.
+  - 2026-12-13: done. 7 new widget tests; the full suite passes on the PC
+    (905 tests, 42 goldens wait for Linux); analyze is clean.
 - [ ] **B2. The other two buttons:** "Get voices" and "Get a Kannada
   voice"; the old provider and string removed (plan 3.4).
   - **Check:** widget tests for spec 4.3.

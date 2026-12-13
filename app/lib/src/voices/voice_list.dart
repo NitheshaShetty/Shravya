@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../theme/tokens.dart';
+import 'get_voices.dart';
 import 'sample.dart';
 import 'voice_info.dart';
 import 'voice_state.dart';
@@ -181,6 +182,12 @@ class _VoicePickerState extends ConsumerState<VoicePicker> {
               );
             },
           ),
+        )
+        ..add(
+          const SliverPadding(
+            padding: EdgeInsets.only(top: ShravyaSpace.l),
+            sliver: SliverToBoxAdapter(child: MoreVoices()),
+          ),
         );
     }
     return CustomScrollView(
@@ -209,6 +216,42 @@ class _Line extends StatelessWidget {
     liveRegion: true,
     child: Text(text, style: Theme.of(context).textTheme.bodyLarge),
   );
+}
+
+/// "Don't see your language?" and "Get more voices", below the voice rows
+/// (ST-26 spec 4.1, 4.2). On iPhone, directions instead of a button.
+class MoreVoices extends ConsumerWidget {
+  const MoreVoices({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final style = Theme.of(context).textTheme.bodyLarge;
+    if (defaultTargetPlatform == TargetPlatform.iOS) {
+      return Text(l10n.voicesMoreIos, style: style);
+    }
+    void open() => ref.read(getVoicesProvider)();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(l10n.voicesMoreQuestion, style: style),
+        const SizedBox(height: ShravyaSpace.s),
+        Semantics(
+          label: l10n.voicesGetMoreHint,
+          button: true,
+          excludeSemantics: true,
+          onTap: open,
+          child: OutlinedButton(
+            style: OutlinedButton.styleFrom(
+              minimumSize: const Size.fromHeight(ShravyaSize.minTouch),
+            ),
+            onPressed: open,
+            child: Text(l10n.voicesGetMore),
+          ),
+        ),
+      ],
+    );
+  }
 }
 
 /// "No voices were found on this phone.", with a way to add some (spec

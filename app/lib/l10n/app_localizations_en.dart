@@ -784,6 +784,20 @@ class AppLocalizationsEn extends AppLocalizations {
       'Add voices in Settings, Accessibility, Spoken Content, Voices.';
 
   @override
+  String get voicesMoreQuestion => 'Don\'t see your language?';
+
+  @override
+  String get voicesGetMore => 'Get more voices';
+
+  @override
+  String get voicesGetMoreHint =>
+      'Get more voices, opens your phone\'s speech settings';
+
+  @override
+  String get voicesMoreIos =>
+      'Don\'t see your language? Add voices in Settings, Accessibility, Spoken Content, Voices.';
+
+  @override
   String voicesMissing(String old, String instead) {
     return '$old is no longer on this phone. Shravya will use $instead instead.';
   }

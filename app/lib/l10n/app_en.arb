@@ -717,6 +717,10 @@
   "voicesNone": "No voices were found on this phone.",
   "voicesOpenSettings": "Open speech settings",
   "voicesIosDirections": "Add voices in Settings, Accessibility, Spoken Content, Voices.",
+  "voicesMoreQuestion": "Don't see your language?",
+  "voicesGetMore": "Get more voices",
+  "voicesGetMoreHint": "Get more voices, opens your phone's speech settings",
+  "voicesMoreIos": "Don't see your language? Add voices in Settings, Accessibility, Spoken Content, Voices.",
   "voicesMissing": "{old} is no longer on this phone. Shravya will use {instead} instead.",
   "@voicesMissing": {
     "placeholders": {
