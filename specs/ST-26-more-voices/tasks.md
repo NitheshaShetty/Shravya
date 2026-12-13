@@ -15,10 +15,12 @@ Pushes are asked first. **(you)** marks steps that need you.
   - **Check:** unit test: the engine's package name, or null.
   - 2026-12-13: done. `flutter_tts` has `getDefaultEngine` on Android only,
     so iOS gives null without asking. 3 new tests pass; analyze is clean.
-- [ ] **A2. The opener:** `get_voices.dart`, `getVoicesProvider`; the
+- [x] **A2. The opener:** `get_voices.dart`, `getVoicesProvider`; the
   manifest `<queries>` line (plan 3.1, 3.2).
   - **Check:** unit tests: the download screen first, then the settings,
     then nothing and no crash.
+  - 2026-12-13: done. 7 new tests pass; analyze is clean. The old
+    "open speech settings" provider stays until B2 moves its two uses.
 
 ## B. The screens
 
