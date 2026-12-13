@@ -1,0 +1,57 @@
+# ST-20 · Processing status and errors: Tasks
+
+| | |
+|---|---|
+| **Spec** | [spec.md](spec.md) |
+| **Plan** | [plan.md](plan.md) |
+| **Status** | Drafted, 2026-12-13 |
+
+Pushes are asked first. **(you)** marks steps that need you.
+
+## A. The import flow
+
+- [ ] **A1. States:** `ImportCancelled`; `canTryAgain` and
+  `isWorthRetrying` (plan 3.1).
+  - **Check:** unit tests: only "Something went wrong" and "Not enough
+    space" are worth retrying.
+- [ ] **A2. The controller:** `cancel` gives Cancelled; `readAgain`,
+  `tryAgain`; old output cleared before reading; `_startOver` knows
+  Cancelled (plan 3.2).
+  - **Check:** controller tests: Cancel keeps the copy; Read again and Try
+    again reach Ready; the copy gone gives "Can't open this file"; Remove
+    after Cancelled deletes the folder; Cancel as reading ends leaves no
+    half document.
+
+## B. The screens
+
+- [ ] **B1. Progress:** `ReadingProgress`; used on the import screen and
+  in the Library's Processing card; strings (plan 3.3, 3.6).
+  - **Check:** widget tests: Preparing, the page line, text files, the
+    bar, the screen reader label only at quarters; the Processing card.
+- [ ] **B2. The import screen:** Cancelled with Read again; Try again;
+  Ready with Open; old strings removed (plan 3.4).
+  - **Check:** widget tests for spec 4.3 and 4.4; Back on Cancelled
+    removes.
+- [ ] **B3. Ready while away:** the shell's SnackBars; the import screen
+  goes to the preview only when on screen (plan 3.5).
+  - **Check:** widget tests with the router: Ready and Failed while on the
+    Library tab (no jump to Home, Open and See why work); no SnackBar on
+    the import screen.
+- [ ] **B4. Accessibility and golden cases.**
+  - **Check:** the ST-08 set; 200% on 360 x 640, both themes. The full
+    suite passes on the PC (goldens wait for Linux).
+
+## C. CI and phone
+
+- [ ] **C1. (you) Push, asked first;** goldens made on Linux, checked,
+  committed.
+  - **Check:** the `app` run is green.
+- [ ] **C2. (you) On the Nord by hand:** progress on the largest corpus
+  PDF; Cancel and Read again; switch to Library while reading, then Open;
+  TalkBack on the progress and the message.
+- [ ] **C3. (you) iOS build,** asked first.
+  - **Check:** the build passes.
+
+## D. Close
+
+- [ ] **D1. README, `CLAUDE.md`, `verification.md`, story table.**
