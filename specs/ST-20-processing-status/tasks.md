@@ -4,7 +4,7 @@
 |---|---|
 | **Spec** | [spec.md](spec.md) |
 | **Plan** | [plan.md](plan.md) |
-| **Status** | Approved, 2026-12-13; in progress |
+| **Status** | Done, 2026-12-13 |
 
 Pushes are asked first. **(you)** marks steps that need you.
 
@@ -107,4 +107,5 @@ Pushes are asked first. **(you)** marks steps that need you.
 
 ## D. Close
 
-- [ ] **D1. README, `CLAUDE.md`, `verification.md`, story table.**
+- [x] **D1. README, `CLAUDE.md`, `verification.md`, story table.**
+  - **2026-12-13:** done. All 6 criteria PASS ([verification](verification.md)).

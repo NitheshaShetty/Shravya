@@ -8,7 +8,8 @@ preview, ST-11 the "Start from" card, ST-12 the Voices tab and a
 voice for each document, ST-13 reading aloud from the preview, ST-14 the
 player, ST-15 the background and lock screen, ST-16 Go to, ST-17
 saving and resuming the place, ST-18 the Library, ST-19 the sleep
-timer, and ST-26 "Get more voices". Later stories fill in the other tabs.
+timer, ST-20 the reading progress, Cancel and Try again, and ST-26 "Get
+more voices". Later stories fill in the other tabs.
 
 Spec, plan and tasks: [ST-08](../specs/ST-08-app-shell/spec.md),
 [ST-09](../specs/ST-09-document-import/spec.md),
@@ -22,6 +23,7 @@ Spec, plan and tasks: [ST-08](../specs/ST-08-app-shell/spec.md),
 [ST-17](../specs/ST-17-save-resume/spec.md),
 [ST-18](../specs/ST-18-library/spec.md),
 [ST-19](../specs/ST-19-sleep-timer/spec.md),
+[ST-20](../specs/ST-20-processing-status/spec.md),
 [ST-26](../specs/ST-26-more-voices/spec.md).
 
 ## Run and test
@@ -66,6 +68,21 @@ The sleep timer with the screen locked (ST-19 D2), 5 times 2 minutes:
    `manifest.json`, `chunks/0001.json` and on.
 5. When reading ends, the **preview** opens (ST-10), or the ST-07 message
    is shown.
+
+**Status and errors (ST-20):**
+- While reading: "Preparing document...", then "Reading page 12 of 120"
+  and a bar (`reading_progress.dart`; "Reading..." for text files, whose
+  page total is an estimate). The Library's Processing card shows the
+  same. A screen reader hears only each quarter.
+- **Cancel** gives "Reading cancelled." with **Read again** (reads the
+  kept copy) and Remove.
+- "Something went wrong" and "Not enough space" while reading offer **Try
+  again**, which reads the kept copy with no new pick (`isWorthRetrying`).
+  Other failures keep Choose another file.
+- If reading ends while the person is on another tab, the shell shows
+  "Your document is ready." with Open, or "Couldn't read [name]." with See
+  why, and the person stays where they are.
+- A new read waits for a cancelled one to stop, then clears old output.
 
 A folder that is not Ready yet is deleted on Remove, Back on the import
 screen, and Choose another file. Cancel deletes only what reading wrote.
@@ -420,7 +437,7 @@ of them is open: the one the preview, reading, the player, Home's
 | `assets/fonts/` | Manrope, Inter, Noto Sans Devanagari (variable fonts, OFL). |
 | `assets/icons/` | Bottom bar and Home card icons, from the mockups. |
 | `assets/icon/` | The app icon (a page in headphones): SVG sources and the 1024 px PNGs made from them. After a change, render the PNGs (for example with Chrome's `--headless --screenshot`) and run `dart run flutter_launcher_icons`. That tool also changes an iOS build setting in `project.pbxproj`; undo that part. |
-| `lib/src/import/` | Import: picker, quick checks, store, reader, controller, screens. |
+| `lib/src/import/` | Import: picker, quick checks, store, reader, controller, screens; reading progress (ST-20). |
 | `test/import/fixtures/` | A 1 KB locked PDF (password "secret") and the script that makes it. |
 
 ## Rules

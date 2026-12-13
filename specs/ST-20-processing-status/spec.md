@@ -6,8 +6,8 @@
 | **PRD** | 8.6 (Processing statuses, Progress display), 9.6 (Processing screen) |
 | **Design** | No mockup. It uses the import screen (ST-09) and the Library's Processing card (ST-18). |
 | **Depends on** | [ST-09](../ST-09-document-import/spec.md) (import and reading, Cancel), [ST-18](../ST-18-library/spec.md) (the Library, the Processing filter) |
-| **Status** | Spec approved, 2026-12-13 |
-| **Next** | [plan.md](plan.md) |
+| **Status** | Done, 2026-12-13 ([verification](verification.md)) |
+| **Next** | – |
 
 ## 1. Why
 

@@ -41,7 +41,7 @@ A story does not start until the one before it is Done, unless it is marked as a
 | ST-17 | Save and resume listening position | 1 | Must | ST-13 | #13 | Done ([spec](../specs/ST-17-save-resume/spec.md), [plan](../specs/ST-17-save-resume/plan.md), [tasks](../specs/ST-17-save-resume/tasks.md), [verification](../specs/ST-17-save-resume/verification.md)) |
 | ST-18 | Local library | 1 | Must | ST-17 | #13 | Done ([spec](../specs/ST-18-library/spec.md), [plan](../specs/ST-18-library/plan.md), [tasks](../specs/ST-18-library/tasks.md), [verification](../specs/ST-18-library/verification.md)) |
 | ST-19 | Sleep timer | 2 | Should | ST-14 | #16 | Done ([spec](../specs/ST-19-sleep-timer/spec.md), [plan](../specs/ST-19-sleep-timer/plan.md), [tasks](../specs/ST-19-sleep-timer/tasks.md), [verification](../specs/ST-19-sleep-timer/verification.md)) |
-| ST-20 | Processing status and errors | 1 | Must | ST-09 | #14 | Not started |
+| ST-20 | Processing status and errors | 1 | Must | ST-09 | #14 | Done ([spec](../specs/ST-20-processing-status/spec.md), [plan](../specs/ST-20-processing-status/plan.md), [tasks](../specs/ST-20-processing-status/tasks.md), [verification](../specs/ST-20-processing-status/verification.md)) |
 | ST-21 | Backend skeleton and API contract | 1 | Must | ST-01 | – | Not started |
 | ST-22 | Authentication | 1 | Must | ST-21 | #6 | Not started |
 | ST-23 | Secure storage and library sync across devices | 1 | Must | ST-18, ST-22 | #15 | Not started |
