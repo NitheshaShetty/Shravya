@@ -93,9 +93,13 @@ Pushes are asked first. **(you)** marks steps that need you.
     machine. It passed 5 of 5 on the PC. Fixed in the test only (wait for
     offset 33), pushed with the user's yes. CI run 49099783714: success,
     1,028 tests.
-- [ ] **C2. (you) On the Nord by hand:** progress on the largest corpus
+- [x] **C2. (you) On the Nord by hand:** progress on the largest corpus
   PDF; Cancel and Read again; switch to Library while reading, then Open;
   TalkBack on the progress and the message.
+  - **2026-12-13:** done. Release APK (79.7 MB) installed over the old one
+    (data kept); `libreoffice-7.4-getting-started.pdf` (516 pages) copied
+    to the phone's Download folder. The user checked all four steps on the
+    Nord, TalkBack too: "all working on the Nord".
 - [ ] **C3. (you) iOS build,** asked first.
   - **Check:** the build passes.
 
