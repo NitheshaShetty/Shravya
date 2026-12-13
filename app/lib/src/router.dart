@@ -9,6 +9,7 @@ import 'import/paste_screen.dart';
 import 'library/library_screen.dart';
 import 'player/player_screen.dart';
 import 'preview/preview_screen.dart';
+import 'privacy/policy_screen.dart';
 import 'start_from/section_list_screen.dart';
 import 'settings/settings_screen.dart';
 import 'shell/app_shell.dart';
@@ -20,6 +21,9 @@ abstract final class Routes {
   static const library = '/library';
   static const voices = '/voices';
   static const settings = '/settings';
+
+  /// The privacy policy (ST-25), above the tabs.
+  static const privacyPolicy = '/settings/privacy';
 
   /// On the Home tab's stack, so the bottom bar stays (ST-09 plan 4.5).
   static const import = '/home/import';
@@ -106,6 +110,14 @@ GoRouter buildRouter() {
               GoRoute(
                 path: Routes.settings,
                 builder: (_, _) => const SettingsScreen(),
+                routes: [
+                  // Above the tabs, as the player (ST-25 plan 3.3).
+                  GoRoute(
+                    path: 'privacy',
+                    parentNavigatorKey: root,
+                    builder: (_, _) => const PolicyScreen(),
+                  ),
+                ],
               ),
             ],
           ),

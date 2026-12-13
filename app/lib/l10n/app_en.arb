@@ -14,6 +14,39 @@
   "libraryTitle": "Library",
   "voicesTitle": "Voices",
   "settingsTitle": "Settings",
+  "privacySection": "Privacy",
+  "@privacySection": {
+    "description": "Settings: the privacy section's label (ST-25)."
+  },
+  "privacyLine": "Your documents stay on this phone. Shravya has no account and sends nothing.",
+  "@privacyLine": {
+    "description": "Settings: the promise in the privacy section (ST-25)."
+  },
+  "privacyPolicyRow": "Privacy policy",
+  "@privacyPolicyRow": {
+    "description": "Settings: opens the privacy policy (ST-25)."
+  },
+  "privacyPolicyRowHint": "Privacy policy, opens the policy",
+  "@privacyPolicyRowHint": {
+    "description": "Settings: the privacy policy row, to a screen reader (ST-25)."
+  },
+  "privacyPolicyTitle": "Privacy policy",
+  "@privacyPolicyTitle": {
+    "description": "The privacy policy screen's title (ST-25)."
+  },
+  "privacyEffective": "Effective {date}",
+  "@privacyEffective": {
+    "description": "The privacy policy screen: when the policy took effect (ST-25).",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyLinkLabel": "Also at:",
+  "@privacyLinkLabel": {
+    "description": "The privacy policy screen: before the public link (ST-25)."
+  },
   "appearanceSection": "Appearance",
   "themeGroupLabel": "Theme",
   "themeLight": "Light",

@@ -43,6 +43,30 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsTitle => 'Settings';
 
   @override
+  String get privacySection => 'Privacy';
+
+  @override
+  String get privacyLine =>
+      'Your documents stay on this phone. Shravya has no account and sends nothing.';
+
+  @override
+  String get privacyPolicyRow => 'Privacy policy';
+
+  @override
+  String get privacyPolicyRowHint => 'Privacy policy, opens the policy';
+
+  @override
+  String get privacyPolicyTitle => 'Privacy policy';
+
+  @override
+  String privacyEffective(String date) {
+    return 'Effective $date';
+  }
+
+  @override
+  String get privacyLinkLabel => 'Also at:';
+
+  @override
   String get appearanceSection => 'Appearance';
 
   @override

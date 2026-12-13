@@ -25,10 +25,15 @@ Pushes are asked first. **(you)** marks steps that need you.
   - **2026-12-13:** done. `policy_text_test.dart`, 9 tests (11 with the
     copy test); analyze clean. The effective date is read from the
     "Effective" bullet (today "[date]", filled in at C4).
-- [ ] **A3. The screen and Settings:** `policy_screen.dart`, the route,
+- [x] **A3. The screen and Settings:** `policy_screen.dart`, the route,
   the Privacy section; strings (plan 3.3, 3.4, 3.9).
   - **Check:** widget tests for spec 4.1 and 4.2; Back to Settings; a
     load failure shows the link.
+  - **2026-12-13:** done. `policy_screen_test.dart`, 6 tests; the full
+    suite passes (993, 52 goldens skipped), analyze clean. The row's
+    screen reader label needed `container: true`: without it, the whole
+    section ran together into one spoken line. The public link is
+    `privacyPolicyUrl`, the GitHub page of the policy.
 
 ## B. Backups and the guard
 

@@ -160,6 +160,48 @@ abstract class AppLocalizations {
   /// **'Settings'**
   String get settingsTitle;
 
+  /// Settings: the privacy section's label (ST-25).
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy'**
+  String get privacySection;
+
+  /// Settings: the promise in the privacy section (ST-25).
+  ///
+  /// In en, this message translates to:
+  /// **'Your documents stay on this phone. Shravya has no account and sends nothing.'**
+  String get privacyLine;
+
+  /// Settings: opens the privacy policy (ST-25).
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy'**
+  String get privacyPolicyRow;
+
+  /// Settings: the privacy policy row, to a screen reader (ST-25).
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy, opens the policy'**
+  String get privacyPolicyRowHint;
+
+  /// The privacy policy screen's title (ST-25).
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy'**
+  String get privacyPolicyTitle;
+
+  /// The privacy policy screen: when the policy took effect (ST-25).
+  ///
+  /// In en, this message translates to:
+  /// **'Effective {date}'**
+  String privacyEffective(String date);
+
+  /// The privacy policy screen: before the public link (ST-25).
+  ///
+  /// In en, this message translates to:
+  /// **'Also at:'**
+  String get privacyLinkLabel;
+
   /// No description provided for @appearanceSection.
   ///
   /// In en, this message translates to:

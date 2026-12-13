@@ -1,9 +1,12 @@
-// Settings (spec 4.2, 4.4, Q3): Appearance and the app version.
+// Settings (spec 4.2, 4.4, Q3): Appearance, Privacy (ST-25) and the app
+// version.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../app_info.dart';
+import '../router.dart';
 import '../shell/tab_scroll.dart';
 import '../theme/app_theme.dart';
 import '../theme/theme_choice.dart';
@@ -46,6 +49,40 @@ class SettingsScreen extends ConsumerWidget {
             ),
             const SizedBox(height: ShravyaSpace.m),
             Semantics(liveRegion: true, child: Text(hint, style: small)),
+          ],
+        ),
+        // ST-25 spec 4.1: documents stay on the phone, and the policy.
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            SectionLabel(l10n.privacySection),
+            const SizedBox(height: ShravyaSpace.m),
+            Text(
+              l10n.privacyLine,
+              style: Theme.of(context).textTheme.bodyLarge,
+            ),
+            const SizedBox(height: ShravyaSpace.s),
+            Semantics(
+              container: true,
+              button: true,
+              label: l10n.privacyPolicyRowHint,
+              excludeSemantics: true,
+              onTap: () => context.push(Routes.privacyPolicy),
+              child: ListTile(
+                contentPadding: EdgeInsets.zero,
+                minTileHeight: ShravyaSize.minTouch,
+                title: Text(
+                  l10n.privacyPolicyRow,
+                  style: Theme.of(context).textTheme.bodyLarge!
+                      .copyWith(color: context.colors.accentText),
+                ),
+                trailing: Icon(
+                  Icons.chevron_right,
+                  color: context.colors.accentText,
+                ),
+                onTap: () => context.push(Routes.privacyPolicy),
+              ),
+            ),
           ],
         ),
         // Weight 500: the thin digits at 13 read better a little heavier.
