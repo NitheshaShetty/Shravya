@@ -8,8 +8,9 @@ preview, ST-11 the "Start from" card, ST-12 the Voices tab and a
 voice for each document, ST-13 reading aloud from the preview, ST-14 the
 player, ST-15 the background and lock screen, ST-16 Go to, ST-17
 saving and resuming the place, ST-18 the Library, ST-19 the sleep
-timer, ST-20 the reading progress, Cancel and Try again, and ST-26 "Get
-more voices". Later stories fill in the other tabs.
+timer, ST-20 the reading progress, Cancel and Try again, ST-25 the
+privacy policy and keeping documents out of backups, and ST-26 "Get more
+voices". Later stories fill in the other tabs.
 
 Spec, plan and tasks: [ST-08](../specs/ST-08-app-shell/spec.md),
 [ST-09](../specs/ST-09-document-import/spec.md),
@@ -24,6 +25,7 @@ Spec, plan and tasks: [ST-08](../specs/ST-08-app-shell/spec.md),
 [ST-18](../specs/ST-18-library/spec.md),
 [ST-19](../specs/ST-19-sleep-timer/spec.md),
 [ST-20](../specs/ST-20-processing-status/spec.md),
+[ST-25](../specs/ST-25-privacy/spec.md),
 [ST-26](../specs/ST-26-more-voices/spec.md).
 
 ## Run and test
@@ -414,6 +416,26 @@ of them is open: the one the preview, reading, the player, Home's
 - **End of section:** reading keeps the next section's first chunk back
   and pauses there, with no fade.
 
+## Privacy (ST-25)
+
+- **Settings** has a Privacy section: "Your documents stay on this phone.
+  Shravya has no account and sends nothing." and a **Privacy policy** row.
+- **The policy screen** (`privacy/policy_screen.dart`) shows
+  `assets/privacy_policy.md`, an exact copy of `docs/privacy-policy.md`
+  (a test fails if they differ: copy the docs file over after any change).
+  A small parser (`privacy/policy_text.dart`) handles the few pieces the
+  policy uses: headings, paragraphs, bullets, bold; the `<!-- -->` notes
+  are left out. It works offline. The end shows the public link.
+- **Backups:** imported documents (`files/imports/`) are left out of
+  Android cloud backup and phone-to-phone transfer
+  (`android/app/src/main/res/xml/`), and marked "do not back up" on iPhone
+  at every start (`privacy/backup_exclusion.dart` and the
+  `app.shravya/backup` channel in `AppDelegate.swift`). Settings are
+  still backed up.
+- **No internet:** CI fails if the release APK asks for a permission not
+  in `tool/allowed_permissions.txt` (`tool/check_permissions.sh`). Adding
+  one means updating the policy and `docs/store-privacy.md` too.
+
 ## Where things are
 
 | Path | What |
@@ -432,6 +454,7 @@ of them is open: the one the preview, reading, the player, Home's
 | `lib/src/resume/` | Save and resume (ST-17): `kept.json`, `ready.json`, `place.json`, the place saver; the open document (ST-18). |
 | `lib/src/library/` | The Library (ST-18): `item.json` and the start listing, the list, filter, sort and search, the screen, cards, the item menu, Resume from…. |
 | `lib/src/sleep/` | The sleep timer (ST-19): the timer, the button and the sheet. |
+| `lib/src/privacy/` | Privacy (ST-25): the policy parser and screen, the iPhone backup mark. |
 | `lib/src/home/` | Home: the import card, and the "Continue listening" card (ST-17). |
 | `lib/l10n/app_en.arb` | All text the user sees. Run `flutter gen-l10n` after changing it. |
 | `assets/fonts/` | Manrope, Inter, Noto Sans Devanagari (variable fonts, OFL). |

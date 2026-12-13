@@ -46,7 +46,7 @@ A story does not start until the one before it is Done, unless it is marked as a
 | ST-22 | Authentication | Later | – | ST-21 | #6 | Later, with the first AI feature |
 | ST-23 | Secure storage and library sync across devices | Later | – | ST-18, ST-22 | #15 | Later, with the first AI feature |
 | ST-24 | Usage limits | Later | – | ST-22 | #15 | Later, with the first AI feature |
-| ST-25 | Privacy policy and "stays on your phone" | 1 | Must | ST-08 | – | Not started ([policy draft](privacy-policy.md)) |
+| ST-25 | Privacy policy and "stays on your phone" | 1 | Must | ST-08 | – | In progress: built and CI green; waiting on the policy's name, email and date, and TalkBack ([spec](../specs/ST-25-privacy/spec.md)) |
 | ST-26 | Get more voices | 2 | Should | ST-12 | – | Done ([spec](../specs/ST-26-more-voices/spec.md), [plan](../specs/ST-26-more-voices/plan.md), [tasks](../specs/ST-26-more-voices/tasks.md), [verification](../specs/ST-26-more-voices/verification.md)) |
 
 **Moved later (2026-12-13):** Shravya keeps everything on the phone and the

@@ -4,7 +4,7 @@
 |---|---|
 | **Spec** | [spec.md](spec.md) |
 | **Plan** | [plan.md](plan.md) |
-| **Status** | Approved, 2026-12-13; in progress |
+| **Status** | Approved, 2026-12-13; built, waiting on C2 (TalkBack) and C4 |
 
 Pushes are asked first. **(you)** marks steps that need you.
 
@@ -88,18 +88,34 @@ Pushes are asked first. **(you)** marks steps that need you.
 
 ## C. CI and phone
 
-- [ ] **C1. (you) Push, asked first;** goldens made on Linux, checked,
+- [x] **C1. (you) Push, asked first;** goldens made on Linux, checked,
   committed.
   - **Check:** the `app` run is green, the permission step included.
+  - **2026-12-13:** done (the yes was "approve and complete all the
+    task"). Golden run 49108164544 made exactly 4 new images
+    (`settings_*`, `privacy_policy_*`), checked by eye. Run 49109225632 on
+    `5d72a16`: green, 1,064 tests, "OK: every permission is on the allowed
+    list."
 - [ ] **C2. (you) On the Nord by hand:** the Privacy row and screen with
   TalkBack; the update keeps the Library; `bmgr backupnow` succeeds and
   what `dumpsys backup` shows is recorded.
-- [ ] **C3. (you) iOS build,** asked first.
+  - **2026-12-13, partly:** the release build installed over the old one
+    and started with no errors. `bmgr backupnow app.shravya`: Google's
+    backup refused the app, because full app data backup has no consent on
+    this phone (`INELIGIBLE_DOLLY_CONSENT`), so no real backup could show
+    the documents left out. The local test transport would change a phone
+    setting, so it was not used. **Left for the user:** the Privacy row
+    and screen with TalkBack, and that the Library is still there.
+- [x] **C3. (you) iOS build,** asked first.
   - **Check:** the build passes (the Swift channel compiles).
+  - **2026-12-13:** done, in the same run as C1 (49109225632): iOS green.
 - [ ] **C4. (you) Fill in the policy:** publisher name, privacy contact
   email, effective date; the app's copy updated; pushed, asked first.
   - **Check:** the policy's GitHub page shows no [brackets] and no notes.
 
 ## D. Close
 
-- [ ] **D1. README, `CLAUDE.md`, `verification.md`, story table.**
+- [x] **D1. README, `CLAUDE.md`, `verification.md`, story table.**
+  - **2026-12-13:** written. The story stays "In progress" until C2's
+    TalkBack check and C4 are done; then the table, `CLAUDE.md` and
+    `verification.md` row 5 say Done.
