@@ -47,7 +47,7 @@ A story does not start until the one before it is Done, unless it is marked as a
 | ST-23 | Secure storage and library sync across devices | 1 | Must | ST-18, ST-22 | #15 | Not started |
 | ST-24 | Usage limits | 1 | Must | ST-22 | #15 | Not started |
 | ST-25 | Privacy, data deletion and account deletion | 1 | Must | ST-23 | #15 | Not started |
-| ST-26 | Get more voices | 2 | Should | ST-12 | – | Plan ([spec](../specs/ST-26-more-voices/spec.md), [plan](../specs/ST-26-more-voices/plan.md)) |
+| ST-26 | Get more voices | 2 | Should | ST-12 | – | Tasks ([spec](../specs/ST-26-more-voices/spec.md), [plan](../specs/ST-26-more-voices/plan.md), [tasks](../specs/ST-26-more-voices/tasks.md)) |
 
 Later phases (3 to 5: AI summarization, provider fallback, voice cloning, author voices) are listed under [Backlog](#backlog-later-phases). They get full stories once Phase 1 and 2 ship.
 
