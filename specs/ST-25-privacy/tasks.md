@@ -55,10 +55,17 @@ Pushes are asked first. **(you)** marks steps that need you.
     import) and marks it each time; a missing native side or an error is
     swallowed. The Swift (about 25 lines in `AppDelegate.swift`) is
     checked only by the iOS build (C3).
-- [ ] **B3. The permission guard:** `check_permissions.sh`, the allowed
+- [x] **B3. The permission guard:** `check_permissions.sh`, the allowed
   list, the `app.yml` step (plan 3.7).
   - **Check:** passes on the release APK built on the PC; fails with a
     shortened list and with INTERNET added.
+  - **2026-12-13:** done. On the release APK built on the PC (79.7 MB,
+    which also shows Android accepts the B1 rule files): passes with 5
+    permissions. With network state left off the list: fails, naming it.
+    With INTERNET added to a saved permission dump: fails, with the
+    "must not have internet access" message. Learned: the network state
+    permission comes from the media player library (`androidx.media3`,
+    through `just_audio`), not the voices; the allowed list says so.
 - [ ] **B4. Store answers:** `docs/store-privacy.md` (plan 3.8).
   - **Check:** each answer names its fact.
 - [ ] **B5. Accessibility and golden cases.**

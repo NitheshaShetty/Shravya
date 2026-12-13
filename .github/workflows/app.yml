@@ -81,6 +81,9 @@ jobs:
           if-no-files-found: ignore
       - name: Release APK
         run: flutter build apk --release
+      # ST-25: the privacy policy says the app has no internet access.
+      - name: Permissions on the allowed list (no internet)
+        run: bash tool/check_permissions.sh build/app/outputs/flutter-apk/app-release.apk
       - uses: actions/upload-artifact@v4
         with:
           name: shravya-apk

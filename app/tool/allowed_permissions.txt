@@ -1,0 +1,16 @@
+# The Android permissions the release app may ask for (ST-25 spec 4.4).
+# The privacy policy says Shravya has no internet access and sends nothing.
+# Adding a line here is a choice: update docs/privacy-policy.md and
+# docs/store-privacy.md in the same change.
+#
+# Keeps the CPU awake while reading aloud with the screen off (ST-15).
+android.permission.WAKE_LOCK
+# Reading goes on as a media playback service (ST-15).
+android.permission.FOREGROUND_SERVICE
+android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK
+# Added by the media player library (androidx.media3, through just_audio,
+# used for the lock screen controls). It only tells whether the phone is
+# online; it cannot send anything.
+android.permission.ACCESS_NETWORK_STATE
+# Android's own guard for the app's private broadcast receivers.
+app.shravya.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
