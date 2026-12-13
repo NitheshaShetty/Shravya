@@ -18,6 +18,8 @@ import 'package:flutter_tts/flutter_tts.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:sherpa_onnx/sherpa_onnx.dart' as sherpa;
 
+import 'hindi_phonemes.dart';
+
 /// The same passage in each language, written for this trial.
 const texts = {
   'hi':
@@ -95,6 +97,13 @@ class _BenchAppState extends State<BenchApp> {
       save();
     }
 
+    // ST-29 A2: Shravya's own Hindi sounds, all 4 Hindi voices.
+    if (File('$base/a2.txt').existsSync()) {
+      await step('a2 kokoro', () => compute(a2KokoroJob, [models, out.path]));
+      File('${out.path}/done.txt').writeAsStringSync('done ${DateTime.now()}\n');
+      log('DONE');
+      return;
+    }
     // ST-29 A1: sherpa-onnx 2.0.4 with the voice packs (models/packs/).
     if (File('$base/a1.txt').existsSync()) {
       await step('a1 rasa', () => compute(a1RasaJob, [models, out.path]));
@@ -393,6 +402,59 @@ List<Map<String, Object?>> a1KokoroJob(List<String> a) {
     final warmMs = t.elapsedMilliseconds;
     sherpa.writeWave(filename: '${a[1]}/$id.wav', samples: audio.samples, sampleRate: audio.sampleRate);
     rows.add(_row(id, loadMs, firstMs, warmMs, audio.samples.length, audio.sampleRate));
+  }
+  tts.free();
+  return rows;
+}
+
+// ------------------------------------------------------------------ A2 ---
+
+/// A new passage for A2, with numbers, an English word and nasal sounds.
+const hindiA2 =
+    'अध्याय 3. भारत एक विशाल देश है, जिसकी जनसंख्या लगभग 140 करोड़ है। '
+    'यहाँ अनेक भाषाएँ बोली जाती हैं, और हर राज्य की अपनी संस्कृति है। '
+    'क्या आपने कभी हिमालय के पहाड़ों को देखा है? सुबह की ठंडी हवा में '
+    'चाय पीना बहुत अच्छा लगता है। इस PDF फ़ाइल में पूरी जानकारी दी गई है।';
+
+List<Map<String, Object?>> a2KokoroJob(List<String> a) {
+  threads = 6;
+  sherpa.initBindings();
+  final dir = '${a[0]}/packs/kokoro-hi-1';
+  final symbols = {
+    for (final l in File('$dir/tokens.txt').readAsLinesSync())
+      if (l.trim().isNotEmpty) l.substring(0, l.lastIndexOf(' ')),
+  };
+  final lexicon = <String, String>{};
+  for (final l in File('$dir/lexicon-en.txt').readAsLinesSync()) {
+    final i = l.indexOf(' ');
+    if (i > 0) lexicon[l.substring(0, i)] = l.substring(i + 1).replaceAll(' ', '');
+  }
+  final h = HindiPhonemes(english: (w) => lexicon[w], symbols: symbols);
+  final sentences = h.sentences(hindiA2);
+  File('${a[1]}/a2_sounds.txt').writeAsStringSync(sentences.join('\n'));
+  final tts = sherpa.OfflineTts(
+    sherpa.OfflineTtsConfig(
+      model: sherpa.OfflineTtsModelConfig(
+        kokoro: sherpa.OfflineTtsKokoroModelConfig(
+          model: '$dir/model.onnx',
+          voices: '$dir/voices.bin',
+          tokens: '$dir/tokens.txt',
+        ),
+        numThreads: threads,
+      ),
+    ),
+  );
+  final points = [for (final s in sentences) s.runes.toList()];
+  final rows = <Map<String, Object?>>[];
+  for (final (id, sid) in [('a2_hi_hf_alpha', 0), ('a2_hi_hf_beta', 1), ('a2_hi_hm_omega', 2), ('a2_hi_hm_psi', 3)]) {
+    final t = Stopwatch()..start();
+    final audio = tts.generateWithConfig(
+      text: '',
+      config: sherpa.OfflineTtsGenerationConfig(sid: sid, phonemeCodepoints: points),
+    );
+    final ms = t.elapsedMilliseconds;
+    sherpa.writeWave(filename: '${a[1]}/$id.wav', samples: audio.samples, sampleRate: audio.sampleRate);
+    rows.add(_row(id, 0, ms, ms, audio.samples.length, audio.sampleRate));
   }
   tts.free();
   return rows;

@@ -28,6 +28,13 @@ marks steps that need you.
   `piper-phonemize` on the PC asked first), kept as a test fixture.
   - **Check:** unit tests for each rule; at least 95% of the 200 words
     match; a Hindi passage through Kokoro sounds right (you listen).
+  - *2026-12-13:* rules written (`lib/src/natural/hindi_phonemes.dart`),
+    30 rule tests pass. A new passage (numbers, "PDF", nasal sounds, a
+    question) made with them on the Nord, all 4 voices, 1.38 to 1.55×;
+    recordings sent to the user. **Open:** the 200-word reference needs
+    `piper-phonemize` on the PC; installing it was blocked and is asked.
+    Long vowels before anusvara are nasal (सैंतालीस), short ones take the
+    next stop's nasal (संत).
 - [ ] **A3. Worker and natural engine** (plan 3.4): `synth_worker.dart`,
   `natural_engine.dart`; sherpa-onnx 2.0.4 added to the app.
   - **Check:** unit tests with a fake worker and player: events in order,
