@@ -82,9 +82,17 @@ Pushes are asked first. **(you)** marks steps that need you.
 
 ## C. CI and phone
 
-- [ ] **C1. (you) Push, asked first;** goldens made on Linux, checked,
+- [x] **C1. (you) Push, asked first;** goldens made on Linux, checked,
   committed.
   - **Check:** the `app` run is green.
+  - **2026-12-13:** done. Pushed after the user said yes. Golden run
+    49098834959 made the 6 new images (no old one changed); all checked by
+    eye and committed. That run also failed one ST-18 test, "opening another
+    while reading stops it and saves its place": it waited for any saved
+    place and could read the one Play saves first (offset 0) on a slow
+    machine. It passed 5 of 5 on the PC. Fixed in the test only (wait for
+    offset 33), pushed with the user's yes. CI run 49099783714: success,
+    1,028 tests.
 - [ ] **C2. (you) On the Nord by hand:** progress on the largest corpus
   PDF; Cancel and Read again; switch to Library while reading, then Open;
   TalkBack on the progress and the message.
