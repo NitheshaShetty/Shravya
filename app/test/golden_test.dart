@@ -26,6 +26,7 @@ import 'package:shravya/src/library/library.dart';
 import 'package:shravya/src/library/library_lines.dart';
 import 'package:shravya/src/library/library_store.dart';
 import 'package:shravya/src/player/player_view.dart';
+import 'package:shravya/src/privacy/policy_screen.dart';
 import 'package:shravya/src/resume/kept_document.dart';
 import 'package:shravya_contracts/shravya_contracts.dart';
 import 'package:shravya/src/preview/preview_controller.dart';
@@ -41,6 +42,7 @@ import 'package:shravya/src/voices/saved_voice.dart';
 import 'package:shravya_extract/shravya_extract.dart';
 
 import 'helpers.dart';
+import 'privacy/sample_policy.dart';
 import 'home/continue_card_test.dart' show keptSample, placeOn;
 import 'import/fakes.dart';
 import 'preview/sample.dart';
@@ -109,6 +111,24 @@ void main() {
         );
       }, skip: !Platform.isLinux);
     }
+
+    // ST-25: the top of the policy screen (a fixed short policy, so the
+    // golden doesn't change with the policy's words).
+    testWidgets('privacy_policy_${choice.name}', (tester) async {
+      setPhone(tester, size: const Size(390, 844));
+      await pumpApp(
+        tester,
+        store: MemoryThemeChoiceStore(choice),
+        overrides: [policyMarkdownProvider.overrideWith((ref) async => sample)],
+      );
+      GoRouterHelper(tester.element(find.byType(NavigationBar)))
+          .push('/settings/privacy');
+      await tester.pumpAndSettle();
+      await expectLater(
+        find.byType(MaterialApp),
+        matchesGoldenFile('goldens/privacy_policy_${choice.name}.png'),
+      );
+    }, skip: !Platform.isLinux);
 
     // ST-12 task E2: the Voices tab, with a default voice chosen.
     testWidgets('voices_${choice.name}', (tester) async {

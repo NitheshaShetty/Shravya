@@ -72,10 +72,19 @@ Pushes are asked first. **(you)** marks steps that need you.
     Not Collected". Each answer points to one of three facts (the
     permission list and its CI check, the packages, the backup rules), and
     the speech engine's own sending is explained, not hidden.
-- [ ] **B5. Accessibility and golden cases.**
+- [x] **B5. Accessibility and golden cases.**
   - **Check:** the ST-08 set on Settings and the policy screen; 200% on
     360 x 640, both themes. The full suite passes on the PC (goldens wait
     for Linux).
+  - **2026-12-13:** done. `privacy_accessibility_test.dart`, 8 tests (34
+    privacy tests); full suite 1,010 pass, 54 goldens skipped (2 new);
+    analyze clean. Found and fixed: the selectable link was a 34 dp touch
+    target, now 48 dp. Flutter's contrast check misread the policy's small
+    lines (1.91 for a 6.3:1 pair), as in ST-14 and ST-20: it still runs on
+    Settings; on the policy screen a check that every text colour is one
+    of the theme's tested pairs takes its place. The goldens and the
+    accessibility checks use a short fixed policy (`sample_policy.dart`),
+    so they don't change when the policy's words do.
 
 ## C. CI and phone
 

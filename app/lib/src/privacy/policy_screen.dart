@@ -71,9 +71,13 @@ class _PolicyBody extends StatelessWidget {
           Text(l10n.privacyEffective(effective), style: text.bodySmall),
         const SizedBox(height: ShravyaSpace.s),
         Text(l10n.privacyLinkLabel, style: text.bodySmall),
-        SelectableText(
-          privacyPolicyUrl,
-          style: text.bodySmall!.copyWith(color: colors.accentText),
+        // Selectable, so it can be copied; 48 dp high, as any touch target.
+        ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: ShravyaSize.minTouch),
+          child: SelectableText(
+            privacyPolicyUrl,
+            style: text.bodySmall!.copyWith(color: colors.accentText),
+          ),
         ),
       ],
     );

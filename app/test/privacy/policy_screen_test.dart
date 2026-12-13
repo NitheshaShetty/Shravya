@@ -6,24 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shravya/src/privacy/policy_screen.dart';
 
 import '../helpers.dart';
-
-const sample = '''<!-- a note for the author -->
-# Shravya privacy policy
-
-- **Effective:** 1 January 2027
-- **Contact:** privacy@example.com
-
-Shravya reads aloud.
-
-## The short version
-
-- **Your documents stay on your phone.** It sends
-  nothing.
-
-### Smaller
-
-Last words.
-''';
+import 'sample_policy.dart';
 
 String path(WidgetTester tester) =>
     GoRouter.of(tester.element(find.byType(Navigator).first)).state.uri.path;
