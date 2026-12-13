@@ -198,6 +198,77 @@ void main() {
     expect(opened, 1);
   });
 
+  group('ST-26: coming back with a new voice', () {
+    final tamil = voice('ta-in-x-tag-local', 'ta-IN');
+
+    /// The app goes to the background (the download screen) and back.
+    Future<void> comeBack(WidgetTester tester) async {
+      for (final st in [
+        AppLifecycleState.inactive,
+        AppLifecycleState.hidden,
+        AppLifecycleState.paused,
+        AppLifecycleState.hidden,
+        AppLifecycleState.inactive,
+        AppLifecycleState.resumed,
+      ]) {
+        tester.binding.handleAppLifecycleStateChanged(st);
+      }
+      await files(tester);
+    }
+
+    testWidgets('the waiting document picks up the new voice', (tester) async {
+      final engine = await open(tester, language: 'ta');
+      expect(find.text('No Tamil voice on this phone.'), findsOneWidget);
+      expect(find.text('Get a Tamil voice'), findsOneWidget);
+      engine.list = [...engine.list, tamil];
+      await comeBack(tester);
+      expect(find.text('No Tamil voice on this phone.'), findsNothing);
+      expect(find.text('Get a Tamil voice'), findsNothing);
+      expect(find.text('Tamil (India) voice 1 · 1x'), findsOneWidget);
+    });
+
+    testWidgets('nothing downloaded: nothing changes', (tester) async {
+      await open(tester, language: 'ta');
+      await comeBack(tester);
+      expect(find.text('No Tamil voice on this phone.'), findsOneWidget);
+      expect(find.text('Aditi · English (India) · 1x'), findsOneWidget);
+    });
+
+    testWidgets('a voice chosen for the document is kept', (tester) async {
+      await tester.runAsync(
+        () => folder().writeVoice(
+          const SavedVoice(id: 'Aditi', locale: 'en-IN', name: 'Aditi'),
+        ),
+      );
+      final engine = await open(tester, language: 'ta');
+      expect(find.text('Aditi · English (India) · 1x'), findsOneWidget);
+      engine.list = [...engine.list, tamil];
+      await comeBack(tester);
+      expect(find.text('Aditi · English (India) · 1x'), findsOneWidget);
+      expect(find.text('Tamil (India) voice 1 · 1x'), findsNothing);
+      final kept = await tester.runAsync(() => folder().readVoice());
+      expect(kept!.id, 'Aditi');
+    });
+
+    testWidgets('the Voices tab shows the new language', (tester) async {
+      final engine = await open(tester, language: 'ta');
+      engine.list = [...engine.list, tamil];
+      await comeBack(tester);
+      await tapTab(tester, 'Voices');
+      await tester.scrollUntilVisible(
+        find.text('Tamil (India) · 1'),
+        100,
+        scrollable: find
+            .ancestor(
+              of: find.byType(ChoiceChip).first,
+              matching: find.byType(Scrollable),
+            )
+            .first,
+      );
+      expect(find.text('Tamil (India) · 1'), findsOneWidget);
+    });
+  });
+
   testWidgets('no voices at all', (tester) async {
     await open(tester, voices: []);
     expect(find.text('No voices were found on this phone.'), findsOneWidget);

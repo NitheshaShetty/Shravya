@@ -36,10 +36,13 @@ Pushes are asked first. **(you)** marks steps that need you.
   - 2026-12-13: done. "Open speech settings" and its provider are gone;
     the four tests that used them now check the new buttons. 905 tests
     pass on the PC; analyze is clean.
-- [ ] **B3. Coming back:** tests only (plan 3.5).
+- [x] **B3. Coming back:** tests only (plan 3.5).
   - **Check:** a Kannada voice added to the fake engine shows after a
     resume; the "No Kannada voice" message goes; a voice chosen for the
     document stays.
+  - 2026-12-13: done, no app code needed, as the plan said. 4 new tests:
+    the waiting document picks up a new Tamil voice; nothing downloaded,
+    nothing changes; a chosen voice is kept; the Voices tab shows Tamil.
 - [ ] **B4. Accessibility and golden cases.**
   - **Check:** the ST-08 set; 200% on 360 x 640, both themes. The full
     suite passes on the PC (goldens wait for Linux).
