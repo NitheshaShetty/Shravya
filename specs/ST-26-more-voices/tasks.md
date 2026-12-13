@@ -43,9 +43,14 @@ Pushes are asked first. **(you)** marks steps that need you.
   - 2026-12-13: done, no app code needed, as the plan said. 4 new tests:
     the waiting document picks up a new Tamil voice; nothing downloaded,
     nothing changes; a chosen voice is kept; the Voices tab shows Tamil.
-- [ ] **B4. Accessibility and golden cases.**
+- [x] **B4. Accessibility and golden cases.**
   - **Check:** the ST-08 set; 200% on 360 x 640, both themes. The full
     suite passes on the PC (goldens wait for Linux).
+  - 2026-12-13: done. 6 new accessibility tests (the tab's end and
+    "Change", both themes; 200% on 360 x 640); the button is 48 high.
+    New goldens `voices_more_*` and `preview_get_voice_*`. 915 tests pass
+    on the PC, 46 goldens wait for Linux. `voices_*` may change if the line
+    is in view there.
 
 ## C. CI and phone
 

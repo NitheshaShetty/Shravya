@@ -182,6 +182,54 @@ void main() {
       },
     );
 
+    testWidgets('ST-26 Get more voices, tab and Change: ${choice.name}', (
+      tester,
+    ) async {
+      final semantics = tester.ensureSemantics();
+      await openTab(tester, choice);
+      await tester.scrollUntilVisible(
+        find.text('Get more voices'),
+        300,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await guidelines(tester);
+      expect(
+        tester.getSize(find.byType(OutlinedButton).last).height,
+        greaterThanOrEqualTo(48),
+      );
+      semantics.dispose();
+    });
+
+    testWidgets('ST-26 Get more voices at 200% on 360 x 640: ${choice.name}', (
+      tester,
+    ) async {
+      await openTab(tester, choice, size: const Size(360, 640), textScale: 2);
+      await tester.scrollUntilVisible(
+        find.text('Get more voices'),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      expect(find.text("Don't see your language?"), findsOneWidget);
+    });
+
+    testWidgets('ST-26 Change ends with Get more voices: ${choice.name}', (
+      tester,
+    ) async {
+      final semantics = tester.ensureSemantics();
+      await openPreview(tester, choice);
+      await tester.tap(find.text('Change'));
+      await tester.pumpAndSettle();
+      await tester.scrollUntilVisible(
+        find.text('Get more voices'),
+        300,
+        scrollable: find.byType(Scrollable).last,
+      );
+      await guidelines(tester);
+      semantics.dispose();
+    });
+
     testWidgets('E1 text at 200% on 360 x 640: ${choice.name}', (tester) async {
       final engine = await openTab(
         tester,

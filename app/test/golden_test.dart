@@ -4,7 +4,8 @@
 // listening bar while reading (ST-13 E2), the player (ST-14 D2), and the
 // player's banner and the Go to sheet (ST-16 D2), and Home with the
 // "Continue listening" card (ST-17 D3), and the Library: with items,
-// empty, and the "Resume from…" sheet (ST-18 E2).
+// empty, and the "Resume from…" sheet (ST-18 E2), and "Get more voices"
+// (ST-26 B4).
 // Linux only: font drawing differs a little between systems. CI makes and
 // checks them; locally they are skipped.
 @Tags(['golden'])
@@ -16,8 +17,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shravya/src/import/import_controller.dart';
 import 'package:shravya/src/import/import_message.dart';
 import 'package:shravya/src/import/import_state.dart';
+import 'package:shravya/src/import/import_store.dart';
 import 'package:shravya/src/import/quick_check.dart';
 import 'package:shravya/src/library/library.dart';
 import 'package:shravya/src/library/library_lines.dart';
@@ -115,6 +118,70 @@ void main() {
       await expectLater(
         find.byType(MaterialApp),
         matchesGoldenFile('goldens/voices_${choice.name}.png'),
+      );
+    }, skip: !Platform.isLinux);
+
+    // ST-26 task B4: the end of the Voices list, with "Get more voices".
+    testWidgets('voices_more_${choice.name}', (tester) async {
+      setPhone(tester, size: const Size(390, 844));
+      await pumpApp(
+        tester,
+        store: MemoryThemeChoiceStore(choice),
+        engine: FakeEngine(_voices),
+      );
+      await tapTab(tester, 'Voices');
+      await tester.scrollUntilVisible(
+        find.text('Get more voices'),
+        300,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.pumpAndSettle();
+      await expectLater(
+        find.byType(MaterialApp),
+        matchesGoldenFile('goldens/voices_more_${choice.name}.png'),
+      );
+    }, skip: !Platform.isLinux);
+
+    // ST-26 task B4: a Tamil document with no Tamil voice: "Get a Tamil
+    // voice" under the voice row.
+    testWidgets('preview_get_voice_${choice.name}', (tester) async {
+      final tmp = Directory.systemTemp.createTempSync('golden_voice_');
+      Directory('${tmp.path}/sample').createSync();
+      addTearDown(() {
+        try {
+          tmp.deleteSync(recursive: true);
+        } on FileSystemException {
+          // A write started in fake time may still hold a file.
+        }
+      });
+      setPhone(tester, size: const Size(390, 844));
+      await pumpApp(
+        tester,
+        store: MemoryThemeChoiceStore(choice),
+        engine: FakeEngine(_voices),
+        overrides: [
+          ...fixedImport(sampleReady(), []),
+          importStoreProvider.overrideWithValue(ImportStore(tmp)),
+          previewDocumentProvider.overrideWith(
+            (ref) => sampleDoc(language: 'ta'),
+          ),
+          cardPauseProvider.overrideWithValue(Duration.zero),
+        ],
+      );
+      GoRouterHelper(tester.element(find.byType(NavigationBar)))
+          .go('/home/preview');
+      await tester.pumpAndSettle();
+      for (var i = 0; i < 6; i++) {
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 20)),
+        );
+        await tester.pump();
+      }
+      await tester.pumpAndSettle();
+      expect(find.text('Get a Tamil voice'), findsOneWidget);
+      await expectLater(
+        find.byType(MaterialApp),
+        matchesGoldenFile('goldens/preview_get_voice_${choice.name}.png'),
       );
     }, skip: !Platform.isLinux);
 
