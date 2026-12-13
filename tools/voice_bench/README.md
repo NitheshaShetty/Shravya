@@ -30,6 +30,30 @@ of threads.
 
 **So on the Nord, no candidate keeps up with live reading as it is.**
 
+### Compressed RASA (second pass, same day)
+
+Compressing (int8) only RASA's **decoder** (the part that makes the sound;
+79 convolutions), with **static** scales measured on sample sentences
+(`tool/rasa_quant.py`), on the Nord at 6 threads:
+
+| RASA version | Size | Speed on the Nord |
+|---|---|---|
+| Original (fp32) | 123 MB | 0.80 |
+| **Decoder, static int8 (`static_dec`)** | **80 MB** | **2.11** |
+| Everything, dynamic int8 (`dyn_all`) | 40 MB | 0.36 |
+| Decoder, dynamic int8 (`dyn_dec`) | 88 MB | 0.36 |
+
+- Static int8 on the decoder makes RASA **2.6 times faster: twice as
+  fast as speech on the Nord.** Load time falls to 0.9 s.
+- Dynamic int8 is **slower** than the original on the phone (and on the
+  PC): its convolution kernels are slow. Kokoro's and Indic-TTS's
+  published int8 files are dynamic, which explains their speed.
+- Static int8 on the **whole** model broke it (speech half as long and
+  quieter): the duration predictor and flow must stay fp32.
+- Compressing drops the model's metadata (speakers, sample rate,
+  emotions), which sherpa-onnx needs; `tool/rasa_meta_time.py` copies it
+  back.
+
 ## Learned
 
 - sherpa-onnx **2.0 removed espeak-ng**, which Kokoro needs for Hindi. This

@@ -104,6 +104,15 @@ class _BenchAppState extends State<BenchApp> {
       log('DONE');
       return;
     }
+    final variantsFile = File('$base/variants.txt');
+    if (variantsFile.existsSync()) {
+      for (final v in variantsFile.readAsStringSync().trim().split(',')) {
+        await step('rasa $v', () => compute(variantJob, [models, out.path, v]));
+      }
+      File('${out.path}/done.txt').writeAsStringSync('done ${DateTime.now()}\n');
+      log('DONE');
+      return;
+    }
     // 1. The phone's own voices, for comparison by ear (no timing).
     await step('phone voices', () => phoneVoices(out.path));
     // 2. Kokoro (Hindi voices, and an English reference).
@@ -196,6 +205,14 @@ List<Map<String, Object?>> _sherpaRun(
 List<Map<String, Object?>> kokoroJob(List<String> a) => kokoro(a[0], a[1]);
 List<Map<String, Object?>> rasaJob(List<String> a) => rasa(a[0], a[1]);
 
+/// RASA from another model file (a compressed version), Tamil and
+/// Kannada, 6 threads.
+List<Map<String, Object?>> variantJob(List<String> a) {
+  threads = 6;
+  final rows = rasa(a[0], a[1], model: a[2], ids: {0, 3});
+  return rows;
+}
+
 /// One text per engine at a given thread count.
 List<Map<String, Object?>> threadsJob(List<String> a) {
   threads = int.parse(a[2]);
@@ -241,14 +258,14 @@ List<Map<String, Object?>> kokoro(String models, String out, {int? only}) {
   return rows;
 }
 
-List<Map<String, Object?>> rasa(String models, String out, {int? only}) {
+List<Map<String, Object?>> rasa(String models, String out, {int? only, String model = 'model', Set<int>? ids}) {
   sherpa.initBindings();
   final sw = Stopwatch()..start();
   final tts = sherpa.OfflineTts(
     sherpa.OfflineTtsConfig(
       model: sherpa.OfflineTtsModelConfig(
         vits: sherpa.OfflineTtsVitsModelConfig(
-          model: '$models/rasa/model.onnx',
+          model: '$models/rasa/$model.onnx',
           tokens: '$models/rasa/tokens.txt',
         ),
         numThreads: threads,
@@ -264,7 +281,13 @@ List<Map<String, Object?>> rasa(String models, String out, {int? only}) {
     ('rasa_kn_KAN_F_alexa', strip(texts['kn']!), 8, <String, Object>{'emotion_id': 0}),
     ('rasa_kn_KAN_M_book', strip(texts['kn']!), 9, <String, Object>{'emotion_id': 3}),
   ];
-  final rows = _sherpaRun(tts, loadMs, out, jobs.take(only ?? jobs.length).toList());
+  final chosen = ids == null
+      ? jobs.take(only ?? jobs.length).toList()
+      : [for (final i in ids) jobs[i]];
+  final rows = _sherpaRun(tts, loadMs, out, [
+    for (final (id, text, sid, extra) in chosen)
+      (model == 'model' ? id : '${id}_$model', text, sid, extra),
+  ]);
   tts.free();
   return rows;
 }
