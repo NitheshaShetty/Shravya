@@ -16,12 +16,15 @@ import 'src/import/import_store.dart';
 import 'src/library/library.dart';
 import 'src/library/library_view.dart';
 import 'src/library/library_store.dart';
+import 'src/natural/natural_setup.dart';
+import 'src/natural/pack_state.dart';
 import 'src/resume/kept_document.dart';
 import 'src/theme/app_theme.dart';
 import 'src/theme/fonts.dart';
 import 'src/reading/speed.dart';
 import 'src/theme/theme_choice.dart';
 import 'src/voices/saved_voice.dart';
+import 'src/voices/voice_state.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -45,6 +48,8 @@ Future<void> main() async {
   // closed.
   final library = await imports.load();
   final kept = library.open;
+  // The phone's voices and the natural ones (ST-29).
+  final (packs, engine) = await openVoiceEngine();
 
   // Status bar icons match the saved theme from the first frame, before
   // the shell sets them (seen on the Nord, H3).
@@ -66,6 +71,8 @@ Future<void> main() async {
         keptDocumentProvider.overrideWithValue(kept),
         startLibraryProvider.overrideWithValue(library.items),
         defaultVoiceStoreProvider.overrideWithValue(voiceStore),
+        voiceEngineProvider.overrideWithValue(engine),
+        packStoreProvider.overrideWithValue(packs),
         speedStoreProvider.overrideWithValue(speedStore),
         playerViewStoreProvider.overrideWithValue(viewStore),
         librarySortStoreProvider.overrideWithValue(sortStore),

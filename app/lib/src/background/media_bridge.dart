@@ -15,6 +15,7 @@ import '../player/player_screen.dart' show sectionIndex;
 import '../preview/preview_controller.dart';
 import '../reading/reading_controller.dart';
 import '../voices/sample.dart';
+import '../voices/voice_state.dart';
 import 'audio_focus.dart';
 import 'interruptions.dart';
 import 'media_controls.dart';
@@ -78,11 +79,15 @@ class MediaBridge {
 
   ReadingController get _reading => _ref.read(readingProvider.notifier);
 
+  bool _natural() =>
+      _ref.read(documentVoiceProvider).value?.voice?.raw.natural != null;
+
   void _readingChanged(ReadingState? before, ReadingState now) {
     final was = before?.status;
     if (was != now.status) {
-      // The silent sound runs while reading plays (plan 3.4a).
-      unawaited(now.active ? _silence.start() : _silence.stop());
+      // The silent sound runs while reading plays (plan 3.4a), but not
+      // with a natural voice: Shravya plays that sound itself (ST-29).
+      unawaited(now.active && !_natural() ? _silence.start() : _silence.stop());
       final ours = _ours;
       _ours = false;
       if (!ours) rules.userActed();

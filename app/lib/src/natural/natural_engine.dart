@@ -52,7 +52,8 @@ class NaturalEngine implements VoiceEngine {
     required this.player,
     required this.speechDir,
     this.platform,
-  }) {
+    bool Function(Pack pack)? installed,
+  }) : installed = installed ?? ((_) => true) {
     player.events.listen(_onClip);
   }
 
@@ -64,6 +65,9 @@ class NaturalEngine implements VoiceEngine {
 
   /// For the speed's engine rate; null for this phone.
   final TargetPlatform? platform;
+
+  /// Whether a pack is on the phone: only its voices are listed.
+  final bool Function(Pack pack) installed;
 
   final _events = StreamController<SampleEvent>.broadcast();
   final _speech = StreamController<SpeechEvent>.broadcast();
@@ -96,7 +100,8 @@ class NaturalEngine implements VoiceEngine {
 
   @override
   Future<List<RawVoice>> voices() async => [
-    for (final v in naturalVoices) naturalRawVoice(v),
+    for (final v in naturalVoices)
+      if (installed(v.pack)) naturalRawVoice(v),
   ];
 
   @override

@@ -78,6 +78,13 @@ marks steps that need you.
   silent sound for natural voices.
   - **Check:** all reading, player, Go to, resume, sleep and background
     tests pass with the phone engine and again with a fake natural one.
+  - *2026-12-13 (stopped for the day):* written: `pack_store.dart`,
+    `pack_state.dart`, `natural_setup.dart` (the router at start-up in
+    `main.dart`); only installed packs' voices are listed; the media
+    bridge skips the silent sound with a natural voice.
+    `natural_reading_test.dart` reads a whole document through the router
+    with a natural voice (6 tests); all 66 natural tests pass. **Next:**
+    re-run the full suite (stopped before it ended), tick A4, then B2.
 
 ## B. The packs
 
