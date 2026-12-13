@@ -4,15 +4,17 @@
 |---|---|
 | **Spec** | [spec.md](spec.md) |
 | **Plan** | [plan.md](plan.md) |
-| **Status** | Drafted, 2026-12-13 |
+| **Status** | Approved, 2026-12-13 |
 
 Pushes are asked first. **(you)** marks steps that need you.
 
 ## A. The opener
 
-- [ ] **A1. The default engine:** `VoiceEngine.defaultEngine()`, and in the
+- [x] **A1. The default engine:** `VoiceEngine.defaultEngine()`, and in the
   fake engine (plan 3.1, step 1).
   - **Check:** unit test: the engine's package name, or null.
+  - 2026-12-13: done. `flutter_tts` has `getDefaultEngine` on Android only,
+    so iOS gives null without asking. 3 new tests pass; analyze is clean.
 - [ ] **A2. The opener:** `get_voices.dart`, `getVoicesProvider`; the
   manifest `<queries>` line (plan 3.1, 3.2).
   - **Check:** unit tests: the download screen first, then the settings,

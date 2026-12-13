@@ -40,6 +40,14 @@ class FakeTts extends Fake implements FlutterTts {
   @override
   Future<dynamic> speak(String text, {bool focus = false}) async =>
       calls.add('speak $text');
+
+  /// What `getDefaultEngine` gives, or throws when it is an error.
+  Object? engine;
+  @override
+  Future<dynamic> get getDefaultEngine async {
+    if (engine is Exception) throw engine!;
+    return engine;
+  }
 }
 
 void main() {
@@ -137,5 +145,27 @@ void main() {
     await engine.speak(aditi, 'Hello.');
     expect(tts.calls, contains('volume 1.0'));
     expect(tts.calls.last, 'speak Hello.');
+  });
+
+  group('ST-26: the default engine', () {
+    test("Android: the engine's package name", () async {
+      final tts = FakeTts()..engine = 'com.google.android.tts';
+      final engine = FlutterTtsEngine(tts, TargetPlatform.android);
+      expect(await engine.defaultEngine(), 'com.google.android.tts');
+    });
+
+    test('Android: null when the engine says nothing or fails', () async {
+      for (final answer in [null, '', Exception('no engine')]) {
+        final tts = FakeTts()..engine = answer;
+        final engine = FlutterTtsEngine(tts, TargetPlatform.android);
+        expect(await engine.defaultEngine(), isNull, reason: '$answer');
+      }
+    });
+
+    test('iOS: always null, the engine is not asked', () async {
+      final tts = FakeTts()..engine = 'com.google.android.tts';
+      final engine = FlutterTtsEngine(tts, TargetPlatform.iOS);
+      expect(await engine.defaultEngine(), isNull);
+    });
   });
 }

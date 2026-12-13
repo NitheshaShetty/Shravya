@@ -66,6 +66,12 @@ class FakeEngine implements VoiceEngine {
   @override
   Future<RawVoice?> phoneDefault() async => defaultVoice;
 
+  /// The default engine's package name (ST-26).
+  String? engine = 'com.google.android.tts';
+
+  @override
+  Future<String?> defaultEngine() async => engine;
+
   @override
   Future<void> speak(RawVoice voice, String text, {double? rate}) async {
     spoken.add((voice, text));

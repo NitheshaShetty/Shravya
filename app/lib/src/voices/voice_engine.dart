@@ -108,6 +108,11 @@ abstract class VoiceEngine {
   /// The phone's own default voice, or null when the engine doesn't say.
   Future<RawVoice?> phoneDefault();
 
+  /// The package name of the phone's default speech engine
+  /// ("com.google.android.tts"), or null when it can't be told (iOS, or
+  /// the engine doesn't say). ST-26 opens its voice download screen.
+  Future<String?> defaultEngine();
+
   /// Stops any speech, then speaks [text] with [voice] at [rate] (an
   /// engine rate, see `engineRate`; null keeps the last one).
   Future<void> speak(RawVoice voice, String text, {double? rate});
@@ -279,6 +284,17 @@ class FlutterTtsEngine implements VoiceEngine {
       return map is Map && map.isNotEmpty ? rawVoiceFrom(map) : null;
     } on Object {
       return null; // iOS has no such call.
+    }
+  }
+
+  @override
+  Future<String?> defaultEngine() async {
+    if (!_android) return null;
+    try {
+      final name = await _tts.getDefaultEngine;
+      return name is String && name.isNotEmpty ? name : null;
+    } on Object {
+      return null;
     }
   }
 
