@@ -42,12 +42,20 @@ A story does not start until the one before it is Done, unless it is marked as a
 | ST-18 | Local library | 1 | Must | ST-17 | #13 | Done ([spec](../specs/ST-18-library/spec.md), [plan](../specs/ST-18-library/plan.md), [tasks](../specs/ST-18-library/tasks.md), [verification](../specs/ST-18-library/verification.md)) |
 | ST-19 | Sleep timer | 2 | Should | ST-14 | #16 | Done ([spec](../specs/ST-19-sleep-timer/spec.md), [plan](../specs/ST-19-sleep-timer/plan.md), [tasks](../specs/ST-19-sleep-timer/tasks.md), [verification](../specs/ST-19-sleep-timer/verification.md)) |
 | ST-20 | Processing status and errors | 1 | Must | ST-09 | #14 | Done ([spec](../specs/ST-20-processing-status/spec.md), [plan](../specs/ST-20-processing-status/plan.md), [tasks](../specs/ST-20-processing-status/tasks.md), [verification](../specs/ST-20-processing-status/verification.md)) |
-| ST-21 | Backend skeleton and API contract | 1 | Must | ST-01 | – | Not started |
-| ST-22 | Authentication | 1 | Must | ST-21 | #6 | Not started |
-| ST-23 | Secure storage and library sync across devices | 1 | Must | ST-18, ST-22 | #15 | Not started |
-| ST-24 | Usage limits | 1 | Must | ST-22 | #15 | Not started |
-| ST-25 | Privacy, data deletion and account deletion | 1 | Must | ST-23 | #15 | Not started |
+| ST-21 | Backend skeleton and API contract | Later | – | ST-01 | – | Later, with the first AI feature ([draft spec](../specs/ST-21-backend-skeleton/spec.md)) |
+| ST-22 | Authentication | Later | – | ST-21 | #6 | Later, with the first AI feature |
+| ST-23 | Secure storage and library sync across devices | Later | – | ST-18, ST-22 | #15 | Later, with the first AI feature |
+| ST-24 | Usage limits | Later | – | ST-22 | #15 | Later, with the first AI feature |
+| ST-25 | Privacy policy and "stays on your phone" | 1 | Must | ST-08 | – | Not started ([policy draft](privacy-policy.md)) |
 | ST-26 | Get more voices | 2 | Should | ST-12 | – | Done ([spec](../specs/ST-26-more-voices/spec.md), [plan](../specs/ST-26-more-voices/plan.md), [tasks](../specs/ST-26-more-voices/tasks.md), [verification](../specs/ST-26-more-voices/verification.md)) |
+
+**Moved later (2026-12-13):** Shravya keeps everything on the phone and the
+release app has no internet permission, so sign-in, sync, usage limits and
+account deletion have nothing to work on yet. ST-21 to ST-24 wait until the
+first feature that needs a server (AI voices, summaries or cloning, Phase 3:
+API keys may never be in the app, PRD 10). ST-25 became the part that is
+needed now: a privacy policy and a clear "your documents stay on this
+phone".
 
 Later phases (3 to 5: AI summarization, provider fallback, voice cloning, author voices) are listed under [Backlog](#backlog-later-phases). They get full stories once Phase 1 and 2 ship.
 
@@ -320,6 +328,10 @@ Later phases (3 to 5: AI summarization, provider fallback, voice cloning, author
 
 ## Epic C: Backend and accounts
 
+*Moved later on 2026-12-13 (see the note under the story index). ST-25 is
+now a small on-device privacy story; its old text (deleting server data and
+the account) returns with ST-22.*
+
 ### ST-21 · Backend skeleton and API contract
 
 - **PRD:** 12
@@ -364,16 +376,19 @@ Later phases (3 to 5: AI summarization, provider fallback, voice cloning, author
 - Limits count only the content actually converted when a section or range is chosen (pending Open Question 5).
 - The user sees remaining usage, and gets a clear message when a limit is reached.
 
-### ST-25 · Privacy, data deletion and account deletion
+### ST-25 · Privacy policy and "stays on your phone"
 
 - **PRD:** 10, 9.10
 
-**Story:** As a user, I want to control and delete my data.
+**Story:** As a user, I want to know what Shravya does with my documents, and to read it in plain words.
 
 **Acceptance criteria**
-- Delete a document, its audio, or the whole account, with confirmation. Deletion removes the data from the server.
-- A privacy policy is linked in onboarding and Settings.
-- The app clearly says when, if ever, content leaves the device.
+- A privacy policy in plain words, true to what the release app does (draft: [privacy-policy.md](privacy-policy.md)), at a public link the stores can use.
+- Settings links to it, and says in one line that documents stay on the phone.
+- The spec decides whether imported documents are left out of the phone's own cloud backup (Android Auto Backup, iCloud).
+- The Play Store "Data safety" answers are written down, matching the policy.
+
+*Old ST-25 (deleting a document's server data, its audio, or the whole account) returns with ST-22, when accounts exist.*
 
 ---
 
