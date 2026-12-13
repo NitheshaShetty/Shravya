@@ -104,6 +104,15 @@ class _BenchAppState extends State<BenchApp> {
       log('DONE');
       return;
     }
+    final kokoroFile = File('$base/kokoro_variants.txt');
+    if (kokoroFile.existsSync()) {
+      for (final v in kokoroFile.readAsStringSync().trim().split(',')) {
+        await step('kokoro $v', () => compute(kokoroVariantJob, [models, out.path, v]));
+      }
+      File('${out.path}/done.txt').writeAsStringSync('done ${DateTime.now()}\n');
+      log('DONE');
+      return;
+    }
     final variantsFile = File('$base/variants.txt');
     if (variantsFile.existsSync()) {
       for (final v in variantsFile.readAsStringSync().trim().split(',')) {
@@ -213,6 +222,13 @@ List<Map<String, Object?>> variantJob(List<String> a) {
   return rows;
 }
 
+/// Kokoro Hindi from another model file in kokoro-multi-lang-v1_0
+/// (uncompressed, or its decoder compressed), 6 threads.
+List<Map<String, Object?>> kokoroVariantJob(List<String> a) {
+  threads = 6;
+  return kokoro(a[0], a[1], dirName: 'kokoro-multi-lang-v1_0', model: a[2]);
+}
+
 /// One text per engine at a given thread count.
 List<Map<String, Object?>> threadsJob(List<String> a) {
   threads = int.parse(a[2]);
@@ -223,9 +239,15 @@ List<Map<String, Object?>> threadsJob(List<String> a) {
   return [for (final r in rows) {...r, 'id': '${r['id']}_t$threads'}];
 }
 
-List<Map<String, Object?>> kokoro(String models, String out, {int? only}) {
+List<Map<String, Object?>> kokoro(
+  String models,
+  String out, {
+  int? only,
+  String dirName = 'kokoro-int8-multi-lang-v1_0',
+  String model = 'model.int8',
+}) {
   sherpa.initBindings();
-  final dir = '$models/kokoro/kokoro-int8-multi-lang-v1_0';
+  final dir = '$models/kokoro/$dirName';
   final rows = <Map<String, Object?>>[];
   for (final (lang, jobs) in [
     ('hi', [('kokoro_hi_hf_alpha', texts['hi']!, 31), ('kokoro_hi_hm_omega', texts['hi']!, 33)]),
@@ -236,7 +258,7 @@ List<Map<String, Object?>> kokoro(String models, String out, {int? only}) {
       sherpa.OfflineTtsConfig(
         model: sherpa.OfflineTtsModelConfig(
           kokoro: sherpa.OfflineTtsKokoroModelConfig(
-            model: '$dir/model.int8.onnx',
+            model: '$dir/$model.onnx',
             voices: '$dir/voices.bin',
             tokens: '$dir/tokens.txt',
             dataDir: '$dir/espeak-ng-data',
@@ -251,7 +273,7 @@ List<Map<String, Object?>> kokoro(String models, String out, {int? only}) {
     final loadMs = sw.elapsedMilliseconds;
     rows.addAll(_sherpaRun(tts, loadMs, out, [
       for (final (id, text, sid) in jobs.take(only ?? jobs.length))
-        (id, text, sid, const <String, Object>{}),
+        (model == 'model.int8' ? id : '${id}_$model', text, sid, const <String, Object>{}),
     ]));
     tts.free();
   }

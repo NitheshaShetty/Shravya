@@ -54,6 +54,23 @@ Compressing (int8) only RASA's **decoder** (the part that makes the sound;
   emotions), which sherpa-onnx needs; `tool/rasa_meta_time.py` copies it
   back.
 
+### Compressed Kokoro (third pass, same day)
+
+The same method on Kokoro's uncompressed model (`kokoro-multi-lang-v1_0`,
+326 MB): static int8 on the decoder's 76 convolutions only
+(`tool/kokoro_quant.py`, calibrated on hand-written Hindi and English
+IPA). On the Nord, 6 threads:
+
+| Kokoro version | Size | Hindi | English |
+|---|---|---|---|
+| Published int8 (dynamic) | 132 MB with voices | 0.48 | 0.45 |
+| Uncompressed (fp32) | 326 MB | 0.62 to 0.65 | 0.63 |
+| **Decoder, static int8** | **181 MB** | **1.53 to 1.57** | **1.45** |
+
+Memory about 850 MB; load 2.4 s. The text part (BERT, 97 matrix
+multiplications) stays fp32: compressing it is the next step if more
+speed or a smaller file is needed.
+
 ## Learned
 
 - sherpa-onnx **2.0 removed espeak-ng**, which Kokoro needs for Hindi. This
