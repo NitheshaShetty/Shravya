@@ -100,8 +100,10 @@ Pushes are asked first. **(you)** marks steps that need you.
     (data kept); `libreoffice-7.4-getting-started.pdf` (516 pages) copied
     to the phone's Download folder. The user checked all four steps on the
     Nord, TalkBack too: "all working on the Nord".
-- [ ] **C3. (you) iOS build,** asked first.
+- [x] **C3. (you) iOS build,** asked first.
   - **Check:** the build passes.
+  - **2026-12-13:** done. iOS run 49101534798 on `9d2c9d7`: android and
+    iOS both success. Not tried on an iPhone (none here).
 
 ## D. Close
 
