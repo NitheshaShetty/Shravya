@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Spec** | [spec.md](spec.md) (approved 2026-12-13; Q1: (a), the app downloads voice packs and uses the internet only for that) |
-| **Status** | Draft, 2026-12-13 |
+| **Status** | Approved, 2026-12-13 |
 
 ## 1. Approach
 

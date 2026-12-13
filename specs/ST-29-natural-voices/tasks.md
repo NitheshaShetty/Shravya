@@ -1,0 +1,91 @@
+# ST-29 · Natural Indian voices on the phone: Tasks
+
+| | |
+|---|---|
+| **Spec** | [spec.md](spec.md) |
+| **Plan** | [plan.md](plan.md) |
+| **Status** | Drafted, 2026-12-13 |
+
+Pushes, the GitHub release and package installs are asked first. **(you)**
+marks steps that need you.
+
+## A. The engine
+
+- [ ] **A1. sherpa-onnx 2.0.4 proven in the trial app** (plan 3.1): RASA
+  with `emotion_id`; Kokoro from tokens (no espeak), using sound symbols
+  written by hand for one Hindi sentence; a Kokoro voices file trimmed to
+  the 4 Hindi voices, its metadata changed to match.
+  - **Check:** on the Nord: all three run, speed within 10% of the trial's
+    (RASA 2.1, Kokoro 1.55), the recordings sound right (you listen).
+- [ ] **A2. Hindi pronunciation** (plan 3.5): `hindi_phonemes.dart` and
+  its rules; the 200-word reference from espeak-ng (installing
+  `piper-phonemize` on the PC asked first), kept as a test fixture.
+  - **Check:** unit tests for each rule; at least 95% of the 200 words
+    match; a Hindi passage through Kokoro sounds right (you listen).
+- [ ] **A3. Worker and natural engine** (plan 3.4): `synth_worker.dart`,
+  `natural_engine.dart`; sherpa-onnx 2.0.4 added to the app.
+  - **Check:** unit tests with a fake worker and player: events in order,
+    word positions from time, volume per text, stop, re-prepare on speed
+    change, the speed factor, freeing after 60 s.
+- [ ] **A4. Routing, reading and background** (plan 1, 3.4):
+  `routing_engine.dart`; `RawVoice.natural`; the media bridge skips the
+  silent sound for natural voices.
+  - **Check:** all reading, player, Go to, resume, sleep and background
+    tests pass with the phone engine and again with a fake natural one.
+
+## B. The packs
+
+- [ ] **B1. Pack files and catalog** (plan 3.2): `make_packs.py`; the two
+  packs made; `catalog.dart` with their sizes and SHA-256.
+  - **Check:** the made files load in the trial app on the Nord; catalog
+    tests (ids unique, every voice's pack exists).
+- [ ] **B2. Downloader and pack store** (plan 3.2): resume, progress,
+  cancel, checksum, free space (`app.shravya/storage`), remove.
+  - **Check:** tests with a local fake server: resume after a break, a
+    bad checksum, cancel, no space, remove frees the space.
+- [ ] **B3. Backups, internet, policy** (plan 3.2, 3.6): `voices/` left
+  out of backups (Android rules, iPhone mark); `INTERNET` in the manifest
+  and the allowed list; the network-use guard test; the policy (both
+  copies) and `store-privacy.md`.
+  - **Check:** backup rule and mark tests; the permission check passes
+    with the new list and still fails on any other new permission; the
+    guard test fails if another file opens a connection.
+
+## C. Screens
+
+- [ ] **C1. Voices list and names** (spec 4.1, plan 3.3): natural voices
+  first and marked, names from the catalog, "Voice by …"; the document's
+  voice; a missing pack is a missing voice.
+  - **Check:** widget tests for each language, installed and not.
+- [ ] **C2. Pack card and Settings** (spec 4.2): "Get the voice pack (80
+  MB)", progress and Cancel, errors; Settings "Voice packs" with size and
+  Remove.
+  - **Check:** widget tests for each state; TalkBack labels.
+- [ ] **C3. Samples, the speed note, errors** (spec 4.3, 4.4, 7): natural
+  samples; "This voice can't keep up at 2× on this phone" with the speed
+  that works; "The natural voice stopped" with the phone voice.
+  - **Check:** widget tests; reading tests for each case.
+- [ ] **C4. Accessibility and goldens:** the ST-08 set on every new state,
+  light and dark, 200% text.
+  - **Check:** the full suite passes on the PC (goldens wait for Linux).
+
+## D. Release and phones
+
+- [ ] **D1. (you) Push and the pack release, asked first:** the
+  `voices-1` GitHub release with the pack files and credits; goldens made
+  on Linux, checked, committed.
+  - **Check:** the `app` run is green (the permission step included); the
+    files download from the release with the right checksums.
+- [ ] **D2. (you) On the Nord:** get both packs in the app, read Hindi and
+  Tamil documents; `nord_natural_test.sh` (speed factor, first words,
+  memory); 30 minutes screen off (no gaps over 1 s, battery used);
+  TalkBack.
+  - **Check:** spec 6 thresholds met; results recorded.
+- [ ] **D3. (you) On the Pixel 10a:** pair it with the PC; the same
+  checks; memory with Kokoro (spec Q5).
+- [ ] **D4. iOS build,** asked first.
+  - **Check:** the build passes.
+
+## E. Close
+
+- [ ] **E1. `verification.md`, README, `CLAUDE.md`, story table.**
