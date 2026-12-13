@@ -19,9 +19,12 @@ Pushes are asked first. **(you)** marks steps that need you.
     the deletion line and the "Facts checked" notes match. The copy test
     failed with one extra line in the copy (message names the copy
     command), then passed again.
-- [ ] **A2. The parser:** `policy_text.dart` (plan 3.2).
+- [x] **A2. The parser:** `policy_text.dart` (plan 3.2).
   - **Check:** unit tests: comments, headings, bullets, paragraphs, bold,
     the effective date; the real policy parses with nothing unknown.
+  - **2026-12-13:** done. `policy_text_test.dart`, 9 tests (11 with the
+    copy test); analyze clean. The effective date is read from the
+    "Effective" bullet (today "[date]", filled in at C4).
 - [ ] **A3. The screen and Settings:** `policy_screen.dart`, the route,
   the Privacy section; strings (plan 3.3, 3.4, 3.9).
   - **Check:** widget tests for spec 4.1 and 4.2; Back to Settings; a
