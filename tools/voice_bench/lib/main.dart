@@ -97,6 +97,16 @@ class _BenchAppState extends State<BenchApp> {
       save();
     }
 
+    // ST-29: every RASA voice Shravya offers, for the user to check.
+    if (File('$base/all.txt').existsSync()) {
+      final list = File('$base/all.txt').readAsStringSync().trim();
+      for (final m in list == '1' ? ['model'] : list.split(',')) {
+        await step('hindi $m', () => compute(hindiModelJob, [models, out.path, m]));
+      }
+      File('${out.path}/done.txt').writeAsStringSync('done ${DateTime.now()}\n');
+      log('DONE');
+      return;
+    }
     // ST-29 A2: Shravya's own Hindi sounds, all 4 Hindi voices.
     if (File('$base/a2.txt').existsSync()) {
       await step('a2 kokoro', () => compute(a2KokoroJob, [models, out.path]));
@@ -454,6 +464,95 @@ List<Map<String, Object?>> a2KokoroJob(List<String> a) {
     );
     final ms = t.elapsedMilliseconds;
     sherpa.writeWave(filename: '${a[1]}/$id.wav', samples: audio.samples, sampleRate: audio.sampleRate);
+    rows.add(_row(id, 0, ms, ms, audio.samples.length, audio.sampleRate));
+  }
+  tts.free();
+  return rows;
+}
+
+// ------------------------------------------------------- all voices ---
+
+/// Shravya's sample sentence (app/lib/src/voices/sample.dart) and the
+/// trial passage where there is one.
+const allRasa = [
+  ('bn_Mitali', 2, 'নমস্কার। আপনার নথিগুলি এভাবে শোনা যাবে।'),
+  ('bn_Arnab', 3, 'নমস্কার। আপনার নথিগুলি এভাবে শোনা যাবে।'),
+  ('kn_Kavana', 8, 'ನಮಸ್ಕಾರ. ನಿಮ್ಮ ದಾಖಲೆಗಳು ಹೀಗೆ ಕೇಳಿಸುತ್ತವೆ.'),
+  ('kn_Manju', 9, 'ನಮಸ್ಕಾರ. ನಿಮ್ಮ ದಾಖಲೆಗಳು ಹೀಗೆ ಕೇಳಿಸುತ್ತವೆ.'),
+  ('ml_Lakshmi', 11, 'നമസ്കാരം. നിങ്ങളുടെ രേഖകൾ ഇങ്ങനെയാണ് കേൾക്കുക.'),
+  ('mr_Sayali', 12, 'नमस्कार. तुमचे दस्तऐवज असे ऐकू येतील.'),
+  ('mr_Omkar', 13, 'नमस्कार. तुमचे दस्तऐवज असे ऐकू येतील.'),
+  ('pa_Simran', 15, 'ਸਤ ਸ੍ਰੀ ਅਕਾਲ। ਤੁਹਾਡੇ ਦਸਤਾਵੇਜ਼ ਇਸ ਤਰ੍ਹਾਂ ਸੁਣਾਈ ਦੇਣਗੇ।'),
+  ('pa_Gurpreet', 16, 'ਸਤ ਸ੍ਰੀ ਅਕਾਲ। ਤੁਹਾਡੇ ਦਸਤਾਵੇਜ਼ ਇਸ ਤਰ੍ਹਾਂ ਸੁਣਾਈ ਦੇਣਗੇ।'),
+  ('ta_Meena', 18, 'வணக்கம். உங்கள் ஆவணங்கள் இப்படித்தான் ஒலிக்கும்.'),
+  ('te_Sravani', 19, 'నమస్కారం. మీ పత్రాలు ఇలా వినిపిస్తాయి.'),
+];
+
+List<Map<String, Object?>> allRasaJob(List<String> a) {
+  threads = 6;
+  sherpa.initBindings();
+  final dir = '${a[0]}/packs/rasa-1';
+  final tts = sherpa.OfflineTts(
+    sherpa.OfflineTtsConfig(
+      model: sherpa.OfflineTtsModelConfig(
+        vits: sherpa.OfflineTtsVitsModelConfig(
+          model: '$dir/model.onnx',
+          tokens: '$dir/tokens.txt',
+        ),
+        numThreads: threads,
+      ),
+    ),
+  );
+  String strip(String t) => t.replaceAll(RegExp(r'[.।\s]+$'), '');
+  final rows = _sherpaRun(tts, 0, a[1], [
+    for (final (id, sid, text) in allRasa)
+      ('voice_$id', strip(text), sid, <String, Object>{'emotion_id': 3}),
+  ]);
+  tts.free();
+  return rows;
+}
+
+/// The 4 Hindi voices from Kokoro's uncompressed model (54 voices; the
+/// Hindi ones are 31 to 34), with Shravya's own sounds.
+List<Map<String, Object?>> allHindiJob(List<String> a) =>
+    hindiModelJob([a[0], a[1], 'model']);
+
+/// The 4 Hindi voices with model file a[2] of kokoro-multi-lang-v1_0.
+List<Map<String, Object?>> hindiModelJob(List<String> a) {
+  threads = 6;
+  sherpa.initBindings();
+  final dir = '${a[0]}/kokoro/kokoro-multi-lang-v1_0';
+  final pack = '${a[0]}/packs/kokoro-hi-1';
+  final symbols = {
+    for (final l in File('$pack/tokens.txt').readAsLinesSync())
+      if (l.trim().isNotEmpty) l.substring(0, l.lastIndexOf(' ')),
+  };
+  final h = HindiPhonemes(symbols: symbols);
+  final points = [
+    for (final s in h.sentences('नमस्ते। आपके दस्तावेज़ ऐसे सुनाई देंगे।'))
+      s.runes.toList(),
+  ];
+  final tts = sherpa.OfflineTts(
+    sherpa.OfflineTtsConfig(
+      model: sherpa.OfflineTtsModelConfig(
+        kokoro: sherpa.OfflineTtsKokoroModelConfig(
+          model: '$dir/${a[2]}.onnx',
+          voices: '$dir/voices.bin',
+          tokens: '$dir/tokens.txt',
+        ),
+        numThreads: threads,
+      ),
+    ),
+  );
+  final rows = <Map<String, Object?>>[];
+  for (final (id0, sid) in [('hi_Ananya', 31), ('hi_Kavya', 32), ('hi_Arjun', 33), ('hi_Rohan', 34)]) {
+    final id = a[2] == 'model' ? id0 : '${id0}_${a[2]}';
+    final cfg = sherpa.OfflineTtsGenerationConfig(sid: sid, phonemeCodepoints: points);
+    tts.generateWithConfig(text: '', config: cfg);
+    final t = Stopwatch()..start();
+    final audio = tts.generateWithConfig(text: '', config: cfg);
+    final ms = t.elapsedMilliseconds;
+    sherpa.writeWave(filename: '${a[1]}/voice_$id.wav', samples: audio.samples, sampleRate: audio.sampleRate);
     rows.add(_row(id, 0, ms, ms, audio.samples.length, audio.sampleRate));
   }
   tts.free();

@@ -1,0 +1,320 @@
+// The natural voices' engine (ST-29 plan 3.4): the same interface as the
+// phone's speech engine, so reading doesn't know which one speaks.
+//
+// Each queued text is cut in pieces (pieces.dart). The maker makes them in
+// order, a little ahead, into WAV files; the clip player plays them
+// without gaps. Events: "started" at a text's first piece, a word at each
+// piece and every [wordEvery] while it plays (from the time played), and
+// "done" after its last piece.
+import 'dart:async';
+import 'dart:collection';
+import 'dart:io';
+
+import 'package:flutter/foundation.dart';
+
+import '../reading/speed.dart';
+import '../voices/voice_engine.dart';
+import 'catalog.dart';
+import 'clip_player.dart';
+import 'pieces.dart';
+import 'synth_worker.dart';
+
+/// How often the place is updated while a piece plays.
+const wordEvery = Duration(milliseconds: 300);
+
+/// How much speech is made ahead of what is playing.
+const aheadPieces = 3;
+
+/// The model is freed this long after speech stops.
+const freeAfter = Duration(seconds: 60);
+
+class _Text {
+  _Text(this.text, this.volume, this.pieces);
+  final String text;
+  final double volume;
+  final List<Piece> pieces;
+
+  /// Pieces given to the maker.
+  int made = 0;
+}
+
+class _Clip {
+  _Clip(this.item, this.piece, this.length, this.path);
+  final _Text item;
+  final int piece;
+  final Duration length;
+  final String path;
+}
+
+class NaturalEngine implements VoiceEngine {
+  NaturalEngine({
+    required this.maker,
+    required this.player,
+    required this.speechDir,
+    this.platform,
+  }) {
+    player.events.listen(_onClip);
+  }
+
+  final SpeechMaker maker;
+  final ClipPlayer player;
+
+  /// Where the pieces' WAV files go while they wait to play.
+  final Directory speechDir;
+
+  /// For the speed's engine rate; null for this phone.
+  final TargetPlatform? platform;
+
+  final _events = StreamController<SampleEvent>.broadcast();
+  final _speech = StreamController<SpeechEvent>.broadcast();
+
+  NaturalVoice? _voice;
+  double _speed = 1;
+
+  /// Bumped on every stop: work for an older run is dropped.
+  int _run = 0;
+  final _texts = Queue<_Text>();
+  final _clips = <int, _Clip>{};
+  int _ahead = 0;
+  bool _making = false;
+  bool _first = true;
+  bool _sample = false;
+  Timer? _wordTimer;
+  Timer? _freeTimer;
+  _Clip? _now;
+  int _file = 0;
+
+  /// Speech made per second of work, per voice id: above 1, the phone
+  /// keeps up (spec 4.3). Measured on every piece; recent ones count more.
+  final factors = <String, double>{};
+
+  @override
+  Stream<SampleEvent> get events => _events.stream;
+
+  @override
+  Stream<SpeechEvent> get speech => _speech.stream;
+
+  @override
+  Future<List<RawVoice>> voices() async => [
+    for (final v in naturalVoices) naturalRawVoice(v),
+  ];
+
+  @override
+  Future<RawVoice?> phoneDefault() async => null;
+
+  @override
+  Future<String?> defaultEngine() async => null;
+
+  @override
+  Future<void> speak(RawVoice voice, String text, {double? rate}) async {
+    await prepare(voice, rate ?? engineRate(1, platform));
+    _sample = true;
+    await enqueue(text);
+  }
+
+  @override
+  Future<void> prepare(RawVoice voice, double rate) async {
+    await stop();
+    _voice = voice.natural;
+    _speed = speedOfRate(rate, platform);
+    _first = true;
+    _freeTimer?.cancel();
+  }
+
+  @override
+  Future<void> enqueue(String text, {double volume = 1}) async {
+    if (_voice == null) return;
+    final item = _Text(
+      text,
+      volume,
+      piecesOf(text, first: _first ? firstPieceLength : null),
+    );
+    _first = false;
+    _texts.add(item);
+    unawaited(_make(_run));
+  }
+
+  /// Makes pieces in order while fewer than [aheadPieces] wait to play.
+  Future<void> _make(int run) async {
+    if (_making) return;
+    _making = true;
+    try {
+      while (run == _run && _ahead < aheadPieces) {
+        final item = _texts.where((t) => t.made < t.pieces.length).firstOrNull;
+        final empty = _texts.where((t) => t.pieces.isEmpty && t.made == 0);
+        final voice = _voice;
+        if (voice == null) return;
+        _Text? target;
+        int piece;
+        String text;
+        // A text with nothing to say still starts and ends, in its turn.
+        final e = empty.firstOrNull;
+        if (e != null && (item == null || _before(e, item))) {
+          target = e;
+          piece = 0;
+          text = '';
+          e.made = 1;
+        } else if (item != null) {
+          target = item;
+          piece = item.made++;
+          text = item.pieces[piece].of(item.text);
+        } else {
+          return;
+        }
+        final n = _file++;
+        final path = '${speechDir.path}/p$n.wav';
+        _ahead++;
+        final MadeSpeech made;
+        try {
+          speechDir.createSync(recursive: true);
+          made = await maker.make(voice, text, _speed, path);
+        } on Object {
+          if (run == _run) {
+            _ahead--;
+            _failed();
+          }
+          return;
+        }
+        if (run != _run) {
+          _delete(path);
+          return;
+        }
+        _measure(voice, made);
+        _clips[n] = _Clip(target, piece, made.length, path);
+        await player.add(path, n);
+      }
+    } finally {
+      _making = false;
+      // A stop came while a piece was being made: the new run's texts
+      // still need making.
+      if (run != _run && _texts.isNotEmpty) unawaited(_make(_run));
+    }
+  }
+
+  bool _before(_Text a, _Text b) {
+    for (final t in _texts) {
+      if (identical(t, a)) return true;
+      if (identical(t, b)) return false;
+    }
+    return false;
+  }
+
+  void _measure(NaturalVoice voice, MadeSpeech made) {
+    if (made.took.inMicroseconds <= 0 || made.length < const Duration(seconds: 1)) {
+      return;
+    }
+    final f = made.length.inMicroseconds / made.took.inMicroseconds;
+    final old = factors[voice.id];
+    factors[voice.id] = old == null ? f : old * 0.7 + f * 0.3;
+  }
+
+  void _onClip(ClipEvent e) {
+    final clip = _clips[e.clip];
+    if (clip == null) return;
+    switch (e) {
+      case ClipStarted():
+        _now = clip;
+        final item = clip.item;
+        if (clip.piece == 0) {
+          unawaited(player.setVolume(item.volume));
+          _speech.add(const SpeechStarted());
+          if (_sample) _events.add(const SampleStarted());
+        }
+        _word(clip, Duration.zero);
+        _wordTimer?.cancel();
+        _wordTimer = Timer.periodic(wordEvery, (_) {
+          if (_now == clip) _word(clip, player.position);
+        });
+      case ClipEnded():
+        _clips.remove(e.clip);
+        _delete(clip.path);
+        _ahead--;
+        final item = clip.item;
+        final last = clip.piece >= item.pieces.length - 1;
+        if (_now == clip) {
+          _now = null;
+          _wordTimer?.cancel();
+        }
+        if (last) {
+          if (_texts.isNotEmpty && identical(_texts.first, item)) {
+            _texts.removeFirst();
+          }
+          _speech.add(const SpeechDone());
+          if (_sample) {
+            _sample = false;
+            _events.add(const SampleDone());
+          }
+          if (_texts.isEmpty) _idle();
+        }
+        unawaited(_make(_run));
+    }
+  }
+
+  /// A word event for [at] into [clip], from the share of it played.
+  void _word(_Clip clip, Duration at) {
+    final item = clip.item;
+    if (item.pieces.isEmpty) return;
+    final p = item.pieces[clip.piece];
+    final share = clip.length.inMicroseconds == 0
+        ? 0.0
+        : (at.inMicroseconds / clip.length.inMicroseconds).clamp(0.0, 1.0);
+    final offset = wordStart(
+      item.text,
+      p.start + ((p.end - p.start) * share).floor(),
+    ).clamp(p.start, p.end);
+    var end = offset;
+    while (end < item.text.length && item.text[end] != ' ') {
+      end++;
+    }
+    _speech.add(SpeechWord(item.text, offset, end));
+  }
+
+  void _failed() {
+    final sample = _sample;
+    unawaited(stop(cancelled: false));
+    _speech.add(const SpeechFailed());
+    if (sample) _events.add(const SampleFailed());
+  }
+
+  void _idle() {
+    _freeTimer?.cancel();
+    _freeTimer = Timer(freeAfter, () => unawaited(maker.free()));
+  }
+
+  void _delete(String path) {
+    try {
+      File(path).deleteSync();
+    } on Object {
+      // Already gone.
+    }
+  }
+
+  @override
+  Future<void> stop({bool cancelled = true}) async {
+    final was = _texts.isNotEmpty || _clips.isNotEmpty;
+    _run++;
+    _texts.clear();
+    _ahead = 0;
+    _now = null;
+    _wordTimer?.cancel();
+    for (final c in _clips.values) {
+      _delete(c.path);
+    }
+    _clips.clear();
+    await player.clear();
+    if (was) {
+      if (cancelled) _speech.add(const SpeechCancelled());
+      if (_sample && cancelled) _events.add(const SampleDone());
+      _idle();
+    }
+    _sample = false;
+  }
+}
+
+/// The [RawVoice] for a natural voice (spec 4.1).
+RawVoice naturalRawVoice(NaturalVoice v) => RawVoice(
+  id: v.id,
+  engineName: v.name,
+  locale: v.locale,
+  natural: v,
+);

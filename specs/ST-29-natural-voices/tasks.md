@@ -40,6 +40,24 @@ marks steps that need you.
   - **Check:** unit tests with a fake worker and player: events in order,
     word positions from time, volume per text, stop, re-prepare on speed
     change, the speed factor, freeing after 60 s.
+  - *2026-12-13:* written: `catalog.dart`, `pieces.dart` (speech made one
+    sentence at a time; the first piece at most 60 letters, so the first
+    words come soon), `synth_worker.dart` (an isolate, WAV files),
+    `clip_player.dart` (just_audio list, gapless), `natural_engine.dart`,
+    `routing_engine.dart`; `speedOfRate` in `speed.dart`. 52 tests pass;
+    full suite 1,062. Not yet run on the phone (A4).
+    - Learned: sherpa's `speed` makes shorter audio, so the phone keeps up
+      at any reading speed when it makes speech faster than it plays (a
+      factor above 1), not above the reading speed as spec 4.3 says.
+    - **Hiss:** the user heard noise in every compressed Kokoro Hindi
+      recording. Measured (spectral flatness): uncompressed 0.10 to 0.13,
+      compressed 0.27 to 0.31; RASA compressed is as clean as its original.
+      The cause: the last 3 decoder layers (`conv_post` and the two
+      inverse-STFT `ConvTranspose`). Keeping them fp32 ("A"): 0.12 to
+      0.17, and 1.09 to 1.33× on the Nord for the short sample sentence.
+      Keeping the decoder's second half fp32 ("C") is clean but 0.7×. The
+      user checked all 15 voices (uncompressed Hindi): all OK. Version A
+      sent for the user to judge.
 - [ ] **A4. Routing, reading and background** (plan 1, 3.4):
   `routing_engine.dart`; `RawVoice.natural`; the media bridge skips the
   silent sound for natural voices.

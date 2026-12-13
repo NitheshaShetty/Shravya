@@ -32,6 +32,22 @@ double engineRate(double speed, [TargetPlatform? platform]) {
   };
 }
 
+/// The speed step [rate] stands for: the reverse of [engineRate].
+double speedOfRate(double rate, [TargetPlatform? platform]) {
+  return switch (platform ?? defaultTargetPlatform) {
+    TargetPlatform.iOS || TargetPlatform.macOS => () {
+      var best = 0;
+      for (var i = 0; i < _iosRates.length; i++) {
+        if ((_iosRates[i] - rate).abs() < (_iosRates[best] - rate).abs()) {
+          best = i;
+        }
+      }
+      return speedSteps[best];
+    }(),
+    _ => nearestStep(rate * 2),
+  };
+}
+
 /// "1.25x", "1x", "0.5x".
 String speedLabel(double speed) {
   final s = nearestStep(speed);

@@ -8,6 +8,8 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 
+import '../natural/catalog.dart';
+
 /// One voice as the engine gives it, before naming (plan 3.2).
 class RawVoice {
   const RawVoice({
@@ -16,6 +18,7 @@ class RawVoice {
     required this.locale,
     this.quality,
     this.needsInternet = false,
+    this.natural,
   });
 
   /// What identifies the voice: Android's voice name, iOS's identifier.
@@ -32,6 +35,9 @@ class RawVoice {
   final String? quality;
 
   final bool needsInternet;
+
+  /// A natural voice (ST-29), made by Shravya; null for the phone's.
+  final NaturalVoice? natural;
 
   /// What `flutter_tts` needs to select the voice. Android matches `name`
   /// and `locale`; iOS uses `identifier` first.
