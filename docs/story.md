@@ -47,6 +47,7 @@ A story does not start until the one before it is Done, unless it is marked as a
 | ST-23 | Secure storage and library sync across devices | 1 | Must | ST-18, ST-22 | #15 | Not started |
 | ST-24 | Usage limits | 1 | Must | ST-22 | #15 | Not started |
 | ST-25 | Privacy, data deletion and account deletion | 1 | Must | ST-23 | #15 | Not started |
+| ST-26 | Get more voices | 2 | Should | ST-12 | – | Plan ([spec](../specs/ST-26-more-voices/spec.md), [plan](../specs/ST-26-more-voices/plan.md)) |
 
 Later phases (3 to 5: AI summarization, provider fallback, voice cloning, author voices) are listed under [Backlog](#backlog-later-phases). They get full stories once Phase 1 and 2 ship.
 
@@ -302,6 +303,18 @@ Later phases (3 to 5: AI summarization, provider fallback, voice cloning, author
 - Statuses: Uploaded, Extracting text, Ready, Generating, Completed, Failed, Cancelled.
 - Progress messages are plain language ("Preparing document...", "Your audio is ready.").
 - The user can cancel. A failed step can be retried without starting over.
+
+### ST-26 · Get more voices
+
+- **PRD:** 8.4, 9.5; backlog "more voices" (14)
+
+**Story:** As a user, I want to know that I can download more voices, and to get there in one tap, when my language is not in the list.
+
+**Acceptance criteria**
+- The Voices tab says "Don't see your language?" with a "Get more voices" button.
+- On Android it opens the speech engine's download screen; on iPhone it says where to add voices.
+- A document in a language with no voice offers "Get a [language] voice".
+- A voice downloaded meanwhile shows up when the user comes back.
 
 ---
 
