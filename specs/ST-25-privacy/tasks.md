@@ -1,0 +1,62 @@
+# ST-25 · Privacy policy and "stays on your phone": Tasks
+
+| | |
+|---|---|
+| **Spec** | [spec.md](spec.md) |
+| **Plan** | [plan.md](plan.md) |
+| **Status** | Drafted, 2026-12-13 |
+
+Pushes are asked first. **(you)** marks steps that need you.
+
+## A. The policy in the app
+
+- [ ] **A1. The policy file and its copy:** the header as a list, the
+  backup paragraph; `app/assets/privacy_policy.md`; the copy test (plan
+  3.1).
+  - **Check:** the copy test passes, and fails when one file changes.
+- [ ] **A2. The parser:** `policy_text.dart` (plan 3.2).
+  - **Check:** unit tests: comments, headings, bullets, paragraphs, bold,
+    the effective date; the real policy parses with nothing unknown.
+- [ ] **A3. The screen and Settings:** `policy_screen.dart`, the route,
+  the Privacy section; strings (plan 3.3, 3.4, 3.9).
+  - **Check:** widget tests for spec 4.1 and 4.2; Back to Settings; a
+    load failure shows the link.
+
+## B. Backups and the guard
+
+- [ ] **B1. Android backup rules:** the two XML files and the manifest
+  (plan 3.5).
+  - **Check:** `backup_rules_test.dart`: `imports/` left out in all three
+    places, nothing else.
+- [ ] **B2. iPhone "do not back up":** the Swift channel,
+  `BackupExclusion`, called from `ImportStore.open` (plan 3.6).
+  - **Check:** unit tests with a fake channel: iOS calls it with the
+    imports path, Android doesn't, errors are swallowed.
+- [ ] **B3. The permission guard:** `check_permissions.sh`, the allowed
+  list, the `app.yml` step (plan 3.7).
+  - **Check:** passes on the release APK built on the PC; fails with a
+    shortened list and with INTERNET added.
+- [ ] **B4. Store answers:** `docs/store-privacy.md` (plan 3.8).
+  - **Check:** each answer names its fact.
+- [ ] **B5. Accessibility and golden cases.**
+  - **Check:** the ST-08 set on Settings and the policy screen; 200% on
+    360 x 640, both themes. The full suite passes on the PC (goldens wait
+    for Linux).
+
+## C. CI and phone
+
+- [ ] **C1. (you) Push, asked first;** goldens made on Linux, checked,
+  committed.
+  - **Check:** the `app` run is green, the permission step included.
+- [ ] **C2. (you) On the Nord by hand:** the Privacy row and screen with
+  TalkBack; the update keeps the Library; `bmgr backupnow` succeeds and
+  what `dumpsys backup` shows is recorded.
+- [ ] **C3. (you) iOS build,** asked first.
+  - **Check:** the build passes (the Swift channel compiles).
+- [ ] **C4. (you) Fill in the policy:** publisher name, privacy contact
+  email, effective date; the app's copy updated; pushed, asked first.
+  - **Check:** the policy's GitHub page shows no [brackets] and no notes.
+
+## D. Close
+
+- [ ] **D1. README, `CLAUDE.md`, `verification.md`, story table.**
