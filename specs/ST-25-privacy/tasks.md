@@ -4,16 +4,21 @@
 |---|---|
 | **Spec** | [spec.md](spec.md) |
 | **Plan** | [plan.md](plan.md) |
-| **Status** | Drafted, 2026-12-13 |
+| **Status** | Approved, 2026-12-13; in progress |
 
 Pushes are asked first. **(you)** marks steps that need you.
 
 ## A. The policy in the app
 
-- [ ] **A1. The policy file and its copy:** the header as a list, the
+- [x] **A1. The policy file and its copy:** the header as a list, the
   backup paragraph; `app/assets/privacy_policy.md`; the copy test (plan
   3.1).
   - **Check:** the copy test passes, and fails when one file changes.
+  - **2026-12-13:** done. The policy now says documents are left out of
+    backups, and only the "Needs internet" voice can involve the internet;
+    the deletion line and the "Facts checked" notes match. The copy test
+    failed with one extra line in the copy (message names the copy
+    command), then passed again.
 - [ ] **A2. The parser:** `policy_text.dart` (plan 3.2).
   - **Check:** unit tests: comments, headings, bullets, paragraphs, bold,
     the effective date; the real policy parses with nothing unknown.

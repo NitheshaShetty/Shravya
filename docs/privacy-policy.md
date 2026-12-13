@@ -12,9 +12,9 @@ DRAFT for review (2026-12-13). Before publishing:
 
 # Shravya privacy policy
 
-**Effective:** [date]
-**Published by:** [developer or company name]
-**Contact:** [privacy contact email]
+- **Effective:** [date]
+- **Published by:** [developer or company name]
+- **Contact:** [privacy contact email]
 
 Shravya reads your documents aloud. This page says, in plain words, what
 happens to your documents and other information when you use it.
@@ -29,8 +29,8 @@ happens to your documents and other information when you use it.
 - **You are in control.** Delete a document in the Library, or remove the
   app, and it is gone from Shravya.
 
-Two things outside Shravya can involve the internet: a voice marked "Needs
-internet", and your phone's own backup. Both are explained below.
+One thing outside Shravya can involve the internet: a voice marked "Needs
+internet". It is explained below.
 
 ## What Shravya keeps, and where
 
@@ -68,12 +68,17 @@ voices. Anything you download there is between you and that engine.
 
 ## Your phone's backup
 
-If backup is turned on for your phone (Google backup on Android, iCloud on
-iPhone), your phone may include Shravya's private storage in that backup,
-as it does for most apps. That can include the documents you imported. The
-backup goes to your own account with Google or Apple, under their privacy
-policies. Shravya does not run or see these backups. You can turn backup
-off for your phone in its settings.
+Shravya tells your phone to **leave your documents out of its backup**
+(Google backup on Android, iCloud on iPhone, and moving to a new phone).
+Your imported files, their text and your place in them are not backed up.
+
+Only small settings may be backed up by your phone, such as the app's look,
+the default voice and the speed. They go to your own Google or Apple
+account, under their privacy policies. Shravya does not run or see these
+backups.
+
+On a new phone, Shravya starts with an empty Library, and you import your
+documents again.
 
 ## Notifications and the lock screen
 
@@ -88,7 +93,8 @@ your phone, so you can pause or skip without opening the app.
 - **Everything:** remove Shravya from your phone. All its storage goes
   with it.
 
-Copies in your phone's own backup (see above) follow your backup's rules.
+Your documents are not in your phone's backup (see above), so there is
+nothing to delete there.
 
 ## Children
 
@@ -113,9 +119,10 @@ Facts checked (2026-12-13, release build of commit 775de4d):
 - No analytics, ads, crash-reporting or networking package in pubspec.yaml.
 - Documents are copied to the app support folder (ST-09 4.7); Delete
   removes the item's folder (ST-18 4.5).
-- android:allowBackup is not set, so Android Auto Backup is on by default.
-  iOS: the Application Support folder is in iCloud backups unless
-  excluded. ST-25's spec decides whether to leave documents out.
+- Backups (ST-25): Android backup rules leave out files/imports/ for cloud
+  backup and device transfer (data_extraction_rules.xml, backup_rules.xml);
+  iOS marks the imports folder isExcludedFromBackup at every start.
+  Settings (shared_preferences) stay in the backup.
 - Network voices: flutter_tts reports "needs internet" (ST-12).
 - iOS: UIBackgroundModes audio only; no usage-description keys.
 -->
