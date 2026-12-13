@@ -69,6 +69,13 @@ final _import = <String, ImportState>{
     _info,
     ImportMessage.error(ExtractionErrors.encrypted),
   ),
+  // ST-20: progress, Cancelled, Try again.
+  'reading': const ImportReading(_info, page: 12, pageCount: 120),
+  'cancelled': const ImportCancelled(_info),
+  'try_again': ImportProblem(
+    _info,
+    ImportMessage.error(ExtractionErrors.internal),
+  ),
 };
 
 void main() {

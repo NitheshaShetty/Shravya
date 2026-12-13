@@ -1,11 +1,15 @@
 // Touch targets, labels, contrast and large text on the import screens, in
 // both themes (task G1, as ST-08 G1-G2).
+import 'dart:math' as math;
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shravya/src/import/import_controller.dart';
 import 'package:shravya/src/import/import_message.dart';
 import 'package:shravya/src/import/import_state.dart';
 import 'package:shravya/src/import/quick_check.dart';
+import 'package:shravya/src/theme/app_theme.dart';
 import 'package:shravya/src/theme/theme_choice.dart';
 import 'package:shravya_extract/shravya_extract.dart';
 
@@ -40,6 +44,17 @@ final _screens = <String, (String, ImportState)>{
     ),
   ),
   'paste': ('/home/paste', const ImportIdle()),
+  // ST-20 B4.
+  'reading pages': (
+    '/home/import',
+    const ImportReading(_info, page: 12, pageCount: 120),
+  ),
+  'cancelled': ('/home/import', const ImportCancelled(_info)),
+  'try again': (
+    '/home/import',
+    ImportProblem(_info, ImportMessage.error(ExtractionErrors.internal)),
+  ),
+  'ready after away': ('/home/import', const ImportReady(_info, 120, 8)),
 };
 
 void main() {
@@ -79,6 +94,81 @@ void main() {
         expect(tester.takeException(), isNull);
       });
     }
+
+    // ST-20 B4: the message when reading ends on another tab.
+    Future<void> away(WidgetTester tester, ImportState end) async {
+      final ctrl = FixedController(
+        const ImportReading(_info, page: 12, pageCount: 120),
+        [],
+      );
+      await pumpApp(
+        tester,
+        store: MemoryThemeChoiceStore(choice),
+        overrides: [importControllerProvider.overrideWith(() => ctrl)],
+      );
+      GoRouterHelper(tester.element(find.byType(NavigationBar)))
+          .go('/home/import');
+      await settle(tester);
+      await tapTab(tester, 'Voices');
+      ctrl.set(end);
+      await settle(tester);
+      expect(find.byType(SnackBar), findsOneWidget);
+    }
+
+    for (final (name, end) in [
+      ('ready', const ImportReady(_info, 120, 8) as ImportState),
+      (
+        'failed',
+        ImportProblem(_info, ImportMessage.error(ExtractionErrors.internal)),
+      ),
+    ]) {
+      testWidgets('ST-20 B4 away message: $name, ${choice.name}', (
+        tester,
+      ) async {
+        final semantics = tester.ensureSemantics();
+        setPhone(tester);
+        await away(tester, end);
+        await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+        await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+        // No screen contrast check here: on a wrapped line Flutter's check
+        // reads the letters' soft edges as the text colour (3.84 for real
+        // colours of 14.6:1). The colours are checked one by one below, as
+        // ST-14 does for the player.
+        semantics.dispose();
+      });
+
+      testWidgets('ST-20 B4 away message at 200%: $name, ${choice.name}', (
+        tester,
+      ) async {
+        setPhone(tester, size: const Size(360, 640), textScale: 2);
+        await away(tester, end);
+        expect(tester.takeException(), isNull);
+        expect(
+          find.text(name == 'ready' ? 'Open' : 'See why').hitTestable(),
+          findsOneWidget,
+        );
+      });
+    }
+
+    test('ST-20 B4 away message colours: ${choice.name}', () {
+      final scheme = buildTheme(
+        choice == ThemeChoice.dark ? Brightness.dark : Brightness.light,
+      ).colorScheme;
+      double ratio(Color a, Color b) {
+        final x = a.computeLuminance(), y = b.computeLuminance();
+        return (math.max(x, y) + 0.05) / (math.min(x, y) + 0.05);
+      }
+
+      // SnackBar defaults: the text, and the action, on inverseSurface.
+      expect(
+        ratio(scheme.inverseSurface, scheme.onInverseSurface),
+        greaterThanOrEqualTo(4.5),
+      );
+      expect(
+        ratio(scheme.inverseSurface, scheme.inversePrimary),
+        greaterThanOrEqualTo(4.5),
+      );
+    });
 
     testWidgets('G1 Home card at 200%: ${choice.name}', (tester) async {
       setPhone(tester, size: const Size(360, 640), textScale: 2);

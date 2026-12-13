@@ -66,9 +66,19 @@ Pushes are asked first. **(you)** marks steps that need you.
     could end before the route changes. The message shows once (the tabs'
     own Scaffolds don't repeat it). Coming back to Home after being away
     shows "Your document is ready." with Open (B2).
-- [ ] **B4. Accessibility and golden cases.**
+- [x] **B4. Accessibility and golden cases.**
   - **Check:** the ST-08 set; 200% on 360 x 640, both themes. The full
     suite passes on the PC (goldens wait for Linux).
+  - **2026-12-13:** done. Import screen: reading with pages, Cancelled,
+    Try again and Ready after away, in both themes, with the ST-08 checks
+    and 200% on 360 x 640. The away message: tap targets, labels and 200%
+    (Open and See why stay reachable). Its screen contrast check misread a
+    wrapped dark line as 3.84 (it reads the letters' soft edges as the
+    text colour); as in ST-14, that check is left out there and the
+    SnackBar's colour pairs are checked from the theme instead (14.6:1 and
+    16.6:1 dark, 17:1 light). Golden cases `import_reading`,
+    `import_cancelled`, `import_try_again`, light and dark (6 new). Full
+    suite: 976 pass, 52 goldens skipped; analyze clean.
 
 ## C. CI and phone
 
