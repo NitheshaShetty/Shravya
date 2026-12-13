@@ -48,7 +48,8 @@ A story does not start until the one before it is Done, unless it is marked as a
 | ST-24 | Usage limits | Later | – | ST-22 | #15 | Later, with the first AI feature |
 | ST-25 | Privacy policy and "stays on your phone" | 1 | Must | ST-08 | – | In progress: built and CI green; waiting on the policy's name, email and date, and TalkBack ([spec](../specs/ST-25-privacy/spec.md)) |
 | ST-26 | Get more voices | 2 | Should | ST-12 | – | Done ([spec](../specs/ST-26-more-voices/spec.md), [plan](../specs/ST-26-more-voices/plan.md), [tasks](../specs/ST-26-more-voices/tasks.md), [verification](../specs/ST-26-more-voices/verification.md)) |
-| ST-27 | The first version (1.0): build, test everything, fix | 1 | Must | ST-01–20, ST-25, ST-26 | – | Spec drafted ([spec](../specs/ST-27-first-release/spec.md)) |
+| ST-29 | Natural Indian voices on the phone | 1 | Must | ST-12, ST-13, ST-15, ST-19, ST-25 | – | Spec drafted ([spec](../specs/ST-29-natural-voices/spec.md)); before ST-27, by choice |
+| ST-27 | The first version (1.0): build, test everything, fix | 1 | Must | ST-01–20, ST-25, ST-26, ST-29 | – | Spec drafted ([spec](../specs/ST-27-first-release/spec.md)) |
 | ST-28 | The store release (Google Play) | 1 | Must | ST-27 | – | Draft, paused until ST-27 is done ([draft spec](../specs/ST-28-store-release/spec.md)) |
 
 **Moved later (2026-12-13):** Shravya keeps everything on the phone and the
