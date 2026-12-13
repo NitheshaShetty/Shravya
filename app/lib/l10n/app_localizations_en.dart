@@ -777,7 +777,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get voicesNone => 'No voices were found on this phone.';
 
   @override
-  String get voicesOpenSettings => 'Open speech settings';
+  String get voicesGetAny => 'Get voices';
 
   @override
   String get voicesIosDirections =>
@@ -830,6 +830,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String previewVoiceChangeLabel(String name) {
     return 'Change the voice for this document, now $name';
+  }
+
+  @override
+  String previewGetLanguageVoice(String language) {
+    return 'Get a $language voice';
   }
 
   @override

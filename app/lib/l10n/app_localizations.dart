@@ -1240,11 +1240,11 @@ abstract class AppLocalizations {
   /// **'No voices were found on this phone.'**
   String get voicesNone;
 
-  /// No description provided for @voicesOpenSettings.
+  /// No description provided for @voicesGetAny.
   ///
   /// In en, this message translates to:
-  /// **'Open speech settings'**
-  String get voicesOpenSettings;
+  /// **'Get voices'**
+  String get voicesGetAny;
 
   /// No description provided for @voicesIosDirections.
   ///
@@ -1329,6 +1329,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Change the voice for this document, now {name}'**
   String previewVoiceChangeLabel(String name);
+
+  /// No description provided for @previewGetLanguageVoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Get a {language} voice'**
+  String previewGetLanguageVoice(String language);
 
   /// No description provided for @previewNoLanguageVoice.
   ///

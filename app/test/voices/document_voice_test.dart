@@ -183,20 +183,18 @@ void main() {
     );
   });
 
-  testWidgets('no voice for the language: said, with the speech settings', (
+  testWidgets('no voice for the language: said, with Get a Tamil voice', (
     tester,
   ) async {
     var opened = 0;
     await open(
       tester,
       language: 'ta',
-      overrides: [
-        openSpeechSettingsProvider.overrideWithValue(() async => opened++),
-      ],
+      overrides: [getVoicesProvider.overrideWithValue(() async => opened++)],
     );
     expect(find.text('No Tamil voice on this phone.'), findsOneWidget);
     expect(find.text('Aditi · English (India) · 1x'), findsOneWidget);
-    await tester.tap(find.text('Open speech settings'));
+    await tester.tap(find.text('Get a Tamil voice'));
     expect(opened, 1);
   });
 

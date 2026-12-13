@@ -226,7 +226,7 @@ void main() {
       );
       expect(tester.takeException(), isNull);
       await tester.scrollUntilVisible(
-        find.text('Open speech settings'),
+        find.text('Get a Tamil voice'),
         200,
         scrollable: find.byType(Scrollable).first,
       );

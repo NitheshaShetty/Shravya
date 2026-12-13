@@ -11,6 +11,7 @@ import '../reading/speed.dart';
 import '../router.dart';
 import '../theme/tokens.dart';
 import 'choose_voice.dart';
+import 'get_voices.dart';
 import 'sample.dart';
 import 'saved_voice.dart';
 import 'voice_info.dart';
@@ -64,8 +65,10 @@ class DocumentVoiceRow extends ConsumerWidget {
               style: TextButton.styleFrom(
                 minimumSize: const Size(0, ShravyaSize.minTouch),
               ),
-              onPressed: () => ref.read(openSpeechSettingsProvider)(),
-              child: Text(l10n.voicesOpenSettings),
+              onPressed: () => ref.read(getVoicesProvider)(),
+              child: Text(
+                l10n.previewGetLanguageVoice(languageWords(d.language)),
+              ),
             ),
           ),
       ],

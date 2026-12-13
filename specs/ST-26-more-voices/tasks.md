@@ -30,9 +30,12 @@ Pushes are asked first. **(you)** marks steps that need you.
     iPhone, not while loading, a tap calls the opener.
   - 2026-12-13: done. 7 new widget tests; the full suite passes on the PC
     (905 tests, 42 goldens wait for Linux); analyze is clean.
-- [ ] **B2. The other two buttons:** "Get voices" and "Get a Kannada
+- [x] **B2. The other two buttons:** "Get voices" and "Get a Kannada
   voice"; the old provider and string removed (plan 3.4).
   - **Check:** widget tests for spec 4.3.
+  - 2026-12-13: done. "Open speech settings" and its provider are gone;
+    the four tests that used them now check the new buttons. 905 tests
+    pass on the PC; analyze is clean.
 - [ ] **B3. Coming back:** tests only (plan 3.5).
   - **Check:** a Kannada voice added to the fake engine shows after a
     resume; the "No Kannada voice" message goes; a voice chosen for the

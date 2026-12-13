@@ -203,17 +203,15 @@ void main() {
     );
   });
 
-  testWidgets('no voices: the message and the speech settings', (tester) async {
+  testWidgets('no voices: the message and Get voices', (tester) async {
     var opened = 0;
     await open(
       tester,
       engine: FakeEngine([]),
-      overrides: [
-        openSpeechSettingsProvider.overrideWithValue(() async => opened++),
-      ],
+      overrides: [getVoicesProvider.overrideWithValue(() async => opened++)],
     );
     expect(find.text('No voices were found on this phone.'), findsOneWidget);
-    await tester.tap(find.text('Open speech settings'));
+    await tester.tap(find.text('Get voices'));
     expect(opened, 1);
   });
 

@@ -715,7 +715,7 @@
   },
   "voicesLoading": "Loading voices…",
   "voicesNone": "No voices were found on this phone.",
-  "voicesOpenSettings": "Open speech settings",
+  "voicesGetAny": "Get voices",
   "voicesIosDirections": "Add voices in Settings, Accessibility, Spoken Content, Voices.",
   "voicesMoreQuestion": "Don't see your language?",
   "voicesGetMore": "Get more voices",
@@ -759,6 +759,14 @@
   "@previewVoiceChangeLabel": {
     "placeholders": {
       "name": {
+        "type": "String"
+      }
+    }
+  },
+  "previewGetLanguageVoice": "Get a {language} voice",
+  "@previewGetLanguageVoice": {
+    "placeholders": {
+      "language": {
         "type": "String"
       }
     }

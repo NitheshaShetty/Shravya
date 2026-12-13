@@ -1,7 +1,6 @@
 // The voice list (ST-12 spec 4.1, 4.2, plan 3.6): the language filter and
 // the voice rows, with samples. Used by the Voices tab and by the
 // preview's "Change" screen.
-import 'package:android_intent_plus/android_intent.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -24,18 +23,6 @@ String voiceLabel(AppLocalizations l10n, VoiceInfo v) {
 SampleTexts sampleTexts(AppLocalizations l10n) => SampleTexts(
   english: l10n.voicesSampleEnglish,
   hindi: l10n.voicesSampleHindi,
-);
-
-/// Opens the phone's speech settings (Android). Tests override it.
-final openSpeechSettingsProvider = Provider<Future<void> Function()>(
-  (ref) => () async {
-    try {
-      await const AndroidIntent(action: 'com.android.settings.TTS_SETTINGS')
-          .launch();
-    } on Object {
-      // No such screen on this phone: nothing to do.
-    }
-  },
 );
 
 /// The language groups of a list, in the filter's order: [first] (when
@@ -278,8 +265,8 @@ class NoVoices extends ConsumerWidget {
             style: OutlinedButton.styleFrom(
               minimumSize: const Size.fromHeight(ShravyaSize.minTouch),
             ),
-            onPressed: () => ref.read(openSpeechSettingsProvider)(),
-            child: Text(l10n.voicesOpenSettings),
+            onPressed: () => ref.read(getVoicesProvider)(),
+            child: Text(l10n.voicesGetAny),
           ),
       ],
     );
