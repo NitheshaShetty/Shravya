@@ -7,8 +7,8 @@ paste text), check it, and read it into a document map. ST-10 added the text
 preview, ST-11 the "Start from" card, ST-12 the Voices tab and a
 voice for each document, ST-13 reading aloud from the preview, ST-14 the
 player, ST-15 the background and lock screen, ST-16 Go to, ST-17
-saving and resuming the place, ST-18 the Library, and ST-19 the sleep
-timer. Later stories fill in the other tabs.
+saving and resuming the place, ST-18 the Library, ST-19 the sleep
+timer, and ST-26 "Get more voices". Later stories fill in the other tabs.
 
 Spec, plan and tasks: [ST-08](../specs/ST-08-app-shell/spec.md),
 [ST-09](../specs/ST-09-document-import/spec.md),
@@ -21,7 +21,8 @@ Spec, plan and tasks: [ST-08](../specs/ST-08-app-shell/spec.md),
 [ST-16](../specs/ST-16-go-to/spec.md),
 [ST-17](../specs/ST-17-save-resume/spec.md),
 [ST-18](../specs/ST-18-library/spec.md),
-[ST-19](../specs/ST-19-sleep-timer/spec.md).
+[ST-19](../specs/ST-19-sleep-timer/spec.md),
+[ST-26](../specs/ST-26-more-voices/spec.md).
 
 ## Run and test
 
@@ -140,8 +141,10 @@ The voices are the phone's own text-to-speech voices (`flutter_tts`).
 - **Voices tab:** language chips with counts (starting on the phone's
   language), a lazy list, a play button per row. Tapping a row makes it the
   default voice, saved with `shared_preferences` (key `default_voice`).
-- **Sample:** an English or Hindi sentence ("Hello. This is how your
-  documents will sound."). Other languages say the open document's first
+- **Sample:** a fixed sentence ("Hello. This is how your documents will
+  sound.") in English, Hindi and ten more Indian languages
+  (`nativeSamples`: Bengali, Gujarati, Kannada, Malayalam, Marathi, Odia,
+  Punjabi, Tamil, Telugu, Urdu). Other languages say the open document's first
   sentence when it is in that language, or else the English one. One at
   a time; stops on leaving the screen or the tab, or when the app is hidden.
   A sample that has not started after 5 s, or fails, says so; a network
@@ -154,8 +157,13 @@ The voices are the phone's own text-to-speech voices (`flutter_tts`).
   kept in `voice.json` in the import folder; the default is not changed.
 - **Missing voice:** a saved voice that is no longer on the phone is named,
   with the voice used instead and "Choose another".
-- **No voices:** Android opens the phone's speech settings; iOS gives
-  directions.
+- **Get more voices (ST-26):** the end of both voice lists says "Don't
+  see your language?" with **Get more voices**; "No voices" has **Get
+  voices**, and the preview **Get a Tamil voice**. On Android
+  (`get_voices.dart`) they open the default engine's download screen
+  (`INSTALL_TTS_DATA`, listed in the manifest's `<queries>`), else the
+  speech settings. iOS gives directions instead of a button. A voice
+  downloaded meanwhile shows when the app comes back.
 
 On a phone: `tool/nord_voices_test.sh <device>` lists the real voices and
 times the list and the samples. The Nord's list is kept as
@@ -399,7 +407,7 @@ of them is open: the one the preview, reading, the player, Home's
 | `lib/src/router.dart`, `lib/src/shell/` | Tabs (go_router), bottom bar, back button. |
 | `lib/src/preview/` | The preview (ST-10): document and chunk cache, start point, screen. |
 | `lib/src/start_from/` | The "Start from" card (ST-11): state, view, full section list, `scope.json`. |
-| `lib/src/voices/` | Voices (ST-12): engine, names, choice, saved voices, sample, Voices tab, document voice. |
+| `lib/src/voices/` | Voices (ST-12): engine, names, choice, saved voices, sample, Voices tab, document voice; "Get more voices" (ST-26). |
 | `lib/src/reading/` | Reading (ST-13): chunks, feed, controller, speed, listening bar. |
 | `lib/src/player/` | The player (ST-14): screen, jumps, Text and Wave views, the view choice. |
 | `lib/src/background/` | Background and lock screen (ST-15): media controls, bridge, interruptions, the silent sound. |

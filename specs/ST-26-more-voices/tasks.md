@@ -4,7 +4,7 @@
 |---|---|
 | **Spec** | [spec.md](spec.md) |
 | **Plan** | [plan.md](plan.md) |
-| **Status** | Approved, 2026-12-13 |
+| **Status** | Approved, 2026-12-13. Done, 2026-12-13. |
 
 Pushes are asked first. **(you)** marks steps that need you.
 
@@ -67,9 +67,11 @@ Pushes are asked first. **(you)** marks steps that need you.
   - 2026-12-13: the user checked it: all working. Kannada downloaded from
     Google's screen showed in Shravya on return, and its sample speaks
     Kannada.
-- [ ] **C3. (you) iOS build,** asked first.
+- [x] **C3. (you) iOS build,** asked first.
   - **Check:** the build passes; the iPhone line shows no button.
+  - 2026-12-13: passed (run 49079347282). The iPhone wording is checked
+    by a widget test.
 
 ## D. Close
 
-- [ ] **D1. README, `CLAUDE.md`, `verification.md`, story table.**
+- [x] **D1. README, `CLAUDE.md`, `verification.md`, story table.**

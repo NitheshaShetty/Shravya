@@ -6,8 +6,8 @@
 | **PRD** | 8.4 (Voice selection), 9.5 (Voice selection screen); backlog "more voices" (14) |
 | **Design** | No mockup. It uses the Voices tab's existing rows and buttons. |
 | **Depends on** | [ST-12](../ST-12-voice-selection/spec.md) (the Voices tab, the voice row, "Open speech settings") |
-| **Status** | Spec approved, 2026-12-13 |
-| **Next** | plan.md |
+| **Status** | Done, 2026-12-13 ([verification](verification.md)) |
+| **Next** | – |
 
 ## 1. Why
 
