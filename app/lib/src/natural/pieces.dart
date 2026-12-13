@@ -33,11 +33,7 @@ final _soft = RegExp(r'[,;:—]\s+|\s+');
 /// [text] in pieces: sentences, cut to at most [max] letters (the first
 /// to [first]). Pieces cover the text without gaps; spaces between them
 /// belong to the piece before.
-List<Piece> piecesOf(
-  String text, {
-  int max = pieceLength,
-  int? first,
-}) {
+List<Piece> piecesOf(String text, {int max = pieceLength, int? first}) {
   final out = <Piece>[];
   var at = 0;
   final ends = [for (final m in _sentenceEnd.allMatches(text)) m.end];

@@ -23,7 +23,7 @@ marks steps that need you.
     The trimmed voices file (2 MB for 4 voices) loads. Kokoro has no "ɦ"
     sound symbol: "h" stands in. Packs made by `make_packs.py`: RASA
     79.9 MB, Hindi 188.7 MB. Recordings sent to the user.
-- [ ] **A2. Hindi pronunciation** (plan 3.5): `hindi_phonemes.dart` and
+- [x] **A2. Hindi pronunciation** (plan 3.5): `hindi_phonemes.dart` and
   its rules; the 200-word reference from espeak-ng (installing
   `piper-phonemize` on the PC asked first), kept as a test fixture.
   - **Check:** unit tests for each rule; at least 95% of the 200 words
@@ -35,6 +35,21 @@ marks steps that need you.
     `piper-phonemize` on the PC; installing it was blocked and is asked.
     Long vowels before anusvara are nasal (सैंतालीस), short ones take the
     next stop's nasal (संत).
+  - *2026-12-13 (later):* `piper-phonemize` has no Windows version; the
+    user chose `espeakng-loader` instead (same espeak-ng, PC only).
+    Reference: `test/natural/fixtures/hindi_espeak_200.tsv`, made by
+    `tools/voice_bench/tool/espeak_hi.py`. First compare: 30% the same.
+    espeak writes Hindi with other symbols (ɾ, c, ɟ, ʂ, "ʌ" for a
+    stressed "a", "r." for ड़), and Kokoro learned those, so the rules now
+    follow them; also espeak's stress (the last heavy syllable), the "a"
+    kept after ह and next to anusvara, short final ई, short nasal vowels,
+    doubled stops. Now **191 of 200 (95.5%)**; the rest are espeak quirks
+    (गाँव "ãnʋ"). 60 tests pass. The user approved the Hindi voices made
+    with the clean pack; the passage made with the new rules was sent.
+  - *2026-12-13:* Hindi pack rebuilt with the clean compression
+    (`tool/kokoro_quant_tail.py`: decoder static int8 but its last 3
+    layers): 188.8 MB, 1.5 to 1.57× on the Nord for the passage, hiss
+    0.12 to 0.16 (clean is 0.10 to 0.13). Catalog checksum updated.
 - [ ] **A3. Worker and natural engine** (plan 3.4): `synth_worker.dart`,
   `natural_engine.dart`; sherpa-onnx 2.0.4 added to the app.
   - **Check:** unit tests with a fake worker and player: events in order,

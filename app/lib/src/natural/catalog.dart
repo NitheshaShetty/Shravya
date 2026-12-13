@@ -80,8 +80,8 @@ const kokoroHindiPack = Pack(
     ),
     PackFile(
       'model.onnx',
-      180691285,
-      'bb4866900888647f55638bfdcd93499be67f76d82d4cc0a4ebdb6c8302ed6102',
+      180745333,
+      'edfe65ab5dcf7e323151861481bc21920028be290a99813793b9f7c3f18f4ce8',
     ),
     PackFile(
       'tokens.txt',

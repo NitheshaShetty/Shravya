@@ -21,8 +21,7 @@ class RoutingEngine implements VoiceEngine {
   final _events = StreamController<SampleEvent>.broadcast();
   final _speech = StreamController<SpeechEvent>.broadcast();
 
-  VoiceEngine _for(RawVoice voice) =>
-      voice.natural == null ? phone : natural;
+  VoiceEngine _for(RawVoice voice) => voice.natural == null ? phone : natural;
 
   /// Switching engines stops the other one first.
   Future<VoiceEngine> _switch(RawVoice voice) async {

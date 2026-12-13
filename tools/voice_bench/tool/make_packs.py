@@ -4,8 +4,8 @@
 
 <voice-models> holds what the trial downloaded and made:
   rasa/model.static_dec.onnx, rasa/tokens.txt        (tool/rasa_quant.py)
-  kokoro/kokoro-multi-lang-v1_0/model.static_dec.onnx, voices.bin,
-  tokens.txt, lexicon-us-en.txt                        (tool/kokoro_quant.py)
+  kokoro/kokoro-multi-lang-v1_0/model.static_dec_tail.onnx, voices.bin,
+  tokens.txt, lexicon-us-en.txt                   (tool/kokoro_quant_tail.py)
 
 Output: <out>/rasa-1/ and <out>/kokoro-hi-1/, and the catalog entries
 (file names, sizes, SHA-256) printed as Dart for lib/src/natural/catalog.dart.
@@ -41,8 +41,9 @@ def kokoro():
     k = os.path.join(SRC, 'kokoro', 'kokoro-multi-lang-v1_0')
     d = os.path.join(OUT, 'kokoro-hi-1')
     os.makedirs(d, exist_ok=True)
-    m = onnx.load(os.path.join(k, 'model.static_dec.onnx'))
-    meta = {p.key: p.value for p in m.metadata_props}
+    m = onnx.load(os.path.join(k, 'model.static_dec_tail.onnx'))
+    # The original's metadata (quantizing may drop it).
+    meta = {p.key: p.value for p in onnx.load(os.path.join(k, 'model.onnx'), load_external_data=False).metadata_props}
     names = meta['speaker_names'].split(',')
     ids = [names.index(n) for n in HINDI]
     n_all = int(meta['n_speakers'])

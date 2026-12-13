@@ -200,7 +200,8 @@ class NaturalEngine implements VoiceEngine {
   }
 
   void _measure(NaturalVoice voice, MadeSpeech made) {
-    if (made.took.inMicroseconds <= 0 || made.length < const Duration(seconds: 1)) {
+    if (made.took.inMicroseconds <= 0 ||
+        made.length < const Duration(seconds: 1)) {
       return;
     }
     final f = made.length.inMicroseconds / made.took.inMicroseconds;
@@ -312,9 +313,5 @@ class NaturalEngine implements VoiceEngine {
 }
 
 /// The [RawVoice] for a natural voice (spec 4.1).
-RawVoice naturalRawVoice(NaturalVoice v) => RawVoice(
-  id: v.id,
-  engineName: v.name,
-  locale: v.locale,
-  natural: v,
-);
+RawVoice naturalRawVoice(NaturalVoice v) =>
+    RawVoice(id: v.id, engineName: v.name, locale: v.locale, natural: v);

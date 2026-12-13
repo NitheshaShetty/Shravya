@@ -36,7 +36,10 @@ class FakeMaker implements SpeechMaker {
     made.add((voice.id, text, speed));
     File(path).writeAsStringSync('wav');
     final ms = text.isEmpty ? 100 : text.length * 100;
-    return MadeSpeech(length: Duration(milliseconds: ms), took: took);
+    return MadeSpeech(
+      length: Duration(milliseconds: ms),
+      took: took,
+    );
   }
 
   @override
@@ -365,14 +368,16 @@ void main() {
   group('pieces', () {
     test('sentences, Indian full stops included', () {
       const t = 'नमस्ते। आप कैसे हैं? Good.';
-      expect(
-        piecesOf(t).map((p) => p.of(t)),
-        ['नमस्ते। ', 'आप कैसे हैं? ', 'Good.'],
-      );
+      expect(piecesOf(t).map((p) => p.of(t)), [
+        'नमस्ते। ',
+        'आप कैसे हैं? ',
+        'Good.',
+      ]);
     });
 
     test('long sentences cut at a comma or space', () {
-      final t = '${List.filled(40, 'word').join(' ')}, ${List.filled(10, 'x').join(' ')}.';
+      final t =
+          '${List.filled(40, 'word').join(' ')}, ${List.filled(10, 'x').join(' ')}.';
       final ps = piecesOf(t, max: 100);
       expect(ps.every((p) => p.end - p.start <= 100), isTrue);
       expect(ps.map((p) => p.of(t)).join(), t);

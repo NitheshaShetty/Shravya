@@ -242,7 +242,9 @@ HindiPhonemes _loadHindi(String dir) {
   final english = <String, String>{};
   for (final l in File('$dir/lexicon-en.txt').readAsLinesSync()) {
     final i = l.indexOf(' ');
-    if (i > 0) english[l.substring(0, i)] = l.substring(i + 1).replaceAll(' ', '');
+    if (i > 0) {
+      english[l.substring(0, i)] = l.substring(i + 1).replaceAll(' ', '');
+    }
   }
   return HindiPhonemes(english: (w) => english[w], symbols: symbols);
 }
