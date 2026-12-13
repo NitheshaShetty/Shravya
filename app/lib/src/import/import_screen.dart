@@ -71,6 +71,7 @@ class ImportScreen extends ConsumerWidget {
   static ImportInfo? _info(ImportState s) => switch (s) {
     ImportChecked(:final info) ||
     ImportReading(:final info) ||
+    ImportCancelled(:final info) ||
     ImportReady(:final info) ||
     ImportProblem(:final info) => info,
     _ => null,
@@ -106,6 +107,12 @@ class ImportScreen extends ConsumerWidget {
         const SizedBox(height: ShravyaSpace.xl),
         another,
         gap,
+        remove,
+      ],
+      // Until B2 (ST-20 tasks): as before Continue.
+      ImportCancelled() => [
+        _Status(l10n.checkedLine),
+        const SizedBox(height: ShravyaSpace.xl),
         remove,
       ],
       ImportReading() => [

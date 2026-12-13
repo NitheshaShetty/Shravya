@@ -95,4 +95,21 @@ class ImportProblem extends ImportState {
 
   /// Spoken words, for Ready after "Listen to the N pages with text".
   final int spokenWords;
+
+  /// Try again is offered: reading the kept copy again might work
+  /// (ST-20 spec 4.4).
+  bool get canTryAgain => info.id != null && isWorthRetrying(message);
 }
+
+/// Reading was cancelled (ST-20 spec 4.3). The copy is kept for Read again.
+class ImportCancelled extends ImportState {
+  const ImportCancelled(this.info);
+  final ImportInfo info;
+}
+
+/// A failure that may not happen again: "Something went wrong" and "Not
+/// enough space" (ST-20 spec 4.4.1). Locked, damaged, scanned, empty and
+/// too large files would fail the same way.
+bool isWorthRetrying(ImportMessage message) =>
+    message.key == ImportMessages.internalKey ||
+    message.key == ImportMessages.noSpace.key;

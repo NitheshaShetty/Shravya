@@ -4,16 +4,21 @@
 |---|---|
 | **Spec** | [spec.md](spec.md) |
 | **Plan** | [plan.md](plan.md) |
-| **Status** | Drafted, 2026-12-13 |
+| **Status** | Approved, 2026-12-13; in progress |
 
 Pushes are asked first. **(you)** marks steps that need you.
 
 ## A. The import flow
 
-- [ ] **A1. States:** `ImportCancelled`; `canTryAgain` and
+- [x] **A1. States:** `ImportCancelled`; `canTryAgain` and
   `isWorthRetrying` (plan 3.1).
   - **Check:** unit tests: only "Something went wrong" and "Not enough
     space" are worth retrying.
+  - **2026-12-13:** done. `import_state_test.dart`, 5 tests; all 115
+    import tests pass, analyze clean. An unknown error code also counts as
+    "Something went wrong" (ST-07 maps it there). `canTryAgain` also needs
+    the kept copy (an id). The import screen shows Cancelled like the
+    checked file, with Remove, until B2.
 - [ ] **A2. The controller:** `cancel` gives Cancelled; `readAgain`,
   `tryAgain`; old output cleared before reading; `_startOver` knows
   Cancelled (plan 3.2).
