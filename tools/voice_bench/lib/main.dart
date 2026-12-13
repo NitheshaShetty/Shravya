@@ -95,6 +95,14 @@ class _BenchAppState extends State<BenchApp> {
       save();
     }
 
+    // ST-29 A1: sherpa-onnx 2.0.4 with the voice packs (models/packs/).
+    if (File('$base/a1.txt').existsSync()) {
+      await step('a1 rasa', () => compute(a1RasaJob, [models, out.path]));
+      await step('a1 kokoro', () => compute(a1KokoroJob, [models, out.path]));
+      File('${out.path}/done.txt').writeAsStringSync('done ${DateTime.now()}\n');
+      log('DONE');
+      return;
+    }
     final threadsFile = File('$base/threads.txt');
     if (threadsFile.existsSync()) {
       for (final n in threadsFile.readAsStringSync().trim().split(',').map(int.parse)) {
@@ -314,3 +322,78 @@ List<Map<String, Object?>> rasa(String models, String out, {int? only, String mo
   return rows;
 }
 
+
+// ------------------------------------------------------------------ A1 ---
+
+/// The Hindi passage in Kokoro's sound symbols, written by hand (ST-29 A1),
+/// one string per sentence. "ã" is "a" and a combining tilde; Kokoro has
+/// no "ɦ", so "h" stands in.
+const hindiIpa = [
+  'nəmˈəsteː.',
+  'ˈaːʤ hˈəm ˈeːk nˈəiː kɪtˈaːb pəɽʰˈeːŋɡeː.',
+  'jˈɛh kəhˈaːniː ˈeːk ʧʰˈoːʈeː seː ɡˈãːʋ kiː hɛː, ʤəhˈãː ˈeːk bˈuːɽʰaː kɪsˈaːn ˈəpneː bˈeːʈeː keː sˈaːtʰ rˈəhtaː tʰˈaː.',
+  'hˈər sʊbˈəh ʋeː dˈoːnõː kʰˈeːt pər ʤˈaːteː tʰeː ˈɔːr ʃˈaːm koː ɡʰˈər lˈɔːʈteː tʰeː.',
+];
+
+List<Map<String, Object?>> a1RasaJob(List<String> a) {
+  threads = 6;
+  sherpa.initBindings();
+  final dir = '${a[0]}/packs/rasa-1';
+  final sw = Stopwatch()..start();
+  final tts = sherpa.OfflineTts(
+    sherpa.OfflineTtsConfig(
+      model: sherpa.OfflineTtsModelConfig(
+        vits: sherpa.OfflineTtsVitsModelConfig(
+          model: '$dir/model.onnx',
+          tokens: '$dir/tokens.txt',
+        ),
+        numThreads: threads,
+      ),
+    ),
+  );
+  final loadMs = sw.elapsedMilliseconds;
+  String strip(String t) => t.replaceAll(RegExp(r'[.।\s]+$'), '');
+  final rows = _sherpaRun(tts, loadMs, a[1], [
+    ('a1_rasa_ta_F_book', strip(texts['ta']!), 18, <String, Object>{'emotion_id': 3}),
+    ('a1_rasa_ta_F_alexa', strip(texts['ta']!), 18, <String, Object>{'emotion_id': 0}),
+    ('a1_rasa_kn_M_book', strip(texts['kn']!), 9, <String, Object>{'emotion_id': 3}),
+  ]);
+  tts.free();
+  return rows;
+}
+
+List<Map<String, Object?>> a1KokoroJob(List<String> a) {
+  threads = 6;
+  sherpa.initBindings();
+  final dir = '${a[0]}/packs/kokoro-hi-1';
+  final sw = Stopwatch()..start();
+  final tts = sherpa.OfflineTts(
+    sherpa.OfflineTtsConfig(
+      model: sherpa.OfflineTtsModelConfig(
+        kokoro: sherpa.OfflineTtsKokoroModelConfig(
+          model: '$dir/model.onnx',
+          voices: '$dir/voices.bin',
+          tokens: '$dir/tokens.txt',
+        ),
+        numThreads: threads,
+      ),
+    ),
+  );
+  final loadMs = sw.elapsedMilliseconds;
+  final points = [for (final s in hindiIpa) s.runes.toList()];
+  final rows = <Map<String, Object?>>[];
+  // The pack keeps 4 voices: 0 hf_alpha, 1 hf_beta, 2 hm_omega, 3 hm_psi.
+  for (final (id, sid) in [('a1_kokoro_hi_hf_alpha', 0), ('a1_kokoro_hi_hm_omega', 2), ('a1_kokoro_hi_hf_beta', 1), ('a1_kokoro_hi_hm_psi', 3)]) {
+    final cfg = sherpa.OfflineTtsGenerationConfig(sid: sid, phonemeCodepoints: points);
+    var t = Stopwatch()..start();
+    tts.generateWithConfig(text: '', config: cfg);
+    final firstMs = t.elapsedMilliseconds;
+    t = Stopwatch()..start();
+    final audio = tts.generateWithConfig(text: '', config: cfg);
+    final warmMs = t.elapsedMilliseconds;
+    sherpa.writeWave(filename: '${a[1]}/$id.wav', samples: audio.samples, sampleRate: audio.sampleRate);
+    rows.add(_row(id, loadMs, firstMs, warmMs, audio.samples.length, audio.sampleRate));
+  }
+  tts.free();
+  return rows;
+}

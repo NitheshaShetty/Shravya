@@ -4,19 +4,25 @@
 |---|---|
 | **Spec** | [spec.md](spec.md) |
 | **Plan** | [plan.md](plan.md) |
-| **Status** | Drafted, 2026-12-13 |
+| **Status** | Approved, 2026-12-13; in progress |
 
 Pushes, the GitHub release and package installs are asked first. **(you)**
 marks steps that need you.
 
 ## A. The engine
 
-- [ ] **A1. sherpa-onnx 2.0.4 proven in the trial app** (plan 3.1): RASA
+- [x] **A1. sherpa-onnx 2.0.4 proven in the trial app** (plan 3.1): RASA
   with `emotion_id`; Kokoro from tokens (no espeak), using sound symbols
   written by hand for one Hindi sentence; a Kokoro voices file trimmed to
   the 4 Hindi voices, its metadata changed to match.
   - **Check:** on the Nord: all three run, speed within 10% of the trial's
     (RASA 2.1, Kokoro 1.55), the recordings sound right (you listen).
+  - *2026-12-13:* done on the Nord. RASA pack with styles: 2.0 to 2.15×.
+    Kokoro Hindi from hand-written sounds (`phonemeCodepoints`), no
+    lexicon or espeak needed: 1.44 to 1.55× for the 4 voices, 800 MB.
+    The trimmed voices file (2 MB for 4 voices) loads. Kokoro has no "ɦ"
+    sound symbol: "h" stands in. Packs made by `make_packs.py`: RASA
+    79.9 MB, Hindi 188.7 MB. Recordings sent to the user.
 - [ ] **A2. Hindi pronunciation** (plan 3.5): `hindi_phonemes.dart` and
   its rules; the 200-word reference from espeak-ng (installing
   `piper-phonemize` on the PC asked first), kept as a test fixture.
