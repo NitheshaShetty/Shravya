@@ -61,9 +61,12 @@ Pushes are asked first. **(you)** marks steps that need you.
     `voices_more_*`, `preview_get_voice_*`. Changed: `voices_*` (the line
     shows under the four voices). All checked by eye.
     Green with them (run 49077841773).
-- [ ] **C2. (you) On the Nord by hand:** "Get more voices" opens Google's
+- [x] **C2. (you) On the Nord by hand:** "Get more voices" opens Google's
   download screen; a language downloaded there shows in Shravya on return;
   "Get a Kannada voice" in the preview; TalkBack reads the button.
+  - 2026-12-13: the user checked it: all working. Kannada downloaded from
+    Google's screen showed in Shravya on return, and its sample speaks
+    Kannada.
 - [ ] **C3. (you) iOS build,** asked first.
   - **Check:** the build passes; the iPhone line shows no button.
 
