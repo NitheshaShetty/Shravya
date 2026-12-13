@@ -54,12 +54,13 @@ Pushes are asked first. **(you)** marks steps that need you.
 
 ## C. CI and phone
 
-- [ ] **C1. (you) Push, asked first;** goldens made on Linux, checked,
+- [x] **C1. (you) Push, asked first;** goldens made on Linux, checked,
   committed.
   - **Check:** the `app` run is green.
   - 2026-12-13: pushed; goldens made (run 49076942616). New:
     `voices_more_*`, `preview_get_voice_*`. Changed: `voices_*` (the line
     shows under the four voices). All checked by eye.
+    Green with them (run 49077841773).
 - [ ] **C2. (you) On the Nord by hand:** "Get more voices" opens Google's
   download screen; a language downloaded there shows in Shravya on return;
   "Get a Kannada voice" in the preview; TalkBack reads the button.
