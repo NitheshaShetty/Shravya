@@ -37,10 +37,14 @@ Pushes are asked first. **(you)** marks steps that need you.
 
 ## B. Backups and the guard
 
-- [ ] **B1. Android backup rules:** the two XML files and the manifest
+- [x] **B1. Android backup rules:** the two XML files and the manifest
   (plan 3.5).
   - **Check:** `backup_rules_test.dart`: `imports/` left out in all three
     places, nothing else.
+  - **2026-12-13:** done. 4 tests pass. Checked first that path_provider's
+    support folder is Android's files folder (`getFilesDir`), so the rule
+    is `domain="file" path="imports/"`. The release build (B3) checks that
+    Android accepts the files.
 - [ ] **B2. iPhone "do not back up":** the Swift channel,
   `BackupExclusion`, called from `ImportStore.open` (plan 3.6).
   - **Check:** unit tests with a fake channel: iOS calls it with the
