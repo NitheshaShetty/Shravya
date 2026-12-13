@@ -57,6 +57,10 @@ class ImportController extends Notifier<ImportState> {
   int _run = 0;
   CancelToken? _cancel;
 
+  /// The read in progress, also after Cancel until the reader has stopped
+  /// and cleaned up, so a new read never shares the folder with it.
+  Future<void>? _reading;
+
   ImportStore get _store => ref.read(importStoreProvider);
 
   @override
@@ -112,12 +116,35 @@ class ImportController extends Notifier<ImportState> {
     final run = ++_run;
     final cancel = _cancel = CancelToken();
     final folder = _store.folder(info.id!);
+    state = ImportReading(info);
+    final done = Completer<void>();
+    final before = _reading;
+    _reading = done.future;
+    try {
+      // An old read (cancelled) may still be cleaning up (ST-20 plan 3.2).
+      if (before != null) await before;
+      if (run != _run) return;
+      // Output of an earlier read (cancelled, failed) never mixes in.
+      await folder.clearOutput();
+      if (run != _run) return;
+      await _readInto(info, run, cancel, folder);
+    } finally {
+      done.complete();
+      if (identical(_reading, done.future)) _reading = null;
+    }
+  }
+
+  Future<void> _readInto(
+    ImportInfo info,
+    int run,
+    CancelToken cancel,
+    ImportFolder folder,
+  ) async {
     final sink = StoreSink(
       folder,
       cancel,
       pastedTitle: info.pasted ? info.name : null,
     );
-    state = ImportReading(info);
     ImportState next;
     try {
       final result = await ref
@@ -206,14 +233,45 @@ class ImportController extends Notifier<ImportState> {
     };
   }
 
-  /// Cancel while reading: stops, deletes what was read, and goes back to
-  /// the checked file.
+  /// Cancel while reading: stops; the reader deletes what was read. The
+  /// copy is kept for Read again (ST-20 spec 4.3).
   Future<void> cancel() async {
     final s = state;
     if (s is! ImportReading) return;
     _run++;
     _cancel?.cancel();
+    state = ImportCancelled(s.info);
+  }
+
+  /// Read again, after Cancel: reads the kept copy from the start.
+  Future<void> readAgain() async {
+    final s = state;
+    if (s is! ImportCancelled) return;
     state = ImportChecked(s.info);
+    await read();
+  }
+
+  /// Try again, after a failure that may not repeat (ST-20 spec 4.4):
+  /// reads the kept copy again, with no new pick. If the copy is gone,
+  /// "Can't open this file".
+  Future<void> tryAgain() async {
+    final s = state;
+    if (s is! ImportProblem || !s.canTryAgain) return;
+    final info = s.info;
+    final run = ++_run;
+    final source = _store.folder(info.id!).source(info.type!.extension);
+    if (!await source.exists()) {
+      await _store.delete(info.id!);
+      if (run != _run) return;
+      state = ImportChecked(
+        ImportInfo(name: info.name, sizeBytes: info.sizeBytes, type: info.type),
+        ImportMessages.cantOpen,
+      );
+      return;
+    }
+    if (run != _run) return;
+    state = ImportChecked(info);
+    await read();
   }
 
   /// "Listen to the N pages with text" on a scanned document (ST-07 Q1).
@@ -249,6 +307,7 @@ class ImportController extends Notifier<ImportState> {
     final id = switch (state) {
       ImportChecked(:final info) ||
       ImportReading(:final info) ||
+      ImportCancelled(:final info) ||
       ImportProblem(:final info) => info.id,
       _ => null,
     };

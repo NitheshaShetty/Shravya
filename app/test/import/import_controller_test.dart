@@ -143,22 +143,140 @@ void main() {
     expect(reader.reads, isEmpty);
   });
 
-  test('Cancel goes back to the checked file and deletes the output', () async {
+  test('Cancel gives Cancelled, deletes the output, keeps the copy', () async {
     final s = await pick(corpusTxt);
     reader.next = const FakeRead(pages: 400, delayMs: 5);
     final reading = ctrl().read();
     await Future<void>.delayed(const Duration(milliseconds: 60));
     expect(state(), isA<ImportReading>());
     await ctrl().cancel();
-    expect(state(), isA<ImportChecked>());
+    expect(state(), isA<ImportCancelled>());
     await reading;
-    final after = state() as ImportChecked;
+    final after = state() as ImportCancelled;
     expect(after.info.id, s.info.id);
-    expect(after.problem, isNull);
     final folder = store.folder(s.info.id!);
     expect(folder.chunks.existsSync(), isFalse);
     expect(folder.manifest.existsSync(), isFalse);
     expect(folder.source('txt').existsSync(), isTrue);
+  });
+
+  group('ST-20 A2: Read again and Try again', () {
+    Future<ImportCancelled> cancelled() async {
+      await pick(corpusTxt);
+      reader.next = const FakeRead(pages: 400, delayMs: 5);
+      final reading = ctrl().read();
+      await Future<void>.delayed(const Duration(milliseconds: 60));
+      await ctrl().cancel();
+      await reading;
+      return state() as ImportCancelled;
+    }
+
+    test('Read again reads the kept copy to Ready', () async {
+      final s = await cancelled();
+      reader.next = const FakeRead(pages: 3);
+      await ctrl().readAgain();
+      final ready = state() as ImportReady;
+      expect(ready.info.id, s.info.id);
+      expect(ready.pages, 3);
+      expect(reader.reads, hasLength(2));
+      expect(picker.calls, 1);
+      expect(c.read(libraryProvider).map((i) => i.id), [s.info.id]);
+    });
+
+    test('Read again straight after Cancel waits for the old read', () async {
+      final s = await pick(corpusTxt);
+      reader.next = const FakeRead(pages: 400, delayMs: 5);
+      final first = ctrl().read();
+      await Future<void>.delayed(const Duration(milliseconds: 60));
+      await ctrl().cancel();
+      reader.next = const FakeRead(pages: 3);
+      await ctrl().readAgain(); // The old read is still stopping.
+      await first;
+      final ready = state() as ImportReady;
+      expect(ready.pages, 3);
+      final folder = store.folder(s.info.id!);
+      expect(folder.manifest.existsSync(), isTrue);
+      expect(folder.chunks.listSync(), isNotEmpty);
+    });
+
+    test('Remove after Cancel deletes the folder', () async {
+      await cancelled();
+      await ctrl().remove();
+      expect(state(), isA<ImportIdle>());
+      expect(folders(), isEmpty);
+    });
+
+    test('a new pick after Cancel deletes the old copy', () async {
+      final s = await cancelled();
+      final next = await pick(corpusPdf, name: 'Paper.pdf');
+      expect(folders(), [next.info.id]);
+      expect(folders(), isNot(contains(s.info.id)));
+    });
+
+    test('Try again after "Something went wrong" reads to Ready', () async {
+      final s = await pick(corpusTxt);
+      reader.next = const FakeRead(pages: 30, error: ExtractionErrors.internal);
+      await ctrl().read();
+      final pr = state() as ImportProblem;
+      expect(pr.canTryAgain, isTrue);
+      expect(store.folder(s.info.id!).chunks.existsSync(), isFalse);
+      reader.next = const FakeRead(pages: 4);
+      await ctrl().tryAgain();
+      final ready = state() as ImportReady;
+      expect(ready.info.id, s.info.id);
+      expect(ready.pages, 4);
+      expect(picker.calls, 1);
+    });
+
+    test('Try again with the copy gone: "Can\'t open this file"', () async {
+      final s = await pick(corpusTxt);
+      reader.next = const FakeRead(pages: 30, error: ExtractionErrors.internal);
+      await ctrl().read();
+      store.folder(s.info.id!).source('txt').deleteSync();
+      await ctrl().tryAgain();
+      final after = state() as ImportChecked;
+      expect(after.problem, ImportMessages.cantOpen);
+      expect(after.info.id, isNull);
+      expect(after.info.name, 'Book.txt');
+      expect(folders(), isEmpty);
+      expect(reader.reads, hasLength(1));
+    });
+
+    test('no Try again for a locked file', () async {
+      await pick(corpusTxt);
+      reader.next = const FakeRead(error: ExtractionErrors.encrypted);
+      await ctrl().read();
+      final pr = state() as ImportProblem;
+      expect(pr.canTryAgain, isFalse);
+      await ctrl().tryAgain();
+      expect(state(), same(pr));
+      expect(reader.reads, hasLength(1));
+    });
+
+    test('Cancel as reading ends leaves no half document', () async {
+      // Cancel at many moments; each run ends either Ready and listed, or
+      // Cancelled and not listed (spec 5).
+      for (var wait = 0; wait <= 40; wait += 4) {
+        await pick(corpusTxt);
+        reader.next = const FakeRead(pages: 4, delayMs: 3);
+        final before = c.read(libraryProvider).length;
+        final reading = ctrl().read();
+        await Future<void>.delayed(Duration(milliseconds: wait));
+        await ctrl().cancel();
+        await reading;
+        final listed = c.read(libraryProvider).length - before;
+        switch (state()) {
+          case ImportReady():
+            expect(listed, 1, reason: 'wait $wait');
+          case ImportCancelled(:final info):
+            expect(listed, 0, reason: 'wait $wait');
+            await ctrl().remove();
+            expect(folders(), isNot(contains(info.id)));
+          case final other:
+            fail('wait $wait: $other');
+        }
+      }
+    });
   });
 
   test('an error shows its ST-07 message, output deleted', () async {

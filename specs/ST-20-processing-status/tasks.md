@@ -19,13 +19,20 @@ Pushes are asked first. **(you)** marks steps that need you.
     "Something went wrong" (ST-07 maps it there). `canTryAgain` also needs
     the kept copy (an id). The import screen shows Cancelled like the
     checked file, with Remove, until B2.
-- [ ] **A2. The controller:** `cancel` gives Cancelled; `readAgain`,
+- [x] **A2. The controller:** `cancel` gives Cancelled; `readAgain`,
   `tryAgain`; old output cleared before reading; `_startOver` knows
   Cancelled (plan 3.2).
   - **Check:** controller tests: Cancel keeps the copy; Read again and Try
     again reach Ready; the copy gone gives "Can't open this file"; Remove
     after Cancelled deletes the folder; Cancel as reading ends leaves no
     half document.
+  - **2026-12-13:** done. 8 new controller tests (41 in the file); the full
+    suite passes (928, 46 goldens skipped), analyze clean. Learned: after
+    Cancel the reader keeps running for a moment and then clears its
+    output. A quick Read again could have lost its new output to that, so
+    `read()` now waits for the old read to stop (`_reading`), then clears
+    old output, then reads. The race test cancels at 11 moments; each ends
+    either Ready and listed, or Cancelled and not listed.
 
 ## B. The screens
 
