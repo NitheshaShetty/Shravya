@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Draft, 2026-12-13 |
+| **Status** | Approved, 2026-12-13. Q1: **(a)**, the app downloads voice packs and uses the internet only for that |
 | **Depends on** | ST-12, ST-13, ST-15, ST-19, ST-25; the voice trial (`tools/voice_bench`) |
 | **Phase** | 1 (before ST-27, by the user's choice) |
 
