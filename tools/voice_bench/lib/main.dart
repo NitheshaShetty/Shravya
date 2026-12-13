@@ -1,0 +1,271 @@
+// Voice trial (2026-12-13): natural Indian voices that run on the phone.
+//
+// Measures, on the phone, how fast each candidate makes speech compared with
+// how long the speech lasts, its start-up time and memory, and records the
+// same sentences with each voice (and with the phone's own voices) so they
+// can be compared by ear.
+//
+// The models are not in the app. Push them with adb to
+//   /sdcard/Android/data/app.shravya.voice_bench/files/models/
+// (see README.md). The app runs everything on start and writes
+//   files/out/*.wav, files/out/results.json and files/out/done.txt.
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_tts/flutter_tts.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:sherpa_onnx/sherpa_onnx.dart' as sherpa;
+
+/// The same passage in each language, written for this trial.
+const texts = {
+  'hi':
+      'नमस्ते। आज हम एक नई किताब पढ़ेंगे। यह कहानी एक छोटे से गाँव की है, '
+      'जहाँ एक बूढ़ा किसान अपने बेटे के साथ रहता था। हर सुबह वे दोनों खेत '
+      'पर जाते थे और शाम को घर लौटते थे।',
+  'ta':
+      'வணக்கம். இன்று நாம் ஒரு புதிய புத்தகத்தைப் படிப்போம். இது ஒரு சிறிய '
+      'கிராமத்தின் கதை, அங்கே ஒரு வயதான விவசாயி தன் மகனுடன் வாழ்ந்து வந்தார். '
+      'ஒவ்வொரு காலையும் இருவரும் வயலுக்குச் சென்று மாலையில் வீடு திரும்பினர்.',
+  'kn':
+      'ನಮಸ್ಕಾರ. ಇಂದು ನಾವು ಹೊಸ ಪುಸ್ತಕವನ್ನು ಓದೋಣ. ಇದು ಒಂದು ಸಣ್ಣ ಹಳ್ಳಿಯ ಕಥೆ, '
+      'ಅಲ್ಲಿ ಒಬ್ಬ ವಯಸ್ಸಾದ ರೈತ ತನ್ನ ಮಗನೊಂದಿಗೆ ವಾಸಿಸುತ್ತಿದ್ದನು. ಪ್ರತಿದಿನ '
+      'ಬೆಳಿಗ್ಗೆ ಇಬ್ಬರೂ ಹೊಲಕ್ಕೆ ಹೋಗಿ ಸಂಜೆ ಮನೆಗೆ ಮರಳುತ್ತಿದ್ದರು.',
+  'en':
+      'Good morning. Today we will read a new book. This story is about a '
+      'small village, where an old farmer lived with his son. Every morning '
+      'they went to the fields together, and came home in the evening. '
+      'Chapter 3 begins on page 42.',
+};
+
+/// Threads for the models; files/threads.txt ("2,6,8") runs a threads pass.
+var threads = 4;
+
+void main() => runApp(const BenchApp());
+
+class BenchApp extends StatefulWidget {
+  const BenchApp({super.key});
+
+  @override
+  State<BenchApp> createState() => _BenchAppState();
+}
+
+class _BenchAppState extends State<BenchApp> {
+  final _log = <String>[];
+
+  void log(String line) {
+    debugPrint('VOICEBENCH $line');
+    setState(() => _log.add(line));
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _runAll());
+  }
+
+  Future<void> _runAll() async {
+    final base = (await getExternalStorageDirectory())!.path;
+    final models = '$base/models';
+    final out = Directory('$base/out');
+    if (out.existsSync()) out.deleteSync(recursive: true);
+    out.createSync(recursive: true);
+    final results = <Map<String, Object?>>[];
+    void save() => File(
+      '${out.path}/results.json',
+    ).writeAsStringSync(const JsonEncoder.withIndent('  ').convert(results));
+
+    Future<void> step(String name, Future<List<Map<String, Object?>>> Function() run) async {
+      log('$name ...');
+      try {
+        final r = await run();
+        results.addAll(r);
+        for (final x in r) {
+          log(
+            '${x['id']}: load ${x['loadMs']} ms, first ${x['firstMs']} ms, '
+            'warm ${x['warmMs']} ms for ${x['audioSec']} s '
+            '(x${x['speed']} real time), rss ${x['rssMb']} MB',
+          );
+        }
+      } catch (e, s) {
+        results.add({'id': name, 'error': '$e', 'stack': '$s'.split('\n').take(6).join(' | ')});
+        log('$name FAILED: $e');
+      }
+      save();
+    }
+
+    final threadsFile = File('$base/threads.txt');
+    if (threadsFile.existsSync()) {
+      for (final n in threadsFile.readAsStringSync().trim().split(',').map(int.parse)) {
+        await step('threads $n', () => compute(threadsJob, [models, out.path, '$n']));
+      }
+      File('${out.path}/done.txt').writeAsStringSync('done ${DateTime.now()}\n');
+      log('DONE');
+      return;
+    }
+    // 1. The phone's own voices, for comparison by ear (no timing).
+    await step('phone voices', () => phoneVoices(out.path));
+    // 2. Kokoro (Hindi voices, and an English reference).
+    await step('kokoro', () => compute(kokoroJob, [models, out.path]));
+    // 3. AI4Bharat RASA: Tamil and Kannada, two styles.
+    await step('rasa', () => compute(rasaJob, [models, out.path]));
+    // AI4Bharat Indic-TTS is measured on the PC instead (tool/indic_pc.py):
+    // its ONNX Runtime package and sherpa-onnx's can't share one library,
+    // and its int8 vocoder was already 5 to 7 times slower than speech on
+    // the PC.
+    File('${out.path}/done.txt').writeAsStringSync('done ${DateTime.now()}\n');
+    log('DONE');
+  }
+
+  @override
+  Widget build(BuildContext context) => MaterialApp(
+    home: Scaffold(
+      appBar: AppBar(title: const Text('Voice trial')),
+      body: ListView(
+        padding: const EdgeInsets.all(12),
+        children: [for (final l in _log) Text(l, style: const TextStyle(fontSize: 12))],
+      ),
+    ),
+  );
+}
+
+double _rssMb() => ProcessInfo.currentRss / 1e6;
+double _r(double v, [int d = 2]) => double.parse(v.toStringAsFixed(d));
+
+Map<String, Object?> _row(
+  String id, int loadMs, int firstMs, int warmMs, int samples, int rate,
+) {
+  final sec = samples / rate;
+  return {
+    'id': id,
+    'loadMs': loadMs,
+    'firstMs': firstMs,
+    'warmMs': warmMs,
+    'audioSec': _r(sec),
+    'speed': _r(sec / (warmMs / 1000)),
+    'rssMb': _r(_rssMb(), 0),
+  };
+}
+
+// ---------------------------------------------------------------- phone ---
+
+Future<List<Map<String, Object?>>> phoneVoices(String out) async {
+  final tts = FlutterTts();
+  await tts.awaitSynthCompletion(true);
+  final rows = <Map<String, Object?>>[];
+  for (final (lang, key) in [('hi-IN', 'hi'), ('ta-IN', 'ta'), ('kn-IN', 'kn'), ('en-IN', 'en')]) {
+    final ok = await tts.isLanguageAvailable(lang);
+    if (ok != true) {
+      rows.add({'id': 'phone_$key', 'note': '$lang not available'});
+      continue;
+    }
+    await tts.setLanguage(lang);
+    final path = '$out/phone_$key.wav';
+    final sw = Stopwatch()..start();
+    await tts.synthesizeToFile(texts[key]!, path, true);
+    rows.add({'id': 'phone_$key', 'warmMs': sw.elapsedMilliseconds, 'file': 'phone_$key.wav'});
+  }
+  return rows;
+}
+
+// --------------------------------------------------------------- sherpa ---
+
+List<Map<String, Object?>> _sherpaRun(
+  sherpa.OfflineTts tts,
+  int loadMs,
+  String out,
+  List<(String id, String text, int sid, Map<String, Object> extra)> jobs,
+) {
+  final rows = <Map<String, Object?>>[];
+  for (final (id, text, sid, extra) in jobs) {
+    final cfg = sherpa.OfflineTtsGenerationConfig(sid: sid, speed: 1.0, extra: extra);
+    var sw = Stopwatch()..start();
+    tts.generateWithConfig(text: text, config: cfg);
+    final firstMs = sw.elapsedMilliseconds;
+    sw = Stopwatch()..start();
+    final audio = tts.generateWithConfig(text: text, config: cfg);
+    final warmMs = sw.elapsedMilliseconds;
+    sherpa.writeWave(filename: '$out/$id.wav', samples: audio.samples, sampleRate: audio.sampleRate);
+    rows.add(_row(id, loadMs, firstMs, warmMs, audio.samples.length, audio.sampleRate));
+  }
+  return rows;
+}
+
+/// Top-level, so the background worker gets nothing but two paths.
+List<Map<String, Object?>> kokoroJob(List<String> a) => kokoro(a[0], a[1]);
+List<Map<String, Object?>> rasaJob(List<String> a) => rasa(a[0], a[1]);
+
+/// One text per engine at a given thread count.
+List<Map<String, Object?>> threadsJob(List<String> a) {
+  threads = int.parse(a[2]);
+  final rows = <Map<String, Object?>>[
+    ...rasa(a[0], a[1], only: 1),
+    ...kokoro(a[0], a[1], only: 1),
+  ];
+  return [for (final r in rows) {...r, 'id': '${r['id']}_t$threads'}];
+}
+
+List<Map<String, Object?>> kokoro(String models, String out, {int? only}) {
+  sherpa.initBindings();
+  final dir = '$models/kokoro/kokoro-int8-multi-lang-v1_0';
+  final rows = <Map<String, Object?>>[];
+  for (final (lang, jobs) in [
+    ('hi', [('kokoro_hi_hf_alpha', texts['hi']!, 31), ('kokoro_hi_hm_omega', texts['hi']!, 33)]),
+    ('en-us', [('kokoro_en_af_heart', texts['en']!, 3)]),
+  ].take(only ?? 2)) {
+    final sw = Stopwatch()..start();
+    final tts = sherpa.OfflineTts(
+      sherpa.OfflineTtsConfig(
+        model: sherpa.OfflineTtsModelConfig(
+          kokoro: sherpa.OfflineTtsKokoroModelConfig(
+            model: '$dir/model.int8.onnx',
+            voices: '$dir/voices.bin',
+            tokens: '$dir/tokens.txt',
+            dataDir: '$dir/espeak-ng-data',
+            dictDir: '$dir/dict',
+            lexicon: '$dir/lexicon-us-en.txt,$dir/lexicon-zh.txt',
+            lang: lang,
+          ),
+          numThreads: threads,
+        ),
+      ),
+    );
+    final loadMs = sw.elapsedMilliseconds;
+    rows.addAll(_sherpaRun(tts, loadMs, out, [
+      for (final (id, text, sid) in jobs.take(only ?? jobs.length))
+        (id, text, sid, const <String, Object>{}),
+    ]));
+    tts.free();
+  }
+  return rows;
+}
+
+List<Map<String, Object?>> rasa(String models, String out, {int? only}) {
+  sherpa.initBindings();
+  final sw = Stopwatch()..start();
+  final tts = sherpa.OfflineTts(
+    sherpa.OfflineTtsConfig(
+      model: sherpa.OfflineTtsModelConfig(
+        vits: sherpa.OfflineTtsVitsModelConfig(
+          model: '$models/rasa/model.onnx',
+          tokens: '$models/rasa/tokens.txt',
+        ),
+        numThreads: threads,
+      ),
+    ),
+  );
+  final loadMs = sw.elapsedMilliseconds;
+  // The card warns that text ending in "." makes a short noise at the end.
+  String strip(String t) => t.replaceAll(RegExp(r'[.।\s]+$'), '');
+  final jobs = [
+    ('rasa_ta_TAM_F_alexa', strip(texts['ta']!), 18, <String, Object>{'emotion_id': 0}),
+    ('rasa_ta_TAM_F_book', strip(texts['ta']!), 18, <String, Object>{'emotion_id': 3}),
+    ('rasa_kn_KAN_F_alexa', strip(texts['kn']!), 8, <String, Object>{'emotion_id': 0}),
+    ('rasa_kn_KAN_M_book', strip(texts['kn']!), 9, <String, Object>{'emotion_id': 3}),
+  ];
+  final rows = _sherpaRun(tts, loadMs, out, jobs.take(only ?? jobs.length).toList());
+  tts.free();
+  return rows;
+}
+
