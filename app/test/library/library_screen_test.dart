@@ -212,7 +212,7 @@ void main() {
       setPhone(tester, size: const Size(390, 2000));
       await pumpLibrary(tester, import: reading);
       expect(find.byType(ProcessingCard), findsOneWidget);
-      expect(find.text('Reading the document… page 12 of 120'), findsOneWidget);
+      expect(find.text('Reading page 12 of 120'), findsOneWidget);
       await tester.tap(chip('Favorites'));
       await tester.pump();
       expect(find.byType(ProcessingCard), findsNothing);

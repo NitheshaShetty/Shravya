@@ -36,10 +36,16 @@ Pushes are asked first. **(you)** marks steps that need you.
 
 ## B. The screens
 
-- [ ] **B1. Progress:** `ReadingProgress`; used on the import screen and
+- [x] **B1. Progress:** `ReadingProgress`; used on the import screen and
   in the Library's Processing card; strings (plan 3.3, 3.6).
   - **Check:** widget tests: Preparing, the page line, text files, the
     bar, the screen reader label only at quarters; the Processing card.
+  - **2026-12-13:** done. `reading_progress.dart`; `reading_progress_test.dart`,
+    9 tests; the full suite passes (937, 46 goldens skipped), analyze
+    clean. `readingLine` and `libraryReadingPage` are gone; the Library card
+    uses the same words as the import screen ("Reading page 12 of 120"), and
+    its screen reader label is now "{name}, {status}, opens the import." No
+    golden showed reading before; B4 adds one.
 - [ ] **B2. The import screen:** Cancelled with Read again; Try again;
   Ready with Open; old strings removed (plan 3.4).
   - **Check:** widget tests for spec 4.3 and 4.4; Back on Cancelled

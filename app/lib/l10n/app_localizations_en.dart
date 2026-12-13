@@ -367,7 +367,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get checkedLine => 'The file looks fine. Tap Continue to read it.';
 
   @override
-  String get readingLine => 'Reading your document...';
+  String get importPreparing => 'Preparing document...';
+
+  @override
+  String importReadingPage(int page, int count) {
+    return 'Reading page $page of $count';
+  }
+
+  @override
+  String get importReadingText => 'Reading...';
+
+  @override
+  String importReadingPercent(int percent) {
+    return 'Reading, $percent percent';
+  }
 
   @override
   String readyLine(int pages, int sections) {
@@ -1148,16 +1161,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get libraryOpen => 'Open';
 
   @override
-  String get libraryReading => 'Reading the document…';
-
-  @override
-  String libraryReadingPage(int page, int pages) {
-    return 'Reading the document… page $page of $pages';
-  }
-
-  @override
   String libraryReadingLabel(String name, String status) {
-    return '$name, $status Opens the import.';
+    return '$name, $status, opens the import.';
   }
 
   @override

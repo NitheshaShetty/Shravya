@@ -13,6 +13,7 @@ import 'import_format.dart';
 import 'import_message.dart';
 import 'import_state.dart';
 import 'message_text.dart';
+import 'reading_progress.dart';
 
 class ImportScreen extends ConsumerWidget {
   const ImportScreen({super.key});
@@ -116,7 +117,7 @@ class ImportScreen extends ConsumerWidget {
         remove,
       ],
       ImportReading() => [
-        _Status(l10n.readingLine, busy: true),
+        ReadingProgress(state),
         const SizedBox(height: ShravyaSpace.xl),
         OutlinedButton(onPressed: ctrl.cancel, child: Text(l10n.cancelButton)),
       ],

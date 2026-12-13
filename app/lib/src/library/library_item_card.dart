@@ -9,6 +9,7 @@ import '../../l10n/app_localizations.dart';
 import '../import/import_format.dart';
 import '../import/import_state.dart';
 import '../import/quick_check.dart';
+import '../import/reading_progress.dart';
 import '../theme/app_theme.dart';
 import '../theme/tokens.dart';
 import '../voices/voice_info.dart';
@@ -201,11 +202,8 @@ class ProcessingCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final colors = context.colors;
     final text = Theme.of(context).textTheme;
-    final status = import.pageCount > 0
-        ? l10n.libraryReadingPage(import.page, import.pageCount)
-        : l10n.libraryReading;
+    final status = readingLine(l10n, import);
     return Semantics(
       container: true,
       button: true,
@@ -232,19 +230,7 @@ class ProcessingCard extends StatelessWidget {
               ],
             ),
             const SizedBox(height: ShravyaSpace.m),
-            ClipRRect(
-              borderRadius: BorderRadius.circular(LibrarySize.bar / 2),
-              child: LinearProgressIndicator(
-                value: import.pageCount > 0
-                    ? import.page / import.pageCount
-                    : null,
-                minHeight: LibrarySize.bar,
-                color: colors.highlight,
-                backgroundColor: colors.border,
-              ),
-            ),
-            const SizedBox(height: ShravyaSpace.m),
-            Text(status, style: text.bodySmall),
+            ReadingProgress(import, barFirst: true),
           ],
         ),
       ),

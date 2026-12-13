@@ -136,7 +136,7 @@ void main() {
 
     testWidgets('reading: the line and Cancel; Back cancels', (tester) async {
       await pump(tester, const ImportReading(info), at: '/home/import');
-      expect(find.text('Reading your document...'), findsOneWidget);
+      expect(find.text('Preparing document...'), findsOneWidget);
       await tester.tap(find.text('Cancel'));
       expect(calls, ['cancel']);
       await tester.binding.handlePopRoute();
@@ -270,7 +270,7 @@ void main() {
       await settle(tester);
       expect(calls, ['paste:My notes\nMore|Pasted text']);
       expect(find.byType(ImportScreen), findsOneWidget);
-      expect(find.text('Reading your document...'), findsOneWidget);
+      expect(find.text('Preparing document...'), findsOneWidget);
     });
   });
 }

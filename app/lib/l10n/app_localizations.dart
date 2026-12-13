@@ -688,11 +688,29 @@ abstract class AppLocalizations {
   /// **'The file looks fine. Tap Continue to read it.'**
   String get checkedLine;
 
-  /// No description provided for @readingLine.
+  /// Import: reading has started, the page count is not known yet (ST-20).
   ///
   /// In en, this message translates to:
-  /// **'Reading your document...'**
-  String get readingLine;
+  /// **'Preparing document...'**
+  String get importPreparing;
+
+  /// Import and Library: reading progress (ST-20).
+  ///
+  /// In en, this message translates to:
+  /// **'Reading page {page} of {count}'**
+  String importReadingPage(int page, int count);
+
+  /// Import and Library: reading a text file or pasted text, whose page count is an estimate (ST-20).
+  ///
+  /// In en, this message translates to:
+  /// **'Reading...'**
+  String get importReadingText;
+
+  /// Import: reading progress for a screen reader, at each quarter (ST-20).
+  ///
+  /// In en, this message translates to:
+  /// **'Reading, {percent} percent'**
+  String importReadingPercent(int percent);
 
   /// No description provided for @readyLine.
   ///
@@ -1816,22 +1834,10 @@ abstract class AppLocalizations {
   /// **'Open'**
   String get libraryOpen;
 
-  /// Library: the import being read.
-  ///
-  /// In en, this message translates to:
-  /// **'Reading the document…'**
-  String get libraryReading;
-
-  /// Library: the import being read, with its progress.
-  ///
-  /// In en, this message translates to:
-  /// **'Reading the document… page {page} of {pages}'**
-  String libraryReadingPage(int page, int pages);
-
   /// Library: the import being read, to a screen reader.
   ///
   /// In en, this message translates to:
-  /// **'{name}, {status} Opens the import.'**
+  /// **'{name}, {status}, opens the import.'**
   String libraryReadingLabel(String name, String status);
 
   /// Library: under the last item: how many documents and the space they use.

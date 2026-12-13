@@ -233,7 +233,35 @@
     }
   },
   "checkedLine": "The file looks fine. Tap Continue to read it.",
-  "readingLine": "Reading your document...",
+  "importPreparing": "Preparing document...",
+  "@importPreparing": {
+    "description": "Import: reading has started, the page count is not known yet (ST-20)."
+  },
+  "importReadingPage": "Reading page {page} of {count}",
+  "@importReadingPage": {
+    "description": "Import and Library: reading progress (ST-20).",
+    "placeholders": {
+      "page": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importReadingText": "Reading...",
+  "@importReadingText": {
+    "description": "Import and Library: reading a text file or pasted text, whose page count is an estimate (ST-20)."
+  },
+  "importReadingPercent": "Reading, {percent} percent",
+  "@importReadingPercent": {
+    "description": "Import: reading progress for a screen reader, at each quarter (ST-20).",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
   "readyLine": "Ready: {pages, plural, =1{1 page} other{{pages} pages}}, {sections, plural, =0{no sections} =1{1 section} other{{sections} sections}}.",
   "@readyLine": {
     "placeholders": {
@@ -1228,23 +1256,7 @@
   "@libraryOpen": {
     "description": "Library: the label on the open document."
   },
-  "libraryReading": "Reading the document…",
-  "@libraryReading": {
-    "description": "Library: the import being read."
-  },
-  "libraryReadingPage": "Reading the document… page {page} of {pages}",
-  "@libraryReadingPage": {
-    "description": "Library: the import being read, with its progress.",
-    "placeholders": {
-      "page": {
-        "type": "int"
-      },
-      "pages": {
-        "type": "int"
-      }
-    }
-  },
-  "libraryReadingLabel": "{name}, {status} Opens the import.",
+  "libraryReadingLabel": "{name}, {status}, opens the import.",
   "@libraryReadingLabel": {
     "description": "Library: the import being read, to a screen reader.",
     "placeholders": {
