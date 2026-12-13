@@ -66,8 +66,12 @@ Pushes are asked first. **(you)** marks steps that need you.
     "must not have internet access" message. Learned: the network state
     permission comes from the media player library (`androidx.media3`,
     through `just_audio`), not the voices; the allowed list says so.
-- [ ] **B4. Store answers:** `docs/store-privacy.md` (plan 3.8).
+- [x] **B4. Store answers:** `docs/store-privacy.md` (plan 3.8).
   - **Check:** each answer names its fact.
+  - **2026-12-13:** done. Play: "No" to collecting or sharing; Apple: "Data
+    Not Collected". Each answer points to one of three facts (the
+    permission list and its CI check, the packages, the backup rules), and
+    the speech engine's own sending is explained, not hidden.
 - [ ] **B5. Accessibility and golden cases.**
   - **Check:** the ST-08 set on Settings and the policy screen; 200% on
     360 x 640, both themes. The full suite passes on the PC (goldens wait
