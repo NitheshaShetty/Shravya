@@ -3,10 +3,12 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:shravya_contracts/shravya_contracts.dart';
 
+import '../privacy/backup_exclusion.dart';
 import 'import_message.dart';
 
 /// One import's folder: `<root>/<documentId>/`.
@@ -44,10 +46,26 @@ class ImportFolder {
 class ImportStore {
   ImportStore(this.root);
 
-  /// The store under the app's private support folder.
-  static Future<ImportStore> open() async {
+  /// The store under the app's private support folder. The folder is
+  /// made if needed and marked "do not back up" at every start (ST-25
+  /// spec 4.3, 5).
+  static Future<ImportStore> open({BackupExclusion? backup}) async {
     final support = await getApplicationSupportDirectory();
-    return ImportStore(Directory(p.join(support.path, 'imports')));
+    final root = Directory(p.join(support.path, 'imports'));
+    await prepare(root, backup ?? BackupExclusion());
+    return ImportStore(root);
+  }
+
+  /// Makes [root] and marks it; never throws for the mark.
+  @visibleForTesting
+  static Future<void> prepare(Directory root, BackupExclusion backup) async {
+    try {
+      await root.create(recursive: true);
+    } on FileSystemException {
+      // Made later by the first import; marked at the next start.
+      return;
+    }
+    await backup.exclude(root);
   }
 
   final Directory root;

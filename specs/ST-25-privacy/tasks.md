@@ -45,10 +45,16 @@ Pushes are asked first. **(you)** marks steps that need you.
     support folder is Android's files folder (`getFilesDir`), so the rule
     is `domain="file" path="imports/"`. The release build (B3) checks that
     Android accepts the files.
-- [ ] **B2. iPhone "do not back up":** the Swift channel,
+- [x] **B2. iPhone "do not back up":** the Swift channel,
   `BackupExclusion`, called from `ImportStore.open` (plan 3.6).
   - **Check:** unit tests with a fake channel: iOS calls it with the
     imports path, Android doesn't, errors are swallowed.
+  - **2026-12-13:** done. `backup_exclusion_test.dart`, 5 tests (26 privacy
+    tests); import tests still pass; analyze clean. `ImportStore.open` now
+    makes the imports folder at start (it used to appear with the first
+    import) and marks it each time; a missing native side or an error is
+    swallowed. The Swift (about 25 lines in `AppDelegate.swift`) is
+    checked only by the iOS build (C3).
 - [ ] **B3. The permission guard:** `check_permissions.sh`, the allowed
   list, the `app.yml` step (plan 3.7).
   - **Check:** passes on the release APK built on the PC; fails with a

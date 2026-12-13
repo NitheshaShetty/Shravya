@@ -14,7 +14,7 @@ List<String> excludes(String xml) => [
     '${m.group(1)}:${m.group(2)}',
 ];
 
-/// The text between <tag> and </tag>.
+/// The text between `<tag>` and `</tag>`.
 String section(String xml, String tag) {
   final m = RegExp('<$tag>(.*?)</$tag>', dotAll: true).firstMatch(xml);
   expect(m, isNotNull, reason: '<$tag> is missing');
