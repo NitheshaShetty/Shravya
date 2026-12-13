@@ -148,8 +148,12 @@ void main() {
         expect(openId(), 'other');
         expect(b.c.read(readingProvider).active, isFalse);
         final f = store.folder(sampleInfo.id!);
-        await until(() async => await f.readPlace() != null);
-        await until(() async => item(sampleInfo.id!)!.place != null);
+        // Play may save an earlier place first (offset 0); wait for the
+        // place saved on stop, not just any place (ST-20 C1: slow on CI).
+        await until(() async => (await f.readPlace())?.position.offset == 33);
+        await until(
+          () async => item(sampleInfo.id!)!.place?.position.offset == 33,
+        );
         final saved = await f.readPlace();
         expect((saved!.position.block, saved.position.offset), ('p3-b2', 33));
         // The list's line follows the saved place.
