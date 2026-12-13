@@ -55,11 +55,17 @@ Pushes are asked first. **(you)** marks steps that need you.
     ("Ready: 120 pages, 8 sections.") is gone: the line is now "Your
     document is ready." with Open, which only shows when the preview did
     not open by itself (B3).
-- [ ] **B3. Ready while away:** the shell's SnackBars; the import screen
+- [x] **B3. Ready while away:** the shell's SnackBars; the import screen
   goes to the preview only when on screen (plan 3.5).
   - **Check:** widget tests with the router: Ready and Failed while on the
     Library tab (no jump to Home, Open and See why work); no SnackBar on
     the import screen.
+  - **2026-12-13:** done. `away_test.dart`, 7 tests; the full suite passes
+    (950, 46 goldens skipped), analyze clean. The paste screen also counts
+    as "in view": it goes to the import screen at once, so a short paste
+    could end before the route changes. The message shows once (the tabs'
+    own Scaffolds don't repeat it). Coming back to Home after being away
+    shows "Your document is ready." with Open (B2).
 - [ ] **B4. Accessibility and golden cases.**
   - **Check:** the ST-08 set; 200% on 360 x 640, both themes. The full
     suite passes on the PC (goldens wait for Linux).

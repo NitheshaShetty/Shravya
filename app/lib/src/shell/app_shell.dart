@@ -7,11 +7,18 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/app_localizations.dart';
+import '../import/import_controller.dart';
+import '../import/import_screen.dart';
+import '../import/import_state.dart';
+import '../router.dart';
 import '../theme/app_theme.dart';
 import '../theme/tokens.dart';
 import '../reading/reading_controller.dart';
 import '../voices/sample.dart';
 import 'tab_scroll.dart';
+
+/// How long the "ready while away" message stays (ST-20 spec 4.5.3).
+const awayMessageTime = Duration(seconds: 6);
 
 class AppShell extends ConsumerWidget {
   const AppShell({super.key, required this.navigationShell});
@@ -36,8 +43,46 @@ class AppShell extends ConsumerWidget {
     navigationShell.goBranch(index);
   }
 
+  /// Reading ended while the person was on another tab or screen (ST-20
+  /// spec 4.5): a short message, with Open or See why.
+  void _readingEnded(
+    BuildContext context,
+    ImportState? before,
+    ImportState now,
+  ) {
+    if (before is! ImportReading || importInView(context)) return;
+    final l10n = AppLocalizations.of(context);
+    final (String line, String action, String route) = switch (now) {
+      ImportReady() => (l10n.importReady, l10n.importOpen, Routes.preview),
+      ImportProblem(:final info) => (
+        l10n.importFailedAway(info.name),
+        l10n.importSeeWhy,
+        Routes.import,
+      ),
+      _ => ('', '', ''),
+    };
+    if (line.isEmpty) return;
+    final router = GoRouter.of(context);
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(line),
+          duration: awayMessageTime,
+          action: SnackBarAction(
+            label: action,
+            onPressed: () => router.go(route),
+          ),
+        ),
+      );
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    ref.listen(
+      importControllerProvider,
+      (before, now) => _readingEnded(context, before, now),
+    );
     final l10n = AppLocalizations.of(context);
     final colors = context.colors;
     final onHome = navigationShell.currentIndex == AppTab.home.index;

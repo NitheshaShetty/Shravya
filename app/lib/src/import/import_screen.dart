@@ -15,6 +15,14 @@ import 'import_state.dart';
 import 'message_text.dart';
 import 'reading_progress.dart';
 
+/// Whether the import (or the paste screen that leads to it) is what the
+/// person is looking at (ST-20 plan 3.5).
+bool importInView(BuildContext context) =>
+    onImportScreen(GoRouter.of(context).state.uri.path);
+
+bool onImportScreen(String location) =>
+    location == Routes.import || location == Routes.paste;
+
 class ImportScreen extends ConsumerWidget {
   const ImportScreen({super.key});
 
@@ -25,8 +33,11 @@ class ImportScreen extends ConsumerWidget {
     final ctrl = ref.read(importControllerProvider.notifier);
 
     // Dropped (Remove): back to Home. Ready: the preview takes this
-    // screen's place, so Back from it goes Home (ST-10 spec 4.1).
+    // screen's place, so Back from it goes Home (ST-10 spec 4.1). Only
+    // when this screen is in view: from another tab, the shell says so
+    // instead, and the person stays where they are (ST-20 plan 3.5).
     ref.listen(importControllerProvider, (_, next) {
+      if (!importInView(context)) return;
       if (next is ImportIdle) context.go(Routes.home);
       if (next is ImportReady) context.go(Routes.preview);
     });

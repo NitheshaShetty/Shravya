@@ -736,6 +736,18 @@ abstract class AppLocalizations {
   /// **'Read again'**
   String get importReadAgain;
 
+  /// A message when reading failed while the person was on another tab (ST-20).
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t read {name}.'**
+  String importFailedAway(String name);
+
+  /// Opens the import screen with the reason reading failed (ST-20).
+  ///
+  /// In en, this message translates to:
+  /// **'See why'**
+  String get importSeeWhy;
+
   /// Import: reads the kept copy again after a failure that may not repeat (ST-20).
   ///
   /// In en, this message translates to:

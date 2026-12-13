@@ -395,6 +395,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get importReadAgain => 'Read again';
 
   @override
+  String importFailedAway(String name) {
+    return 'Couldn\'t read $name.';
+  }
+
+  @override
+  String get importSeeWhy => 'See why';
+
+  @override
   String get importTryAgain => 'Try again';
 
   @override
