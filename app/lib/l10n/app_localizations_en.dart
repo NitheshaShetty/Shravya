@@ -383,22 +383,19 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String readyLine(int pages, int sections) {
-    String _temp0 = intl.Intl.pluralLogic(
-      pages,
-      locale: localeName,
-      other: '$pages pages',
-      one: '1 page',
-    );
-    String _temp1 = intl.Intl.pluralLogic(
-      sections,
-      locale: localeName,
-      other: '$sections sections',
-      one: '1 section',
-      zero: 'no sections',
-    );
-    return 'Ready: $_temp0, $_temp1.';
-  }
+  String get importReady => 'Your document is ready.';
+
+  @override
+  String get importOpen => 'Open';
+
+  @override
+  String get importCancelled => 'Reading cancelled.';
+
+  @override
+  String get importReadAgain => 'Read again';
+
+  @override
+  String get importTryAgain => 'Try again';
 
   @override
   String get removeButton => 'Remove';

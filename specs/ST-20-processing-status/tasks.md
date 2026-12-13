@@ -46,10 +46,15 @@ Pushes are asked first. **(you)** marks steps that need you.
     uses the same words as the import screen ("Reading page 12 of 120"), and
     its screen reader label is now "{name}, {status}, opens the import." No
     golden showed reading before; B4 adds one.
-- [ ] **B2. The import screen:** Cancelled with Read again; Try again;
+- [x] **B2. The import screen:** Cancelled with Read again; Try again;
   Ready with Open; old strings removed (plan 3.4).
   - **Check:** widget tests for spec 4.3 and 4.4; Back on Cancelled
     removes.
+  - **2026-12-13:** done. 6 new screen tests (21 in the file); the full
+    suite passes (943, 46 goldens skipped), analyze clean. `readyLine`
+    ("Ready: 120 pages, 8 sections.") is gone: the line is now "Your
+    document is ready." with Open, which only shows when the preview did
+    not open by itself (B3).
 - [ ] **B3. Ready while away:** the shell's SnackBars; the import screen
   goes to the preview only when on screen (plan 3.5).
   - **Check:** widget tests with the router: Ready and Failed while on the

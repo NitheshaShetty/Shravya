@@ -712,11 +712,35 @@ abstract class AppLocalizations {
   /// **'Reading, {percent} percent'**
   String importReadingPercent(int percent);
 
-  /// No description provided for @readyLine.
+  /// Import: reading ended and the document can be listened to (ST-20).
   ///
   /// In en, this message translates to:
-  /// **'Ready: {pages, plural, =1{1 page} other{{pages} pages}}, {sections, plural, =0{no sections} =1{1 section} other{{sections} sections}}.'**
-  String readyLine(int pages, int sections);
+  /// **'Your document is ready.'**
+  String get importReady;
+
+  /// Import: opens the ready document's preview (ST-20).
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get importOpen;
+
+  /// Import: the person cancelled reading (ST-20).
+  ///
+  /// In en, this message translates to:
+  /// **'Reading cancelled.'**
+  String get importCancelled;
+
+  /// Import: reads the kept copy again after Cancel (ST-20).
+  ///
+  /// In en, this message translates to:
+  /// **'Read again'**
+  String get importReadAgain;
+
+  /// Import: reads the kept copy again after a failure that may not repeat (ST-20).
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get importTryAgain;
 
   /// No description provided for @removeButton.
   ///

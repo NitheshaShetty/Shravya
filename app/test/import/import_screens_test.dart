@@ -191,6 +191,82 @@ void main() {
       expect(calls, ['listen']);
     });
 
+    group('ST-20 B2', () {
+      testWidgets('cancelled: the line, Read again and Remove', (tester) async {
+        await pump(tester, const ImportCancelled(info), at: '/home/import');
+        expect(find.text('Reading cancelled.'), findsOneWidget);
+        expect(find.text('Annual report.pdf'), findsOneWidget);
+        expect(find.text('Continue'), findsNothing);
+        await tester.tap(find.text('Read again'));
+        await tester.tap(find.text('Remove'));
+        expect(calls, ['readAgain', 'remove']);
+      });
+
+      testWidgets('cancelled: Back removes', (tester) async {
+        await pump(tester, const ImportCancelled(info), at: '/home/import');
+        await tester.binding.handlePopRoute();
+        await settle(tester);
+        expect(calls, ['remove']);
+      });
+
+      for (final (name, message) in [
+        (
+          'Something went wrong',
+          ImportMessage.error(ExtractionErrors.internal),
+        ),
+        ('Not enough space', ImportMessages.noSpace),
+      ]) {
+        testWidgets('$name: Try again, Choose another file, Remove', (
+          tester,
+        ) async {
+          await pump(tester, ImportProblem(info, message), at: '/home/import');
+          expect(find.text(name), findsOneWidget);
+          final tryAgain = find.widgetWithText(FilledButton, 'Try again');
+          final another = find.widgetWithText(
+            OutlinedButton,
+            'Choose another file',
+          );
+          expect(tryAgain, findsOneWidget);
+          expect(another, findsOneWidget);
+          expect(
+            tester.getTopLeft(tryAgain).dy,
+            lessThan(tester.getTopLeft(another).dy),
+          );
+          await tester.tap(tryAgain);
+          await tester.tap(another);
+          await tester.tap(find.text('Remove'));
+          expect(calls, ['tryAgain', 'pickFile', 'remove']);
+        });
+      }
+
+      testWidgets('no Try again for a locked file', (tester) async {
+        await pump(
+          tester,
+          ImportProblem(info, ImportMessage.error(ExtractionErrors.encrypted)),
+          at: '/home/import',
+        );
+        expect(find.text('Try again'), findsNothing);
+      });
+
+      testWidgets('ready, seen after being away: Open goes to the preview', (
+        tester,
+      ) async {
+        const ready = ImportReady(info, 120, 8);
+        await pump(tester, ready, at: '/home/import');
+        expect(find.text('Your document is ready.'), findsOneWidget);
+        ctrl.set(ready); // Opens the document, as the real controller does.
+        await tester.tap(find.text('Open'));
+        await settle(tester);
+        expect(
+          GoRouter.of(tester.element(find.byType(NavigationBar)))
+              .state
+              .uri
+              .path,
+          '/home/preview',
+        );
+      });
+    });
+
     testWidgets('a long name keeps its extension', (tester) async {
       await pump(
         tester,

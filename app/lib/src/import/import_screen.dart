@@ -110,10 +110,15 @@ class ImportScreen extends ConsumerWidget {
         gap,
         remove,
       ],
-      // Until B2 (ST-20 tasks): as before Continue.
+      // ST-20 spec 4.3: the copy is kept for Read again.
       ImportCancelled() => [
-        _Status(l10n.checkedLine),
+        _Status(l10n.importCancelled),
         const SizedBox(height: ShravyaSpace.xl),
+        FilledButton(
+          onPressed: ctrl.readAgain,
+          child: Text(l10n.importReadAgain),
+        ),
+        gap,
         remove,
       ],
       ImportReading() => [
@@ -122,8 +127,31 @@ class ImportScreen extends ConsumerWidget {
         OutlinedButton(onPressed: ctrl.cancel, child: Text(l10n.cancelButton)),
       ],
       // Seen for one frame: the preview opens straight away (ST-10 Q5).
-      ImportReady(:final pages, :final sections) => [
-        _Status(l10n.readyLine(pages, sections)),
+      // It stays when reading ended while the person was away (ST-20
+      // plan 3.4), so Open is offered.
+      ImportReady() => [
+        _Status(l10n.importReady),
+        const SizedBox(height: ShravyaSpace.xl),
+        FilledButton(
+          onPressed: () => context.go(Routes.preview),
+          child: Text(l10n.importOpen),
+        ),
+      ],
+      // ST-20 spec 4.4: reading the kept copy again might work.
+      ImportProblem(:final message) when state.canTryAgain => [
+        _Message(message),
+        const SizedBox(height: ShravyaSpace.xl),
+        FilledButton(
+          onPressed: ctrl.tryAgain,
+          child: Text(l10n.importTryAgain),
+        ),
+        gap,
+        OutlinedButton(
+          onPressed: ctrl.pickFile,
+          child: Text(l10n.chooseAnotherButton),
+        ),
+        gap,
+        remove,
       ],
       ImportProblem(:final message, :final textPages) => [
         _Message(message),

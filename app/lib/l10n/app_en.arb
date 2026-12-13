@@ -262,16 +262,25 @@
       }
     }
   },
-  "readyLine": "Ready: {pages, plural, =1{1 page} other{{pages} pages}}, {sections, plural, =0{no sections} =1{1 section} other{{sections} sections}}.",
-  "@readyLine": {
-    "placeholders": {
-      "pages": {
-        "type": "int"
-      },
-      "sections": {
-        "type": "int"
-      }
-    }
+  "importReady": "Your document is ready.",
+  "@importReady": {
+    "description": "Import: reading ended and the document can be listened to (ST-20)."
+  },
+  "importOpen": "Open",
+  "@importOpen": {
+    "description": "Import: opens the ready document's preview (ST-20)."
+  },
+  "importCancelled": "Reading cancelled.",
+  "@importCancelled": {
+    "description": "Import: the person cancelled reading (ST-20)."
+  },
+  "importReadAgain": "Read again",
+  "@importReadAgain": {
+    "description": "Import: reads the kept copy again after Cancel (ST-20)."
+  },
+  "importTryAgain": "Try again",
+  "@importTryAgain": {
+    "description": "Import: reads the kept copy again after a failure that may not repeat (ST-20)."
   },
   "removeButton": "Remove",
   "continueButton": "Continue",
