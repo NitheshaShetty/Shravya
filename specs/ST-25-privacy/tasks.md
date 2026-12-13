@@ -4,7 +4,7 @@
 |---|---|
 | **Spec** | [spec.md](spec.md) |
 | **Plan** | [plan.md](plan.md) |
-| **Status** | Approved, 2026-12-13; built, waiting on C2 (TalkBack) and C4 |
+| **Status** | Approved, 2026-12-13; built, waiting on C4 |
 
 Pushes are asked first. **(you)** marks steps that need you.
 
@@ -96,7 +96,7 @@ Pushes are asked first. **(you)** marks steps that need you.
     (`settings_*`, `privacy_policy_*`), checked by eye. Run 49109225632 on
     `5d72a16`: green, 1,064 tests, "OK: every permission is on the allowed
     list."
-- [ ] **C2. (you) On the Nord by hand:** the Privacy row and screen with
+- [x] **C2. (you) On the Nord by hand:** the Privacy row and screen with
   TalkBack; the update keeps the Library; `bmgr backupnow` succeeds and
   what `dumpsys backup` shows is recorded.
   - **2026-12-13, partly:** the release build installed over the old one
@@ -106,6 +106,7 @@ Pushes are asked first. **(you)** marks steps that need you.
     the documents left out. The local test transport would change a phone
     setting, so it was not used. **Left for the user:** the Privacy row
     and screen with TalkBack, and that the Library is still there.
+  - **2026-12-13:** the user checked the rest on the Nord: "all, ok".
 - [x] **C3. (you) iOS build,** asked first.
   - **Check:** the build passes (the Swift channel compiles).
   - **2026-12-13:** done, in the same run as C1 (49109225632): iOS green.
