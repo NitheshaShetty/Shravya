@@ -110,7 +110,7 @@ marks steps that need you.
     isolate, `crypto` now a direct dependency), `pack_store.dart`, the
     `freeBytes` channel in `MainActivity.kt` and `AppDelegate.swift`.
     Tests with a local server: `downloader_test.dart`.
-- [ ] **B3. Backups, internet, policy** (plan 3.2, 3.6): `voices/` left
+- [x] **B3. Backups, internet, policy** (plan 3.2, 3.6): `voices/` left
   out of backups (Android rules, iPhone mark); `INTERNET` in the manifest
   and the allowed list; the network-use guard test; the policy (both
   copies) and `store-privacy.md`.
@@ -122,6 +122,10 @@ marks steps that need you.
     `network_guard_test.dart`; policy (both copies) and store answers
     updated. The Settings privacy line now says "never sends your
     documents" (was "sends nothing").
+  - *2026-12-14:* CI run 49229161005: the release APK passed the
+    permission check with the new list (the step's name no longer says
+    "no internet"). Its golden images are committed: the 6 natural ones
+    (offer, downloading, Settings) and Settings with the new privacy line.
 
 ## C. Screens
 
