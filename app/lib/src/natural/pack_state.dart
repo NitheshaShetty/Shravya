@@ -1,5 +1,6 @@
 // The voice packs on the phone, for the screens (ST-29 spec 4.2): which
 // natural voices are offered, which packs are downloading, and removing.
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -18,6 +19,17 @@ final packStoreProvider = Provider<PackStore>(
 /// The natural engine, for how fast a voice is made (the speed note);
 /// set at start-up, null in tests of the phone's voices.
 final naturalEngineProvider = Provider<NaturalEngine?>((ref) => null);
+
+/// Loads the open document's natural voice when the document opens, not
+/// on Play: the first words then come within 2 s (spec 3.4). Watched by
+/// the app shell.
+final warmNaturalProvider = Provider<void>((ref) {
+  final engine = ref.watch(naturalEngineProvider);
+  final v = ref.watch(documentVoiceProvider).value?.voice;
+  if (engine == null || v == null || !v.natural || !v.installed) return;
+  if (ref.read(stoppedNaturalProvider).contains(v.id)) return;
+  unawaited(engine.warm(v.raw.natural!));
+});
 
 /// The natural voices the app offers: the catalog's, set at start-up.
 /// Empty by default, so tests of the phone's voices see only those.

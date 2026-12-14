@@ -72,16 +72,19 @@ void main() {
 
   test('makes pieces in order, a few ahead, at the chosen speed', () async {
     await engine.prepare(meena, engineRate(1.5, TargetPlatform.android));
-    await engine.enqueue('One. Two. Three. Four. Five.');
+    await engine.enqueue('One. Two. Three. Four. Five. Six. Seven.');
     await settle();
-    expect(maker.made.map((m) => m.$2), ['One. ', 'Two. ', 'Three. ']);
+    expect(
+      maker.made.map((m) => m.$2),
+      ['One. ', 'Two. ', 'Three. ', 'Four. ', 'Five. '].take(aheadPieces),
+    );
     expect(maker.made.every((m) => m.$3 == 1.5), isTrue);
     expect(clips.queued, hasLength(aheadPieces));
     clips
       ..start(0)
       ..end(0);
     await settle();
-    expect(maker.made, hasLength(4));
+    expect(maker.made, hasLength(aheadPieces + 1));
   });
 
   test('the first piece of a reading is short', () async {
@@ -217,6 +220,38 @@ void main() {
     });
   });
 
+  test('warm loads the model early and frees it if nothing is read', () {
+    fakeAsync((async) {
+      fresh();
+      engine.warm(ananya.natural!);
+      async.flushMicrotasks();
+      expect(maker.loads, [ananya.id]);
+      async.elapse(warmFor - const Duration(seconds: 1));
+      expect(maker.frees, 0);
+      async.elapse(const Duration(seconds: 2));
+      expect(maker.frees, 1);
+    });
+  });
+
+  test('reading after warm keeps the model until speech stops', () {
+    fakeAsync((async) {
+      fresh();
+      engine.warm(meena.natural!);
+      async.flushMicrotasks();
+      engine.prepare(meena, 0.5);
+      async.flushMicrotasks();
+      engine.enqueue('One.');
+      async.flushMicrotasks();
+      async.elapse(warmFor * 2);
+      expect(maker.frees, 0);
+      clips
+        ..start(0)
+        ..end(0);
+      async.elapse(freeAfter + const Duration(seconds: 1));
+      expect(maker.frees, 1);
+    });
+  });
+
   test('a new reading before then keeps the model', () {
     fakeAsync((async) {
       fresh();
@@ -237,10 +272,10 @@ void main() {
   test('measures how fast speech is made', () async {
     await engine.prepare(meena, 0.5);
     maker.took = const Duration(milliseconds: 1000);
-    await engine.enqueue('A sentence of thirty letters..');
+    await engine.enqueue('Twenty letters long.');
     await settle();
-    // 3 s of speech in 1 s.
-    expect(engine.factors[meena.id], closeTo(3, 0.01));
+    // 2 s of speech in 1 s.
+    expect(engine.factors[meena.id], closeTo(2, 0.01));
   });
 
   test('a sample says started and done', () async {
@@ -323,6 +358,16 @@ void main() {
     test('a word longer than a piece is cut', () {
       final t = 'x' * 250;
       expect(piecesOf(t, max: 100).map((p) => p.end - p.start), [100, 100, 50]);
+    });
+
+    test('after a short first piece, pieces grow slowly', () {
+      final t = 'x' * 400;
+      final ps = piecesOf(t, first: 24).map((p) => p.end - p.start).toList();
+      expect(ps.take(5), [24, 32, 42, 55, 72]);
+      expect(ps.every((n) => n <= pieceLength), isTrue);
+      for (var i = 1; i < ps.length - 1; i++) {
+        expect(ps[i], lessThanOrEqualTo((ps[i - 1] * pieceGrowth).ceil()));
+      }
     });
 
     test('wordStart', () {

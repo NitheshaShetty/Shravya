@@ -23,10 +23,14 @@ import 'synth_worker.dart';
 const wordEvery = Duration(milliseconds: 300);
 
 /// How much speech is made ahead of what is playing.
-const aheadPieces = 3;
+const aheadPieces = 5;
 
 /// The model is freed this long after speech stops.
 const freeAfter = Duration(seconds: 60);
+
+/// A model loaded early, when a document with a natural voice opens, is
+/// freed this long after if nothing is read.
+const warmFor = Duration(minutes: 5);
 
 class _Text {
   _Text(this.text, this.volume, this.pieces);
@@ -81,7 +85,9 @@ class NaturalEngine implements VoiceEngine {
   final _clips = <int, _Clip>{};
   int _ahead = 0;
   bool _making = false;
-  bool _first = true;
+  /// The limit for the next piece while pieces grow after a start; null
+  /// once they are full length.
+  int? _limit = firstPieceLength;
   bool _sample = false;
   Timer? _wordTimer;
   Timer? _freeTimer;
@@ -135,19 +141,21 @@ class NaturalEngine implements VoiceEngine {
       _measured.clear();
     }
     _speed = speed;
-    _first = true;
+    _limit = firstPieceLength;
     _freeTimer?.cancel();
   }
 
   @override
   Future<void> enqueue(String text, {double volume = 1}) async {
     if (_voice == null) return;
-    final item = _Text(
-      text,
-      volume,
-      piecesOf(text, first: _first ? firstPieceLength : null),
-    );
-    _first = false;
+    final pieces = piecesOf(text, first: _limit);
+    var limit = _limit;
+    for (var i = 0; i < pieces.length && limit != null; i++) {
+      limit = nextLimit(limit);
+      if (limit >= pieceLength) limit = null;
+    }
+    _limit = limit;
+    final item = _Text(text, volume, pieces);
     _texts.add(item);
     unawaited(_make(_run));
   }
@@ -198,6 +206,9 @@ class NaturalEngine implements VoiceEngine {
           return;
         }
         _measure(voice, made);
+        debugPrint('Shravya made p$n ${voice.id}: ${text.length} letters, '
+            'plays ${made.length.inMilliseconds} ms, '
+            'took ${made.took.inMilliseconds} ms');
         _clips[n] = _Clip(target, piece, made.length, path);
         await player.add(path, n);
       }
@@ -294,6 +305,21 @@ class NaturalEngine implements VoiceEngine {
     unawaited(stop(cancelled: false));
     _speech.add(const SpeechFailed());
     if (sample) _events.add(const SampleFailed());
+  }
+
+  /// Loads [voice]'s model before Play, so the first words come soon.
+  Future<void> warm(NaturalVoice voice) async {
+    final speaking = _texts.isNotEmpty || _clips.isNotEmpty;
+    if (!speaking) {
+      _freeTimer?.cancel();
+      _freeTimer = Timer(warmFor, () => unawaited(maker.free()));
+    }
+    try {
+      await maker.load(voice);
+    } on Object catch (e) {
+      // Play loads it again and says so if it fails.
+      debugPrint('Shravya warm: $e');
+    }
   }
 
   void _idle() {

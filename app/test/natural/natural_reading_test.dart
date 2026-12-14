@@ -101,6 +101,22 @@ void main() {
   late Bench b;
   tearDown(() => b.dispose());
 
+  test('a natural voice loads when its document opens', () async {
+    b = Bench();
+    await b.c.read(documentVoiceProvider.future);
+    b.c.read(warmNaturalProvider);
+    await settle();
+    expect(b.maker.loads, [naturalVoices[0].id]);
+  });
+
+  test('a phone voice loads nothing early', () async {
+    b = Bench(natural: false);
+    await b.c.read(documentVoiceProvider.future);
+    b.c.read(warmNaturalProvider);
+    await settle();
+    expect(b.maker.loads, isEmpty);
+  });
+
   test('reads the whole document to its end', () async {
     b = Bench();
     await b.ctl.play();
@@ -129,11 +145,14 @@ void main() {
     b = Bench();
     await b.ctl.play();
     await settle();
-    await b.playOn(max: 8);
-    final at = b.state.position!;
+    await b.playOn(max: 6);
+    final was = b.state.position!;
     await b.ctl.pause();
     await settle();
     expect(b.state.status, ReadingStatus.paused);
+    // The sentence being read, or the next one if a block just ended.
+    final at = b.state.position!;
+    expect(at.page, greaterThanOrEqualTo(was.page));
     expect(b.clips.queued, isEmpty);
     final made = b.maker.made.length;
     await b.ctl.play();

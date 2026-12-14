@@ -2,6 +2,7 @@
 // (ST-29 plan 3.4), from Shravya's own process.
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:just_audio/just_audio.dart';
 
 /// What happened to a clip.
@@ -47,6 +48,19 @@ class JustAudioClips implements ClipPlayer {
   int? _playing;
   bool _ranDry = false;
 
+  /// Changes to the player's list, one at a time and never inside one of
+  /// its own events: just_audio announces a change from inside the
+  /// change, and a second change then fails halfway (seen on the Nord,
+  /// 2026-12-14), leaving [_list] and the player's list apart.
+  Future<void> _ops = Future.value();
+
+  Future<void> _serial(Future<void> Function() op) {
+    final next = _ops.then((_) => op()).catchError((Object e) {
+      debugPrint('Shravya clips: $e');
+    });
+    return _ops = next;
+  }
+
   Future<AudioPlayer> _ready() async {
     if (_player case final p?) return p;
     // The media bridge and the interruption rules own the audio session
@@ -81,7 +95,7 @@ class JustAudioClips implements ClipPlayer {
     _ranDry = false;
     _playing = tag;
     _events.add(ClipStarted(tag));
-    unawaited(_dropPlayed());
+    unawaited(_serial(_dropPlayed));
   }
 
   /// Clips before the one playing are removed, so the list stays short.
@@ -89,26 +103,28 @@ class JustAudioClips implements ClipPlayer {
     final p = _player;
     final i = _list.indexOf(_playing ?? -1);
     if (p == null || i <= 0) return;
-    _list.removeRange(0, i);
     await p.removeAudioSourceRange(0, i);
+    _list.removeRange(0, i);
   }
 
   @override
-  Future<void> add(String path, int n) async {
-    final p = await _ready();
-    final source = AudioSource.file(path, tag: n);
-    if (_list.isEmpty) {
-      _list.add(n);
-      await p.setAudioSources([source]);
-      unawaited(p.play());
-    } else {
-      _list.add(n);
-      await p.addAudioSource(source);
-      if (_ranDry) {
-        await p.seek(Duration.zero, index: _list.length - 1);
+  Future<void> add(String path, int n) {
+    return _serial(() async {
+      final p = await _ready();
+      final source = AudioSource.file(path, tag: n);
+      if (_list.isEmpty) {
+        await p.setAudioSources([source]);
+        _list.add(n);
         unawaited(p.play());
+      } else {
+        await p.addAudioSource(source);
+        _list.add(n);
+        if (_ranDry) {
+          await p.seek(Duration.zero, index: _list.length - 1);
+          unawaited(p.play());
+        }
       }
-    }
+    });
   }
 
   @override
@@ -122,13 +138,15 @@ class JustAudioClips implements ClipPlayer {
       (await _ready()).setVolume(volume);
 
   @override
-  Future<void> clear() async {
-    final p = _player;
-    _list.clear();
+  Future<void> clear() {
     _playing = null;
     _ranDry = false;
-    if (p == null) return;
-    await p.stop();
-    await p.clearAudioSources();
+    return _serial(() async {
+      final p = _player;
+      _list.clear();
+      if (p == null) return;
+      await p.stop();
+      await p.clearAudioSources();
+    });
   }
 }

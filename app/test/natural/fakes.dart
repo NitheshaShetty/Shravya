@@ -39,6 +39,12 @@ class FakeMaker implements SpeechMaker {
 
   @override
   Future<void> free() async => frees++;
+
+  /// The voices loaded early, in order.
+  final loads = <String>[];
+
+  @override
+  Future<void> load(NaturalVoice voice) async => loads.add(voice.id);
 }
 
 class FakeClips implements ClipPlayer {

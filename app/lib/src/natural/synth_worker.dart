@@ -34,13 +34,16 @@ abstract class SpeechMaker {
     String path,
   );
 
+  /// Loads [voice]'s model now, so the first [make] doesn't wait for it.
+  Future<void> load(NaturalVoice voice);
+
   /// Frees the model (it is loaded again on the next [make]).
   Future<void> free();
 }
 
 /// The real maker: [packsDir] holds one folder per pack.
 class IsolateSpeechMaker implements SpeechMaker {
-  IsolateSpeechMaker(this.packsDir, {this.threads = 6});
+  IsolateSpeechMaker(this.packsDir, {this.threads = 4});
 
   final String packsDir;
   final int threads;
@@ -106,6 +109,20 @@ class IsolateSpeechMaker implements SpeechMaker {
   }
 
   @override
+  Future<void> load(NaturalVoice voice) async {
+    final r = await _ask(_model(voice, {'op': 'load'}));
+    if (r is! Map) throw StateError('$r');
+  }
+
+  Map<String, Object?> _model(NaturalVoice voice, Map<String, Object?> m) => {
+    ...m,
+    'dir': '$packsDir/${voice.pack.id}',
+    'pack': voice.pack.id,
+    'kind': voice.pack.kind.name,
+    'threads': threads,
+  };
+
+  @override
   Future<void> free() async {
     final isolate = _isolate;
     if (isolate == null) return;
@@ -132,7 +149,10 @@ void _workerMain(SendPort reply) {
   port.listen((m) {
     final [id as int, message as Map] = m as List;
     try {
-      reply.send([id, worker.make(message)]);
+      reply.send([
+        id,
+        message['op'] == 'load' ? worker.load(message) : worker.make(message),
+      ]);
     } on Object catch (e) {
       reply.send([id, 'error: $e']);
     }
@@ -144,6 +164,11 @@ class _Worker {
   String? _pack;
   HindiPhonemes? _hindi;
   bool _bound = false;
+
+  Map<String, int> load(Map m) {
+    _load(m);
+    return const {};
+  }
 
   void _load(Map m) {
     if (_pack == m['pack']) return;

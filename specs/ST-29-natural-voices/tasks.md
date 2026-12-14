@@ -195,6 +195,26 @@ marks steps that need you.
   memory); 30 minutes screen off (no gaps over 1 s, battery used);
   TalkBack.
   - **Check:** spec 6 thresholds met; results recorded.
+  - *2026-12-14, Hindi (Ananya) in progress:* the Hindi pack downloads.
+    Fixed on the phone:
+    - **Reading stalled after 6 s.** The clip player changed just_audio's
+      list from inside its own event, and the lists drifted apart. Every
+      list change now waits for the one before (`clip_player.dart`).
+    - **First words took 3.5 s.** Most of it was loading the model. The
+      model now loads when a document with a natural voice opens
+      (`warmNaturalProvider`); it is freed after 5 minutes if nothing is
+      read. First words now come in 1.9 s.
+    - **Pieces:** the first piece is 24 letters, and each limit after it
+      is 1.3 times the one before, up to 160. Making pieces grow only
+      after long pieces was tried and dropped: pieces stayed short, and
+      short pieces are made more slowly (1.1 times faster than they play,
+      against 1.4).
+    - **5 pieces ahead** instead of 3, and **4 cores** instead of 6 (the
+      same speed).
+    - Measured with a log line per piece (letters, length, time to make).
+    - Results: the Nord makes Hindi **1.4 times** faster than it plays
+      (spec: 1.5). Once going, it played 2 minutes 15 seconds without a
+      break. There are still 4 short gaps in the first 18 s (0.5 to 1.1 s).
 - [ ] **D3. (you) On the Pixel 10a:** pair it with the PC; the same
   checks; memory with Kokoro (spec Q5).
 - [ ] **D4. iOS build,** asked first.
