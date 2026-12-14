@@ -29,7 +29,7 @@ void main() {
     expect(
       find.text(
         'Your documents stay on this phone. Shravya has no account and '
-        'sends nothing.',
+        'never sends your documents.',
       ),
       findsOneWidget,
     );

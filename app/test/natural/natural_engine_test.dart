@@ -5,11 +5,9 @@ import 'package:fake_async/fake_async.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shravya/src/natural/catalog.dart';
-import 'package:shravya/src/natural/clip_player.dart';
 import 'package:shravya/src/natural/natural_engine.dart';
 import 'package:shravya/src/natural/pieces.dart';
 import 'package:shravya/src/natural/routing_engine.dart';
-import 'package:shravya/src/natural/synth_worker.dart';
 import 'package:shravya/src/reading/speed.dart';
 import 'package:shravya/src/voices/voice_engine.dart';
 

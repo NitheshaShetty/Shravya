@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Android 11 and earlier (ST-25 spec 4.3): the same as
-     data_extraction_rules.xml. Settings are still backed up. -->
+     data_extraction_rules.xml. Settings are still backed up; documents
+     and voice packs are not. -->
 <full-backup-content>
     <exclude domain="file" path="imports/"/>
+    <exclude domain="file" path="voices/"/>
 </full-backup-content>

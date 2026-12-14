@@ -47,7 +47,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyLine =>
-      'Your documents stay on this phone. Shravya has no account and sends nothing.';
+      'Your documents stay on this phone. Shravya has no account and never sends your documents.';
 
   @override
   String get privacyPolicyRow => 'Privacy policy';

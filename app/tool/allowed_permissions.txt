@@ -1,5 +1,6 @@
 # The Android permissions the release app may ask for (ST-25 spec 4.4).
-# The privacy policy says Shravya has no internet access and sends nothing.
+# The privacy policy says Shravya goes online only to download a voice pack
+# the person asks for, and sends nothing about them or their documents.
 # Adding a line here is a choice: update docs/privacy-policy.md and
 # docs/store-privacy.md in the same change.
 #
@@ -12,5 +13,9 @@ android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK
 # used for the lock screen controls). It only tells whether the phone is
 # online; it cannot send anything.
 android.permission.ACCESS_NETWORK_STATE
+# Downloads the natural voice packs the person asks for, and nothing else
+# (ST-29; only lib/src/natural/downloader.dart opens connections, a test
+# checks this).
+android.permission.INTERNET
 # Android's own guard for the app's private broadcast receivers.
 app.shravya.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION

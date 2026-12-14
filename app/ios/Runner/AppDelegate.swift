@@ -13,6 +13,27 @@ import UIKit
   func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
     registerBackupChannel(engineBridge.pluginRegistry)
+    registerStorageChannel(engineBridge.pluginRegistry)
+  }
+
+  /// ST-29: the free space, before a voice pack is downloaded.
+  private func registerStorageChannel(_ registry: FlutterPluginRegistry) {
+    guard let registrar = registry.registrar(forPlugin: "ShravyaStorage") else { return }
+    let channel = FlutterMethodChannel(
+      name: "app.shravya/storage", binaryMessenger: registrar.messenger())
+    channel.setMethodCallHandler { call, result in
+      guard call.method == "freeBytes" else {
+        result(FlutterMethodNotImplemented)
+        return
+      }
+      let home = URL(fileURLWithPath: NSHomeDirectory())
+      let values = try? home.resourceValues(forKeys: [.volumeAvailableCapacityForImportantUsageKey])
+      if let free = values?.volumeAvailableCapacityForImportantUsage {
+        result(NSNumber(value: free))
+      } else {
+        result(nil)
+      }
+    }
   }
 
   /// ST-25: marks the imported documents' folder "do not back up", so

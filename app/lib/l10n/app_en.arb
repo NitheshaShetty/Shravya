@@ -18,7 +18,7 @@
   "@privacySection": {
     "description": "Settings: the privacy section's label (ST-25)."
   },
-  "privacyLine": "Your documents stay on this phone. Shravya has no account and sends nothing.",
+  "privacyLine": "Your documents stay on this phone. Shravya has no account and never sends your documents.",
   "@privacyLine": {
     "description": "Settings: the promise in the privacy section (ST-25)."
   },

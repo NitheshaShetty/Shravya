@@ -1,5 +1,5 @@
 // Imported documents stay out of Android backups (ST-25 spec 4.3.1, plan
-// 3.5, task B1). Settings stay in.
+// 3.5, task B1), and so do voice packs (ST-29 task B3). Settings stay in.
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -35,16 +35,18 @@ void main() {
     expect(manifest, isNot(contains('android:allowBackup="false"')));
   });
 
-  test('Android 12+: imports left out of cloud backup and transfer, only', () {
+  const out = ['file:imports/', 'file:voices/'];
+
+  test('Android 12+: imports and voices left out of backup, only', () {
     final xml = File('$res/data_extraction_rules.xml').readAsStringSync();
-    expect(excludes(section(xml, 'cloud-backup')), ['file:imports/']);
-    expect(excludes(section(xml, 'device-transfer')), ['file:imports/']);
+    expect(excludes(section(xml, 'cloud-backup')), out);
+    expect(excludes(section(xml, 'device-transfer')), out);
     expect(xml, isNot(contains('<include')));
   });
 
-  test('Android 11 and earlier: imports left out, only', () {
+  test('Android 11 and earlier: imports and voices left out, only', () {
     final xml = File('$res/backup_rules.xml').readAsStringSync();
-    expect(excludes(section(xml, 'full-backup-content')), ['file:imports/']);
+    expect(excludes(section(xml, 'full-backup-content')), out);
     expect(xml, isNot(contains('<include')));
   });
 
@@ -54,5 +56,10 @@ void main() {
     final store = File('lib/src/import/import_store.dart').readAsStringSync();
     expect(store, contains('getApplicationSupportDirectory'));
     expect(store, contains("p.join(support.path, 'imports')"));
+    final packs = File('lib/src/natural/natural_setup.dart').readAsStringSync();
+    expect(packs, contains('getApplicationSupportDirectory'));
+    expect(packs, contains(r"'${support.path}/voices'"));
+    // And marked on iPhone.
+    expect(packs, contains('BackupExclusion().exclude(packs.root)'));
   });
 }

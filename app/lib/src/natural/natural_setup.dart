@@ -4,6 +4,7 @@ import 'dart:io';
 
 import 'package:path_provider/path_provider.dart';
 
+import '../privacy/backup_exclusion.dart';
 import '../voices/voice_engine.dart';
 import 'clip_player.dart';
 import 'natural_engine.dart';
@@ -17,6 +18,9 @@ Future<(PackStore, VoiceEngine)> openVoiceEngine() async {
   final support = await getApplicationSupportDirectory();
   final temp = await getTemporaryDirectory();
   final packs = PackStore(Directory('${support.path}/voices'));
+  // Out of iPhone backups, as documents (Android: the backup rules).
+  await packs.root.create(recursive: true);
+  await BackupExclusion().exclude(packs.root);
   final speech = Directory('${temp.path}/speech');
   try {
     if (speech.existsSync()) speech.deleteSync(recursive: true);

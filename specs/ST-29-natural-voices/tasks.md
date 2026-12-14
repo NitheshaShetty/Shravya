@@ -50,7 +50,7 @@ marks steps that need you.
     (`tool/kokoro_quant_tail.py`: decoder static int8 but its last 3
     layers): 188.8 MB, 1.5 to 1.57× on the Nord for the passage, hiss
     0.12 to 0.16 (clean is 0.10 to 0.13). Catalog checksum updated.
-- [ ] **A3. Worker and natural engine** (plan 3.4): `synth_worker.dart`,
+- [x] **A3. Worker and natural engine** (plan 3.4): `synth_worker.dart`,
   `natural_engine.dart`; sherpa-onnx 2.0.4 added to the app.
   - **Check:** unit tests with a fake worker and player: events in order,
     word positions from time, volume per text, stop, re-prepare on speed
@@ -73,7 +73,7 @@ marks steps that need you.
       Keeping the decoder's second half fp32 ("C") is clean but 0.7×. The
       user checked all 15 voices (uncompressed Hindi): all OK. Version A
       sent for the user to judge.
-- [ ] **A4. Routing, reading and background** (plan 1, 3.4):
+- [x] **A4. Routing, reading and background** (plan 1, 3.4):
   `routing_engine.dart`; `RawVoice.natural`; the media bridge skips the
   silent sound for natural voices.
   - **Check:** all reading, player, Go to, resume, sleep and background
@@ -85,6 +85,12 @@ marks steps that need you.
     `natural_reading_test.dart` reads a whole document through the router
     with a natural voice (6 tests); all 66 natural tests pass. **Next:**
     re-run the full suite (stopped before it ended), tick A4, then B2.
+  - *2026-12-14:* full suite 1,090 pass (54 goldens skipped, Linux only).
+    The player, Go to, resume and sleep suites run with the phone engine
+    only; with a natural voice, the router passes the same events, and
+    `natural_reading_test.dart` covers reading to the end, the place,
+    pause and play, speed and the silent sound. The rest is checked on
+    the Nord in D2.
 
 ## B. The packs
 
@@ -92,10 +98,18 @@ marks steps that need you.
   packs made; `catalog.dart` with their sizes and SHA-256.
   - **Check:** the made files load in the trial app on the Nord; catalog
     tests (ids unique, every voice's pack exists).
+  - *2026-12-14:* packs made on 2026-12-13 (`E:\NS\MOBILE_APP\voice-packs`,
+    not in the repo; the Hindi model is the clean "tail" version). Catalog
+    tests are in `downloader_test.dart`. The Nord load check is part of D2.
 - [ ] **B2. Downloader and pack store** (plan 3.2): resume, progress,
   cancel, checksum, free space (`app.shravya/storage`), remove.
   - **Check:** tests with a local fake server: resume after a break, a
     bad checksum, cancel, no space, remove frees the space.
+  - *2026-12-14:* `downloader.dart` (`.part` files, Range resume, redirects
+    followed by hand so the Range goes along, SHA-256 in a background
+    isolate, `crypto` now a direct dependency), `pack_store.dart`, the
+    `freeBytes` channel in `MainActivity.kt` and `AppDelegate.swift`.
+    Tests with a local server: `downloader_test.dart`.
 - [ ] **B3. Backups, internet, policy** (plan 3.2, 3.6): `voices/` left
   out of backups (Android rules, iPhone mark); `INTERNET` in the manifest
   and the allowed list; the network-use guard test; the policy (both
@@ -103,6 +117,11 @@ marks steps that need you.
   - **Check:** backup rule and mark tests; the permission check passes
     with the new list and still fails on any other new permission; the
     guard test fails if another file opens a connection.
+  - *2026-12-14:* rules and test updated; packs marked on iPhone in
+    `natural_setup.dart`; INTERNET in the manifest and the allowed list;
+    `network_guard_test.dart`; policy (both copies) and store answers
+    updated. The Settings privacy line now says "never sends your
+    documents" (was "sends nothing").
 
 ## C. Screens
 

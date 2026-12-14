@@ -169,7 +169,7 @@ abstract class AppLocalizations {
   /// Settings: the promise in the privacy section (ST-25).
   ///
   /// In en, this message translates to:
-  /// **'Your documents stay on this phone. Shravya has no account and sends nothing.'**
+  /// **'Your documents stay on this phone. Shravya has no account and never sends your documents.'**
   String get privacyLine;
 
   /// Settings: opens the privacy policy (ST-25).
