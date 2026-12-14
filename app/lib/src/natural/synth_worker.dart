@@ -10,6 +10,7 @@ import 'package:sherpa_onnx/sherpa_onnx.dart' as sherpa;
 
 import 'catalog.dart';
 import 'hindi_phonemes.dart';
+import 'spell_numbers.dart';
 
 /// One piece of speech, written to a file.
 class MadeSpeech {
@@ -96,6 +97,7 @@ class IsolateSpeechMaker implements SpeechMaker {
       'pack': voice.pack.id,
       'kind': voice.pack.kind.name,
       'speaker': voice.speaker,
+      'language': voice.locale.split(RegExp('[-_]')).first,
       'text': text,
       'speed': speed,
       'path': path,
@@ -232,8 +234,12 @@ class _Worker {
         (samples, rate) = (a.samples, a.sampleRate);
       }
     } else {
-      // RASA makes a short noise after a final full stop (its card).
-      final t = text.trim().replaceAll(RegExp(r'[.।॥!?\s]+$'), '');
+      // RASA makes a short noise after a final full stop (its card), and
+      // skips digits: numbers are said as words first (ST-29 D2).
+      final t = spellNumbers(
+        text.trim().replaceAll(RegExp(r'[.।॥!?\s]+$'), ''),
+        m['language'] as String? ?? '',
+      );
       if (t.isEmpty) {
         (samples, rate) = (Float32List(0), tts.sampleRate);
       } else {

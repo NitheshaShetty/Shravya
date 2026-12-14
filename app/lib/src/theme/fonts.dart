@@ -1,4 +1,5 @@
-// The licences of the bundled fonts (assets/fonts/README.md).
+// The licences of the bundled fonts (assets/fonts/README.md) and of the
+// CLDR number rules (ST-29).
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
@@ -15,5 +16,10 @@ void registerFontLicences() {
       final text = await rootBundle.loadString(entry.value);
       yield LicenseEntryWithLineBreaks([entry.key], text);
     }
+    // The number words of the natural voices (ST-29).
+    yield LicenseEntryWithLineBreaks(
+      ['Unicode CLDR'],
+      await rootBundle.loadString('assets/licenses/Unicode-CLDR.txt'),
+    );
   });
 }

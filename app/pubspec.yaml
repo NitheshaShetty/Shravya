@@ -66,6 +66,7 @@ flutter:
     - assets/fonts/OFL-Manrope.txt
     - assets/fonts/OFL-Inter.txt
     - assets/fonts/OFL-NotoSansDevanagari.txt
+    - assets/licenses/Unicode-CLDR.txt
     - assets/privacy_policy.md
 
   fonts:

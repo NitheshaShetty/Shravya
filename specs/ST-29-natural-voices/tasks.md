@@ -253,7 +253,12 @@ marks steps that need you.
     10 s).
   - *2026-12-14, numbers:* the RASA voices skip digits ("Skip unknown
     character" for 1 and 7): "பகுதி 17" is read without the number. Hindi
-    already reads numbers as words. To do for the RASA languages.
+    already reads numbers as words. Fixed: digits are said as words
+    before RASA speaks (`spell_numbers.dart`), with CLDR's number rules
+    for the pack's 7 languages (`number_rules.dart`, made by
+    `tool/cldr_number_rules.py` from unicode-org/cldr `common/rbnf`;
+    Unicode License v3 on the licence page). Tests: known numbers per
+    language, and 0 to 100,000 leave no digits.
 - [ ] **D3. (you) On the Pixel 10a:** pair it with the PC; the same
   checks; memory with Kokoro (spec Q5).
 - [ ] **D4. iOS build,** asked first.
