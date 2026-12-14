@@ -230,6 +230,14 @@ marks steps that need you.
     0.2 s after Play; the Nord makes Tamil **1.6 times** faster than it
     plays (spec: 2.0; enough at 1×). Two pauses: each time the first
     pieces were made while paused, and Play started at once; no gaps.
+  - *2026-12-14, Hindi with a document of many short lines:* gaps up to
+    10 s. The Nord made Kokoro Hindi only 0.83 to 0.92 times as fast as
+    it plays: each short line is its own piece (22 of 94 pieces had 10
+    letters or fewer, about 0.5 s of fixed cost each), and the phone was
+    warm (battery 39.8 °C). **Decision (the user):** the Nord is 6 years
+    old; it is tested for function, and its speed is not a blocker. The
+    speed thresholds are checked on the Pixel (D3). The text read from a
+    PDF must be right.
 - [ ] **D3. (you) On the Pixel 10a:** pair it with the PC; the same
   checks; memory with Kokoro (spec Q5).
 - [ ] **D4. iOS build,** asked first.
