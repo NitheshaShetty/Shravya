@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../l10n/app_localizations.dart';
 import 'background/media_bridge.dart';
+import 'natural/pack_state.dart';
 import 'resume/place_saver.dart';
 import 'router.dart';
 import 'sleep/sleep_timer.dart';
@@ -38,6 +39,10 @@ class _ShravyaAppState extends ConsumerState<ShravyaApp> {
     ref.watch(placeSaverProvider);
     // Counts with the player closed (ST-19); no rebuild each second.
     ref.listen(sleepTimerProvider, (_, _) {});
+    // Loads a natural voice and makes the first pieces before Play (ST-29).
+    // Here, not in the tabs: a hidden screen's providers pause, and the
+    // player hides the tabs.
+    ref.watch(warmNaturalProvider);
     final reduceMotion = WidgetsBinding
         .instance
         .platformDispatcher

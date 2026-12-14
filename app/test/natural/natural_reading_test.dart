@@ -125,6 +125,26 @@ void main() {
     expect(b.state.status, ReadingStatus.playing);
   });
 
+  test('after a pause, the first pieces are made again before Play', () async {
+    b = Bench();
+    b.c.listen(warmNaturalProvider, (_, _) {});
+    await b.ctl.play();
+    await settle();
+    await b.playOn(max: 4);
+    await b.ctl.pause();
+    await settle();
+    await settle();
+    final paused = b.maker.made.length;
+    final first = b.maker.made.last.$2;
+    expect(b.clips.queued, isEmpty);
+    await b.ctl.play();
+    await settle();
+    // Made while paused, and not made again on Play.
+    expect(b.maker.made.skip(paused - 1).where((m) => m.$2 == first),
+        hasLength(1));
+    expect(b.clips.queued, isNotEmpty);
+  });
+
   test('a phone voice loads nothing early', () async {
     b = Bench(natural: false);
     await b.c.read(documentVoiceProvider.future);

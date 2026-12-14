@@ -221,6 +221,15 @@ marks steps that need you.
       Play uses them; other text, speed or voice drops them. On the Nord:
       sound 0.3 s after Play, then **7 minutes without a single gap**
       (17:09:50 to 17:16:49).
+    - **After a pause** nothing was made ahead at first: the provider was
+      watched by the tabs, and Riverpod pauses a hidden screen's providers
+      (the player hides the tabs). It is now watched by the app itself
+      (`app.dart`). It also waits while a newly opened document's voice
+      loads (it briefly made Hindi pieces for a Tamil document).
+  - *2026-12-14, Tamil (Meena):* the 80 MB pack downloads and loads. Sound
+    0.2 s after Play; the Nord makes Tamil **1.6 times** faster than it
+    plays (spec: 2.0; enough at 1×). Two pauses: each time the first
+    pieces were made while paused, and Play started at once; no gaps.
 - [ ] **D3. (you) On the Pixel 10a:** pair it with the PC; the same
   checks; memory with Kokoro (spec Q5).
 - [ ] **D4. iOS build,** asked first.

@@ -10,7 +10,6 @@ import '../../l10n/app_localizations.dart';
 import '../import/import_controller.dart';
 import '../import/import_screen.dart';
 import '../import/import_state.dart';
-import '../natural/pack_state.dart';
 import '../router.dart';
 import '../theme/app_theme.dart';
 import '../theme/tokens.dart';
@@ -84,7 +83,6 @@ class AppShell extends ConsumerWidget {
       importControllerProvider,
       (before, now) => _readingEnded(context, before, now),
     );
-    ref.watch(warmNaturalProvider);
     final l10n = AppLocalizations.of(context);
     final colors = context.colors;
     final onHome = navigationShell.currentIndex == AppTab.home.index;

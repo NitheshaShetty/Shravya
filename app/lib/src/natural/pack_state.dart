@@ -32,7 +32,10 @@ final naturalEngineProvider = Provider<NaturalEngine?>((ref) => null);
 final warmNaturalProvider = Provider<void>((ref) {
   final engine = ref.watch(naturalEngineProvider);
   if (engine == null) return;
-  final v = ref.watch(documentVoiceProvider).value?.voice;
+  // While another document's voice loads, the old one is still the value.
+  final chosen = ref.watch(documentVoiceProvider);
+  if (chosen.isLoading) return;
+  final v = chosen.value?.voice;
   if (v == null || !v.natural || !v.installed) return;
   if (ref.read(stoppedNaturalProvider).contains(v.id)) return;
   // Runs again when reading stops or pauses, or its place moves.
