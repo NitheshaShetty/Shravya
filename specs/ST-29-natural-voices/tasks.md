@@ -215,6 +215,12 @@ marks steps that need you.
     - Results: the Nord makes Hindi **1.4 times** faster than it plays
       (spec: 1.5). Once going, it played 2 minutes 15 seconds without a
       break. There are still 4 short gaps in the first 18 s (0.5 to 1.1 s).
+    - **Pieces made before Play:** while nothing is read (document open,
+      paused, stopped), the first 3 pieces of what Play will read are made
+      (up to 8 s; `NaturalEngine.premake`, `ReadingController.firstText`).
+      Play uses them; other text, speed or voice drops them. On the Nord:
+      sound 0.3 s after Play, then **7 minutes without a single gap**
+      (17:09:50 to 17:16:49).
 - [ ] **D3. (you) On the Pixel 10a:** pair it with the PC; the same
   checks; memory with Kokoro (spec Q5).
 - [ ] **D4. iOS build,** asked first.

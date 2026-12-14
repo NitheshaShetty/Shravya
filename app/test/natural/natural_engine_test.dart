@@ -87,6 +87,70 @@ void main() {
     expect(maker.made, hasLength(aheadPieces + 1));
   });
 
+  group('made before Play', () {
+    const text = 'One. Two. Three. Four. Five. Six. Seven.';
+    List<String> made() => [for (final m in maker.made) m.$2];
+
+    test('Play uses the pieces made before it', () async {
+      await engine.premake(meena.natural!, 0.5, text);
+      expect(made(), ['One. ', 'Two. ', 'Three. ']);
+      expect(clips.queued, isEmpty);
+      await engine.prepare(meena, 0.5);
+      await engine.enqueue(text);
+      await settle();
+      expect(made(), ['One. ', 'Two. ', 'Three. ', 'Four. ', 'Five. ']);
+      expect(clips.queued, hasLength(aheadPieces));
+      clips.start(0);
+      await settle();
+      expect(events.first, isA<SpeechStarted>());
+    });
+
+    test('other text drops them and deletes their files', () async {
+      await engine.premake(meena.natural!, 0.5, text);
+      final files = dir.listSync().length;
+      expect(files, 3);
+      await engine.prepare(meena, 0.5);
+      await engine.enqueue('Other.');
+      await settle();
+      expect(made().last, 'Other.');
+      expect(dir.listSync(), hasLength(1));
+    });
+
+    test('another speed or voice drops them', () async {
+      await engine.premake(meena.natural!, 0.5, text);
+      await engine.prepare(meena, engineRate(1.5, TargetPlatform.android));
+      await engine.enqueue(text);
+      await settle();
+      expect(made().where((t) => t == 'One. '), hasLength(2));
+      await engine.stop();
+      await engine.premake(meena.natural!, 0.5, text);
+      await engine.prepare(ananya, 0.5);
+      await engine.enqueue(text);
+      await settle();
+      expect(maker.made.last.$1, ananya.id);
+    });
+
+    test('Play while a piece is being made waits for it', () async {
+      maker.hold = Completer<void>();
+      unawaited(engine.premake(meena.natural!, 0.5, text));
+      await settle();
+      await engine.prepare(meena, 0.5);
+      final playing = engine.enqueue(text);
+      await settle();
+      maker.hold!.complete();
+      maker.hold = null;
+      await playing;
+      await settle();
+      expect(made(), ['One. ', 'Two. ', 'Three. ', 'Four. ', 'Five. ']);
+    });
+
+    test('the same text again is not made twice', () async {
+      await engine.premake(meena.natural!, 0.5, text);
+      await engine.premake(meena.natural!, 0.5, text);
+      expect(made(), hasLength(3));
+    });
+  });
+
   test('the first piece of a reading is short', () async {
     await engine.prepare(meena, 0.5);
     final long = List.filled(30, 'word').join(' ');

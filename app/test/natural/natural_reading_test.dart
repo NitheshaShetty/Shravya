@@ -109,6 +109,22 @@ void main() {
     expect(b.maker.loads, [naturalVoices[0].id]);
   });
 
+  test('before Play, the first pieces are made; Play uses them', () async {
+    b = Bench();
+    await b.c.read(documentVoiceProvider.future);
+    b.c.read(warmNaturalProvider);
+    await settle();
+    final before = [for (final m in b.maker.made) m.$2];
+    expect(before, isNotEmpty);
+    await b.ctl.play();
+    await settle();
+    final after = [for (final m in b.maker.made) m.$2];
+    expect(after.take(before.length), before);
+    expect(after.where((t) => t == before.first), hasLength(1));
+    await b.playOn(max: 3);
+    expect(b.state.status, ReadingStatus.playing);
+  });
+
   test('a phone voice loads nothing early', () async {
     b = Bench(natural: false);
     await b.c.read(documentVoiceProvider.future);

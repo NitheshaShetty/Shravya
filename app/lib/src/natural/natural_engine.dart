@@ -42,6 +42,31 @@ class _Text {
   int made = 0;
 }
 
+/// The first pieces of the text Play will read, made before Play.
+class _Premade {
+  _Premade(this.voice, this.speed, this.text, this.pieces);
+  final NaturalVoice voice;
+  final double speed;
+  final String text;
+  final List<Piece> pieces;
+  final made = <(int, String, MadeSpeech)>[];
+  Future<void> done = Future.value();
+
+  /// No more pieces are started.
+  bool cancelled = false;
+
+  /// Not used: pieces made after this are deleted.
+  bool dropped = false;
+}
+
+/// How many pieces are made before Play (when they are under
+/// [premadeLength] together).
+const premadePieces = 3;
+
+/// Enough speech made before Play: the pieces after it are made while
+/// these play.
+const premadeLength = Duration(seconds: 8);
+
 class _Clip {
   _Clip(this.item, this.piece, this.length, this.path);
   final _Text item;
@@ -89,6 +114,7 @@ class NaturalEngine implements VoiceEngine {
   /// once they are full length.
   int? _limit = firstPieceLength;
   bool _sample = false;
+  _Premade? _premade;
   Timer? _wordTimer;
   Timer? _freeTimer;
   _Clip? _now;
@@ -148,13 +174,25 @@ class NaturalEngine implements VoiceEngine {
   @override
   Future<void> enqueue(String text, {double volume = 1}) async {
     if (_voice == null) return;
-    final pieces = piecesOf(text, first: _limit);
-    var limit = _limit;
-    for (var i = 0; i < pieces.length && limit != null; i++) {
-      limit = nextLimit(limit);
-      if (limit >= pieceLength) limit = null;
+    final pre = _premade;
+    _premade = null;
+    if (pre != null) {
+      final run = _run;
+      if (_limit == firstPieceLength &&
+          pre.voice.id == _voice?.id &&
+          pre.speed == _speed &&
+          pre.text == text) {
+        // Made before Play: use what is ready, after the piece in the works.
+        pre.cancelled = true;
+        await pre.done;
+        if (run == _run && !pre.dropped && pre.made.isNotEmpty) {
+          return _usePremade(pre, volume);
+        }
+      }
+      _drop(pre);
     }
-    _limit = limit;
+    final pieces = piecesOf(text, first: _limit);
+    _limit = _limitAfter(pieces.length, _limit);
     final item = _Text(text, volume, pieces);
     _texts.add(item);
     unawaited(_make(_run));
@@ -305,6 +343,88 @@ class NaturalEngine implements VoiceEngine {
     unawaited(stop(cancelled: false));
     _speech.add(const SpeechFailed());
     if (sample) _events.add(const SampleFailed());
+  }
+
+  Future<void> _usePremade(_Premade pre, double volume) async {
+    final item = _Text(pre.text, volume, pre.pieces)..made = pre.made.length;
+    _limit = _limitAfter(pre.pieces.length, firstPieceLength);
+    _texts.add(item);
+    for (final (i, (n, path, made)) in pre.made.indexed) {
+      _clips[n] = _Clip(item, i, made.length, path);
+      _ahead++;
+      await player.add(path, n);
+    }
+    unawaited(_make(_run));
+  }
+
+  /// The limit after [count] pieces that started at [limit].
+  static int? _limitAfter(int count, int? limit) {
+    for (var i = 0; i < count && limit != null; i++) {
+      limit = nextLimit(limit);
+      if (limit >= pieceLength) limit = null;
+    }
+    return limit;
+  }
+
+  void _drop(_Premade pre) {
+    pre
+      ..cancelled = true
+      ..dropped = true;
+    for (final (_, path, _) in pre.made) {
+      _delete(path);
+    }
+    pre.made.clear();
+  }
+
+  /// Makes the first pieces of [text], the text Play will read, at [rate]
+  /// with [voice], so Play starts with speech already made (ST-29 D2).
+  /// Anything else read first drops them.
+  Future<void> premake(NaturalVoice voice, double rate, String text) async {
+    final speed = speedOfRate(rate, platform);
+    final old = _premade;
+    if (old != null &&
+        old.voice.id == voice.id &&
+        old.speed == speed &&
+        old.text == text) {
+      return;
+    }
+    if (old != null) _drop(old);
+    _premade = null;
+    if (_texts.isNotEmpty || _clips.isNotEmpty) return;
+    final pre = _Premade(
+      voice,
+      speed,
+      text,
+      piecesOf(text, first: firstPieceLength),
+    );
+    _premade = pre;
+    pre.done = () async {
+      var total = Duration.zero;
+      for (final piece in pre.pieces.take(premadePieces)) {
+        if (pre.cancelled || total >= premadeLength) return;
+        final n = _file++;
+        final path = '${speechDir.path}/p$n.wav';
+        try {
+          speechDir.createSync(recursive: true);
+          final made = await maker.make(voice, piece.of(text), speed, path);
+          if (pre.dropped) {
+            _delete(path);
+            return;
+          }
+          _measure(voice, made);
+          debugPrint('Shravya made p$n ${voice.id} before Play: '
+              '${piece.end - piece.start} letters, '
+              'plays ${made.length.inMilliseconds} ms, '
+              'took ${made.took.inMilliseconds} ms');
+          pre.made.add((n, path, made));
+          total += made.length;
+        } on Object {
+          _delete(path);
+          return;
+        }
+      }
+    }();
+    await pre.done;
   }
 
   /// Loads [voice]'s model before Play, so the first words come soon.

@@ -290,6 +290,55 @@ class ReadingController extends Notifier<ReadingState> {
     await _start(at.block, at.offset);
   }
 
+  /// The text Play would read first, so a natural voice can make it
+  /// before Play (ST-29 D2). It follows [play]'s choices and changes
+  /// nothing; null while reading or when it can't be told.
+  Future<String?> firstText() async {
+    final doc = _doc;
+    final s = state;
+    if (doc == null || s.active) return null;
+    final source = PreviewChunkSource(doc);
+    try {
+      ResolvedScope resolved;
+      String? block;
+      int? offset;
+      final at = s.position;
+      if ((s.status == ReadingStatus.paused ||
+              s.status == ReadingStatus.failed) &&
+          at != null) {
+        resolved =
+            _resolved ??
+            await resolveScope(doc.map, source, const WholeScope());
+        (block, offset) = (at.block, at.offset);
+      } else if (s.status == ReadingStatus.idle && at != null) {
+        resolved = await resolveScope(
+          doc.map,
+          source,
+          s.scope ?? const WholeScope(),
+        );
+        final restored = await restorePosition(doc.map, source, at);
+        (block, offset) = (restored.position.block, restored.position.offset);
+      } else if (s.status == ReadingStatus.finished && s.scope != null) {
+        resolved = await resolveScope(doc.map, source, s.scope!);
+      } else {
+        final settings = ref.read(previewControllerProvider);
+        resolved =
+            settings.resolved ??
+            await resolveScope(doc.map, source, const WholeScope());
+      }
+      final feed = ChunkFeed.scope(
+        source,
+        doc.map,
+        resolved,
+        startBlock: block,
+        startOffset: offset,
+      );
+      return (await feed.next())?.text;
+    } on Object {
+      return null;
+    }
+  }
+
   /// The kept scope (ST-11) and where it resolves, or null with no
   /// document; a scope that can't be resolved fails reading.
   Future<(Scope, ResolvedScope)?> _keptScope() async {

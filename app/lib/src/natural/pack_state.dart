@@ -5,6 +5,8 @@ import 'dart:io';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../reading/reading_controller.dart';
+import '../reading/speed.dart';
 import '../voices/voice_state.dart';
 import 'catalog.dart';
 import 'downloader.dart';
@@ -23,12 +25,34 @@ final naturalEngineProvider = Provider<NaturalEngine?>((ref) => null);
 /// Loads the open document's natural voice when the document opens, not
 /// on Play: the first words then come within 2 s (spec 3.4). Watched by
 /// the app shell.
+///
+/// While not reading (before Play, paused, stopped), it also makes the first
+/// pieces of what Play will read, so speech starts with some already made
+/// and the next pieces keep up (ST-29 D2).
 final warmNaturalProvider = Provider<void>((ref) {
   final engine = ref.watch(naturalEngineProvider);
+  if (engine == null) return;
   final v = ref.watch(documentVoiceProvider).value?.voice;
-  if (engine == null || v == null || !v.natural || !v.installed) return;
+  if (v == null || !v.natural || !v.installed) return;
   if (ref.read(stoppedNaturalProvider).contains(v.id)) return;
-  unawaited(engine.warm(v.raw.natural!));
+  // Runs again when reading stops or pauses, or its place moves.
+  final idle = ref.watch(
+    readingProvider.select(
+      (s) => s.active
+          ? null
+          : (s.status, s.position?.block, s.position?.offset, s.scope),
+    ),
+  );
+  final voice = v.raw.natural!;
+  final reading = ref.read(readingProvider.notifier);
+  final rate = engineRate(ref.watch(speedProvider));
+  unawaited(() async {
+    await engine.warm(voice);
+    if (idle == null) return;
+    final text = await reading.firstText();
+    if (text == null || text.trim().isEmpty) return;
+    await engine.premake(voice, rate, text);
+  }());
 });
 
 /// The natural voices the app offers: the catalog's, set at start-up.
