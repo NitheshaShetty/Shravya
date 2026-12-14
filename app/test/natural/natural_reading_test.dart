@@ -13,10 +13,12 @@ import 'package:shravya/src/background/media_controls.dart';
 import 'package:shravya/src/background/silence.dart';
 import 'package:shravya/src/natural/catalog.dart';
 import 'package:shravya/src/natural/natural_engine.dart';
+import 'package:shravya/src/natural/pack_state.dart';
 import 'package:shravya/src/natural/routing_engine.dart';
 import 'package:shravya/src/preview/preview_controller.dart';
 import 'package:shravya/src/reading/reading_controller.dart';
 import 'package:shravya/src/reading/speed.dart';
+import 'package:shravya/src/voices/voice_engine.dart';
 import 'package:shravya/src/voices/voice_info.dart';
 import 'package:shravya/src/voices/voice_state.dart';
 
@@ -49,6 +51,7 @@ class Bench {
     c = ProviderContainer(
       overrides: [
         voiceEngineProvider.overrideWithValue(RoutingEngine(phone, engine)),
+        naturalEngineProvider.overrideWithValue(engine),
         ...fixedImport(sampleReady(), []),
         previewDocumentProvider.overrideWith((ref) => doc),
         documentVoiceProvider.overrideWith(
@@ -165,5 +168,54 @@ void main() {
     await settle();
     expect(b.silence.starts, 1);
     expect(b.maker.made, isEmpty);
+  });
+
+  test(
+    'the natural voice stops: the phone voice goes on, and says so',
+    () async {
+      b = Bench();
+      await b.ctl.play();
+      await settle();
+      await b.playOn(max: 4);
+      final at = b.state.position!;
+      b.maker.fail = true;
+      await b.playOn(max: 20);
+      await settle();
+      expect(b.phone.prepared, isNotEmpty);
+      expect(b.phone.prepared.last.$1.natural, isNull);
+      expect(b.state.notice, ReadingNotice.naturalStopped);
+      expect(b.state.position!.page, greaterThanOrEqualTo(at.page));
+      expect(b.c.read(stoppedNaturalProvider), {naturalVoices[0].id});
+      // The phone voice reads: its events move reading on.
+      b.phone.say(const SpeechStarted());
+      await settle();
+      expect(b.state.status, ReadingStatus.playing);
+      expect(b.c.read(readingProvider.notifier).readsNatural, isFalse);
+    },
+  );
+
+  test(
+    'a voice too slow for the speed: said once, with a speed that works',
+    () async {
+      b = Bench();
+      b.maker.pace = 0.8;
+      b.c.read(speedProvider.notifier).set(2.0);
+      await b.ctl.play();
+      await settle();
+      await b.playOn(max: 6);
+      expect(b.state.notice, ReadingNotice.slow);
+      expect(b.state.slowAt, 2.0);
+      // 2 x 0.8 x 0.9 = 1.44: the step below is 1.25.
+      expect(b.state.worksAt, 1.25);
+    },
+  );
+
+  test('a voice fast enough says nothing', () async {
+    b = Bench();
+    b.maker.pace = 1.6;
+    await b.ctl.play();
+    await settle();
+    await b.playOn(max: 6);
+    expect(b.state.notice, isNull);
   });
 }

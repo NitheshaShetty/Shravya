@@ -1540,16 +1540,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get packErrorNetwork =>
-      'The download stopped. Check the internet connection, then try again. It goes on from where it stopped.';
+      'Couldn\'t get the voice pack. Try again. It goes on from where it stopped.';
 
   @override
   String packErrorSpace(int size) {
-    return 'Not enough space. The voice pack needs $size MB free.';
+    return 'This voice pack needs $size MB. Free up some space and try again.';
   }
 
   @override
-  String get packErrorDamaged =>
-      'The download was damaged and was removed. Try again.';
+  String get packErrorDamaged => 'The voice pack is damaged. Get it again.';
 
   @override
   String get packReady => 'Voice pack ready';
@@ -1572,5 +1571,14 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String voicePackRemoveHint(String languages, int size) {
     return 'Remove the voice pack for $languages. Frees $size MB';
+  }
+
+  @override
+  String get readingNaturalStopped =>
+      'The natural voice stopped. Reading with the phone\'s voice.';
+
+  @override
+  String readingNaturalSlow(String speed, String works) {
+    return 'This voice can\'t keep up at $speed on this phone. $works works.';
   }
 }

@@ -74,6 +74,17 @@ String? noteLine(AppLocalizations l, Manifest map, ReadingState s) {
       return s.network ? l.voicesSampleNetwork : l.readingFailed;
     case ReadingStatus.playing || ReadingStatus.paused:
       if (s.movedTo case final page?) return l.resumePlaceMoved(page);
+      switch (s.notice) {
+        case ReadingNotice.naturalStopped:
+          return l.readingNaturalStopped;
+        case ReadingNotice.slow:
+          return l.readingNaturalSlow(
+            speedLabel(s.slowAt ?? 1),
+            speedLabel(s.worksAt ?? 1),
+          );
+        case null:
+          break;
+      }
       final k = s.skipped;
       if (k == null) return null;
       return k.first == k.last

@@ -74,6 +74,23 @@ class VoicesNotifier extends AsyncNotifier<VoiceList> {
   }
 }
 
+/// Natural voices that stopped this session (ST-29 spec 7): reading uses
+/// the phone's voice instead until the person chooses one of them again.
+final stoppedNaturalProvider = NotifierProvider<StoppedNatural, Set<String>>(
+  StoppedNatural.new,
+);
+
+class StoppedNatural extends Notifier<Set<String>> {
+  @override
+  Set<String> build() => const {};
+
+  void add(String id) => state = {...state, id};
+
+  void forget(String id) {
+    if (state.contains(id)) state = {...state}..remove(id);
+  }
+}
+
 final defaultVoiceProvider = NotifierProvider<DefaultVoice, SavedVoice?>(
   DefaultVoice.new,
 );
@@ -85,6 +102,7 @@ class DefaultVoice extends Notifier<SavedVoice?> {
 
   Future<void> choose(SavedVoice voice) async {
     state = voice;
+    ref.read(stoppedNaturalProvider.notifier).forget(voice.id);
     try {
       await ref.read(defaultVoiceStoreProvider).save(voice);
     } on Object {
@@ -114,6 +132,7 @@ class OwnVoice extends AsyncNotifier<SavedVoice?> {
   /// Sets this document's voice; the default stays as it is.
   Future<void> choose(SavedVoice voice) async {
     state = AsyncData(voice);
+    ref.read(stoppedNaturalProvider.notifier).forget(voice.id);
     final id = ref.read(readyImportIdProvider);
     if (id == null) return;
     try {

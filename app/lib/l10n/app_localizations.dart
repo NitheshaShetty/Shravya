@@ -2389,19 +2389,19 @@ abstract class AppLocalizations {
   /// Voices: a voice pack download failed (ST-29 spec 7).
   ///
   /// In en, this message translates to:
-  /// **'The download stopped. Check the internet connection, then try again. It goes on from where it stopped.'**
+  /// **'Couldn\'t get the voice pack. Try again. It goes on from where it stopped.'**
   String get packErrorNetwork;
 
   /// Voices: not enough free space for a voice pack (ST-29 spec 4.2).
   ///
   /// In en, this message translates to:
-  /// **'Not enough space. The voice pack needs {size} MB free.'**
+  /// **'This voice pack needs {size} MB. Free up some space and try again.'**
   String packErrorSpace(int size);
 
   /// Voices: a voice pack file didn't match its checksum (ST-29).
   ///
   /// In en, this message translates to:
-  /// **'The download was damaged and was removed. Try again.'**
+  /// **'The voice pack is damaged. Get it again.'**
   String get packErrorDamaged;
 
   /// Screen reader: said when a voice pack download ends (ST-29).
@@ -2439,6 +2439,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Remove the voice pack for {languages}. Frees {size} MB'**
   String voicePackRemoveHint(String languages, int size);
+
+  /// Reading: a natural voice failed; the phone's voice goes on (ST-29 spec 7).
+  ///
+  /// In en, this message translates to:
+  /// **'The natural voice stopped. Reading with the phone\'s voice.'**
+  String get readingNaturalStopped;
+
+  /// Reading: a natural voice is made slower than it plays at this speed (ST-29 spec 4.3).
+  ///
+  /// In en, this message translates to:
+  /// **'This voice can\'t keep up at {speed} on this phone. {works} works.'**
+  String readingNaturalSlow(String speed, String works);
 }
 
 class _AppLocalizationsDelegate

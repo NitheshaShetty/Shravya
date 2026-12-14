@@ -15,7 +15,6 @@ import '../player/player_screen.dart' show sectionIndex;
 import '../preview/preview_controller.dart';
 import '../reading/reading_controller.dart';
 import '../voices/sample.dart';
-import '../voices/voice_state.dart';
 import 'audio_focus.dart';
 import 'interruptions.dart';
 import 'media_controls.dart';
@@ -79,8 +78,7 @@ class MediaBridge {
 
   ReadingController get _reading => _ref.read(readingProvider.notifier);
 
-  bool _natural() =>
-      _ref.read(documentVoiceProvider).value?.voice?.raw.natural != null;
+  bool _natural() => _reading.readsNatural;
 
   void _readingChanged(ReadingState? before, ReadingState now) {
     final was = before?.status;

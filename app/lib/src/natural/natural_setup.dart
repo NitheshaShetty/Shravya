@@ -14,7 +14,7 @@ import 'synth_worker.dart';
 
 /// The packs' folder and the router. Speech files left from a closed app
 /// are removed.
-Future<(PackStore, VoiceEngine)> openVoiceEngine() async {
+Future<(PackStore, VoiceEngine, NaturalEngine)> openVoiceEngine() async {
   final support = await getApplicationSupportDirectory();
   final temp = await getTemporaryDirectory();
   final packs = PackStore(Directory('${support.path}/voices'));
@@ -33,5 +33,9 @@ Future<(PackStore, VoiceEngine)> openVoiceEngine() async {
     speechDir: speech,
     installed: packs.installed,
   );
-  return (packs, RoutingEngine(FlutterTtsEngine(), natural) as VoiceEngine);
+  return (
+    packs,
+    RoutingEngine(FlutterTtsEngine(), natural) as VoiceEngine,
+    natural,
+  );
 }

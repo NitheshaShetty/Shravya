@@ -43,6 +43,7 @@ class VoicePacksSection extends ConsumerWidget {
               ),
               const SizedBox(width: ShravyaSpace.s),
               Semantics(
+                container: true,
                 button: true,
                 label: l10n.voicePackRemoveHint(
                   packLanguages(p),

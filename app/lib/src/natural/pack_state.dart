@@ -7,12 +7,17 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../voices/voice_state.dart';
 import 'catalog.dart';
 import 'downloader.dart';
+import 'natural_engine.dart';
 import 'pack_store.dart';
 
 /// Set at start-up; tests use a folder of their own.
 final packStoreProvider = Provider<PackStore>(
   (ref) => PackStore(Directory('${Directory.systemTemp.path}/no-voices')),
 );
+
+/// The natural engine, for how fast a voice is made (the speed note);
+/// set at start-up, null in tests of the phone's voices.
+final naturalEngineProvider = Provider<NaturalEngine?>((ref) => null);
 
 /// The natural voices the app offers: the catalog's, set at start-up.
 /// Empty by default, so tests of the phone's voices see only those.

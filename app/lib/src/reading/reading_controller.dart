@@ -10,9 +10,11 @@ import 'package:material_ui/material_ui.dart' show AppLifecycleListener;
 import 'package:shravya_contracts/shravya_contracts.dart';
 
 import '../background/media_controls.dart';
+import '../natural/pack_state.dart';
 import '../preview/preview_controller.dart';
 import '../preview/preview_document.dart';
 import '../resume/kept_document.dart';
+import '../voices/choose_voice.dart';
 import '../voices/sample.dart';
 import '../voices/voice_engine.dart';
 import '../voices/voice_info.dart';
@@ -24,6 +26,15 @@ import 'speed.dart';
 
 enum ReadingStatus { idle, starting, playing, paused, finished, failed }
 
+/// A note about the natural voice while reading (ST-29).
+enum ReadingNotice {
+  /// It stopped; the phone's voice reads instead (spec 7).
+  naturalStopped,
+
+  /// It is made slower than it plays at this speed (spec 4.3).
+  slow,
+}
+
 @immutable
 class ReadingState {
   const ReadingState({
@@ -33,6 +44,9 @@ class ReadingState {
     this.network = false,
     this.scope,
     this.movedTo,
+    this.notice,
+    this.slowAt,
+    this.worksAt,
   });
 
   final ReadingStatus status;
@@ -53,6 +67,13 @@ class ReadingState {
   /// 4.3.4): "Your place moved to page N."
   final int? movedTo;
 
+  final ReadingNotice? notice;
+
+  /// For [ReadingNotice.slow]: the speed it can't keep up at, and the
+  /// highest speed that works.
+  final double? slowAt;
+  final double? worksAt;
+
   /// Playing, or about to.
   bool get active =>
       status == ReadingStatus.starting || status == ReadingStatus.playing;
@@ -63,6 +84,9 @@ class ReadingState {
     SkippedPages? skipped,
     bool clearSkipped = false,
     bool? network,
+    ReadingNotice? notice,
+    double? slowAt,
+    double? worksAt,
   }) => ReadingState(
     status: status ?? this.status,
     position: position ?? this.position,
@@ -70,6 +94,9 @@ class ReadingState {
     network: network ?? this.network,
     scope: scope,
     movedTo: movedTo,
+    notice: notice ?? this.notice,
+    slowAt: slowAt ?? this.slowAt,
+    worksAt: worksAt ?? this.worksAt,
   );
 }
 
@@ -397,11 +424,71 @@ class ReadingController extends Notifier<ReadingState> {
   }
 
   Future<VoiceInfo?> _voice() async {
+    final VoiceInfo? voice;
     try {
-      return (await ref.read(documentVoiceProvider.future))?.voice;
+      voice = (await ref.read(documentVoiceProvider.future))?.voice;
     } on Object {
       return null;
     }
+    if (ref.read(voicesProvider).value == null) {
+      try {
+        await ref.read(voicesProvider.future);
+      } on Object {
+        // No list: the voice as it is, or none.
+      }
+    }
+    return _speaking = _instead(voice);
+  }
+
+  /// [voice], or the phone's best voice for the document when [voice] is a
+  /// natural voice that stopped earlier.
+  VoiceInfo? _instead(VoiceInfo? voice) {
+    if (voice == null || !voice.natural) return voice;
+    if (!ref.read(stoppedNaturalProvider).contains(voice.id)) return voice;
+    final list = ref.read(voicesProvider).value;
+    final doc = _doc;
+    if (list == null || doc == null) return null;
+    return chooseVoice(
+      voices: [
+        for (final v in list.voices)
+          if (!v.natural) v,
+      ],
+      documentLanguage: doc.map.language,
+      phoneDefault: list.phoneDefault,
+      phoneLocale: ref.read(phoneLocaleProvider),
+    ).voice;
+  }
+
+  /// The voice reading now; null before the first start.
+  VoiceInfo? _speaking;
+
+  /// Whether a natural voice reads, or will at a start under way: what
+  /// [_voice] picks (the media bridge's silent sound).
+  bool get readsNatural =>
+      _instead(ref.read(documentVoiceProvider).value?.voice)?.natural ?? false;
+
+  /// Voice and speed pairs already said to be too slow.
+  final _slowSaid = <String>{};
+
+  /// Says once if the natural voice can't keep up (spec 4.3).
+  void _checkPace() {
+    final v = _speaking;
+    if (v == null || !v.natural) return;
+    final f = ref.read(naturalEngineProvider)?.factorOf(v.id);
+    if (f == null || f >= 0.95) return;
+    final speed = ref.read(speedProvider);
+    if (!_slowSaid.add('${v.id}@$speed')) return;
+    // Audio shortens with speed, so the pace scales with it; a margin.
+    final can = speed * f * 0.9;
+    final works = speedSteps.lastWhere(
+      (s) => s <= can,
+      orElse: () => speedSteps.first,
+    );
+    state = state.copyWith(
+      notice: ReadingNotice.slow,
+      slowAt: speed,
+      worksAt: works,
+    );
   }
 
   /// Keeps [queuedChunks] chunks in the engine.
@@ -568,6 +655,7 @@ class ReadingController extends Notifier<ReadingState> {
         _queue.removeFirst();
         _headStarted = false;
         _doneAt = _clock.elapsedMilliseconds;
+        _checkPace();
         // Already with the engine when "End of section" was chosen.
         if (_stopAtSectionEnd &&
             _queue.isNotEmpty &&
@@ -580,6 +668,11 @@ class ReadingController extends Notifier<ReadingState> {
       case SpeechCancelled():
         break;
       case SpeechFailed(:final network):
+        final natural = _speaking;
+        if (natural != null && natural.natural) {
+          unawaited(_naturalStopped(natural));
+          return;
+        }
         _fail(network || _needsInternet());
     }
   }
@@ -656,6 +749,17 @@ class ReadingController extends Notifier<ReadingState> {
       position: state.position,
       scope: state.scope,
     );
+  }
+
+  /// The natural voice failed: the phone's voice goes on from the sentence
+  /// (spec 7).
+  Future<void> _naturalStopped(VoiceInfo voice) async {
+    final at = _sentencePosition();
+    ref.read(stoppedNaturalProvider.notifier).add(voice.id);
+    if (at == null) return _fail(false);
+    await startFrom(at);
+    if (!ref.mounted) return;
+    state = state.copyWith(notice: ReadingNotice.naturalStopped);
   }
 
   void _fail(bool network) {

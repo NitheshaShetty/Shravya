@@ -150,13 +150,38 @@ marks steps that need you.
     `voice_packs_section.dart` in Settings. `natural_screens_test.dart`:
     15 tests (list, card states, errors, Settings, the automatic choice).
     Full suite 1,105 pass. TalkBack on the phone is in D2.
-- [ ] **C3. Samples, the speed note, errors** (spec 4.3, 4.4, 7): natural
+- [x] **C3. Samples, the speed note, errors** (spec 4.3, 4.4, 7): natural
   samples; "This voice can't keep up at 2× on this phone" with the speed
   that works; "The natural voice stopped" with the phone voice.
   - **Check:** widget tests; reading tests for each case.
-- [ ] **C4. Accessibility and goldens:** the ST-08 set on every new state,
+  - *2026-12-14:* samples already went through the natural engine (A3);
+    every natural language has a sample sentence (ST-12).
+    - Speed note: the engine reports a voice's pace once measured on 3
+      pieces (measured again after a speed change). Below 0.95, reading
+      says once per voice and speed "This voice can't keep up at 2× on
+      this phone. 1.25× works." (speed × pace × 0.9, down to a step). It
+      is a note under the buttons; the speed control is right there. No
+      button for the phone voice: "Change" on the voice card does that.
+    - The natural voice fails: it is set aside for the session
+      (`stoppedNaturalProvider`; choosing it again clears that), reading
+      goes on from the sentence with the phone's best voice for the
+      document, and says "The natural voice stopped. Reading with the
+      phone's voice."
+    - Download errors now use spec 7's words.
+    - The media bridge asks reading whether a natural voice reads
+      (`readsNatural`), so the fallback gets the silent sound again.
+    - Tests in `natural_reading_test.dart` (9).
+- [x] **C4. Accessibility and goldens:** the ST-08 set on every new state,
   light and dark, 200% text.
   - **Check:** the full suite passes on the PC (goldens wait for Linux).
+  - *2026-12-14:* `natural_accessibility_test.dart`: the pack card
+    (offer, downloading, failed), downloaded rows and Settings, light and
+    dark, 100% and 200% text: tap targets, labels, contrast (12 tests).
+    Found and fixed: Remove and Cancel merged into the text around them
+    for screen readers (now `container: true`). Goldens
+    `natural_{offer,downloading,settings}_{light,dark}` added; they are
+    made by the `app.yml` "update-goldens" run after the push (D1). Full
+    suite 1,120 pass (60 goldens skipped).
 
 ## D. Release and phones
 

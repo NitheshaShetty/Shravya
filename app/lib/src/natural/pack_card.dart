@@ -82,6 +82,7 @@ class PackCard extends ConsumerWidget {
           const SizedBox(height: ShravyaSpace.m),
           if (running) ...[
             Semantics(
+              container: true,
               label: l10n.packDownloading(megabytes(d!.done), size),
               child: ExcludeSemantics(
                 child: LinearProgressIndicator(value: d.fraction),
@@ -96,6 +97,7 @@ class PackCard extends ConsumerWidget {
             ),
             const SizedBox(height: ShravyaSpace.s),
             Semantics(
+              container: true,
               button: true,
               label: l10n.packCancelHint,
               excludeSemantics: true,

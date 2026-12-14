@@ -1842,11 +1842,11 @@
   "@packTryAgain": {
     "description": "Voices: starts a stopped voice pack download again (ST-29)."
   },
-  "packErrorNetwork": "The download stopped. Check the internet connection, then try again. It goes on from where it stopped.",
+  "packErrorNetwork": "Couldn't get the voice pack. Try again. It goes on from where it stopped.",
   "@packErrorNetwork": {
     "description": "Voices: a voice pack download failed (ST-29 spec 7)."
   },
-  "packErrorSpace": "Not enough space. The voice pack needs {size} MB free.",
+  "packErrorSpace": "This voice pack needs {size} MB. Free up some space and try again.",
   "@packErrorSpace": {
     "description": "Voices: not enough free space for a voice pack (ST-29 spec 4.2).",
     "placeholders": {
@@ -1855,7 +1855,7 @@
       }
     }
   },
-  "packErrorDamaged": "The download was damaged and was removed. Try again.",
+  "packErrorDamaged": "The voice pack is damaged. Get it again.",
   "@packErrorDamaged": {
     "description": "Voices: a voice pack file didn't match its checksum (ST-29)."
   },
@@ -1896,6 +1896,22 @@
       },
       "size": {
         "type": "int"
+      }
+    }
+  },
+  "readingNaturalStopped": "The natural voice stopped. Reading with the phone's voice.",
+  "@readingNaturalStopped": {
+    "description": "Reading: a natural voice failed; the phone's voice goes on (ST-29 spec 7)."
+  },
+  "readingNaturalSlow": "This voice can't keep up at {speed} on this phone. {works} works.",
+  "@readingNaturalSlow": {
+    "description": "Reading: a natural voice is made slower than it plays at this speed (ST-29 spec 4.3).",
+    "placeholders": {
+      "speed": {
+        "type": "String"
+      },
+      "works": {
+        "type": "String"
       }
     }
   }

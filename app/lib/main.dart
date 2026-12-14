@@ -50,7 +50,7 @@ Future<void> main() async {
   final library = await imports.load();
   final kept = library.open;
   // The phone's voices and the natural ones (ST-29).
-  final (packs, engine) = await openVoiceEngine();
+  final (packs, engine, natural) = await openVoiceEngine();
 
   // Status bar icons match the saved theme from the first frame, before
   // the shell sets them (seen on the Nord, H3).
@@ -75,6 +75,7 @@ Future<void> main() async {
         voiceEngineProvider.overrideWithValue(engine),
         packStoreProvider.overrideWithValue(packs),
         naturalOfferProvider.overrideWithValue(naturalVoices),
+        naturalEngineProvider.overrideWithValue(natural),
         speedStoreProvider.overrideWithValue(speedStore),
         playerViewStoreProvider.overrideWithValue(viewStore),
         librarySortStoreProvider.overrideWithValue(sortStore),

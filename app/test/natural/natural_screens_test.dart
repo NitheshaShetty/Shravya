@@ -234,16 +234,16 @@ void main() {
     for (final (problem, words) in [
       (
         const DownloadFailed(DownloadProblem.network),
-        'The download stopped. Check the internet connection, then try again. '
+        "Couldn't get the voice pack. Try again. "
             'It goes on from where it stopped.',
       ),
       (
         const DownloadFailed(DownloadProblem.space, '130000000'),
-        'Not enough space. The voice pack needs 130 MB free.',
+        'This voice pack needs 130 MB. Free up some space and try again.',
       ),
       (
         const DownloadFailed(DownloadProblem.damaged, 'model.onnx'),
-        'The download was damaged and was removed. Try again.',
+        'The voice pack is damaged. Get it again.',
       ),
     ]) {
       testWidgets('${problem.problem.name}: said, with Try again', (

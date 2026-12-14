@@ -91,6 +91,13 @@ class NaturalEngine implements VoiceEngine {
   /// Speech made per second of work, per voice id: above 1, the phone
   /// keeps up (spec 4.3). Measured on every piece; recent ones count more.
   final factors = <String, double>{};
+  final _measured = <String, int>{};
+
+  /// How fast [voiceId] is made at the speed it was last used at (audio
+  /// time over making time; below 1, it can't keep up), once measured on
+  /// at least 3 pieces; null before.
+  double? factorOf(String voiceId) =>
+      (_measured[voiceId] ?? 0) >= 3 ? factors[voiceId] : null;
 
   @override
   Stream<SampleEvent> get events => _events.stream;
@@ -121,7 +128,13 @@ class NaturalEngine implements VoiceEngine {
   Future<void> prepare(RawVoice voice, double rate) async {
     await stop();
     _voice = voice.natural;
-    _speed = speedOfRate(rate, platform);
+    final speed = speedOfRate(rate, platform);
+    if (speed != _speed) {
+      // Speech at another speed is made at another pace: measure again.
+      factors.clear();
+      _measured.clear();
+    }
+    _speed = speed;
     _first = true;
     _freeTimer?.cancel();
   }
@@ -212,6 +225,7 @@ class NaturalEngine implements VoiceEngine {
     final f = made.length.inMicroseconds / made.took.inMicroseconds;
     final old = factors[voice.id];
     factors[voice.id] = old == null ? f : old * 0.7 + f * 0.3;
+    _measured[voice.id] = (_measured[voice.id] ?? 0) + 1;
   }
 
   void _onClip(ClipEvent e) {

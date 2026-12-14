@@ -15,6 +15,9 @@ class FakeMaker implements SpeechMaker {
   bool fail = false;
   Completer<void>? hold;
 
+  /// When set, each piece takes its length divided by this to make.
+  double? pace;
+
   @override
   Future<MadeSpeech> make(
     NaturalVoice voice,
@@ -27,9 +30,10 @@ class FakeMaker implements SpeechMaker {
     made.add((voice.id, text, speed));
     File(path).writeAsStringSync('wav');
     final ms = text.isEmpty ? 100 : text.length * 100;
+    final p = pace;
     return MadeSpeech(
       length: Duration(milliseconds: ms),
-      took: took,
+      took: p == null ? took : Duration(microseconds: (ms * 1000 / p).round()),
     );
   }
 

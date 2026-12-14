@@ -5,7 +5,8 @@
 // player's banner and the Go to sheet (ST-16 D2), and Home with the
 // "Continue listening" card (ST-17 D3), and the Library: with items,
 // empty, and the "Resume from…" sheet (ST-18 E2), and "Get more voices"
-// (ST-26 B4).
+// (ST-26 B4), and natural voices: the pack card, a download, Settings'
+// voice packs (ST-29 C4).
 // Linux only: font drawing differs a little between systems. CI makes and
 // checks them; locally they are skipped.
 @Tags(['golden'])
@@ -25,6 +26,10 @@ import 'package:shravya/src/import/quick_check.dart';
 import 'package:shravya/src/library/library.dart';
 import 'package:shravya/src/library/library_lines.dart';
 import 'package:shravya/src/library/library_store.dart';
+import 'package:shravya/src/natural/catalog.dart';
+import 'package:shravya/src/natural/natural_engine.dart';
+import 'package:shravya/src/natural/pack_state.dart';
+import 'package:shravya/src/natural/routing_engine.dart';
 import 'package:shravya/src/player/player_view.dart';
 import 'package:shravya/src/privacy/policy_screen.dart';
 import 'package:shravya/src/resume/kept_document.dart';
@@ -44,6 +49,8 @@ import 'package:shravya_extract/shravya_extract.dart';
 import 'helpers.dart';
 import 'privacy/sample_policy.dart';
 import 'home/continue_card_test.dart' show keptSample, placeOn;
+import 'natural/fakes.dart';
+import 'natural/natural_screens_test.dart' show TestDownloader, TestStore;
 import 'import/fakes.dart';
 import 'preview/sample.dart';
 import 'voices/fake_engine.dart';
@@ -82,6 +89,50 @@ final _import = <String, ImportState>{
 
 void main() {
   for (final choice in [ThemeChoice.light, ThemeChoice.dark]) {
+    // ST-29 C4: natural voices. The phone is in Hindi, so the list opens
+    // on Hindi with the pack card; then a download under way; then
+    // Settings with a pack downloaded.
+    for (final shot in ['offer', 'downloading', 'settings']) {
+      testWidgets('natural_${shot}_${choice.name}', (tester) async {
+        final dir = Directory.systemTemp.createTempSync('golden_natural_');
+        addTearDown(() => dir.deleteSync(recursive: true));
+        final store = TestStore(Directory('${dir.path}/voices'));
+        if (shot == 'settings') store.have.add(rasaPack.id);
+        final downloader = TestDownloader(store);
+        setPhone(tester, size: const Size(390, 844));
+        await pumpApp(
+          tester,
+          store: MemoryThemeChoiceStore(choice),
+          engine: RoutingEngine(
+            FakeEngine(_voices),
+            NaturalEngine(
+              maker: FakeMaker(),
+              player: FakeClips(),
+              speechDir: Directory('${dir.path}/speech'),
+              installed: store.installed,
+            ),
+          ),
+          phoneLocale: 'hi-IN',
+          overrides: [
+            naturalOfferProvider.overrideWithValue(naturalVoices),
+            packStoreProvider.overrideWithValue(store),
+            packDownloaderProvider.overrideWithValue(downloader),
+          ],
+        );
+        await tapTab(tester, shot == 'settings' ? 'Settings' : 'Voices');
+        if (shot == 'downloading') {
+          await tester.tap(find.text('Get the voice pack (189 MB)'));
+          await tester.pump();
+          downloader.progress!(94000000, kokoroHindiPack.size);
+          await tester.pumpAndSettle();
+        }
+        await expectLater(
+          find.byType(MaterialApp),
+          matchesGoldenFile('goldens/natural_${shot}_${choice.name}.png'),
+        );
+      }, skip: !Platform.isLinux);
+    }
+
     for (final tab in ['Home', 'Settings']) {
       testWidgets('${tab.toLowerCase()}_${choice.name}', (tester) async {
         setPhone(tester, size: const Size(390, 844));
