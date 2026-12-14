@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart' show GoRouterHelper;
 import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/app_localizations.dart';
+import '../natural/pack_card.dart';
 import '../reading/speed.dart';
 import '../router.dart';
 import '../theme/tokens.dart';
@@ -37,8 +38,19 @@ class DocumentVoiceRow extends ConsumerWidget {
     if (voice == null) return const NoVoices();
     final label = voiceLabel(l10n, voice);
     final ios = defaultTargetPlatform == TargetPlatform.iOS;
+    // A natural voice in the document's language, not on the phone yet
+    // (ST-29 spec 4.2): offered here, unless one is already chosen.
+    final language = languageOf(d!.language);
+    final offer = voice.natural
+        ? null
+        : ref
+              .watch(voicesProvider)
+              .value
+              ?.toGet
+              .where((v) => v.languageCode == language)
+              .firstOrNull;
     final notes = <Widget>[
-      if (d!.missing case final gone?) ...[
+      if (d.missing case final gone?) ...[
         Text(l10n.voicesMissing(gone.name, label), style: text.bodyLarge),
         Align(
           alignment: AlignmentDirectional.centerStart,
@@ -71,6 +83,10 @@ class DocumentVoiceRow extends ConsumerWidget {
               ),
             ),
           ),
+      ],
+      if (offer != null) ...[
+        const SizedBox(height: ShravyaSpace.s),
+        PackCard(pack: offer.raw.natural!.pack, languages: {language}),
       ],
     ];
     return Material(

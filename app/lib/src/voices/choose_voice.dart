@@ -41,7 +41,8 @@ VoiceInfo? _find(List<VoiceInfo> voices, RawVoice? wanted) {
 /// 1. the default voice, if it speaks the document's language;
 /// 2. else the best voice in that language: the phone's region first, then
 ///    voices that work offline, then high quality, then the phone's own
-///    default voice, then by id (so the choice is stable);
+///    default voice, then by id (so the choice is stable); a natural voice
+///    (ST-29) only when no phone voice speaks the language;
 /// 3. else (language unknown, or no voice for it) the default voice, the
 ///    phone's default voice, or the best voice in the phone's language.
 VoiceChoice chooseVoice({
@@ -75,16 +76,24 @@ VoiceChoice chooseVoice({
     return list.first;
   }
 
+  /// Phone voices, unless there are none: natural voices stay the
+  /// person's own choice (ST-29 spec 4.1).
+  Iterable<VoiceInfo> phoneFirst(Iterable<VoiceInfo> from) {
+    final own = from.where((v) => !v.natural);
+    return own.isNotEmpty ? own : from;
+  }
+
   if (known) {
     final speaking = voices.where((v) => v.languageCode == language);
     if (speaking.isNotEmpty) {
-      return VoiceChoice(best(speaking), ChoiceReason.language);
+      return VoiceChoice(best(phoneFirst(speaking)), ChoiceReason.language);
     }
   }
   final reason = known ? ChoiceReason.noLanguageVoice : ChoiceReason.fallback;
   if (saved != null) return VoiceChoice(saved, reason);
   if (phone != null) return VoiceChoice(phone, reason);
   final phoneLanguage = phoneLocale == null ? null : languageOf(phoneLocale);
-  final local = voices.where((v) => v.languageCode == phoneLanguage);
-  return VoiceChoice(best(local.isNotEmpty ? local : voices), reason);
+  final pool = phoneFirst(voices);
+  final local = pool.where((v) => v.languageCode == phoneLanguage);
+  return VoiceChoice(best(local.isNotEmpty ? local : pool), reason);
 }

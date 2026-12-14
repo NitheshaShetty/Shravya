@@ -1,11 +1,120 @@
-// The voice packs on the phone, for the screens (ST-29).
+// The voice packs on the phone, for the screens (ST-29 spec 4.2): which
+// natural voices are offered, which packs are downloading, and removing.
 import 'dart:io';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../voices/voice_state.dart';
+import 'catalog.dart';
+import 'downloader.dart';
 import 'pack_store.dart';
 
 /// Set at start-up; tests use a folder of their own.
 final packStoreProvider = Provider<PackStore>(
   (ref) => PackStore(Directory('${Directory.systemTemp.path}/no-voices')),
 );
+
+/// The natural voices the app offers: the catalog's, set at start-up.
+/// Empty by default, so tests of the phone's voices see only those.
+final naturalOfferProvider = Provider<List<NaturalVoice>>((ref) => const []);
+
+final packDownloaderProvider = Provider<PackDownloader>(
+  (ref) => PackDownloader(ref.watch(packStoreProvider)),
+);
+
+/// One pack's download, as the screens show it.
+class PackDownload {
+  const PackDownload({
+    this.done = 0,
+    this.total = 0,
+    this.running = false,
+    this.problem,
+    this.need,
+  });
+
+  final int done;
+  final int total;
+  final bool running;
+
+  /// Why the last try stopped; null while running or after success.
+  final DownloadProblem? problem;
+
+  /// For [DownloadProblem.space]: the bytes needed.
+  final int? need;
+
+  double get fraction => total == 0 ? 0 : done / total;
+}
+
+final packDownloadsProvider =
+    NotifierProvider<PackDownloads, Map<String, PackDownload>>(
+      PackDownloads.new,
+    );
+
+/// Downloads packs one at a time each, and lists the new voices when one
+/// is in place.
+class PackDownloads extends Notifier<Map<String, PackDownload>> {
+  final _cancels = <String, DownloadCancel>{};
+
+  @override
+  Map<String, PackDownload> build() => const {};
+
+  PackDownload? of(Pack pack) => state[pack.id];
+
+  void _set(Pack pack, PackDownload d) {
+    if (ref.mounted) state = {...state, pack.id: d};
+  }
+
+  Future<void> start(Pack pack) async {
+    if (state[pack.id]?.running ?? false) return;
+    final cancel = _cancels[pack.id] = DownloadCancel();
+    final downloader = ref.read(packDownloaderProvider);
+    _set(pack, PackDownload(total: pack.size, running: true));
+    var last = 0;
+    try {
+      await downloader.download(
+        pack,
+        cancel: cancel,
+        progress: (done, total) {
+          // A step of 1% at most, so the screen isn't rebuilt too often.
+          if (done - last < total ~/ 100 && done < total) return;
+          last = done;
+          _set(pack, PackDownload(done: done, total: total, running: true));
+        },
+      );
+      if (!ref.mounted) return;
+      state = {...state}..remove(pack.id);
+      await ref.read(voicesProvider.notifier).reload();
+    } on DownloadFailed catch (e) {
+      if (e.problem == DownloadProblem.cancelled) {
+        if (ref.mounted) state = {...state}..remove(pack.id);
+        return;
+      }
+      _set(
+        pack,
+        PackDownload(
+          done: pack.size - downloader.remaining(pack),
+          total: pack.size,
+          problem: e.problem,
+          need: e.problem == DownloadProblem.space
+              ? int.tryParse(e.detail ?? '')
+              : null,
+        ),
+      );
+    } finally {
+      if (identical(_cancels[pack.id], cancel)) _cancels.remove(pack.id);
+    }
+  }
+
+  void cancel(Pack pack) => _cancels[pack.id]?.cancel();
+
+  /// Removes a pack's files (Settings).
+  Future<void> remove(Pack pack) async {
+    cancel(pack);
+    await ref.read(packStoreProvider).remove(pack);
+    if (ref.mounted) state = {...state}..remove(pack.id);
+    await ref.read(voicesProvider.notifier).reload();
+  }
+}
+
+/// A size in whole megabytes, as the screens show it ("80").
+int megabytes(int bytes) => (bytes / 1000000).round();

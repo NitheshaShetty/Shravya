@@ -6,6 +6,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../app_info.dart';
+import '../natural/pack_state.dart';
+import '../natural/voice_packs_section.dart';
 import '../router.dart';
 import '../shell/tab_scroll.dart';
 import '../theme/app_theme.dart';
@@ -51,6 +53,10 @@ class SettingsScreen extends ConsumerWidget {
             Semantics(liveRegion: true, child: Text(hint, style: small)),
           ],
         ),
+        // ST-29 spec 4.2: downloaded voice packs, when natural voices are
+        // offered.
+        if (ref.watch(naturalOfferProvider).isNotEmpty)
+          const VoicePacksSection(),
         // ST-25 spec 4.1: documents stay on the phone, and the policy.
         Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,

@@ -7,6 +7,8 @@ import 'package:material_ui/material_ui.dart' show AppLifecycleListener;
 
 import '../library/library_lines.dart';
 import '../import/import_controller.dart';
+import '../natural/natural_engine.dart' show naturalRawVoice;
+import '../natural/pack_state.dart';
 import '../preview/preview_controller.dart';
 import 'choose_voice.dart';
 import 'saved_voice.dart';
@@ -23,9 +25,13 @@ final phoneLocaleProvider = Provider<String>(
 
 /// The installed voices, named, and the phone's own default voice.
 class VoiceList {
-  const VoiceList(this.voices, [this.phoneDefault]);
+  const VoiceList(this.voices, [this.phoneDefault, this.toGet = const []]);
   final List<VoiceInfo> voices;
   final RawVoice? phoneDefault;
+
+  /// Natural voices whose pack isn't on the phone yet (ST-29 spec 4.1):
+  /// shown in the list with "Get the voice pack", never chosen.
+  final List<VoiceInfo> toGet;
 }
 
 /// No automatic retry: an engine error is shown, and the list is read
@@ -49,7 +55,16 @@ class VoicesNotifier extends AsyncNotifier<VoiceList> {
   Future<VoiceList> _read() async {
     final engine = ref.read(voiceEngineProvider);
     final raw = await engine.voices();
-    return VoiceList(nameVoices(raw), await engine.phoneDefault());
+    final store = ref.read(packStoreProvider);
+    final have = {for (final v in raw) v.id};
+    final toGet = [
+      for (final v in ref.read(naturalOfferProvider))
+        if (!have.contains(v.id) && !store.installed(v.pack))
+          naturalRawVoice(v),
+    ];
+    return VoiceList(nameVoices(raw), await engine.phoneDefault(), [
+      for (final v in nameVoices(toGet)) v.toGet(),
+    ]);
   }
 
   /// Reads the list again, keeping the old one on screen meanwhile.

@@ -1755,5 +1755,148 @@
   "sleepLastMinuteLabel": "Sleep timer, less than a minute left",
   "@sleepLastMinuteLabel": {
     "description": "Screen reader: the button in the last minute."
+  },
+  "voicesNatural": "Natural",
+  "@voicesNatural": {
+    "description": "Voices: the tag on a natural voice, made by Shravya (ST-29)."
+  },
+  "voicesFemale": "Female",
+  "@voicesFemale": {
+    "description": "Voices: a natural voice's tag (ST-29)."
+  },
+  "voicesMale": "Male",
+  "@voicesMale": {
+    "description": "Voices: a natural voice's tag (ST-29)."
+  },
+  "voicesBy": "Voice by {who}",
+  "@voicesBy": {
+    "description": "Voices: whose natural voice it is (ST-29 spec 4.6).",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "voicesPackNeeded": "Voice pack needed",
+  "@voicesPackNeeded": {
+    "description": "Voices: the tag on a natural voice whose pack isn't on the phone (ST-29)."
+  },
+  "packOffer": "Natural voices for {languages}",
+  "@packOffer": {
+    "description": "Voices: the voice pack card's title (ST-29 spec 4.2).",
+    "placeholders": {
+      "languages": {
+        "type": "String"
+      }
+    }
+  },
+  "packOfferLine": "Made on this phone, for a more natural sound. Download once, then they work offline.",
+  "@packOfferLine": {
+    "description": "Voices: the voice pack card's line (ST-29)."
+  },
+  "packGet": "Get the voice pack ({size} MB)",
+  "@packGet": {
+    "description": "Voices: the button that downloads a voice pack (ST-29 spec 4.2).",
+    "placeholders": {
+      "size": {
+        "type": "int"
+      }
+    }
+  },
+  "packGetVoiceHint": "{name}, {language}, natural voice. Get the voice pack, {size} MB",
+  "@packGetVoiceHint": {
+    "description": "Screen reader: a natural voice whose pack isn't on the phone (ST-29).",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "language": {
+        "type": "String"
+      },
+      "size": {
+        "type": "int"
+      }
+    }
+  },
+  "packDownloading": "Downloading: {done} of {size} MB",
+  "@packDownloading": {
+    "description": "Voices: a voice pack's download progress (ST-29).",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "size": {
+        "type": "int"
+      }
+    }
+  },
+  "packCancel": "Cancel",
+  "@packCancel": {
+    "description": "Voices: stops a voice pack download (ST-29)."
+  },
+  "packCancelHint": "Cancel the voice pack download",
+  "@packCancelHint": {
+    "description": "Screen reader: the Cancel button (ST-29)."
+  },
+  "packTryAgain": "Try again",
+  "@packTryAgain": {
+    "description": "Voices: starts a stopped voice pack download again (ST-29)."
+  },
+  "packErrorNetwork": "The download stopped. Check the internet connection, then try again. It goes on from where it stopped.",
+  "@packErrorNetwork": {
+    "description": "Voices: a voice pack download failed (ST-29 spec 7)."
+  },
+  "packErrorSpace": "Not enough space. The voice pack needs {size} MB free.",
+  "@packErrorSpace": {
+    "description": "Voices: not enough free space for a voice pack (ST-29 spec 4.2).",
+    "placeholders": {
+      "size": {
+        "type": "int"
+      }
+    }
+  },
+  "packErrorDamaged": "The download was damaged and was removed. Try again.",
+  "@packErrorDamaged": {
+    "description": "Voices: a voice pack file didn't match its checksum (ST-29)."
+  },
+  "packReady": "Voice pack ready",
+  "@packReady": {
+    "description": "Screen reader: said when a voice pack download ends (ST-29)."
+  },
+  "voicePacksSection": "Voice packs",
+  "@voicePacksSection": {
+    "description": "Settings: the voice packs section's label (ST-29 spec 4.2)."
+  },
+  "voicePacksNone": "No voice packs on this phone. Natural voices are offered in Voices.",
+  "@voicePacksNone": {
+    "description": "Settings: no voice packs downloaded (ST-29)."
+  },
+  "voicePackRow": "{languages}: {size} MB",
+  "@voicePackRow": {
+    "description": "Settings: one downloaded voice pack (ST-29).",
+    "placeholders": {
+      "languages": {
+        "type": "String"
+      },
+      "size": {
+        "type": "int"
+      }
+    }
+  },
+  "voicePackRemove": "Remove",
+  "@voicePackRemove": {
+    "description": "Settings: removes a voice pack (ST-29)."
+  },
+  "voicePackRemoveHint": "Remove the voice pack for {languages}. Frees {size} MB",
+  "@voicePackRemoveHint": {
+    "description": "Screen reader: the Remove button (ST-29).",
+    "placeholders": {
+      "languages": {
+        "type": "String"
+      },
+      "size": {
+        "type": "int"
+      }
+    }
   }
 }

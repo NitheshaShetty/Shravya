@@ -2307,6 +2307,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sleep timer, less than a minute left'**
   String get sleepLastMinuteLabel;
+
+  /// Voices: the tag on a natural voice, made by Shravya (ST-29).
+  ///
+  /// In en, this message translates to:
+  /// **'Natural'**
+  String get voicesNatural;
+
+  /// Voices: a natural voice's tag (ST-29).
+  ///
+  /// In en, this message translates to:
+  /// **'Female'**
+  String get voicesFemale;
+
+  /// Voices: a natural voice's tag (ST-29).
+  ///
+  /// In en, this message translates to:
+  /// **'Male'**
+  String get voicesMale;
+
+  /// Voices: whose natural voice it is (ST-29 spec 4.6).
+  ///
+  /// In en, this message translates to:
+  /// **'Voice by {who}'**
+  String voicesBy(String who);
+
+  /// Voices: the tag on a natural voice whose pack isn't on the phone (ST-29).
+  ///
+  /// In en, this message translates to:
+  /// **'Voice pack needed'**
+  String get voicesPackNeeded;
+
+  /// Voices: the voice pack card's title (ST-29 spec 4.2).
+  ///
+  /// In en, this message translates to:
+  /// **'Natural voices for {languages}'**
+  String packOffer(String languages);
+
+  /// Voices: the voice pack card's line (ST-29).
+  ///
+  /// In en, this message translates to:
+  /// **'Made on this phone, for a more natural sound. Download once, then they work offline.'**
+  String get packOfferLine;
+
+  /// Voices: the button that downloads a voice pack (ST-29 spec 4.2).
+  ///
+  /// In en, this message translates to:
+  /// **'Get the voice pack ({size} MB)'**
+  String packGet(int size);
+
+  /// Screen reader: a natural voice whose pack isn't on the phone (ST-29).
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, {language}, natural voice. Get the voice pack, {size} MB'**
+  String packGetVoiceHint(String name, String language, int size);
+
+  /// Voices: a voice pack's download progress (ST-29).
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading: {done} of {size} MB'**
+  String packDownloading(int done, int size);
+
+  /// Voices: stops a voice pack download (ST-29).
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get packCancel;
+
+  /// Screen reader: the Cancel button (ST-29).
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel the voice pack download'**
+  String get packCancelHint;
+
+  /// Voices: starts a stopped voice pack download again (ST-29).
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get packTryAgain;
+
+  /// Voices: a voice pack download failed (ST-29 spec 7).
+  ///
+  /// In en, this message translates to:
+  /// **'The download stopped. Check the internet connection, then try again. It goes on from where it stopped.'**
+  String get packErrorNetwork;
+
+  /// Voices: not enough free space for a voice pack (ST-29 spec 4.2).
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough space. The voice pack needs {size} MB free.'**
+  String packErrorSpace(int size);
+
+  /// Voices: a voice pack file didn't match its checksum (ST-29).
+  ///
+  /// In en, this message translates to:
+  /// **'The download was damaged and was removed. Try again.'**
+  String get packErrorDamaged;
+
+  /// Screen reader: said when a voice pack download ends (ST-29).
+  ///
+  /// In en, this message translates to:
+  /// **'Voice pack ready'**
+  String get packReady;
+
+  /// Settings: the voice packs section's label (ST-29 spec 4.2).
+  ///
+  /// In en, this message translates to:
+  /// **'Voice packs'**
+  String get voicePacksSection;
+
+  /// Settings: no voice packs downloaded (ST-29).
+  ///
+  /// In en, this message translates to:
+  /// **'No voice packs on this phone. Natural voices are offered in Voices.'**
+  String get voicePacksNone;
+
+  /// Settings: one downloaded voice pack (ST-29).
+  ///
+  /// In en, this message translates to:
+  /// **'{languages}: {size} MB'**
+  String voicePackRow(String languages, int size);
+
+  /// Settings: removes a voice pack (ST-29).
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get voicePackRemove;
+
+  /// Screen reader: the Remove button (ST-29).
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the voice pack for {languages}. Frees {size} MB'**
+  String voicePackRemoveHint(String languages, int size);
 }
 
 class _AppLocalizationsDelegate

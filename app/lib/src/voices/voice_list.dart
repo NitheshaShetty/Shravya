@@ -6,6 +6,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/app_localizations.dart';
+import '../natural/catalog.dart';
+import '../natural/pack_card.dart';
+import '../natural/pack_state.dart';
 import '../theme/tokens.dart';
 import 'get_voices.dart';
 import 'sample.dart';
@@ -63,6 +66,15 @@ List<VoiceInfo> voicesIn(
   list.sort((a, b) {
     final byLanguage = a.language.compareTo(b.language);
     if (byLanguage != 0) return byLanguage;
+    // Natural voices first (ST-29 spec 4.1), downloaded ones before those
+    // still to get, then the catalog's order.
+    if (a.natural != b.natural) return a.natural ? -1 : 1;
+    if (a.natural) {
+      if (a.installed != b.installed) return a.installed ? -1 : 1;
+      return naturalVoices
+          .indexOf(a.raw.natural!)
+          .compareTo(naturalVoices.indexOf(b.raw.natural!));
+    }
     final aCode = a.readableName == null, bCode = b.readableName == null;
     if (aCode != bCode) return aCode ? 1 : -1; // Names first, then codes.
     if (aCode) return a.number.compareTo(b.number);
@@ -131,7 +143,7 @@ class _VoicePickerState extends ConsumerState<VoicePicker> {
     } else if (list == null || list.voices.isEmpty) {
       slivers.add(const SliverToBoxAdapter(child: NoVoices()));
     } else {
-      final voices = list.voices;
+      final voices = [...list.voices, ...list.toGet];
       if (!_decided) {
         _group = _first = startGroup(voices, widget.preferredLanguage, phone);
         _decided = true;
@@ -141,6 +153,11 @@ class _VoicePickerState extends ConsumerState<VoicePicker> {
       }
       final groups = languageGroups(voices, _first);
       final shown = voicesIn(voices, _group, l10n);
+      // A card for each pack with voices to get in this view (spec 4.2).
+      final offers = <Pack, Set<String>>{};
+      for (final v in shown.where((v) => !v.installed)) {
+        offers.putIfAbsent(v.raw.natural!.pack, () => {}).add(v.languageCode);
+      }
       slivers
         ..add(
           SliverToBoxAdapter(
@@ -157,6 +174,21 @@ class _VoicePickerState extends ConsumerState<VoicePicker> {
         )
         ..add(const SliverToBoxAdapter(child: SizedBox(height: ShravyaSpace.s)))
         ..add(
+          SliverList.list(
+            children: [
+              for (final MapEntry(key: pack, value: languages)
+                  in offers.entries)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: ShravyaSpace.m),
+                  child: PackCard(
+                    pack: pack,
+                    languages: _group == null ? null : languages,
+                  ),
+                ),
+            ],
+          ),
+        )
+        ..add(
           SliverList.builder(
             itemCount: shown.length,
             itemBuilder: (context, i) {
@@ -165,7 +197,11 @@ class _VoicePickerState extends ConsumerState<VoicePicker> {
               return VoiceRow(
                 voice: v,
                 mark: marked ? widget.markLabel : null,
-                onChoose: () => widget.onChoose(v, voiceLabel(l10n, v)),
+                onChoose: v.installed
+                    ? () => widget.onChoose(v, voiceLabel(l10n, v))
+                    : () => ref
+                          .read(packDownloadsProvider.notifier)
+                          .start(v.raw.natural!.pack),
               );
             },
           ),
@@ -350,8 +386,14 @@ class VoiceRow extends ConsumerWidget {
     final status = ref.watch(sampleProvider.select((s) => s.of(voice)));
     final playing =
         status == SampleStatus.starting || status == SampleStatus.speaking;
+    final natural = voice.raw.natural;
     final tags = [
       ?mark,
+      if (natural != null) ...[
+        l10n.voicesNatural,
+        natural.female ? l10n.voicesFemale : l10n.voicesMale,
+        if (!voice.installed) l10n.voicesPackNeeded,
+      ],
       switch (voice.quality) {
         VoiceQuality.high => l10n.voicesHighQuality,
         VoiceQuality.standard => l10n.voicesStandardQuality,
@@ -374,7 +416,18 @@ class VoiceRow extends ConsumerWidget {
                 container: true,
                 button: true,
                 selected: mark != null,
-                label: [label, voice.language, ...tags].join(', '),
+                label: voice.installed
+                    ? [
+                        label,
+                        voice.language,
+                        ...tags,
+                        if (natural != null) l10n.voicesBy(natural.pack.credit),
+                      ].join(', ')
+                    : l10n.packGetVoiceHint(
+                        label,
+                        voice.language,
+                        megabytes(natural!.pack.size),
+                      ),
                 excludeSemantics: true,
                 onTap: onChoose,
                 child: InkWell(
@@ -412,6 +465,13 @@ class VoiceRow extends ConsumerWidget {
                             color: colors.textSecondary,
                           ),
                         ),
+                        if (natural != null)
+                          Text(
+                            l10n.voicesBy(natural.pack.credit),
+                            style: text.bodySmall!.copyWith(
+                              color: colors.textSecondary,
+                            ),
+                          ),
                       ],
                     ),
                   ),
@@ -419,25 +479,40 @@ class VoiceRow extends ConsumerWidget {
               ),
             ),
             const SizedBox(width: ShravyaSpace.s),
-            IconButton(
-              tooltip: playing
-                  ? l10n.voicesStop(label)
-                  : l10n.voicesHear(label),
-              iconSize: 28,
-              color: colors.accentText,
-              constraints: const BoxConstraints(
-                minWidth: ShravyaSize.minTouch,
-                minHeight: ShravyaSize.minTouch,
+            if (!voice.installed)
+              IconButton(
+                tooltip: l10n.packGet(megabytes(natural!.pack.size)),
+                iconSize: 28,
+                color: colors.accentText,
+                constraints: const BoxConstraints(
+                  minWidth: ShravyaSize.minTouch,
+                  minHeight: ShravyaSize.minTouch,
+                ),
+                onPressed: () => ref
+                    .read(packDownloadsProvider.notifier)
+                    .start(natural.pack),
+                icon: const Icon(Icons.download_outlined),
+              )
+            else
+              IconButton(
+                tooltip: playing
+                    ? l10n.voicesStop(label)
+                    : l10n.voicesHear(label),
+                iconSize: 28,
+                color: colors.accentText,
+                constraints: const BoxConstraints(
+                  minWidth: ShravyaSize.minTouch,
+                  minHeight: ShravyaSize.minTouch,
+                ),
+                onPressed: () => ref
+                    .read(sampleProvider.notifier)
+                    .play(voice, sampleTexts(l10n)),
+                icon: Icon(
+                  playing
+                      ? Icons.stop_circle_outlined
+                      : Icons.play_circle_outline,
+                ),
               ),
-              onPressed: () => ref
-                  .read(sampleProvider.notifier)
-                  .play(voice, sampleTexts(l10n)),
-              icon: Icon(
-                playing
-                    ? Icons.stop_circle_outlined
-                    : Icons.play_circle_outline,
-              ),
-            ),
           ],
         ),
         if (error != null)

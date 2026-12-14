@@ -46,6 +46,7 @@ class VoiceInfo {
     required this.language,
     this.readableName,
     this.number = 0,
+    this.installed = true,
   });
 
   final RawVoice raw;
@@ -61,11 +62,27 @@ class VoiceInfo {
   /// Otherwise 0.
   final int number;
 
+  /// False for a natural voice whose pack isn't on the phone yet (ST-29):
+  /// shown, but not chosen or heard until the pack is downloaded.
+  final bool installed;
+
+  /// The same voice, its pack not on the phone.
+  VoiceInfo toGet() => VoiceInfo(
+    raw: raw,
+    language: language,
+    readableName: readableName,
+    number: number,
+    installed: false,
+  );
+
   String get id => raw.id;
   String get locale => raw.locale;
   String get languageCode => languageOf(raw.locale);
   VoiceQuality? get quality => qualityOf(raw.quality);
   bool get needsInternet => raw.needsInternet;
+
+  /// Made by Shravya (ST-29), not the phone's engine.
+  bool get natural => raw.natural != null;
 
   bool same(RawVoice other) => raw.id == other.id && raw.locale == other.locale;
 

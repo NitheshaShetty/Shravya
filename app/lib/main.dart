@@ -17,6 +17,7 @@ import 'src/library/library.dart';
 import 'src/library/library_view.dart';
 import 'src/library/library_store.dart';
 import 'src/natural/natural_setup.dart';
+import 'src/natural/catalog.dart';
 import 'src/natural/pack_state.dart';
 import 'src/resume/kept_document.dart';
 import 'src/theme/app_theme.dart';
@@ -73,6 +74,7 @@ Future<void> main() async {
         defaultVoiceStoreProvider.overrideWithValue(voiceStore),
         voiceEngineProvider.overrideWithValue(engine),
         packStoreProvider.overrideWithValue(packs),
+        naturalOfferProvider.overrideWithValue(naturalVoices),
         speedStoreProvider.overrideWithValue(speedStore),
         playerViewStoreProvider.overrideWithValue(viewStore),
         librarySortStoreProvider.overrideWithValue(sortStore),

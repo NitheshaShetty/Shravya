@@ -1487,4 +1487,90 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sleepLastMinuteLabel => 'Sleep timer, less than a minute left';
+
+  @override
+  String get voicesNatural => 'Natural';
+
+  @override
+  String get voicesFemale => 'Female';
+
+  @override
+  String get voicesMale => 'Male';
+
+  @override
+  String voicesBy(String who) {
+    return 'Voice by $who';
+  }
+
+  @override
+  String get voicesPackNeeded => 'Voice pack needed';
+
+  @override
+  String packOffer(String languages) {
+    return 'Natural voices for $languages';
+  }
+
+  @override
+  String get packOfferLine =>
+      'Made on this phone, for a more natural sound. Download once, then they work offline.';
+
+  @override
+  String packGet(int size) {
+    return 'Get the voice pack ($size MB)';
+  }
+
+  @override
+  String packGetVoiceHint(String name, String language, int size) {
+    return '$name, $language, natural voice. Get the voice pack, $size MB';
+  }
+
+  @override
+  String packDownloading(int done, int size) {
+    return 'Downloading: $done of $size MB';
+  }
+
+  @override
+  String get packCancel => 'Cancel';
+
+  @override
+  String get packCancelHint => 'Cancel the voice pack download';
+
+  @override
+  String get packTryAgain => 'Try again';
+
+  @override
+  String get packErrorNetwork =>
+      'The download stopped. Check the internet connection, then try again. It goes on from where it stopped.';
+
+  @override
+  String packErrorSpace(int size) {
+    return 'Not enough space. The voice pack needs $size MB free.';
+  }
+
+  @override
+  String get packErrorDamaged =>
+      'The download was damaged and was removed. Try again.';
+
+  @override
+  String get packReady => 'Voice pack ready';
+
+  @override
+  String get voicePacksSection => 'Voice packs';
+
+  @override
+  String get voicePacksNone =>
+      'No voice packs on this phone. Natural voices are offered in Voices.';
+
+  @override
+  String voicePackRow(String languages, int size) {
+    return '$languages: $size MB';
+  }
+
+  @override
+  String get voicePackRemove => 'Remove';
+
+  @override
+  String voicePackRemoveHint(String languages, int size) {
+    return 'Remove the voice pack for $languages. Frees $size MB';
+  }
 }

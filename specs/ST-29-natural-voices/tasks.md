@@ -101,7 +101,7 @@ marks steps that need you.
   - *2026-12-14:* packs made on 2026-12-13 (`E:\NS\MOBILE_APP\voice-packs`,
     not in the repo; the Hindi model is the clean "tail" version). Catalog
     tests are in `downloader_test.dart`. The Nord load check is part of D2.
-- [ ] **B2. Downloader and pack store** (plan 3.2): resume, progress,
+- [x] **B2. Downloader and pack store** (plan 3.2): resume, progress,
   cancel, checksum, free space (`app.shravya/storage`), remove.
   - **Check:** tests with a local fake server: resume after a break, a
     bad checksum, cancel, no space, remove frees the space.
@@ -125,14 +125,31 @@ marks steps that need you.
 
 ## C. Screens
 
-- [ ] **C1. Voices list and names** (spec 4.1, plan 3.3): natural voices
+- [x] **C1. Voices list and names** (spec 4.1, plan 3.3): natural voices
   first and marked, names from the catalog, "Voice by …"; the document's
   voice; a missing pack is a missing voice.
   - **Check:** widget tests for each language, installed and not.
-- [ ] **C2. Pack card and Settings** (spec 4.2): "Get the voice pack (80
+  - *2026-12-14:* natural voices whose pack isn't on the phone are listed
+    from the catalog (`VoiceList.toGet`, `VoiceInfo.installed`), with
+    "Voice pack needed" and a download button instead of a sample; tapping
+    one gets the pack, never chooses it. Natural first in each language,
+    tags "Natural · Female", "Voice by …" under the name. Offered only when
+    `naturalOfferProvider` is set (in `main.dart`), so the ST-12 tests and
+    goldens see the phone's voices only.
+    - Decided: the automatic choice (ST-12) takes a phone voice first; a
+      natural voice only when no phone voice speaks the document's
+      language (a Tamil document on a phone with no Tamil voice), never as
+      a fallback for another language.
+- [x] **C2. Pack card and Settings** (spec 4.2): "Get the voice pack (80
   MB)", progress and Cancel, errors; Settings "Voice packs" with size and
   Remove.
   - **Check:** widget tests for each state; TalkBack labels.
+  - *2026-12-14:* `pack_card.dart` (in the voice list above voices to get,
+    and on the document's voice card when its language has one),
+    `pack_state.dart` (downloads, progress by 1%, cancel, remove),
+    `voice_packs_section.dart` in Settings. `natural_screens_test.dart`:
+    15 tests (list, card states, errors, Settings, the automatic choice).
+    Full suite 1,105 pass. TalkBack on the phone is in D2.
 - [ ] **C3. Samples, the speed note, errors** (spec 4.3, 4.4, 7): natural
   samples; "This voice can't keep up at 2× on this phone" with the speed
   that works; "The natural voice stopped" with the phone voice.
