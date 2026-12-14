@@ -286,6 +286,50 @@ void main() {
     });
   });
 
+  group('ST-29 waiting through a short interruption', () {
+    // Android 12 doesn't let an app in the background start its service
+    // again: while reading will go on by itself, the controls keep it.
+    test('a notification sound: waiting, then playing', () async {
+      await b.playPage3();
+      b.focus.send(const InterruptionBegan(lasting: false));
+      await settle();
+      expect(b.state.status, ReadingStatus.paused);
+      expect(b.controls.last!.waiting, isTrue);
+      b.focus.send(const InterruptionEnded(resume: true));
+      await settle();
+      expect(b.controls.last!.waiting, isFalse);
+      expect(b.controls.last!.playing, isTrue);
+    });
+
+    test('Pause while waiting: paused, no longer waiting', () async {
+      await b.playPage3();
+      b.focus.send(const InterruptionBegan(lasting: false));
+      await settle();
+      b.controls.press(MediaCommand.pause);
+      await settle();
+      expect(b.controls.last!.waiting, isFalse);
+      expect(b.controls.last!.playing, isFalse);
+    });
+
+    test('an end without going on: no longer waiting', () async {
+      await b.playPage3();
+      b.focus.send(const InterruptionBegan(lasting: false));
+      await settle();
+      b.focus.send(const InterruptionEnded(resume: false));
+      await settle();
+      expect(b.state.status, ReadingStatus.paused);
+      expect(b.controls.last!.waiting, isFalse);
+    });
+
+    test('another app plays: paused, not waiting', () async {
+      await b.playPage3();
+      b.focus.send(const InterruptionBegan(lasting: true));
+      await settle();
+      expect(b.controls.last!.waiting, isFalse);
+      expect(b.controls.last!.playing, isFalse);
+    });
+  });
+
   group('C2 interruptions', () {
     test('a call: pause, then go on when it ends', () async {
       await b.playPage3();

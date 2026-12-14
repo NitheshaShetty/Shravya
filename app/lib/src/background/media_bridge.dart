@@ -143,7 +143,12 @@ class MediaBridge {
           : l.mediaLinePage(at.page, doc.pageCount);
     }
     final title = _ref.read(documentTitleProvider) ?? map.title;
-    final info = MediaInfo(title: title, line: line, playing: s.active);
+    final info = MediaInfo(
+      title: title,
+      line: line,
+      playing: s.active,
+      waiting: s.status == ReadingStatus.paused && rules.resumeAfter,
+    );
     // Word by word the info stays the same: only a new page or section, or
     // play and pause, reach the phone.
     if (info == _shown) return;
@@ -154,6 +159,9 @@ class MediaBridge {
   void _command(MediaCommand c) {
     if (_ref.read(previewDocumentProvider).value == null) return;
     rules.userActed();
+    // Pause while waiting changes no reading state: the controls still
+    // need to stop showing it as waiting.
+    _update();
     switch (c) {
       case MediaCommand.play:
         unawaited(_reading.play());
@@ -181,7 +189,8 @@ class MediaBridge {
     );
     switch (action) {
       case InterruptionAction.none:
-        break;
+        // An end without going on: no longer waiting.
+        _update();
       case InterruptionAction.pause:
         _ours = true;
         unawaited(_reading.pause());

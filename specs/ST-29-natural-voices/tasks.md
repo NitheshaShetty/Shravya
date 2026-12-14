@@ -242,6 +242,18 @@ marks steps that need you.
     old; it is tested for function, and its speed is not a blocker. The
     speed thresholds are checked on the Pixel (D3). The text read from a
     PDF must be right.
+  - *2026-12-14, screen off, Tamil long text:* the app was stopped after
+    4 minutes ("excessive cpu"). A notification sound paused reading; the
+    service let go of the foreground on pause; 2 s later reading went on
+    from the background, and Android 12 refused to start the service
+    again. Fix (in ST-15's code): while reading waits to go on after a
+    short interruption, the controls show it as waiting (buffering, with
+    Pause), so the service stays. Without an interruption, 4 minutes with
+    the screen locked kept the service and media priority (checked every
+    10 s).
+  - *2026-12-14, numbers:* the RASA voices skip digits ("Skip unknown
+    character" for 1 and 7): "பகுதி 17" is read without the number. Hindi
+    already reads numbers as words. To do for the RASA languages.
 - [ ] **D3. (you) On the Pixel 10a:** pair it with the PC; the same
   checks; memory with Kokoro (spec Q5).
 - [ ] **D4. iOS build,** asked first.

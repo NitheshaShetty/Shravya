@@ -18,6 +18,7 @@ class MediaInfo {
     required this.title,
     required this.line,
     required this.playing,
+    this.waiting = false,
   });
 
   /// The document title.
@@ -29,18 +30,27 @@ class MediaInfo {
   /// Playing (the button shows Pause), or paused (it shows Play).
   final bool playing;
 
+  /// Paused by a short interruption (a notification sound, a call) and
+  /// going on by itself after it: shown as waiting, with Pause, so Android
+  /// keeps the background service. Android 12 doesn't let an app in the
+  /// background start it again, and without it the app is slowed and then
+  /// stopped (ST-29 D2, seen on the Nord).
+  final bool waiting;
+
   @override
   bool operator ==(Object other) =>
       other is MediaInfo &&
       other.title == title &&
       other.line == line &&
-      other.playing == playing;
+      other.playing == playing &&
+      other.waiting == waiting;
 
   @override
-  int get hashCode => Object.hash(title, line, playing);
+  int get hashCode => Object.hash(title, line, playing, waiting);
 
   @override
-  String toString() => 'MediaInfo($title | $line | playing: $playing)';
+  String toString() =>
+      'MediaInfo($title | $line | playing: $playing | waiting: $waiting)';
 }
 
 /// A press on the media controls or a headset (spec 4.3, 4.4).
@@ -143,7 +153,7 @@ class ShravyaAudioHandler extends BaseAudioHandler implements MediaControls {
             label: labels.back,
             action: MediaAction.rewind,
           ),
-          info.playing
+          info.playing || info.waiting
               ? MediaControl(
                   androidIcon: 'drawable/audio_service_pause',
                   label: labels.pause,
@@ -166,8 +176,10 @@ class ShravyaAudioHandler extends BaseAudioHandler implements MediaControls {
           ),
         ],
         androidCompactActionIndices: const [0, 1, 2],
-        processingState: AudioProcessingState.ready,
-        playing: info.playing,
+        processingState: info.waiting
+            ? AudioProcessingState.buffering
+            : AudioProcessingState.ready,
+        playing: info.playing || info.waiting,
       ),
     );
   }
