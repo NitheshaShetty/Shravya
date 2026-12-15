@@ -259,6 +259,14 @@ marks steps that need you.
     `tool/cldr_number_rules.py` from unicode-org/cldr `common/rbnf`;
     Unicode License v3 on the licence page). Tests: known numbers per
     language, and 0 to 100,000 leave no digits.
+  - *2026-12-15, the service fix on the Nord:* a 1-minute timer rang while
+    reading Tamil with the screen locked, 3 times. Each time reading
+    paused, the service stayed on (shown as waiting), and reading went on
+    0.1 to 0.2 s after the timer, with no refusal from Android. Reading
+    was paused by hand about 10 s later each time, so a long run after an
+    interruption is **not checked yet** (on 2026-12-14 the app was stopped
+    about 2 minutes after one). Still to do with the 30-minute run. The
+    numbers still need checking by ear.
 - [ ] **D3. (you) On the Pixel 10a:** pair it with the PC; the same
   checks; memory with Kokoro (spec Q5).
 - [ ] **D4. iOS build,** asked first.
